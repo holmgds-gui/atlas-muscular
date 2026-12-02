@@ -49,7 +49,7 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 | `tools/desktop/` | App para Windows (Electron) |
 | `tools/` | Gerador das famílias de exercícios (`build.js`), prints das lojas e da apresentação |
 | `docs/` | `DETALHES.md`, `HISTORICO.md`, `FONTES.md`, `LANCAMENTO.md`, `loja/` (textos e imagens das lojas) |
-| `tests/` | Testes Playwright ([tests/README.md](tests/README.md)) |
+| `tests/` | Testes Playwright ([tests/README.md](tests/README.md)); `tools/revisao/` = ferramentas para olhar e medir os movimentos do 3D (instruções no topo de cada arquivo) |
 
 ## Regras de negócio e padrões que valem para qualquer mudança
 
@@ -75,7 +75,7 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 
 ## Próximos passos pendentes
 
-1. **Expandir animações 3D e polir a malha** (`3d/v3.js` + `MOVK` em `index.html`; detalhes em `docs/DETALHES.md`):
+1. **Expandir animações 3D e polir a malha** (`3d/v3.js` + `MOVK`/`FASES`/`ERRS` em `index.html`; lista atualizada em "Pendências da animação" e o motor em "Motor de movimento", ambos em `docs/DETALHES.md`; revise cada movimento novo com `tools/revisao/quadros.js` em ♂ e ♀, certo e com erro):
    - Animar exercícios e variações restantes (das 113 famílias, 24 têm movimento hoje — faltam *face pull*, crucifixo/crossover na polia, serrote, mergulho, prancha, hack, scott, afundo andando e variações de supino/agachamento).
    - Ajustes visuais anotados: dobra na axila com braço elevado de lado, volume do cotovelo no fundo do supino, emendas atrás do ombro no agachamento, mamas translúcidas na flexão e ângulo do erro no leg press; levar o movimento também ao **Ao vivo**.
 2. **Publicação nas lojas** (`docs/LANCAMENTO.md`):
@@ -88,4 +88,4 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 
 ## Testes
 
-Sirva a pasta (`python3 -m http.server 8765`) e rode `node tests/<nome>.js`. Antes de publicar algo grande: `clique.js`, `variacoes.js`, `janelas.js` e o teste da parte mexida (`seguranca-xss.js` e `seguranca-csp.js` se tocar em dados/CSP; `como-fazer-pagina.js` e `rig.js` se tocar no 3D). Testes começam em 2D e marcam `atlas-intro` para o carrossel não aparecer. Conta/login precisam do emulador do Firebase e de `FIREBASE_DIR` (ver [tests/README.md](tests/README.md)). Erros `ERR_TUNNEL_CONNECTION_FAILED` são só fontes da web bloqueadas.
+Sirva a pasta (`python3 -m http.server 8765`; no Windows `py -m http.server 8765`) e rode `node tests/<nome>.js`. Antes de publicar algo grande: `clique.js`, `variacoes.js`, `janelas.js` e o teste da parte mexida (`seguranca-xss.js` e `seguranca-csp.js` se tocar em dados/CSP; `como-fazer-pagina.js` e `rig.js` se tocar no 3D). Testes começam em 2D e marcam `atlas-intro` para o carrossel não aparecer. Conta/login precisam do emulador do Firebase e de `FIREBASE_DIR` (ver [tests/README.md](tests/README.md)). Erros `ERR_TUNNEL_CONNECTION_FAILED` são só fontes da web bloqueadas.

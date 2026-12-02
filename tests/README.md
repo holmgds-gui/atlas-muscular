@@ -2,6 +2,13 @@
 
 Testes automáticos usados durante o desenvolvimento (Playwright + Chromium, sem nada instalado no projeto).
 
+**No PC (Windows)**: instale o Node.js e o Python; na pasta do projeto rode `py -m http.server 8765` num terminal e os testes em outro
+(`npm i -g playwright` e `npx playwright install chromium` uma vez). No Linux/Mac é `python3 -m http.server 8765 &`.
+
+**Ferramentas de revisão do 3D** (não são testes, servem para olhar e medir os movimentos): `tools/revisao/quadros.js`
+(quadros de cada movimento, certo e com erro), `tools/revisao/cena.js` (roda JS no Atlas 3D e tira prints) e
+`tools/revisao/como-fazer-print.js` (print da página Como fazer, escuro e claro). Como usar: comentário no topo de cada arquivo.
+
 ```bash
 # na pasta do projeto
 python3 -m http.server 8765 &          # serve o app
