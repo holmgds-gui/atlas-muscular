@@ -96,10 +96,10 @@ for(const [sx,only] of [["m",null],["f",["remcurv","supino_inc_h","desenv_h","el
     ok(c1[2]<c0[2]-1,`ângulo Costas leva a câmera para trás (z ${c0[2].toFixed(1)} → ${c1[2].toFixed(1)})`);
     await p.evaluate(()=>closeHowPage());ok(await p.evaluate(()=>$("hpPh").hidden||$("howPg").hidden),'fechar a página para a fase')}
   await p.close()}
-/* 2b) 0.78: Atlas › Exercícios (entre Articulações e Cardio) → lista com busca → página; e os ossos somem ao sair de Articulações */
+/* 2b) 0.78/0.87: Atlas › Exercícios (entre Músculos e Grupos) → lista com busca → página; e os ossos somem ao sair de Articulações */
 for(const loc of ['pt-BR','en-US']){const p=await page({loc,conf:{fig:"3d"}});await p.waitForFunction(()=>window.V3&&V3.rigReady(),null,{timeout:90000});await p.waitForTimeout(600);
   const order=await p.evaluate(()=>[...document.querySelectorAll('#msTrack [data-mode]')].map(b=>b.dataset.mode).join(','));
-  ok(order==="mus,grp,art,ex,cd",`${loc} ordem dos modos: ${order}`);
+  ok(order==="mus,ex,grp,art,cd",`${loc} ordem dos modos: ${order}`);
   /* 0.79 (dono: "quando eu arrasto ou chego em exercícios, ele volta para músculos"): arrastar a faixa de Articulações até Exercícios/Cardio */
   for(const to of ['ex','cd']){await p.evaluate(()=>setMode("art"));await p.waitForTimeout(1200);
     await p.evaluate(to=>{const t=document.getElementById('msTrack'),b=t.querySelector(`[data-mode="${to}"]`);t.scrollTo({left:b.offsetLeft-(t.clientWidth-b.offsetWidth)/2,behavior:"smooth"})},to);

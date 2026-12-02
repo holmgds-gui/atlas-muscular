@@ -253,6 +253,13 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
 
 - **Máquinas: cadeira extensora, cadeira flexora e leg press 45° (0.86, nov/2026)**: sentado na máquina (assento acaba logo atrás dos joelhos, encosto no ângulo das costas), com uma alavanca que gira no eixo do joelho e um rolo de espuma na frente da canela (extensora) ou atrás do tornozelo (flexora, com o rolo por cima das coxas). Leg press: deitado no encosto reclinado, pés espalmados na plataforma, que desce pelos trilhos a 45° (os pés seguem a plataforma pelo IK). Erros comuns: não esticar ou não dobrar até o fim; no leg press, joelhos para dentro.
 
+- **0.87 (dez/2026)**:
+  - **Ajuda de Configurações**: `HELP.conf` (pt/en/es) atualizado para listar apenas "Lembretes" em "Em breve" (`kg/lb` funciona desde a 0.42).
+  - **Ordem das abas do Atlas**: reordenada para Músculos · Exercícios · Grupos · Articulações · Cardio.
+  - **Boneco 3D em Grupos**: passou a abrir em `.idle` (mesmo tamanho/enquadramento de Músculos, Exercícios e Cardio no celular; lista sobe ao arrastar a alça).
+  - **Timer de descanso**: corrigido para usar exatamente o tempo escolhido em `CONF.rest` (`restFor()` não soma mais +60 s em exercícios compostos).
+  - **Faixa de modos e animações 3D**: `msCenter()` segura `msLock` até o alvo ao pular modos; ajustes em `barrafixa` (queixo acima/atrás da barra), `supino` (extensão no topo, barra no meio do peito e banco sob a cabeça), `supino_inc_h` (halteres separados no topo e sem cruzar a cabeça no fundo), `legpress` (vista Frente em 3/4 a 52° e erro "joelhos para dentro" ativo no `rigPose`), `elevlat` (plano da escápula e enquadramento) e `terra` (quadril mais alto na saída).
+
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
 - **Atualizações**: o dono pede no Claude, o Claude edita o repositório e o GitHub Pages publica. Se o celular mostrar a versão velha, é só fechar o app por completo.

@@ -2,7 +2,7 @@
 
 App de academia (PWA) em pt/en/es, publicado pelo GitHub Pages: **https://holmgds-gui.github.io/atlas-muscular/**
 Repositório **holmgds-gui/atlas-muscular**. Use só a conta `holmgds-gui` (a conta `davigms-pve` **não** é do dono, não use).
-Versão atual no repositório: **`0.86`** (`sw.js`: `atlas-v0.86`, cache 3D `atlas-3d-13`).
+Versão atual no repositório: **`0.87`** (`sw.js`: `atlas-v0.87`, cache 3D `atlas-3d-13`).
 
 **Este arquivo é curto de propósito** (é relido a cada passo). Os detalhes de cada parte do app — nomes de funções, variáveis,
 chaves do `localStorage`, decisões e o porquê — ficam em **[docs/DETALHES.md](docs/DETALHES.md)**. Antes de mexer numa parte,
@@ -66,7 +66,7 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 - Animações seguem "Reduzir animações" (`noAnim()`); vibração segue `CONF.vibe`.
 - Decisões que não se desfazem sem perguntar: seção "Decisões já tomadas" em DETALHES (design Arena, corpo, faixas do Progresso, ranking…). Se o dono disser **"volte a tela padrão"**, veja essa seção.
 
-## O que já está pronto (v0.86)
+## O que já está pronto (v0.87)
 
 - **Atlas 2D e 3D (♂/♀)**: 5 modos (`Músculos`, `Grupos`, `Articulações`, `Exercícios`, `Cardio`), modos visuais no 3D (`Músculos`, `Raio-X`, `Esqueleto`), cabeça `Manequim` (padrão) ou `Caveira`, folha arrastável estilo iOS.
 - **Catálogo e I18n**: **113 famílias / 1.523 combinações** de variações (`FAMS`), guias "Como fazer" em pt/en/es (`how/*.json`), **16 cardios + 18 esportes** (`CARDIO`).
@@ -83,7 +83,6 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
    - **iOS**: rodar `npx cap add ios` em `app/` (pasta `app/ios/` ainda não existe), adicionar `GoogleService-Info.plist`, build macOS/Xcode, capturas da App Store e implementar **Entrar com Apple** (obrigatório junto ao login Google).
 3. **Ajustes e backlog técnico**:
    - **Lembretes de treino** via `@capacitor/local-notifications` no app nativo (seção comentada em `index.html`, linha 6073).
-   - **Corrigir texto de ajuda desatualizado**: `HELP.conf` (`index.html`, linha 3545) ainda cita `"Libras e lembretes"` em "Em breve", embora `kg/lb` já esteja ativo desde a `0.42`.
    - Opcional: remover CSS/código legado do tema clássico sobrescrito pelo Arena; avaliar RIR na sugestão de carga e integrações nativas (Haptics, Apple Health / Health Connect, widgets).
 
 ## Testes
