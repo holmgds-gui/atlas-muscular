@@ -267,6 +267,9 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
     - "Como funciona" (`RT_SP.x` em pt/en/es) ganhou orientação de descanso (48–72 h antes de repetir o músculo) e esforço (0–3 repetições de sobra).
   - **3D — Supino reto (`supino`)**: cabeça inteiramente apoiada no banco (estendido via `farthest` de `cabeca`), topo (`0%`) com extensão completa dos cotovelos sobre a linha dos ombros/peito alto (`sz+0.035`), e fundo (`100%`) tocando o esterno baixo via altura medida em `skinAt`.
 
+- **0.89 (dez/2026)**:
+  - **Tela de carregamento com esteira (estilo "traço Arena")**: `#bootLoad` (arranque, ~70% da largura até 420 px com título "Muscle Atlas") e os loaders 3D proporcionais (`#v3load`, `P3EL`, `#hpBox`, via `ldShow()`/`ldProg()`/`ldHide()`) exibem SVG inline em traço (`--ink` e destaque em `--accent`/`--target` sobre `--bg`) com esteira detalhada (console com visor `00:0X` / `8.5 km/h`, capô frontal, pés de apoio e lona tracejada animada), boneco com contorno simples de músculos correndo segurando o apoio e pisando na lona, barra arredondada da mesma largura com progresso real (ou suave no arranque), texto "Carregando…" (pt/en/es) e saída em fade sem atrasar a abertura; respeita "Reduzir animações" (`html.noanim`) e `prefers-reduced-motion`.
+
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
 - **Atualizações**: o dono pede no Claude, o Claude edita o repositório e o GitHub Pages publica. Se o celular mostrar a versão velha, é só fechar o app por completo.
