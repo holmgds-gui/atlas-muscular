@@ -11,3 +11,7 @@
 @font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:700;font-display:swap;src:url("barlow-condensed-latin-700-italic.woff2") format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-display:swap;src:url("barlow-condensed-latin-800-italic.woff2") format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:900;font-display:swap;src:url("barlow-condensed-latin-900-italic.woff2") format("woff2")}
+/* 0.96: Big Shoulders Display (SIL Open Font License, ver OFL-BigShoulders.txt) — números de placar e etiquetas no design Arena */
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:700;font-display:swap;src:url("big-shoulders-display-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:800;font-display:swap;src:url("big-shoulders-display-latin-800-normal.woff2") format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:900;font-display:swap;src:url("big-shoulders-display-latin-900-normal.woff2") format("woff2")}

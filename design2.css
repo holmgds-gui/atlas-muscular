@@ -380,3 +380,14 @@ html.d2 .seg:has(.seg-th) button[aria-pressed="true"],html.d2 .seg.sdrag button.
 html.d2 .vopts button[aria-pressed="true"],html.d2 .lv-rsel button[aria-pressed="true"],html.d2 .cf-days button[aria-pressed="true"],
 html.d2 .dpick button[aria-pressed="true"],html.d2 .b3d[aria-pressed="true"],html.d2 .tgl[aria-pressed="true"]{background:var(--sel);border-color:var(--sel);color:var(--sel-ink);box-shadow:var(--sel-glow)}
 html.d2 .wk.sel{box-shadow:inset 0 0 0 2px var(--sel)}
+
+/* ---------- 0.96: segunda fonte (dono: "a fonte atual não mude, porém adicione uma outra fonte onde a fonte atual não está";
+   escolheu Big Shoulders Display em "números e etiquetas"). Títulos e botões continuam em Barlow Condensed (--f-display);
+   números de placar e rótulos pequenos usam --f-score. ---------- */
+html.d2{--f-score:"Big Shoulders Display","Barlow Condensed","Arial Narrow",system-ui,sans-serif}
+/* números */
+html.d2 .lv-rchip,html.d2 .lv-clock,html.d2 .lv-big,html.d2 #lvClock,html.d2 #restBig,html.d2 .rank,html.d2 .set-n,html.d2 .kgstats b,
+html.d2 .d2-num,html.d2 .pstat b,html.d2 .wk small{font-family:var(--f-score)}
+/* etiquetas */
+html.d2 .eyebrow,html.d2 .section-t,html.d2 .pstat span,html.d2 .rk-eyebrow,html.d2 .vlab,html.d2 .tag,html.d2 .lv-setn{font-family:var(--f-score)}
+
