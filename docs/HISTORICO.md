@@ -283,6 +283,13 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - **Splash Android (`app/android/app/src/main/res/drawable*/splash.png`)**: todas as orientações/densidades geradas com a logo nova (`logo-c-transparente.png`, ~35% da menor dimensão) sobre fundo `#07080A`.
   - **Alinhamento dos dias em inglês (`index.html`, `design2.css`)**: `.wk` em `box-sizing: border-box` com larguras idênticas nas 7 colunas (`<button>` e `<div>` futuros), `.wk b` / `.dpick button` / `.rt-wk li b` sem quebra de rótulo e `.wk span` truncado em 1 linha com reticências (`Mon`/`Thu`/nomes longos como "Upper Push & Arms" alinhados em pt/en/es).
 
+- **0.93 (dez/2026)**:
+  - **Topo sem o risco vermelho**: a linha vermelha embaixo do topo (palco da 0.91) saiu — com print do iPhone, o dono disse que parecia um erro; voltou a borda neutra.
+  - **Quadro da fase num quadro parado**: `V3.still(u)` agora acerta também o tempo da animação (`timeAt`), então parar no fundo mostra "no peito"/"embaixo" e não "em cima"; dar play continua dali.
+  - **Sem risquinho vermelho na aba ativa** da barra de baixo (só o ícone brilhando em vermelho, pedido do dono).
+  - **Escolhido = vermelho**: botões e opções selecionados (opções do exercício, Registro/Ao vivo, 0,5×/1×, dias, níveis, 2D/3D…) passaram de branco para a cor de destaque com texto branco e brilho leve. O botão de ação "▶ Ver movimento" continua branco (escolha do dono: branco = ação, vermelho = escolhido).
+  - **Cartões sem contorno vermelho**: saiu o brilho vermelho no alto da borda dos cartões e a borda avermelhada dos botões secundários (dono escolheu "sem contorno": borda cinza discreta).
+
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
 - **Atualizações**: o dono pede no Claude, o Claude edita o repositório e o GitHub Pages publica. Se o celular mostrar a versão velha, é só fechar o app por completo.

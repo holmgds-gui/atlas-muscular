@@ -776,6 +776,12 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
   const tlen=t=>t.reduce((s,x)=>s+x[0],0);
   function phaseAt(t,T){const L=tlen(T);t=((t%L)+L)%L;let u0=T[T.length-1][1];for(const [d,u] of T){if(t<d)return u0+(u-u0)*sm(t/d);t-=d;u0=u}return u0}
   /* which step of the timeline is playing (for the phase label): index into T and the fraction of it */
+  /* 0.93: the time in the timeline where the movement is at u (a hold at u → its middle; else the first stretch that passes u),
+     so a still frame shows the right phase in the chip ("em cima", "desce"…) and playing goes on from there */
+  function timeAt(u,T){let t=0,u0=T[T.length-1][1];for(const [d,v] of T){if(Math.abs(v-u0)<1e-6&&Math.abs(v-u)<1e-6)return t+d*0.5;t+=d;u0=v}
+    t=0;u0=T[T.length-1][1];for(const [d,v] of T){if(Math.abs(v-u0)<1e-6){}
+      else if((u-u0)*(u-v)<=0){const g=(u-u0)/(v-u0);let a=0,c=1;for(let k=0;k<30;k++){const mm=(a+c)/2;if(sm(mm)<g)a=mm;else c=mm}return t+d*(a+c)/2}
+      t+=d;u0=v}return 0}
   function stepAt(t,T){const L=tlen(T);t=((t%L)+L)%L;for(let i=0;i<T.length;i++){if(t<T[i][0])return [i,t/T[i][0]];t-=T[i][0]}return [T.length-1,1]}
   /* 0.81 (owner: "a mão parece que está segurando o vento na frente da barra"): the grip is placed by the fingers. With the
      hand closed (pegada 1) the middle finger's knuckle, middle and end joints lie on a circle around the bar: its centre
@@ -1049,7 +1055,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     motion(k,o){if(!k){motionStop();return true}return motionStart(k,o)},
     play(on){if(MOT){MOT.play=!!on;MOT.last=performance.now()}},speed(x){if(MOT)MOT.speed=x},orbit(deg){orbit(deg)},glow(){return MOT?MOT.glow:null},erro(){return MOT?MOT.err:false},
     camPos(){return camera.position.toArray()},
-    still(u){if(MOT){MOT.play=false;frame(u);glowStep()}},motionInfo(){return MOT?{key:MOT.key,play:MOT.play,speed:MOT.speed,u:MOT.u,t:MOT.t,bar:MOT.bar?MOT.bar.position.toArray():null,grip:MOT.grip,legGap:MOT.legs&&MOT.bar?MOT.bar.position.z-barClear(MOT,MOT.bar.position.y):null,step:stepAt(MOT.t,MOT.d.t),steps:MOT.d.t.length,T:MOT.d.t,err:MOT.err}:null},
+    still(u){if(MOT){MOT.play=false;MOT.t=timeAt(u,MOT.d.t);frame(u);glowStep()}},motionInfo(){return MOT?{key:MOT.key,play:MOT.play,speed:MOT.speed,u:MOT.u,t:MOT.t,bar:MOT.bar?MOT.bar.position.toArray():null,grip:MOT.grip,legGap:MOT.legs&&MOT.bar?MOT.bar.position.z-barClear(MOT,MOT.bar.position.y):null,step:stepAt(MOT.t,MOT.d.t),steps:MOT.d.t.length,T:MOT.d.t,err:MOT.err}:null},
     motions(){return Object.keys(MOV)},
     /* for checks/prints only: a thin rod between two points (stands in for a barbell until the equipment exists) */
     marca(id,a,b){scene.children.filter(o=>o.name==="mk_"+id).forEach(o=>{scene.remove(o);o.geometry.dispose()});if(!a)return need=true;
