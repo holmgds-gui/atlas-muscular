@@ -1,0 +1,49 @@
+# Atualização pelo ar (OTA) para os apps das lojas (Android/iOS, CapacitorUpdater manual)
+# Publica www.zip + latest.json em GitHub Release "ota-<versão>" quando sw.js muda na main (ou disparo manual).
+name: OTA Web Bundle
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["sw.js"]
+permissions:
+  contents: write
+jobs:
+  ota:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Versão e pacote web
+        run: |
+          VER=$(grep -o 'atlas-v[0-9.]*' sw.js | head -1 | sed 's/atlas-v//')
+          [ -n "$VER" ] || { echo "versão não encontrada em sw.js"; exit 1; }
+          MIN=$(tr -d '[:space:]' < app/min-native.txt)
+          [ -n "$MIN" ] || MIN=1
+          node app/build-www.js
+          (cd app/www && zip -qr ../../www.zip .)
+          SHA=$(sha256sum www.zip | awk '{print $1}')
+          node -e '
+            const fs=require("fs");
+            const v=process.argv[1],sha=process.argv[2],min=+process.argv[3]||1;
+            fs.writeFileSync("latest.json",JSON.stringify({
+              version:v+".0",   // Capgo exige SemVer (0.92 → 0.92.0); a tag continua ota-0.92
+              url:`https://github.com/holmgds-gui/atlas-muscular/releases/download/ota-${v}/www.zip`,
+              checksum:sha,
+              minNative:min
+            },null,2)+"\n");
+          ' "$VER" "$SHA" "$MIN"
+          echo "VER=$VER" >> $GITHUB_ENV
+          cat latest.json
+      - name: Publicar Release OTA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ota-${{ env.VER }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" www.zip latest.json --clobber
+            gh release edit "$TAG" --latest
+          else
+            gh release create "$TAG" www.zip latest.json --title "OTA ${{ env.VER }}" --notes "Pacote web ${{ env.VER }}" --latest
+          fi

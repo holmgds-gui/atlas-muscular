@@ -276,6 +276,13 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
 - **0.91 (dez/2026)**:
   - **Palco no design Arena (`design2.css`, `3d/v3.js`, `index.html`)**: cor de acento (`--accent, --target`) levada à iluminação da interface sem alterar textos, layout ou pílulas ativas (funciona em tema escuro, tema claro com alphas mais suaves e cores personalizadas). Adicionados tokens `--acc-glow`, `--acc-line` e `--acc-soft`, borda inferior do header em gradiente horizontal, brilho radial atrás do peito e grid tintado no Atlas (`.stage`) e no 3D do Progresso (`.p3box`), contorno `drop-shadow` no SVG `#fig`, rim light Fresnel por uniform no `3d/v3.js` (expoente `4.0`, `0.26`/`0.10` ocioso, `0.06`/`0.03` focado, `0` em Raio-X e Esqueleto), barra esquerda de `3px` no título do Atlas sem duplicar traço do eyebrow, linha superior `1px` em gradiente nos cartões `.card`, borda mista + `+` (`.b-acc`) na cor de acento em botões secundários e faixa `2px` no topo da aba ativa em `.btabs`.
 
+- **0.92 (dez/2026)**:
+  - **Atualização automática (`index.html`, `sw.js`, `app/`, `.github/workflows/ota.yml`)**:
+    - **Web/PWA**: `controllerchange` com SW prévio marca recarga pendente; só recarrega em `visibilitychange → hidden` ou troca de aba (`setTab`) quando seguro (`live == null`, `dayDraft == null`, sem input/textarea focado nem modal aberto), restaurando a aba via `atlas-upd-tab`; `r.update()` periódico a cada 30 min.
+    - **Android/iOS (Capacitor)**: adicionados `@capgo/capacitor-updater` (`8.54.2`, modo manual sem nuvem/estatísticas + `notifyAppReady()`) e `@capawesome/capacitor-app-update` (`8.1.1`), arquivo `app/min-native.txt` (`1`) e workflow `.github/workflows/ota.yml` publicando `www.zip` + `latest.json` (com `sha256`) em GitHub Release `ota-<versão>`. Faixa discreta `#storeUpd` quando há versão nativa nova na loja (`atlas-store-nag` de 3 dias).
+  - **Splash Android (`app/android/app/src/main/res/drawable*/splash.png`)**: todas as orientações/densidades geradas com a logo nova (`logo-c-transparente.png`, ~35% da menor dimensão) sobre fundo `#07080A`.
+  - **Alinhamento dos dias em inglês (`index.html`, `design2.css`)**: `.wk` em `box-sizing: border-box` com larguras idênticas nas 7 colunas (`<button>` e `<div>` futuros), `.wk b` / `.dpick button` / `.rt-wk li b` sem quebra de rótulo e `.wk span` truncado em 1 linha com reticências (`Mon`/`Thu`/nomes longos como "Upper Push & Arms" alinhados em pt/en/es).
+
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
 - **Atualizações**: o dono pede no Claude, o Claude edita o repositório e o GitHub Pages publica. Se o celular mostrar a versão velha, é só fechar o app por completo.

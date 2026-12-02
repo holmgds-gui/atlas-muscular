@@ -208,9 +208,9 @@ html.d2 .ex-n{font-weight:700;font-size:15.5px}
 html.d2 .ex.sel{border-color:var(--syn);box-shadow:inset 0 0 0 1px var(--syn),0 16px 36px -20px color-mix(in srgb,var(--syn) 70%,transparent)}
 
 /* ---------- Hoje: semana como placar ---------- */
-html.d2 .wkgrid{gap:5px}
-html.d2 .wk{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:8px 3px}
-html.d2 .wk b{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+html.d2 .wkgrid{gap:4px}
+html.d2 .wk{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:8px 2px}
+html.d2 .wk b{font-weight:800;font-size:12px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
 html.d2 .wk.did{background:linear-gradient(180deg,color-mix(in srgb,var(--target) 30%,var(--surface2)),color-mix(in srgb,var(--target) 12%,var(--surface2)));border-color:color-mix(in srgb,var(--target) 55%,transparent)}
 html.d2 .wk.today{box-shadow:inset 0 0 0 1.5px var(--target),0 0 18px -6px var(--target)}
 html.d2 .wk.sel{box-shadow:inset 0 0 0 2px var(--ink)}
@@ -278,8 +278,8 @@ html.d2 .tcard.isdone::before{content:"";position:absolute;left:0;top:0;bottom:0
 html.d2 .tcard.isdone::after{content:"✓";position:absolute;right:-6px;bottom:-26px;font:italic 900 120px/1 var(--f-display);color:color-mix(in srgb,var(--target) 10%,transparent);pointer-events:none}
 html.d2 .eyebrow{font-weight:800;letter-spacing:.18em;display:inline-flex;align-items:center;gap:7px}
 html.d2 .eyebrow::before{content:"";width:10px;height:3px;background:currentColor;transform:skewX(-20deg)}
-html.d2 .wk b{font-size:12px;letter-spacing:.02em}
-html.d2 .wk span{font-size:10.5px}
+html.d2 .wk b{font-size:11.5px;letter-spacing:.02em;white-space:nowrap}
+html.d2 .wk span{font-size:10.5px;display:block}
 html.d2 .pill.soft{transform:none}
 html.d2 .chev{color:var(--muted)}
 html.d2 .plan-h .wx-n{font-size:24px}

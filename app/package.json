@@ -10,7 +10,9 @@
     "@capacitor/android": "8.6.2",
     "@capacitor/core": "8.6.2",
     "@capacitor/ios": "8.6.2",
-    "@capacitor-firebase/authentication": "8.6.0"
+    "@capacitor-firebase/authentication": "8.6.0",
+    "@capawesome/capacitor-app-update": "8.1.1",
+    "@capgo/capacitor-updater": "8.54.2"
   },
   "devDependencies": {
     "@capacitor/cli": "8.6.2"

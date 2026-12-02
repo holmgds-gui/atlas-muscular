@@ -134,7 +134,7 @@ header{position:relative}
 .rt-qq .chips button{font-size:15px;padding:8px 14px}.rt-qhint{margin:2px 0 0;font-size:14px;color:var(--muted)}
 .rt-res{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}.rt-res h4{margin:0;font-size:20px;line-height:1.2}.rt-res>p{margin:0}
 .rt-tag{justify-self:start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--target);border-radius:6px;padding:3px 8px}
-.rt-wk{list-style:none;margin:0;padding:0;display:grid;gap:2px}.rt-wk li{display:flex;gap:10px}.rt-wk li b{min-width:34px;color:var(--muted)}
+.rt-wk{list-style:none;margin:0;padding:0;display:grid;gap:2px}.rt-wk li{display:flex;gap:10px}.rt-wk li b{min-width:34px;flex:none;white-space:nowrap;color:var(--muted)}
 .rt-alt{display:grid;gap:6px;margin-top:4px}.rt-alt .chips button{font-size:13px;padding:6px 11px;text-align:left}
 .rt-grp{margin:10px 0 0;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .rt-grp>summary,.rt-sp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}
@@ -609,6 +609,10 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
 .jl.warm h4{color:var(--syn)} .jl.mob h4{color:var(--ink)} .jl.str h4{color:var(--target)}
 .jl ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;line-height:1.35}
 .jl small{display:block;color:var(--muted);font-size:12px;margin:-4px 0 8px}
+.storeupd{position:fixed;left:12px;right:12px;max-width:520px;margin:0 auto;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:45;display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line2);box-shadow:0 12px 30px rgba(0,0,0,.35);font-size:13.5px}
+.storeupd span{flex:1;min-width:0;font-weight:600}
+.storeupd .btn{min-height:32px;padding:6px 12px;font-size:13px;border-radius:10px}
+.storeupd .su-x{border:0;background:none;color:var(--muted);font-size:16px;padding:4px 6px;line-height:1;cursor:pointer}
 
 @media (max-width:900px){
   .htabs{display:none}
@@ -787,9 +791,9 @@ body{-webkit-touch-callout:none}.ex,.plan-h,.v3{-webkit-user-select:none;user-se
 .plist .pfam > button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px}
 /* ---- meus treinos / hoje ---- */
 .wkgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.wk{background:var(--bg);border-radius:8px;padding:7px 3px;display:grid;gap:3px;text-align:center;align-content:start;min-width:0}
-.wk b{font-family:var(--f-display);font-size:14px;letter-spacing:.04em}
-.wk span{font-size:11px;line-height:1.2;color:var(--ink);overflow-wrap:break-word;hyphens:auto;padding-top:3px;border-top:1px solid var(--line)}
+.wk{box-sizing:border-box;background:var(--bg);border-radius:8px;padding:7px 2px;display:grid;gap:3px;text-align:center;align-content:start;min-width:0;width:100%;overflow:hidden}
+.wk b{font-family:var(--f-display);font-size:14px;letter-spacing:.02em;white-space:nowrap}
+.wk span{font-size:11px;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%;padding-top:3px;border-top:1px solid var(--line)}
 .wk span.rest{color:var(--muted);border-top:0}
 .wk small{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-2px}
 .wk.did{background:color-mix(in srgb,var(--target) 12%,var(--bg))}
@@ -809,7 +813,7 @@ button.wk{border:0;font:inherit;color:inherit;cursor:pointer;width:100%}
 .plan-h > span:first-child{min-width:0}
 .chev{flex:none;font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)}
 .dpick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.dpick button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 0;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--muted)}
+.dpick button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 2px;min-width:0;white-space:nowrap;overflow:hidden;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--muted)}
 .dpick button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .pill.soft{background:var(--chip);color:var(--muted)}
 .more summary{cursor:pointer;font-weight:600;font-size:15px}
@@ -1207,6 +1211,7 @@ html.noanim .hp-ph i s{transition:none}
 <div class="ctx" id="ctx" role="menu" hidden data-notr></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="restpill" id="restPill" hidden><span id="restPillT"></span><button data-rp="plus" aria-label="+15 s">+15</button><button data-rp="stop" aria-label="Pular" title="Pular">✕</button></div>
+<div class="storeupd" id="storeUpd" hidden data-notr><span id="suTxt"></span><button class="btn primary" id="suGo" type="button"></button><button class="su-x" id="suNo" type="button" aria-label="Fechar">✕</button></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
 <script>
@@ -5295,7 +5300,9 @@ $("importFile").addEventListener("change",async e=>{
 
 /* ---------------------------------------------------------- tabs + init */
 /* owner (0.66): the app always opens on the first page — Atlas › Músculos — not on the last tab used */
-let tab=LS.get("atlas-tab","atlas");if(tab==="rank")LS.set("atlas-pview","kg");tab="atlas";
+let _ut="";try{_ut=localStorage.getItem("atlas-upd-tab")||"";if(_ut)localStorage.removeItem("atlas-upd-tab")}catch(_){}
+let tab=LS.get("atlas-tab","atlas");if(tab==="rank")LS.set("atlas-pview","kg");
+tab=["atlas","ficha","treino","prog","conf","ach"].includes(_ut)?_ut:"atlas";
 /* ---------------------------------------------------------- progress
    Sets done in the period, per muscle: 1 for each target muscle of the
    exercise (the lists it appears in) and 1/2 for each synergist. */
@@ -6258,8 +6265,24 @@ $("brandBtn").addEventListener("click",()=>setTab("atlas"));
   if((typeof live!=="undefined"&&live)||(typeof rest!=="undefined"&&rest&&rest.end>Date.now()))return;
   try{closeModals();if(model==="art")setModel(musModel);cur=null;curEx=null;curJ=null;grp=false;cdOn=false;cdSel=null;build=null;listOpen=false;setTab("atlas");paint();render()}catch(e){}})}
 
+let swPending=false,onSafeUpd=null;
+function canHotReload(){
+  if((typeof live!=="undefined"&&live!==null)||(typeof dayDraft!=="undefined"&&dayDraft!==null))return false;
+  const ae=document.activeElement;if(ae&&(/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)||ae.isContentEditable))return false;
+  if(document.querySelector(".modal:not([hidden]),#howPg:not([hidden]),#login:not([hidden]),#intro:not([hidden])"))return false;
+  return true;
+}
+function tryPendingReload(){
+  if(onSafeUpd&&onSafeUpd())return true;
+  if(!swPending||!canHotReload())return false;
+  swPending=false;
+  try{localStorage.setItem("atlas-upd-tab",tab)}catch(_){}
+  location.reload();
+  return true;
+}
 function setTab(t){
   tab=t;LS.set("atlas-tab",t);
+  if(tryPendingReload())return;
   ["atlas","ficha","treino","prog","conf","ach"].forEach(x=>$("tab-"+x).hidden=(x!==t));
   $("gearBtn").setAttribute("aria-current",t==="conf"?"page":"false");$("achBtn").setAttribute("aria-current",t==="ach"?"page":"false");
   document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===t?"page":"false"));
@@ -6626,7 +6649,7 @@ addEventListener("keydown",e=>{if($("intro").hidden)return;if(e.key==="ArrowRigh
 addEventListener("resize",()=>{if(!$("intro").hidden)$("inTrack").scrollLeft=inI*$("inTrack").clientWidth});
 
 chips();setView(view);setModel(model);setTab(tab);
-const bootDone=()=>ldHide($("bootLoad"));
+const bootDone=()=>{ldHide($("bootLoad"));try{const C=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.CapacitorUpdater;if(NATIVE&&C&&C.notifyAppReady)C.notifyAppReady().catch(()=>{})}catch(_){}};
 if(document.fonts&&document.fonts.status==="loading")document.fonts.ready.then(bootDone,bootDone);else bootDone();
 if(/[?&]login\b/.test(location.search))openLogin();
 else if(/[?&]intro\b/.test(location.search))openIntro();
@@ -6641,9 +6664,71 @@ matchMedia("(max-width:900px)").addEventListener("change",()=>setView(view));
 if((syncUser||localStorage.getItem("atlas-sync-redir"))&&syncCfg())syncLoad();   // signed in before (or coming back from Google's sign-in page): connect to the account
 </script>
 <script>
-if("serviceWorker" in navigator&&!NATIVE){addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})});
-}).catch(()=>{}))}
+if("serviceWorker" in navigator&&!NATIVE){
+  const had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)swPending=true});
+  addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{
+    document.addEventListener("visibilitychange",()=>{
+      if(document.visibilityState==="visible")r.update().catch(()=>{});
+      else if(document.visibilityState==="hidden")tryPendingReload();
+    });
+    setInterval(()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})},30*60000);
+  }).catch(()=>{}));
+}else if(NATIVE){
+  (()=>{
+    const P=(window.Capacitor&&Capacitor.Plugins)||{},CU=P.CapacitorUpdater,AU=P.AppUpdate,CH=P.CapacitorHttp,AP=P.App;
+    const verNewer=(a,b)=>{const pa=String(a||"").split(".").map(Number),pb=String(b||"").split(".").map(Number);for(let i=0;i<Math.max(pa.length,pb.length);i++){const x=pa[i]||0,y=pb[i]||0;if(x!==y)return x>y}return false};
+    let natPending=null,checking=false,flexReady=false;
+    const applyNatPending=()=>{if(flexReady&&AU&&canHotReload()){flexReady=false;AU.completeFlexibleUpdate().catch(()=>{});return true}   /* the store update restarts the app: same safe moment as the OTA */
+    if(!natPending||!CU||!CU.set||!canHotReload())return false;const id=natPending;natPending=null;try{localStorage.setItem("atlas-upd-tab",tab)}catch(_){}CU.set({id}).catch(()=>{});return true};
+    onSafeUpd=applyNatPending;
+    function showStoreUpd(info){
+      try{const nag=parseInt(localStorage.getItem("atlas-store-nag")||"0",10);if(Date.now()-nag<3*86400000)return}catch(_){}
+      const bar=$("storeUpd");if(!bar)return;
+      $("suTxt").textContent=tx("Nova versão na loja","New version in store","Nueva versión en la tienda");
+      $("suGo").textContent=tx("Atualizar","Update","Actualizar");
+      bar.hidden=false;
+      $("suNo").onclick=()=>{try{localStorage.setItem("atlas-store-nag",String(Date.now()))}catch(_){}bar.hidden=true};
+      $("suGo").onclick=async()=>{
+        bar.hidden=true;
+        try{
+          if(AU&&Capacitor.getPlatform&&Capacitor.getPlatform()==="android"&&info&&(info.immediateUpdateAllowed||info.flexibleUpdateAllowed)){
+            if(AU.addListener)AU.addListener("onFlexibleUpdateStateChange",s=>{if(s&&s.installStatus===11){flexReady=true}});
+            await AU.startFlexibleUpdate();return;
+          }
+        }catch(_){}
+        try{if(AU&&AU.openAppStore)await AU.openAppStore()}catch(_){}
+      };
+    }
+    async function checkNativeUpd(){
+      if(checking)return;checking=true;
+      try{
+        const now=Date.now(),last=parseInt(localStorage.getItem("atlas-ota-check")||"0",10);
+        if(now-last<6*3600000)return;
+        localStorage.setItem("atlas-ota-check",String(now));
+        const info=AU&&AU.getAppUpdateInfo?await AU.getAppUpdateInfo().catch(()=>null):null;
+        let natBuild=info&&info.currentVersionCode?parseInt(info.currentVersionCode,10)||0:0;
+        if(!natBuild&&AP&&AP.getInfo){try{natBuild=parseInt((await AP.getInfo()).build,10)||0}catch(_){}}
+        if(info&&info.updateAvailability===2)showStoreUpd(info);
+        const cb=CU&&CU.current?await CU.current().catch(()=>null):null;
+        let curVer=(cb&&cb.bundle&&cb.bundle.id&&cb.bundle.id!=="builtin"&&cb.bundle.version)||"";
+        if(!curVer){try{const t=await fetch("sw.js").then(r=>r.text()),m=t.match(/atlas-v([\d.]+)/);if(m)curVer=m[1]}catch(_){}}
+        if(!CH||!CH.get)return;
+        const res=await CH.get({url:"https://github.com/holmgds-gui/atlas-muscular/releases/latest/download/latest.json"});
+        const d=typeof res?.data==="string"?JSON.parse(res.data):res?.data;
+        if(!d||typeof d.version!=="string"||typeof d.url!=="string"||!/^https:\/\/github\.com\/holmgds-gui\/atlas-muscular\//.test(d.url))return;
+        if(natBuild&&Number(d.minNative||0)>natBuild){showStoreUpd(info);return}
+        if(CU&&curVer&&verNewer(d.version,curVer)){
+          const dl=await CU.download({url:d.url,version:d.version,checksum:d.checksum||undefined});
+          if(dl&&dl.id){await CU.next({id:dl.id});natPending=dl.id}   /* applied when the app goes to the background or on a tab switch, never under the user's finger */
+        }
+      }catch(_){}finally{checking=false}
+    }
+    setTimeout(checkNativeUpd,1500);
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkNativeUpd();else if(document.visibilityState==="hidden")applyNatPending()});
+    if(AP&&AP.addListener)AP.addListener("appStateChange",s=>{if(s&&s.isActive)checkNativeUpd();else applyNatPending()});
+  })();
+}
 </script>
 </body>
 </html>
