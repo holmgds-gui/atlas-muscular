@@ -292,6 +292,8 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
 
 - **0.94 (dez/2026)**: **tela de carregamento com uma anilha girando** no lugar do boneco correndo na esteira (pedido do dono: mais simples). Só CSS, sem timer; mesma barra de progresso e texto.
 
+- **0.95 (dez/2026)**: **botão ▶ play/pausar do Como fazer na cor de destaque** (era branco; pedido do dono "colocar vermelho em algum botão"). Os interruptores ligados (Configurações) e a borda do campo de busca ao digitar já eram vermelhos.
+
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
 - **Atualizações**: o dono pede no Claude, o Claude edita o repositório e o GitHub Pages publica. Se o celular mostrar a versão velha, é só fechar o app por completo.
