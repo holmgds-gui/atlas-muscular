@@ -2,11 +2,21 @@
 
 App de academia (PWA) em pt/en/es, publicado pelo GitHub Pages: **https://holmgds-gui.github.io/atlas-muscular/**
 Repositório **holmgds-gui/atlas-muscular**. Use só a conta `holmgds-gui` (a conta `davigms-pve` **não** é do dono, não use).
+Versão atual no repositório: **`0.86`** (`sw.js`: `atlas-v0.86`, cache 3D `atlas-3d-13`).
 
 **Este arquivo é curto de propósito** (é relido a cada passo). Os detalhes de cada parte do app — nomes de funções, variáveis,
 chaves do `localStorage`, decisões e o porquê — ficam em **[docs/DETALHES.md](docs/DETALHES.md)**. Antes de mexer numa parte,
 procure a seção dela lá (`grep -n "\*\*Cardio\*\*" docs/DETALHES.md`) e leia só aquele trecho; ao mudar, atualize o trecho.
-Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links: [docs/FONTES.md](docs/FONTES.md).
+Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links: [docs/FONTES.md](docs/FONTES.md). Checklist das lojas: [docs/LANCAMENTO.md](docs/LANCAMENTO.md).
+
+## Objetivo e stack
+
+- **Objetivo**: atlas anatômico interativo (2D/3D) com exercícios ranqueados por evidência científica, montagem/execução de treinos (Ao vivo), acompanhamento de volume/força/cardio e publicação multiplataforma (Web/PWA, Android, iOS e Windows).
+- **Frontend/PWA (sem bundler/build no root)**: HTML, CSS e JS vanilla concentrados em `index.html` (6.553 linhas) + visual padrão **Arena** (`design2.css`, `design2.js` via `html.d2`), offline via `sw.js` + `manifest.webmanifest`, fontes `Barlow` locais em `fonts/`.
+- **Motor 3D**: `3d/v3.js` (ES module, Three.js `0.160.0` local em `vendor/three/` via `importmap`), modelos `.glb` e rig/juntas `.json` (`corpo-14.glb`, `corpo-f-12.glb`, `ossos-3.glb`, `ossos-f-4.glb`, `rig-3.json`, `rig-f-3.json`, `juntas-4.json`, `juntas-f-5.json`) gerados pelo pipeline Python em `tools/corpo3d/` sobre BodyParts3D.
+- **Conta e sync (opcional)**: `sync.js` (Firebase Auth Google + e-mail/senha e Firestore SDK `13.1.0`, offline via IndexedDB, leitura incremental por timestamp `t`; regras em `firestore.rules`).
+- **Empacotamento nativo**: **Android** via Capacitor `8.6.2` em `app/` (`com.muscleatlas.app`, workflow `.github/workflows/android.yml`); **Windows** via Electron `33.2.1` em `tools/desktop/` (`MuscleAtlas-Setup.exe`, workflow `.github/workflows/desktop.yml`).
+- **Conteúdo, geração e testes**: guias offline em `how/{pt,en,es}.json`; gerador Node de famílias em `tools/build.js` (`fam1.js`–`fam3.js`, `map.js`); testes E2E/segurança Playwright + Chromium em `tests/`.
 
 ## Como trabalhar com o dono
 
@@ -14,14 +24,14 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 - **Antes de mudanças grandes, faça perguntas de múltipla escolha** e explique as opções.
 - Usa iPhone (Safari, app na tela de início) e um PC Windows. Teste o layout de celular (~375–390 px) nos temas claro e escuro.
 - Gosta de ver prints do resultado.
-- O repositório é **público**: nada de senhas, chaves, keystore (`*.jks`) ou dados pessoais nos commits. Senhas e segredos do GitHub quem digita é o dono.
+- O repositório é **público**: nada de senhas, chaves, keystore (`*.jks`), `google-services.json` ou dados pessoais nos commits. Senhas e segredos do GitHub quem digita é o dono.
 
 ## Como publicar uma mudança
 
 1. Edite os arquivos (o app quase todo está em `index.html`).
 2. **Suba a versão** em `sw.js` (`const CACHE="atlas-v0.86"` → `0.87`; é o número que aparece em Configurações › Versão).
 3. Registre em `docs/HISTORICO.md` e atualize o trecho da parte mexida em `docs/DETALHES.md`.
-4. Commit na `main` e push (o GitHub Pages publica em ~1 min; o push também gera o app Android pelo workflow "App Android").
+4. Commit na `main` e push (o GitHub Pages publica em ~1 min; o push em `sw.js`/`app/**` também gera o app Android pelo workflow "App Android").
 5. Avise o dono: se o celular mostrar a versão antiga, fechar o app por completo e abrir de novo.
 
 ## Arquivos
@@ -32,33 +42,50 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 | `design2.css`, `design2.js` | Design "Arena" (padrão desde a 0.42) |
 | `sync.js` | Conta e sincronização (Firebase: login Google/e-mail + Firestore), carregado só por quem usa |
 | `sw.js` | Service worker (offline) e número da versão |
-| `3d/` | Boneco 3D (`v3.js` + modelos `corpo-14.glb`/`corpo-f-12.glb` (músculos presos aos ossos) e esqueletos `ossos-3.glb`/`ossos-f-4.glb` e articulações `rig-3.json`/`rig-f-3.json` gerados por `tools/corpo3d/build.py`; cabeça de manequim ou caveira; aparelhos e movimento dos exercícios em `MOV`) |
-| `how/` | "Como fazer" de cada exercício em pt/en/es (mesmas chaves nos 3) |
-| `vendor/three/`, `fonts/` | three.js e fontes servidos pelo próprio app |
-| `app/` | App das lojas (Capacitor, Android); `.github/workflows/android.yml` gera o `.aab` assinado |
+| `3d/` | Boneco 3D (`v3.js` + modelos `corpo-14.glb`/`corpo-f-12.glb`, esqueletos `ossos-3.glb`/`ossos-f-4.glb`, articulações `rig-3.json`/`rig-f-3.json` gerados por `tools/corpo3d/build.py`; cabeça de manequim ou caveira; aparelhos e movimento dos exercícios em `MOV`) |
+| `how/` | "Como fazer" de cada exercício em pt/en/es (113 chaves em cada) |
+| `vendor/three/`, `fonts/` | Three.js `0.160.0` e fontes Barlow servidos pelo próprio app |
+| `app/` | App das lojas (Capacitor, Android em `app/android/`, `app/ios/` ainda não criado); `.github/workflows/android.yml` gera `.aab`/`.apk` |
 | `tools/desktop/` | App para Windows (Electron) |
 | `tools/` | Gerador das famílias de exercícios (`build.js`), prints das lojas e da apresentação |
 | `docs/` | `DETALHES.md`, `HISTORICO.md`, `FONTES.md`, `LANCAMENTO.md`, `loja/` (textos e imagens das lojas) |
 | `tests/` | Testes Playwright ([tests/README.md](tests/README.md)) |
 
-## Regras que valem para qualquer mudança
+## Regras de negócio e padrões que valem para qualquer mudança
 
+- **Design padrão**: **Arena** (`html.d2` + `design2.css`/`design2.js`). Respeite a paleta e tokens CSS (`--target`, `--accent`, `--syn`, `--bg`, `--surface`), temas claro/escuro e responsividade mobile (~375–390 px).
 - **Traduções**: todo texto novo na tela precisa de pt, en e es — `tx(pt,en,es)` no código, ou entradas em `EN_UI`/`EN_PAT` **e** `ES_UI`/`ES_PAT`. Sem isso aparece em português. `data-notr` = não traduzir.
 - **Não mudar** o endereço, o nome do repositório, as chaves `atlas-*` do `localStorage` nem o `app` do backup (`atlas-muscular`): quebraria instalações e backups. O nome que aparece é **Muscle Atlas**.
 - **Exercícios**: não acrescente **eixo** a uma família que já existe (muda a referência de treinos salvos); acrescente **opção**. Como gerar: seção "Variações" em DETALHES.
 - **Treinos**: montar não conta; só "Marcar como feito" (ou concluir o Ao vivo) conta. Nada no futuro.
 - **Sinergistas** ficam laranja só ao tocar num exercício, nunca só no músculo. Alvo = vermelho (cor de destaque).
 - O dono **não quer total de kg levantado** (volume) em lugar nenhum.
-- **Conta**: o Firestore tem regras publicadas no console (só `users/{uid}/w|p|k`, campos `d` e `t`). Se mudar o formato em `sync.js`, as regras precisam mudar no console.
+- **Conta**: o Firestore tem regras publicadas no console (só `users/{uid}/w|p|k`, campos `d` e `t`; ver `firestore.rules`). Se mudar o formato em `sync.js`, as regras precisam mudar no console.
 - **Sem nomes de pessoas nem de marcas** nos treinos prontos (revisão das lojas).
 - **Segurança**: texto de usuário na tela sempre com `esc()`; dado novo guardado no aparelho/backup/conta passa por `clean()`; recurso de outro site precisa entrar na CSP do `<head>`. Rode `tests/seguranca-xss.js` e `tests/seguranca-csp.js` (seção "Segurança" em DETALHES).
 - Animações seguem "Reduzir animações" (`noAnim()`); vibração segue `CONF.vibe`.
 - Decisões que não se desfazem sem perguntar: seção "Decisões já tomadas" em DETALHES (design Arena, corpo, faixas do Progresso, ranking…). Se o dono disser **"volte a tela padrão"**, veja essa seção.
 
-## Mapa rápido das partes (detalhes em DETALHES.md)
+## O que já está pronto (v0.86)
 
-Atlas (boneco 2D/3D, modos Músculos · Grupos · Articulações · Exercícios · Cardio, arrastar a folha) · Meus treinos e Treinos prontos (quiz "Qual treino é para mim?") · Página "Como fazer" (boneco 3D com o movimento) · Hoje › Registro e Ao vivo (descanso, recordes, próxima carga) · Cardio · Progresso › Músculos (mapa de calor, radar) e Força (ranking de 9 níveis, cargas) · Conquistas (troféu) · Cartão para Stories · Configurações (conta, tema, cor, idioma, kg/lb, instalar, backup) · Tela de login e apresentação da 1ª vez · Menu do botão direito / segurar o dedo · Movimento estilo iPhone (arrastar páginas, abas e folhas).
+- **Atlas 2D e 3D (♂/♀)**: 5 modos (`Músculos`, `Grupos`, `Articulações`, `Exercícios`, `Cardio`), modos visuais no 3D (`Músculos`, `Raio-X`, `Esqueleto`), cabeça `Manequim` (padrão) ou `Caveira`, folha arrastável estilo iOS.
+- **Catálogo e I18n**: **113 famílias / 1.523 combinações** de variações (`FAMS`), guias "Como fazer" em pt/en/es (`how/*.json`), **16 cardios + 18 esportes** (`CARDIO`).
+- **Página "Como fazer" com animação 3D**: **24 movimentos** (`MOV`/`MOVK` — agachamento, terra, supino reto, supino inclinado halteres, remada curvada, stiff, desenvolvimento barra/halteres, rosca direta barra/halteres, martelo, elevação lateral, barra fixa, flexão, abdominal crunch, hip thrust, búlgaro, panturrilha, tríceps polia corda, puxada alta, remada baixa, extensora, flexora, leg press 45°), skinning híbrido (dual quaternion + linear), rig de 106 articulações, aparelhos 3D, `0,5×`/`1×`, vista e `⚠ Erro comum`.
+- **Treinos, Hoje e Progresso**: Meus treinos, Treinos prontos (44 do app + quiz "Qual treino é para mim?" + 38 programas conhecidos / 110 treinos), Treino só para hoje, Registro e Ao vivo (descanso, aquecimento, anilhas, sugestão de carga, recordes), Progresso (mapa de calor 3D/2D, radar, meta OMS de cardio, ranking de força em 9 níveis), ~95 conquistas, Stories, `kg/lb`, tema claro/escuro, cor de destaque, backup, login Google/e-mail + sync Firestore, `privacidade.html`/`suporte.html`, materiais das lojas (`docs/loja/`) e carrossel `intro/`.
+
+## Próximos passos pendentes
+
+1. **Expandir animações 3D e polir a malha** (`3d/v3.js` + `MOVK` em `index.html`; detalhes em `docs/DETALHES.md`):
+   - Animar exercícios e variações restantes (das 113 famílias, 24 têm movimento hoje — faltam *face pull*, crucifixo/crossover na polia, serrote, mergulho, prancha, hack, scott, afundo andando e variações de supino/agachamento).
+   - Ajustes visuais anotados: dobra na axila com braço elevado de lado, volume do cotovelo no fundo do supino, emendas atrás do ombro no agachamento, mamas translúcidas na flexão e ângulo do erro no leg press; levar o movimento também ao **Ao vivo**.
+2. **Publicação nas lojas** (`docs/LANCAMENTO.md`):
+   - **Android**: configurar segredos no GitHub (`KEYSTORE_B64`, `KEYSTORE_PASS`, `GOOGLE_SERVICES_B64`), testar em Android físico, rodar teste fechado no Play Console (12 pessoas / 14 dias) e vincular o SHA-1 da Play App Signing no Firebase.
+   - **iOS**: rodar `npx cap add ios` em `app/` (pasta `app/ios/` ainda não existe), adicionar `GoogleService-Info.plist`, build macOS/Xcode, capturas da App Store e implementar **Entrar com Apple** (obrigatório junto ao login Google).
+3. **Ajustes e backlog técnico**:
+   - **Lembretes de treino** via `@capacitor/local-notifications` no app nativo (seção comentada em `index.html`, linha 6073).
+   - **Corrigir texto de ajuda desatualizado**: `HELP.conf` (`index.html`, linha 3545) ainda cita `"Libras e lembretes"` em "Em breve", embora `kg/lb` já esteja ativo desde a `0.42`.
+   - Opcional: remover CSS/código legado do tema clássico sobrescrito pelo Arena; avaliar RIR na sugestão de carga e integrações nativas (Haptics, Apple Health / Health Connect, widgets).
 
 ## Testes
 
-Sirva a pasta (`python3 -m http.server 8765`) e rode `node tests/<nome>.js`. Antes de publicar algo grande: `clique.js`, `variacoes.js`, `janelas.js` e o teste da parte mexida. Testes começam em 2D e marcam `atlas-intro` para o carrossel não aparecer. Conta/login precisam do emulador do Firebase e de `FIREBASE_DIR` (ver tests/README.md). Erros `ERR_TUNNEL_CONNECTION_FAILED` são só fontes da web bloqueadas.
+Sirva a pasta (`python3 -m http.server 8765`) e rode `node tests/<nome>.js`. Antes de publicar algo grande: `clique.js`, `variacoes.js`, `janelas.js` e o teste da parte mexida (`seguranca-xss.js` e `seguranca-csp.js` se tocar em dados/CSP; `como-fazer-pagina.js` e `rig.js` se tocar no 3D). Testes começam em 2D e marcam `atlas-intro` para o carrossel não aparecer. Conta/login precisam do emulador do Firebase e de `FIREBASE_DIR` (ver [tests/README.md](tests/README.md)). Erros `ERR_TUNNEL_CONNECTION_FAILED` são só fontes da web bloqueadas.
