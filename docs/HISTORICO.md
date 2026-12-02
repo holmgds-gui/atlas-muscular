@@ -260,6 +260,13 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - **Timer de descanso**: corrigido para usar exatamente o tempo escolhido em `CONF.rest` (`restFor()` não soma mais +60 s em exercícios compostos).
   - **Faixa de modos e animações 3D**: `msCenter()` segura `msLock` até o alvo ao pular modos; ajustes em `barrafixa` (queixo acima/atrás da barra), `supino` (extensão no topo, barra no meio do peito e banco sob a cabeça), `supino_inc_h` (halteres separados no topo e sem cruzar a cabeça no fundo), `legpress` (vista Frente em 3/4 a 52° e erro "joelhos para dentro" ativo no `rigPose`), `elevlat` (plano da escápula e enquadramento) e `terra` (quadril mais alto na saída).
 
+- **0.88 (dez/2026)**:
+  - **Treinos prontos (`RT_SP` / `RT`)**:
+    - Semanas completas em todos os splits: `iso` iniciante reorganizado em 5 dias (`iso_b_ombbra` e `iso_b_glupost`, + abdômen em `peito`/`glupost` e panturrilha em `quad`), `iso` avançado ganhou panturrilha em `quad` e abdômen em `peito` mantendo 6 dias, `fb` iniciante subiu posterior para 4 séries (2×) e incluiu panturrilha, `ppl` iniciante subiu glúteo para 5 séries.
+    - Volume avançado ajustado: `fb` avançado com peito 10 (mergulho inclinado para peito), ombro 9, bíceps 6 e tríceps 6 em 2×; `ul` avançado com peito 11 e bíceps 6.
+    - "Como funciona" (`RT_SP.x` em pt/en/es) ganhou orientação de descanso (48–72 h antes de repetir o músculo) e esforço (0–3 repetições de sobra).
+  - **3D — Supino reto (`supino`)**: cabeça inteiramente apoiada no banco (estendido via `farthest` de `cabeca`), topo (`0%`) com extensão completa dos cotovelos sobre a linha dos ombros/peito alto (`sz+0.035`), e fundo (`100%`) tocando o esterno baixo via altura medida em `skinAt`.
+
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
 - **Atualizações**: o dono pede no Claude, o Claude edita o repositório e o GitHub Pages publica. Se o celular mostrar a versão velha, é só fechar o app por completo.

@@ -592,9 +592,9 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       ease:{"pelve.pos":u=>[u,Math.pow(u,0.75),Math.pow(u,2.4)],"pelve.flex":u=>Math.pow(u,1.8),"coluna.flex":u=>Math.pow(u,1.8),"ombro_d.flex":u=>Math.pow(u,1.6),"ombro_e.flex":u=>Math.pow(u,1.6)},
       t:[[0.8,0],[1.4,1],[0.6,1],[1.8,0]],cam:[60,0.62,1.15,0],con:1,err:{a:{coluna:{flex:36},cervical:{flex:-4}}}},
     supino:{setup:"deitado",hands:"bar",bar:"peito",gx:[0.37,0.33],eq:["banco","suportes"],
-      a:{pelve:{pos:[0,-0.42,-0.05],flex:-90},coluna:{flex:-6},cervical:{flex:4},...SUP_LEGS,...both("ombro",{flex:88,abd:12,rot:0}),...both("cotovelo",{flex:5}),...both("antebraco",{pron:60})},
+      a:{pelve:{pos:[0,-0.42,-0.05],flex:-90},coluna:{flex:-6},cervical:{flex:4},...SUP_LEGS,...both("ombro",{flex:82,abd:10,rot:0}),...both("cotovelo",{flex:2}),...both("antebraco",{pron:60})},
       b:{pelve:{pos:[0,-0.42,-0.05],flex:-90},coluna:{flex:-6},cervical:{flex:4},...SUP_LEGS,...both("ombro",{flex:8,abd:58,rot:16}),...both("cotovelo",{flex:95}),...both("antebraco",{pron:60})},
-      t:[[0.7,0],[2.0,1],[0.3,1],[1.15,0]],cam:[42,0.68,1.38,-0.3],con:0,err:{b:{...both("ombro",{flex:0,abd:88,rot:20})},low:-0.12}},
+      t:[[0.7,0],[2.0,1],[0.3,1],[1.15,0]],cam:[42,0.68,1.38,-0.3],con:0,err:{b:{...both("ombro",{flex:0,abd:88,rot:20})},low:-0.14}},
     /* 0.83: bent-over row with the bar — trunk ~45°, knees soft, bar from straight arms to the belly */
     remcurv:{setup:"pe",feet:{giro:8},hands:"bar",bar:"remo",legs:true,gx:[0.27,0.24],
       a:{pelve:{pos:[0,-0.09,-0.17],flex:64},coluna:{flex:4},cervical:{flex:-24},...both("quadril",{abd:6,rot:-6}),...both("ombro",{flex:66,abd:8}),...both("cotovelo",{flex:5}),...both("antebraco",{pron:70})},
@@ -867,8 +867,9 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     const pose0=()=>{const P={...m.A,pegada_d:1,pegada_e:1};P.pelve={...m.A.pelve,pos:[m.A.pelve.pos[0],m.A.pelve.pos[1]+m.dy,m.A.pelve.pos[2]+m.dz]};P.ik=m.feet?{pe_d:m.feet[0],pe_e:m.feet[1]}:{};rigPose(P);return P};
     if(d.setup==="pe"){const f=d.feet||{},w=f.wide||0;m.feet=[{alvo:[A0.x-w,A0.y,A0.z],giro:f.giro||0},{alvo:[A1.x+w,A1.y,A1.z],giro:f.giro||0}];if(d.legs)m.legs=legFront()}
     else if(d.setup==="deitado"){/* lying: the back and full head supported on a 44,5 cm bench, the feet flat on the floor in front */
-      m.feet=null;rigPose({...m.B,pegada_d:1,pegada_e:1});m.dy=0.445-boxOf(["dorsal_superior","dorsal_inferior","trapezio_medio","gluteo_maximo"]).min.y;
-      pose0();const pv=jp("pelve");m.feet=[{alvo:[-0.30,A0.y,pv.z+0.40]},{alvo:[0.30,A1.y,pv.z+0.40]}];pose0();m.pv=pv;m.supZ=jp("cabeca").z-0.1;m.headZ=Math.min(jp("cabeca").z-0.16,boxOf(["cabeca","osso"]).min.z-0.06)}
+      m.feet=null;rigPose({...m.B,pegada_d:1,pegada_e:1});m.dy=0.445-farthest(["dorsal_superior","dorsal_inferior","trapezio_medio","gluteo_maximo"],new THREE.Vector3(0,-1,0)).p.y;
+      pose0();const pv=jp("pelve");m.feet=[{alvo:[-0.30,A0.y,pv.z+0.40]},{alvo:[0.30,A1.y,pv.z+0.40]}];pose0();m.pv=pv;
+      const hdBack=farthest(["cabeca"],new THREE.Vector3(0,0,-1)).p;m.supZ=jp("cabeca").z-0.1;m.headZ=Math.min(jp("cabeca").z-0.28,(hdBack?hdBack.z:jp("cabeca").z-0.16)-0.14)}
     else if(d.setup==="chao"){/* lying on the floor: the back's lowest point on the floor, feet flat in front with the knees up */
       m.feet=null;rigPose({...m.A,pegada_d:1,pegada_e:1});m.dy=0.006-boxOf(["dorsal_superior","dorsal_inferior","trapezio_medio","gluteo_maximo"]).min.y;
       pose0();const ka=jp("tornozelo_d"),kb=jp("tornozelo_e");m.feet=[{alvo:[ka.x-0.03,A0.y,ka.z]},{alvo:[kb.x+0.03,A1.y,kb.z]}];pose0()}
@@ -922,8 +923,10 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       const ka=jp("joelho_d"),kb=jp("joelho_e");m.feet=[{alvo:[ka.x-0.05,A0.y,ka.z+0.04]},{alvo:[kb.x+0.05,A1.y,kb.z+0.04]}];pose0()}
     /* references of the path, at the starting pose */
     pose0();const tf=trunkFrame(),sd=jp("ombro_d"),se=jp("ombro_e"),la=sd.distanceTo(jp("cotovelo_d"))+jp("cotovelo_d").distanceTo(jp("punho_d"));
-    if(d.bar==="peito"){const ch=boxOf(["peito_medial","peito_inferior"]),cz=ch.min.z*0.3+ch.max.z*0.7;m.low=new THREE.Vector3(0,ch.max.y+0.024,cz+(m.err&&d.err.low||0));
-      const dx=m.gx-Math.abs(sd.x),reach=la*0.978+0.075;m.top=new THREE.Vector3(0,(sd.y+se.y)/2+Math.sqrt(Math.max(0.01,reach*reach-dx*dx)),(sd.z+se.z)/2)}
+    if(d.bar==="peito"){const sz=(sd.z+se.z)/2,pInf=farthest(["peito_inferior"],Z).p.z,cz=sz*0.25+pInf*0.75+(m.err&&d.err.low||0);
+      const chY=skinAt(["peito_superior","peito_medial","peito_inferior"],new THREE.Vector3(0,(sd.y+se.y)/2+0.15,cz),Z,Y,0.04,0.14).y;
+      m.low=new THREE.Vector3(0,chY+0.016,cz);
+      const dx=m.gx-Math.abs(sd.x),reach=la*0.988+0.068;m.top=new THREE.Vector3(0,(sd.y+se.y)/2+Math.sqrt(Math.max(0.01,reach*reach-dx*dx)),sz+0.035)}
     if(d.bar==="remo"){m.legs=m.legs||legFront();m.hang=hangBar(m,(sd.z+se.z)/2+0.02,false);const bl=farthest(["abdomen_supra","abdomen_infra"],tf.front);m.belly=bl.p.clone().addScaledVector(tf.front,0.03);m.belly.x=0}
     if(d.bar==="press"){const fr=farthest(["peito_superior"],new THREE.Vector3(0,0,1));const sy=(sd.y+se.y)/2,sz=(sd.z+se.z)/2;
       m.low=new THREE.Vector3(0,sy+0.02,Math.max(fr.d+0.03,sz+0.12));const dx=m.gx-Math.abs(sd.x),reach=la*0.97+0.075;m.top=new THREE.Vector3(0,sy+Math.sqrt(Math.max(0.01,reach*reach-dx*dx)),sz-0.01)}
