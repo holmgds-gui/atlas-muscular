@@ -270,6 +270,9 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
 - **0.89 (dez/2026)**:
   - **Tela de carregamento com esteira (estilo "traço Arena")**: `#bootLoad` (arranque, ~70% da largura até 420 px com título "Muscle Atlas") e os loaders 3D proporcionais (`#v3load`, `P3EL`, `#hpBox`, via `ldShow()`/`ldProg()`/`ldHide()`) exibem SVG inline em traço (`--ink` e destaque em `--accent`/`--target` sobre `--bg`) com esteira detalhada (console com visor `00:0X` / `8.5 km/h`, capô frontal, pés de apoio e lona tracejada animada), boneco com contorno simples de músculos correndo segurando o apoio e pisando na lona, barra arredondada da mesma largura com progresso real (ou suave no arranque), texto "Carregando…" (pt/en/es) e saída em fade sem atrasar a abertura; respeita "Reduzir animações" (`html.noanim`) e `prefers-reduced-motion`.
 
+- **0.90 (dez/2026)**:
+  - **Nova logo do app (`icon-512/192/180`, `icon-mask-512`, `logo.png`, `logo-m.png` e Android `mipmap-*/ic_launcher*`)**: substituída pela versão com barra reta e anilhas (`logo-c.png` / `logo-c-transparente.png`), mantendo margem de ~12% nos ícones quadrados, área segura central de ~78% no maskable/redondo, 62% em fundo transparente no `ic_launcher_foreground` e máscara `logo-m.png` isolada no boneco vermelho para preservar a barra cinza ao trocar a cor de destaque.
+
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
 - **Atualizações**: o dono pede no Claude, o Claude edita o repositório e o GitHub Pages publica. Se o celular mostrar a versão velha, é só fechar o app por completo.
