@@ -96,6 +96,7 @@ export function mount(box, api){
 
   const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const C={};const readColors=()=>{for(const [k,v] of [["m","--v3-m"],["mlo","--v3-mlo"],["bone","--v3-bone"],["sep","--v3-sep"],["fib","--v3-fib"],["base","--v3-base"],["hov","--v3-hov"],["aura","--v3-aura"],["target","--target"],["syn","--syn"],["art","--fig-art"],["art2","--fig-art2"],["surf","--surface"],["thi","--target-hi"]])C[k]=new THREE.Color(css(v)||"#888");
+    C.acc=new THREE.Color(css("--accent")||css("--target")||"#E8343B");
     C.sepA=parseFloat(css("--v3-sepa"))||.45;/* skeleton: real bone ivory in both themes (the skull head keeps --v3-bone) */C.osso=new THREE.Color("#e6decd");C.cart=C.osso.clone().lerp(new THREE.Color("#9db3c9"),0.42)};readColors();
 
   const parts={},pickables=[],meshes=[];let state={},hov=null,hovJ=null,root=null,curSex=null;
@@ -142,13 +143,17 @@ vec4 mv=modelViewMatrix*vec4(transformed,1.0);vN=normalize(normalMatrix*normal);
     (function step(){if(!alive||MOT)return;const k=Math.min(1,(performance.now()-t0)/550),e=1-Math.pow(1-k,3),ang=fa+da*e,dd=fd+(d-fd)*e;
       camera.position.set(Math.sin(ang)*dd,from.y+(to.y-from.y)*e,Math.cos(ang)*dd);controls.target.lerpVectors(ft,tt,e);need=true;if(k<1)requestAnimationFrame(step)})()}
 
-  function paint(){const art=!!state.__art;
+  function paint(){const art=!!state.__art,dk=C.m.getHSL({}).l<0.42;let anySel=!!state.__j;
     for(const [k0,o] of Object.entries(parts)){if(k0==="mama"){o.material.uniforms.col.value.copy(art?C.art:C.aura);continue}const k=BASEK(k0),s=art?{}:state[k]||{};
+    if(s.on||s.syn||(s.c&&!s.dim))anySel=true;
     const c=art?(/^(osso|fundo|base|pele|pele_n|cabeca|tend)$/.test(k)?C.art:C.art2):s.on?C.target:s.syn?C.syn:k==="osso"?C.bone:k==="fundo"||k==="base"?C.base:k==="deco"||k==="tend"?C.mlo:/^(pele|pele_n|cabeca)$/.test(k)?C.m:s.c?(s.dim?new THREE.Color(s.c).lerp(C.m,.75):new THREE.Color(s.c)):(k===hov?C.hov:C.m);
     if(o.userData.fu)o.userData.fu.value.copy(C.fib);baseU.value.copy(C.base);
     o.material.color.copy(c);o.material.emissive.copy(s.on?C.target:s.syn?C.syn:new THREE.Color(0));o.material.emissiveIntensity=s.on||s.syn?0.18:0;
     /* Raio-X: glassy muscles, the red/orange ones a bit stronger so they still read */
-    if(xrOn()&&XR==="raiox"&&o.material.isMeshStandardMaterial){const dk=C.m.getHSL({}).l<0.42;o.material.opacity=s.on?0.55:s.syn?0.45:/^(pele|cabeca)$/.test(k)?(dk?0.16:0.1):(dk?0.26:0.16)}}
+    if(xrOn()&&XR==="raiox"&&o.material.isMeshStandardMaterial){o.material.opacity=s.on?0.55:s.syn?0.45:/^(pele|cabeca)$/.test(k)?(dk?0.16:0.1):(dk?0.26:0.16)}}
+    /* 0.91: subtle Fresnel rim light on body silhouette in the active accent colour (tamed when a muscle is focused, off in X-ray/Skeleton) */
+    rimColU.value.copy(C.acc);
+    rimIntU.value=(xrOn()&&(XR==="raiox"||XR==="esq"))?0:(anySel?(dk?0.06:0.03):(dk?0.26:0.10));
     for(const o of boneMs)o.material.color.copy(isCart(o.userData.k)?C.cart:C.osso);
     /* Articulações: the joint marks (ring + dot, like the 2D) show only in that mode; the chosen joint is red */
     jScene.visible=art;for(const j of jMarks){const on=state.__j===j.userData.j;j.userData.fill.material.color.copy(on?C.target:(j.userData.j===hovJ?C.syn:C.surf));j.userData.ring.material.color.copy(on?C.thi:C.syn)}
@@ -200,18 +205,19 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
 
   /* hand-drawn fibre strokes along each muscle (uv.x across the fibres, uv.y along them), fading out when far away;
      the inside of a muscle seen through a gap is painted a flat deep colour so the body reads as solid */
-  const baseU={value:new THREE.Color()},nearU={value:1};
+  const baseU={value:new THREE.Color()},nearU={value:1},rimColU={value:new THREE.Color()},rimIntU={value:0};
+  const rimGL="\n if(gl_FrontFacing)totalEmissiveRadiance+=rimCol*rimInt*pow(1.0-clamp(abs(dot(geometryNormal,geometryViewDir)),0.0,1.0),4.0);";
   function shade(o,fib){const g=o.geometry;if(fib)g.setAttribute("fib",g.attributes.uv);const fu={value:new THREE.Color()};o.userData.fu=fu;
-    o.material.onBeforeCompile=sh=>{sh.uniforms.fibCol=fu;sh.uniforms.baseCol=baseU;sh.uniforms.fibNear=nearU;
+    o.material.onBeforeCompile=sh=>{sh.uniforms.fibCol=fu;sh.uniforms.baseCol=baseU;sh.uniforms.fibNear=nearU;sh.uniforms.rimCol=rimColU;sh.uniforms.rimInt=rimIntU;
       /* 0.76: the nape clip (trapezius top, deep neck tissue) is cut at the height they have at rest, so it rides along
          when the body bends instead of slicing through a raised shoulder */
       if(o.userData.clip){sh.uniforms.clipY=CLIPU;
         sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying float vRestY;").replace("#include <begin_vertex>","#include <begin_vertex>\nvRestY=(modelMatrix*vec4(position,1.0)).y;");
         sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying float vRestY;uniform float clipY;").replace("#include <clipping_planes_fragment>","#include <clipping_planes_fragment>\n if(vRestY>clipY)discard;")}
-      if(!fib){sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nuniform vec3 baseCol;").replace("#include <color_fragment>","#include <color_fragment>\n if(!gl_FrontFacing)diffuseColor.rgb=baseCol;");return}
+      if(!fib){sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nuniform vec3 baseCol;uniform vec3 rimCol;uniform float rimInt;").replace("#include <color_fragment>","#include <color_fragment>\n if(!gl_FrontFacing)diffuseColor.rgb=baseCol;").replace("#include <lights_fragment_end>","#include <lights_fragment_end>"+rimGL);return}
       sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nattribute vec2 fib;varying vec2 vFib;").replace("#include <begin_vertex>","#include <begin_vertex>\nvFib=fib;");
       sh.fragmentShader=sh.fragmentShader.replace("#include <common>",`#include <common>
-        varying vec2 vFib;uniform vec3 fibCol;uniform vec3 baseCol;uniform float fibNear;
+        varying vec2 vFib;uniform vec3 fibCol;uniform vec3 baseCol;uniform float fibNear;uniform vec3 rimCol;uniform float rimInt;
         float h1(float n){return fract(sin(n*127.1)*43758.5453);}
         float fibre(vec2 f){float s=f.x/0.0058,v=f.y/0.0058;
           s+=0.22*sin(v*0.55+floor(s)*1.7)+0.07*sin(v*1.9+floor(s)*3.3);
@@ -220,7 +226,8 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
           float dash=smoothstep(-0.35,0.15,sin(v*(0.22+0.2*h1(id))+h1(id+7.0)*6.283));
           float st=0.45+0.55*h1(id+11.0);
           return line*dash*st*(1.0-smoothstep(0.045,0.12,fw));}`)
-        .replace("#include <color_fragment>","#include <color_fragment>\n if(gl_FrontFacing)diffuseColor.rgb*=1.0-0.28*fibNear*fibre(vFib); else diffuseColor.rgb=baseCol;");
+        .replace("#include <color_fragment>","#include <color_fragment>\n if(gl_FrontFacing)diffuseColor.rgb*=1.0-0.28*fibNear*fibre(vFib); else diffuseColor.rgb=baseCol;")
+        .replace("#include <lights_fragment_end>","#include <lights_fragment_end>"+rimGL);
     };o.material.customProgramCacheKey=()=>(fib?"fib":"solid")+(o.userData.clip?"-clip":"")}   /* 0.76: the nape clip makes a different shader */
 
   /* tap vs drag; a double tap zooms on that spot */
@@ -1078,7 +1085,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       controls.target.set(x,y,z);camera.position.set(x+Math.sin(a)*d,y+0.03,z+Math.cos(a)*d);need=true},
     /* for tests: put the camera somewhere (relative to the target) and read where it ended up */
     setTarget(t){controls.target.fromArray(t);if(MOT)MOT.tgt.fromArray(t);need=true},
-    place(x,y,z){camera.position.set(controls.target.x+x,controls.target.y+y,controls.target.z+z);need=true},
+    place(x,y,z){camera.position.set(controls.target.x+x,controls.target.y+y,controls.target.z+z);controls.update();need=true},
     cam(){const o=camera.position.clone().sub(controls.target),p=camera.position;let m=Infinity;
       if(CLOUD)for(let i=0;i<CLOUD.length;i+=3)m=Math.min(m,Math.hypot(CLOUD[i]-p.x,CLOUD[i+1]-p.y,CLOUD[i+2]-p.z));
       return {dist:o.length(),polar:THREE.MathUtils.radToDeg(Math.acos(o.y/o.length())),surf:m,max:controls.maxDistance,min:controls.minDistance}},

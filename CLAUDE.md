@@ -2,7 +2,7 @@
 
 App de academia (PWA) em pt/en/es, publicado pelo GitHub Pages: **https://holmgds-gui.github.io/atlas-muscular/**
 Repositório **holmgds-gui/atlas-muscular**. Use só a conta `holmgds-gui` (a conta `davigms-pve` **não** é do dono, não use).
-Versão atual no repositório: **`0.90`** (`sw.js`: `atlas-v0.90`, cache 3D `atlas-3d-13`).
+Versão atual no repositório: **`0.91`** (`sw.js`: `atlas-v0.91`, cache 3D `atlas-3d-13`).
 
 **Este arquivo é curto de propósito** (é relido a cada passo). Os detalhes de cada parte do app — nomes de funções, variáveis,
 chaves do `localStorage`, decisões e o porquê — ficam em **[docs/DETALHES.md](docs/DETALHES.md)**. Antes de mexer numa parte,
@@ -29,7 +29,7 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 ## Como publicar uma mudança
 
 1. Edite os arquivos (o app quase todo está em `index.html`).
-2. **Suba a versão** em `sw.js` (`const CACHE="atlas-v0.86"` → `0.87`; é o número que aparece em Configurações › Versão).
+2. **Suba a versão** em `sw.js` (suba o número em `const CACHE="atlas-v..."`; é o número que aparece em Configurações › Versão).
 3. Registre em `docs/HISTORICO.md` e atualize o trecho da parte mexida em `docs/DETALHES.md`.
 4. Commit na `main` e push (o GitHub Pages publica em ~1 min; o push em `sw.js`/`app/**` também gera o app Android pelo workflow "App Android").
 5. Avise o dono: se o celular mostrar a versão antiga, fechar o app por completo e abrir de novo.
@@ -66,12 +66,14 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 - Animações seguem "Reduzir animações" (`noAnim()`); vibração segue `CONF.vibe`.
 - Decisões que não se desfazem sem perguntar: seção "Decisões já tomadas" em DETALHES (design Arena, corpo, faixas do Progresso, ranking…). Se o dono disser **"volte a tela padrão"**, veja essa seção.
 
-## O que já está pronto (v0.87)
+## O que já está pronto (v0.91)
 
-- **Atlas 2D e 3D (♂/♀)**: 5 modos (`Músculos`, `Grupos`, `Articulações`, `Exercícios`, `Cardio`), modos visuais no 3D (`Músculos`, `Raio-X`, `Esqueleto`), cabeça `Manequim` (padrão) ou `Caveira`, folha arrastável estilo iOS.
+- **Atlas 2D e 3D (♂/♀)**: 5 modos (`Músculos`, `Exercícios`, `Grupos`, `Articulações`, `Cardio`), modos visuais no 3D (`Músculos`, `Raio-X`, `Esqueleto`), cabeça `Manequim` (padrão) ou `Caveira`, folha arrastável estilo iOS.
 - **Catálogo e I18n**: **113 famílias / 1.523 combinações** de variações (`FAMS`), guias "Como fazer" em pt/en/es (`how/*.json`), **16 cardios + 18 esportes** (`CARDIO`).
 - **Página "Como fazer" com animação 3D**: **24 movimentos** (`MOV`/`MOVK` — agachamento, terra, supino reto, supino inclinado halteres, remada curvada, stiff, desenvolvimento barra/halteres, rosca direta barra/halteres, martelo, elevação lateral, barra fixa, flexão, abdominal crunch, hip thrust, búlgaro, panturrilha, tríceps polia corda, puxada alta, remada baixa, extensora, flexora, leg press 45°), skinning híbrido (dual quaternion + linear), rig de 106 articulações, aparelhos 3D, `0,5×`/`1×`, vista e `⚠ Erro comum`.
 - **Treinos, Hoje e Progresso**: Meus treinos, Treinos prontos (44 do app + quiz "Qual treino é para mim?" + 38 programas conhecidos / 110 treinos), Treino só para hoje, Registro e Ao vivo (descanso, aquecimento, anilhas, sugestão de carga, recordes), Progresso (mapa de calor 3D/2D, radar, meta OMS de cardio, ranking de força em 9 níveis), ~95 conquistas, Stories, `kg/lb`, tema claro/escuro, cor de destaque, backup, login Google/e-mail + sync Firestore, `privacidade.html`/`suporte.html`, materiais das lojas (`docs/loja/`) e carrossel `intro/`.
+- **Versões recentes**: 0.88 treinos prontos revisados pelos estudos (semanas completas, volume do avançado, linha de 48–72 h e 0–3 repetições de sobra); 0.89 tela de carregamento animada (esteira em traço, nome Muscle Atlas, barra de progresso, também nos loaders 3D); 0.90 logo nova (barra longa, mãos na barra) em `logo.png`/`logo-m.png`/ícones/Android mipmaps; 0.91 "palco vermelho" (cor de destaque como luz: brilho e grade atrás do boneco, luz de contorno no 3D, linhas e bordas finas no destaque).
+- **Descanso**: conta exatamente o tempo escolhido (sem +1 min nos compostos, decisão do dono).
 
 ## Próximos passos pendentes
 
@@ -84,6 +86,17 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 3. **Ajustes e backlog técnico**:
    - **Lembretes de treino** via `@capacitor/local-notifications` no app nativo (seção comentada em `index.html`, linha 6073).
    - Opcional: remover CSS/código legado do tema clássico sobrescrito pelo Arena; avaliar RIR na sugestão de carga e integrações nativas (Haptics, Apple Health / Health Connect, widgets).
+   - Android drawable*/splash.png ainda com a logo antiga.
+   - Supino reto 3D a conferir no celular pelo dono.
+   - "MON/THU" torto em inglês: descobrir em qual tela (os dias curtos vêm de `DSH`).
+   - **Atualização automática** (decidido pelo dono): PWA troca de versão sozinho em momento seguro (nunca no Ao vivo); apps das lojas com atualização pelo ar do conteúdo web hospedado no GitHub Pages + aviso de versão nativa nova. Fazer antes de publicar nas lojas.
+
+## Fluxo de trabalho
+
+- **Claude Opus**: planeja a arquitetura, revisa diffs, mantém este CLAUDE.md e os docs, publica.
+- **Antigravity (Gemini 4 Hydrogen)**: executa o código pesado (index.html, design2.css, 3d/v3.js, docs).
+- **GitHub Copilot**: revisão final dos Pull Requests.
+- Comunicação: Orca (`orca orchestration send/reply`).
 
 ## Testes
 

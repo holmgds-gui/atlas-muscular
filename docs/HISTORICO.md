@@ -273,6 +273,9 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
 - **0.90 (dez/2026)**:
   - **Nova logo do app (`icon-512/192/180`, `icon-mask-512`, `logo.png`, `logo-m.png` e Android `mipmap-*/ic_launcher*`)**: substituída pela versão com barra reta e anilhas (`logo-c.png` / `logo-c-transparente.png`), mantendo margem de ~12% nos ícones quadrados, área segura central de ~78% no maskable/redondo, 62% em fundo transparente no `ic_launcher_foreground` e máscara `logo-m.png` isolada no boneco vermelho para preservar a barra cinza ao trocar a cor de destaque.
 
+- **0.91 (dez/2026)**:
+  - **Palco no design Arena (`design2.css`, `3d/v3.js`, `index.html`)**: cor de acento (`--accent, --target`) levada à iluminação da interface sem alterar textos, layout ou pílulas ativas (funciona em tema escuro, tema claro com alphas mais suaves e cores personalizadas). Adicionados tokens `--acc-glow`, `--acc-line` e `--acc-soft`, borda inferior do header em gradiente horizontal, brilho radial atrás do peito e grid tintado no Atlas (`.stage`) e no 3D do Progresso (`.p3box`), contorno `drop-shadow` no SVG `#fig`, rim light Fresnel por uniform no `3d/v3.js` (expoente `4.0`, `0.26`/`0.10` ocioso, `0.06`/`0.03` focado, `0` em Raio-X e Esqueleto), barra esquerda de `3px` no título do Atlas sem duplicar traço do eyebrow, linha superior `1px` em gradiente nos cartões `.card`, borda mista + `+` (`.b-acc`) na cor de acento em botões secundários e faixa `2px` no topo da aba ativa em `.btabs`.
+
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
 - **Atualizações**: o dono pede no Claude, o Claude edita o repositório e o GitHub Pages publica. Se o celular mostrar a versão velha, é só fechar o app por completo.

@@ -35,15 +35,45 @@ html.d2[data-theme="dark"]{
   --m:#3A424C; --m-hi:#4B5460; --m-lo:#2C333B; --skin:#171A1F; --fig-skin:#4E5763;
   --v3-m:#56606C; --v3-mlo:#414A55; --v3-base:#3C4550;
 }
+@supports (color:color-mix(in srgb,red 50%,transparent)){
+  html.d2{
+    --acc-glow:color-mix(in srgb,var(--accent,var(--target)) 10%,transparent);
+    --acc-line:color-mix(in srgb,var(--accent,var(--target)) 40%,transparent);
+    --acc-soft:color-mix(in srgb,var(--accent,var(--target)) 6%,transparent);
+    --spot:color-mix(in srgb,var(--accent,var(--target)) 9%,transparent);
+    --gridl:color-mix(in srgb,var(--accent,var(--target)) 6%,transparent);
+  }
+  @media (prefers-color-scheme: dark){html.d2:not([data-theme="light"]){
+    --acc-glow:color-mix(in srgb,var(--accent,var(--target)) 18%,transparent);
+    --acc-line:color-mix(in srgb,var(--accent,var(--target)) 55%,transparent);
+    --acc-soft:color-mix(in srgb,var(--accent,var(--target)) 10%,transparent);
+    --spot:color-mix(in srgb,var(--accent,var(--target)) 15%,transparent);
+    --gridl:color-mix(in srgb,var(--accent,var(--target)) 7.5%,transparent);
+  }}
+  html.d2[data-theme="dark"]{
+    --acc-glow:color-mix(in srgb,var(--accent,var(--target)) 18%,transparent);
+    --acc-line:color-mix(in srgb,var(--accent,var(--target)) 55%,transparent);
+    --acc-soft:color-mix(in srgb,var(--accent,var(--target)) 10%,transparent);
+    --spot:color-mix(in srgb,var(--accent,var(--target)) 15%,transparent);
+    --gridl:color-mix(in srgb,var(--accent,var(--target)) 7.5%,transparent);
+  }
+}
 
 /* ---------- base ---------- */
 html.d2 body{background:radial-gradient(120% 46% at 50% -8%,var(--spot),transparent 64%),var(--bg);background-attachment:fixed;font-size:15px;letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+@supports (color:color-mix(in srgb,red 50%,transparent)){
+  html.d2 body{background:radial-gradient(125% 42% at 50% -4%,var(--spot),var(--acc-soft) 35%,transparent 85%),var(--bg);background-attachment:fixed}
+}
 html.d2 .app{background:transparent}
 html.d2 ::selection{background:color-mix(in srgb,var(--target) 35%,transparent)}
 html.d2 :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:8px}
 
 /* ---------- header: vidro escuro, marca compacta ---------- */
-html.d2 header{background:var(--hdr);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);padding-block:9px;z-index:30}
+html.d2 header{background:var(--hdr);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid var(--line);padding-block:9px;z-index:30}
+@supports (color:color-mix(in srgb,red 50%,transparent)){
+  html.d2 header{border-bottom-color:transparent}
+  html.d2 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--acc-line),transparent);pointer-events:none}
+}
 html.d2 .brand h1{font-weight:900;font-style:italic;font-size:23px;letter-spacing:.02em}
 html.d2 .brand h1 b{font-weight:900}
 html.d2 .gear,html.d2 .sbtn,html.d2 #achBtn{border-radius:12px}
@@ -65,10 +95,20 @@ html.d2 .section-t::before{content:"";width:12px;height:3px;background:var(--tar
 
 /* ---------- cartões ---------- */
 html.d2 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px;box-shadow:var(--lift)}
+@supports (color:color-mix(in srgb,red 50%,transparent)){
+  html.d2 .card{border-color:transparent;
+    background:linear-gradient(var(--surface),var(--surface)) padding-box,
+      radial-gradient(92% 20px at 14% 0%,var(--acc-line),transparent 95%) border-box,
+      linear-gradient(var(--line),var(--line)) border-box}
+}
 html.d2 .lv-pick,html.d2 .ach,html.d2 .ex{border-radius:16px}
 
 /* ---------- botões ---------- */
 html.d2 .btn{background:var(--surface2);border:1px solid var(--line2);border-radius:var(--r-btn);padding:11px 16px;min-height:44px;font-family:var(--f-display);font-weight:700;font-size:15.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);transition:transform .45s var(--spring),background-color .2s,border-color .2s,box-shadow .25s}
+html.d2 .btn:not(.primary):not(.danger) .b-acc{color:var(--accent,var(--target));font-weight:800}
+@supports (color:color-mix(in srgb,red 50%,transparent)){
+  html.d2 .btn:not(.primary):not(.danger){border-color:color-mix(in srgb,var(--acc-line) 42%,var(--line2))}
+}
 html.d2 .btn:hover{border-color:color-mix(in srgb,var(--ink) 25%,var(--line2))}
 /* botão principal liso (pedido do dono, 0.35): uma cor só, o mesmo vermelho do "ATLAS" do título, sem degradê, brilho ou luz por cima */
 html.d2 .btn.primary{position:relative;background:var(--target);border-color:var(--target);color:#fff;box-shadow:none}
@@ -112,7 +152,12 @@ html.d2 .inp:focus,html.d2 select:focus{outline:none;border-color:var(--target);
   html.d2 .btabs{margin:0 12px 6px;border:1px solid color-mix(in srgb,var(--line2) 80%,transparent);border-radius:24px;background:var(--nav);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 14px 40px -14px rgba(0,0,0,.65);padding:4px;position:relative;z-index:20}
   html.d2 .btabs button{position:relative;padding:8px 0 7px;border-radius:19px;font-weight:700;font-size:11.5px;letter-spacing:.12em;color:var(--muted);transition:color .25s,background-color .22s}
   html.d2 .btabs button svg{transition:transform .45s var(--spring)}
-  html.d2 .btabs button[aria-current="page"]{color:var(--ink);background:color-mix(in srgb,var(--target) 14%,transparent)}
+  html.d2 .btabs button[aria-current="page"]{color:var(--ink);background:var(--chip)}
+  @supports (color:color-mix(in srgb,red 50%,transparent)){
+    html.d2 .btabs button[aria-current="page"]{background:var(--acc-glow);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent,var(--target)) 25%,transparent),0 0 16px -4px var(--acc-glow)}
+    html.d2 .btabs button[aria-current="page"]::before{box-shadow:0 2px 10px var(--acc-glow)}
+  }
+  html.d2 .btabs button[aria-current="page"]::before{content:"";position:absolute;top:0;left:20%;right:20%;height:2px;border-radius:0 0 2px 2px;background:var(--accent,var(--target))}
   html.d2 .btabs button[aria-current="page"] svg{color:var(--target);transform:translateY(-1px) scale(1.08)}
   html.d2 .btabs svg.d2i{width:25px;height:25px;fill:currentColor;stroke:none}
   html.d2 .btabs svg.d2i .a{opacity:0;transition:opacity .2s}
@@ -132,14 +177,20 @@ html.d2 .sh-grab i,html.d2 .p-grab i{background:var(--line2)!important;width:40p
 html.d2 .sheet-h h3,html.d2 .sheet-h b{font-family:var(--f-display);font-weight:800;font-style:italic;text-transform:uppercase;font-size:24px;letter-spacing:.01em}
 
 /* ---------- Atlas: holofote e piso de laboratório ---------- */
-html.d2 #tab-atlas .stage{position:relative;background:
-  radial-gradient(80% 60% at 50% 40%,color-mix(in srgb,var(--ink) 5%,transparent),transparent 70%)}
-html.d2 #tab-atlas .stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+html.d2 #tab-atlas .stage,html.d2 .p3box{background:
+  radial-gradient(68% 52% at 50% 42%,var(--acc-glow),transparent 62%)}
+html.d2 #tab-atlas .stage{position:relative}
+html.d2 .p3box{isolation:isolate;border-radius:14px;overflow:hidden}
+html.d2 #tab-atlas .stage::before,html.d2 .p3box::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
   background-image:linear-gradient(var(--gridl) 1px,transparent 1px),linear-gradient(90deg,var(--gridl) 1px,transparent 1px);background-size:28px 28px;
-  -webkit-mask-image:radial-gradient(70% 60% at 50% 60%,#000 20%,transparent 75%);mask-image:radial-gradient(70% 60% at 50% 60%,#000 20%,transparent 75%)}
+  -webkit-mask-image:radial-gradient(82% 72% at 50% 76%,#000 10%,transparent 74%);mask-image:radial-gradient(82% 72% at 50% 76%,#000 10%,transparent 74%)}
+html.d2 .p3box::before{z-index:-1}
 html.d2 #tab-atlas .stage>*{position:relative;z-index:1}
+html.d2 #fig{filter:drop-shadow(0 0 12px var(--acc-glow))}
 html.d2 .panel{background:transparent}
 html.d2 .p-head{border-bottom-color:var(--line)}
+html.d2 #tab-atlas .p-top > div:first-child{border-left:3px solid var(--accent,var(--target));padding-left:11px}
+html.d2 #tab-atlas .p-top .eyebrow::before{display:none}
 @media (max-width:900px){
   html.d2 #tab-atlas .panel{background:var(--surface);border-top:1px solid var(--line);border-radius:26px 26px 0 0;box-shadow:0 -18px 40px -22px rgba(0,0,0,.8)}
 }

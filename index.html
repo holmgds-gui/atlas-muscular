@@ -3845,12 +3845,12 @@ function renderFicha(){
       ${open?`<input class="inp title-inp" data-pf="name" data-pid="${p.id}" value="${esc(p.name)}" placeholder="Nome, ex.: Peito e tríceps" aria-label="Nome do treino">
       <div><div class="fl" style="margin-bottom:6px">Dias da semana (opcional)</div><div class="dpick" role="group" aria-label="Dias da semana">${DSH.map((n,i)=>`<button data-act="day" data-pid="${p.id}" data-day="${i}" aria-pressed="${p.days.includes(i)}" aria-label="${DAYS[i]}">${n}</button>`).join("")}</div><span class="muted-s">Nos dias marcados, este treino aparece primeiro na aba Hoje.</span></div>
       ${p.items.length?p.items.map((it,j)=>fiHTML(p,it,j)).join(""):`<p class="muted">Nenhum exercício ainda.</p>`}
-      <div class="row"><button class="btn" data-act="add" data-pid="${p.id}">+ Adicionar exercício</button></div>
+      <div class="row"><button class="btn" data-act="add" data-pid="${p.id}"><span class="b-acc">+</span> Adicionar exercício</button></div>
       <div class="confirm">${askDelPlan===p.id?`<span>Excluir este treino? O que você já fez continua no histórico.</span><button class="btn danger" data-act="delPlan" data-pid="${p.id}">Excluir</button><button class="btn" data-act="noDelPlan">Cancelar</button>`:`<button class="btn danger" data-act="askDelPlan" data-pid="${p.id}">Excluir treino</button>`}</div>`:""}
     </section>`}).join("");
   if(!plans.length)h+=`<div class="card"><p class="muted">Você ainda não tem treinos. Crie o primeiro, por exemplo "Peito e tríceps", e escolha os dias.</p></div>`;
   h+=`<button class="btn primary wide" data-act="newPlan">+ ${tx("Novo treino","New workout","Nuevo entreno")}</button>
-    ${dayDraft?"":`<button class="btn wide" data-dd="open">+ ${tx("Treino só para hoje","Workout just for today","Entreno solo para hoy")}<small class="dd-sub">${tx("Monte e já registre, sem o Ao vivo","Build it and log it, no Live needed","Ármalo y regístralo, sin el En vivo")}</small></button>`}
+    ${dayDraft?"":`<button class="btn wide" data-dd="open"><span class="b-acc">+</span> ${tx("Treino só para hoje","Workout just for today","Entreno solo para hoy")}<small class="dd-sub">${tx("Monte e já registre, sem o Ao vivo","Build it and log it, no Live needed","Ármalo y regístralo, sin el En vivo")}</small></button>`}
     <button class="btn wide" data-act="byFig">${tx("Montar pelo boneco","Build on the figure","Armar en el muñeco")}</button>`;
   $("fichaBody").innerHTML=h;
 }
@@ -3911,7 +3911,7 @@ function ddHTML(){const D=dayDraft,dt=ddDate(),t=ddToday(),y=ddYest(),k3=dt===t?
       ${k3==="o"||D.pick?`<input class="inp dd-date" type="date" data-ddf="date" max="${t}" value="${dt}" aria-label="${tx("Data do treino","Workout date","Fecha del entreno")}">`:""}</div>
     <input class="inp title-inp" data-ddf="name" value="${esc(D.name)}" placeholder="${tx("Nome (opcional), ex.: Braços","Name (optional), e.g. Arms","Nombre (opcional), ej.: Brazos")}" aria-label="${tx("Nome do treino","Workout name","Nombre del entreno")}">
     ${it||`<p class="muted">${tx("Nenhum exercício ainda. Toque em + Adicionar exercício.","No exercises yet. Tap + Add exercise.","Aún no hay ejercicios. Toca + Agregar ejercicio.")}</p>`}
-    <div class="row"><button class="btn" data-dd="add">+ ${tx("Adicionar exercício","Add exercise","Agregar ejercicio")}</button></div>
+    <div class="row"><button class="btn" data-dd="add"><span class="b-acc">+</span> ${tx("Adicionar exercício","Add exercise","Agregar ejercicio")}</button></div>
     <label class="dd-save"><span>${tx("Salvar também em Meus treinos","Also save to My workouts","Guardar también en Mis entrenos")}</span><span class="sw"><input type="checkbox" data-ddf="save"${D.save?" checked":""}><i></i></span></label>
     <button class="btn primary wide" data-dd="commit"${D.items.length?"":" disabled"}>✓ ${dt===t?tx("Adicionar a hoje","Add to today","Agregar a hoy"):tx("Adicionar a ","Add to ","Agregar a ")+fmtLong(new Date(dt+"T12:00"))}</button>
     <button class="btn wide" data-dd="cancel">${tx("Cancelar","Cancel","Cancelar")}</button>
@@ -4072,7 +4072,7 @@ function renderTreino(){
       :`<div class="card"><p class="muted">Você ainda não tem treinos montados.</p><div class="row"><button class="btn primary" data-act="goPlans">Montar um treino</button></div></div>`;
     const free=tw.filter(x=>!x.planId||!plans.some(p=>p.id===x.planId));
     h+=(free.length?`<h3 class="section-t">${isT?tx("Também hoje","Also today","También hoy"):tx("Também neste dia","Also on this day","También este día")}</h3>`+free.map(wCard).join(""):"")+
-      `<button class="btn wide" data-act="addMenu">+ ${tx("Adicionar","Add","Agregar")}</button>`;
+      `<button class="btn wide" data-act="addMenu"><span class="b-acc">+</span> ${tx("Adicionar","Add","Agregar")}</button>`;
     const past=workouts.filter(x=>x.date!==sel).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
     if(past.length)h+=`<details class="card more-w hist-d"><summary>${tx(`Histórico (${past.length})`,`History (${past.length})`,`Historial (${past.length})`)}</summary><div class="hist">${past.slice(0,80).map(x=>`<button data-open="${x.id}"><b>${fmtDate(x.date)}</b><span>${esc(x.title||"Treino")} · ${x.done===false?"não feito":plural(x.items.length,"exercício")}</span></button>`).join("")}</div></details>`;
   }else{
@@ -4091,13 +4091,13 @@ function renderTreino(){
         <input class="inp" inputmode="numeric" data-i="${i}" data-s="${j}" data-sf="r" value="${esc(s.r)}" placeholder="${esc(it.target||"reps")}" aria-label="Repetições, série ${j+1}">
         <input class="inp" inputmode="decimal" data-i="${i}" data-s="${j}" data-sf="kg" value="${esc(kIn(s.kg))}" placeholder="${UNIT}" aria-label="${tx(`Carga, série ${j+1}`,`Load, set ${j+1}`,`Carga, serie ${j+1}`)}">
         <button class="ib del" data-act="rmSet" data-i="${i}" data-s="${j}" aria-label="Remover série ${j+1}">✕</button></div>`).join("")}</div>
-      <div class="row"><button class="btn" data-act="addSet" data-i="${i}">+ Série</button></div>
+      <div class="row"><button class="btn" data-act="addSet" data-i="${i}"><span class="b-acc">+</span> Série</button></div>
       ${howHTML(it)}
       <textarea class="inp" data-i="${i}" data-if="notes" placeholder="Anotações deste exercício" aria-label="Anotações de ${esc(dName(it.name,it.ref))}">${esc(it.notes)}</textarea>
     </div>`}).join("");
     if(!w.items.length)h+=`<p class="muted">Nenhum exercício ainda. Adicione abaixo ou pelo + nos cartões do Atlas.</p>`;
     const nSets=w.items.reduce((a,it)=>a+it.sets.length,0);
-    h+=`<button class="btn wide" data-act="addEx">+ Adicionar exercício</button>
+    h+=`<button class="btn wide" data-act="addEx"><span class="b-acc">+</span> Adicionar exercício</button>
       <label class="fl">Anotações do treino<textarea class="inp" data-wf="notes" placeholder="Como foi o treino, energia, sono, dores…">${esc(w.notes)}</textarea></label>
       <div class="card donebox${w.done===false?"":" isdone"}">
         <button class="btn${w.done===false?" primary":""} wide donebtn" data-act="done"${w.done===false&&!nSets?" disabled":""}>${w.done===false?"Marcar como feito":"✓ Feito · desmarcar"}</button>
@@ -4274,7 +4274,7 @@ function liveHTML(){
       <h3 class="section-t">${tx("Escolha um treino","Pick a workout","Elige un entrenamiento")}</h3>
       ${list.length?list.map(p=>`<button class="lv-pick" data-lv="start" data-pid="${p.id}"${p.items.length?"":" disabled"}><span class="pn">${esc(p.name||"Treino sem nome")}${p.days.includes(d)?` <span class="pill soft">${esc(L("Dia de hoje"))}</span>`:""}</span><span class="ps">${p.items.length?p.items.map(it=>esc(dName(it.name,it.ref))).join(" · "):esc(L("Sem exercícios. Monte na aba Treinos."))}</span><b>▶</b></button>`).join("")
         :`<p class="muted">${esc(L("Você ainda não tem treinos montados."))}</p>`}
-      <button class="btn wide" data-lv="startFree">+ ${tx("Treino livre (escolher os exercícios agora)","Free workout (pick exercises now)","Entreno libre (elegir los ejercicios ahora)")}</button>`}
+      <button class="btn wide" data-lv="startFree"><span class="b-acc">+</span> ${tx("Treino livre (escolher os exercícios agora)","Free workout (pick exercises now)","Entreno libre (elegir los ejercicios ahora)")}</button>`}
   liveFix(w);const it=w.items[live.i],tot=w.items.reduce((a,x)=>a+x.sets.length,0),ok=w.items.reduce((a,x)=>a+x.sets.filter(s=>s.ok).length,0);
   const now=Date.now(),left=rest?(rest.end-now)/1000:0;
   let h=`<div class="card lv-top"><div><div class="eyebrow">${tx("Ao vivo","Live","En vivo")}</div><div class="wx-n">${esc(w.title||"Treino")}</div><span class="muted-s">${tx(`${ok} de ${tot} séries`,`${ok} of ${tot} sets`,`${ok} de ${tot} series`)}</span></div><div class="lv-clk"><b class="lv-clock" id="lvClock">${mmss((now-(w.start||now))/1000)}</b><span class="lv-rchip" id="lvRchip"${rest?"":" hidden"}>⏱ ${mmss(left)}</span></div></div>
@@ -4306,7 +4306,7 @@ function liveHTML(){
     if(!isC(it))h+=restCard;
     h+=`<div class="card"><h3 class="section-t" style="margin:0">${tx("Exercícios","Exercises","Ejercicios")}</h3><div class="lv-list">${w.items.map((x,i)=>{const n=x.sets.filter(y=>y.ok).length;
       return `<button data-lv="pickEx" data-i="${i}" class="${i===live.i?"cur":""}${n===x.sets.length?" ok":""}"><span>${esc(dName(x.name,x.ref))}</span><b>${n}/${x.sets.length}</b></button>`}).join("")}</div>
-      <button class="btn" data-lv="addEx">+ ${esc(L("Adicionar exercício"))}</button></div>`;
+      <button class="btn" data-lv="addEx"><span class="b-acc">+</span> ${esc(L("Adicionar exercício"))}</button></div>`;
     h+=`<button class="btn ${allOk?"primary":""} wide" data-lv="finish">${tx("Concluir treino","Finish workout","Terminar entreno")}</button>`}
   h+=`<div class="confirm">${live.askCancel?`<span>${tx("Descartar este treino ao vivo? As séries anotadas serão apagadas.","Discard this live workout? The logged sets will be deleted.","¿Descartar este entreno en vivo? Se borrarán las series anotadas.")}</span><button class="btn danger" data-lv="cancel!">${tx("Descartar","Discard","Descartar")}</button><button class="btn" data-lv="noCancel">${esc(L("Cancelar"))}</button>`
     :`<button class="btn danger" data-lv="cancel">${tx("Descartar treino","Discard workout","Descartar entreno")}</button>`}</div>`;
