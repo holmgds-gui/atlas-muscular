@@ -298,6 +298,8 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
 
 - **0.97 (dez/2026)**: **sem a luz vermelha atrás do boneco** (o brilho do fundo do palco da 0.91 no Atlas e no Progresso); a **luz no próprio boneco ficou um pouco mais forte** (contorno 0,26 → 0,32 no escuro, 0,10 → 0,13 no claro). Pedido do dono: "retire a luz de trás, aumente bem pouco a luz nele". A grade do chão continua.
 
+- **0.98 (dez/2026)**: **mais 5 movimentos no Como fazer** (de 24 para 29): **face pull** na polia com corda (cotovelos altos; erro = cotovelos baixos puxando para o peito), **crossover** na polia alta com duas torres, cabos e alças (erro = dobrar demais os cotovelos), **mergulho** nas paralelas (erro = meia repetição), **rosca Scott** sentado com o braço no apoio inclinado e barra curta com anilhas pequenas (erro = não esticar embaixo) e **prancha** nos antebraços (parada; erro = quadril caindo).
+
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
 - **Atualizações**: o dono pede no Claude, o Claude edita o repositório e o GitHub Pages publica. Se o celular mostrar a versão velha, é só fechar o app por completo.
