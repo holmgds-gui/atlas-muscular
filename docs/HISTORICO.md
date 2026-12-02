@@ -290,6 +290,8 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - **Escolhido = vermelho**: botões e opções selecionados (opções do exercício, Registro/Ao vivo, 0,5×/1×, dias, níveis, 2D/3D…) passaram de branco para a cor de destaque com texto branco e brilho leve. O botão de ação "▶ Ver movimento" continua branco (escolha do dono: branco = ação, vermelho = escolhido).
   - **Cartões sem contorno vermelho**: saiu o brilho vermelho no alto da borda dos cartões e a borda avermelhada dos botões secundários (dono escolheu "sem contorno": borda cinza discreta).
 
+- **0.94 (dez/2026)**: **tela de carregamento com uma anilha girando** no lugar do boneco correndo na esteira (pedido do dono: mais simples). Só CSS, sem timer; mesma barra de progresso e texto.
+
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
 - **Atualizações**: o dono pede no Claude, o Claude edita o repositório e o GitHub Pages publica. Se o celular mostrar a versão velha, é só fechar o app por completo.
