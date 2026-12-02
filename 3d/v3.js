@@ -153,7 +153,7 @@ vec4 mv=modelViewMatrix*vec4(transformed,1.0);vN=normalize(normalMatrix*normal);
     if(xrOn()&&XR==="raiox"&&o.material.isMeshStandardMaterial){o.material.opacity=s.on?0.55:s.syn?0.45:/^(pele|cabeca)$/.test(k)?(dk?0.16:0.1):(dk?0.26:0.16)}}
     /* 0.91: subtle Fresnel rim light on body silhouette in the active accent colour (tamed when a muscle is focused, off in X-ray/Skeleton) */
     rimColU.value.copy(C.acc);
-    rimIntU.value=(xrOn()&&(XR==="raiox"||XR==="esq"))?0:(anySel?(dk?0.06:0.03):(dk?0.26:0.10));
+    /* 0.97: a bit stronger (owner: "aumente bem pouco essa luz vermelha dele") */rimIntU.value=(xrOn()&&(XR==="raiox"||XR==="esq"))?0:(anySel?(dk?0.07:0.035):(dk?0.32:0.13));
     for(const o of boneMs)o.material.color.copy(isCart(o.userData.k)?C.cart:C.osso);
     /* Articulações: the joint marks (ring + dot, like the 2D) show only in that mode; the chosen joint is red */
     jScene.visible=art;for(const j of jMarks){const on=state.__j===j.userData.j;j.userData.fill.material.color.copy(on?C.target:(j.userData.j===hovJ?C.syn:C.surf));j.userData.ring.material.color.copy(on?C.thi:C.syn)}

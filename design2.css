@@ -165,8 +165,8 @@ html.d2 .sh-grab i,html.d2 .p-grab i{background:var(--line2)!important;width:40p
 html.d2 .sheet-h h3,html.d2 .sheet-h b{font-family:var(--f-display);font-weight:800;font-style:italic;text-transform:uppercase;font-size:24px;letter-spacing:.01em}
 
 /* ---------- Atlas: holofote e piso de laboratório ---------- */
-html.d2 #tab-atlas .stage,html.d2 .p3box{background:
-  radial-gradient(68% 52% at 50% 42%,var(--acc-glow),transparent 62%)}
+/* 0.97: sem a luz vermelha atrás do boneco (dono: "retire a luz de trás"; fica só a luz no próprio boneco) */
+html.d2 #tab-atlas .stage,html.d2 .p3box{background:none}
 html.d2 #tab-atlas .stage{position:relative}
 html.d2 .p3box{isolation:isolate;border-radius:14px;overflow:hidden}
 html.d2 #tab-atlas .stage::before,html.d2 .p3box::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;

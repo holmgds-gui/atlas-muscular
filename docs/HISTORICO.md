@@ -296,6 +296,8 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
 
 - **0.96 (dez/2026)**: **segunda fonte, Big Shoulders Display** (cara de placar de estádio), escolhida pelo dono entre 6 opções. Pedido: "a fonte atual não mude, porém adicione uma outra fonte onde a fonte atual não está"; escolheu "números e etiquetas". Títulos e botões continuam em Barlow Condensed; a nova vai nos números (cronômetro do Ao vivo e do descanso, recordes, séries, ranking, números do Progresso, dias da semana) e nas etiquetas (rótulos de seção como "Sua semana"/"Ombros"/"Conta", "Equipamento/Posição" das opções, chips). Arquivos locais em `fonts/` (700/800/900, licença OFL).
 
+- **0.97 (dez/2026)**: **sem a luz vermelha atrás do boneco** (o brilho do fundo do palco da 0.91 no Atlas e no Progresso); a **luz no próprio boneco ficou um pouco mais forte** (contorno 0,26 → 0,32 no escuro, 0,10 → 0,13 no claro). Pedido do dono: "retire a luz de trás, aumente bem pouco a luz nele". A grade do chão continua.
+
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
 - **Atualizações**: o dono pede no Claude, o Claude edita o repositório e o GitHub Pages publica. Se o celular mostrar a versão velha, é só fechar o app por completo.
