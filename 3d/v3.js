@@ -816,9 +816,9 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     /* 1.11: dumbbell side bend — one dumbbell in the right hand, the left hand on the waist; the trunk bends down to the
        dumbbell side and comes back a little past the middle (the other side's obliques). Mistake: leaning forward */
     sidebend:{setup:"pe",feet:{giro:6},hands:"fk",holds:"db",um:"d",
-      a:{...STAND(),coluna:{incl:SB},cervical:{flex:0},ombro_d:{flex:0,abd:32},cotovelo_d:{flex:4},antebraco_d:{pron:0},ombro_e:{flex:-15,abd:45,rot:60},cotovelo_e:{flex:100},antebraco_e:{pron:0}},
-      b:{...STAND(),coluna:{incl:-SB/2},cervical:{flex:0},ombro_d:{flex:0,abd:14},cotovelo_d:{flex:4},antebraco_d:{pron:0},ombro_e:{flex:-15,abd:45,rot:60},cotovelo_e:{flex:100},antebraco_e:{pron:0}},
-      t:[[0.5,0],[1.2,1],[0.4,1],[1.5,0]],cam:[0,0.95,1.1,0],errCam:[60,0.95,1.1,0],con:1,err:{a:{coluna:{incl:SB,flex:26}},b:{coluna:{incl:-SB/2,flex:26}}}},
+      a:{...STAND(),toracica:{incl:SB*0.6},lombar:{incl:SB*0.4},cervical:{flex:0,incl:-SB*0.45},ombro_d:{flex:0,abd:42},cotovelo_d:{flex:4},antebraco_d:{pron:0},ombro_e:{flex:-15,abd:33,rot:60},cotovelo_e:{flex:100},antebraco_e:{pron:0}},
+      b:{...STAND(),toracica:{incl:-SB/2*0.6},lombar:{incl:-SB/2*0.4},cervical:{flex:0,incl:SB/2*0.45},ombro_d:{flex:0,abd:14},cotovelo_d:{flex:4},antebraco_d:{pron:0},ombro_e:{flex:-15,abd:43,rot:60},cotovelo_e:{flex:100},antebraco_e:{pron:0}},
+      t:[[0.5,0],[1.2,1],[0.4,1],[1.5,0]],cam:[0,0.95,1.1,0],errCam:[60,0.95,1.1,0],con:1,err:{a:{toracica:{incl:SB*0.6},lombar:{incl:SB*0.4},coluna:{flex:26}},b:{toracica:{incl:-SB/2*0.6},lombar:{incl:-SB/2*0.4},coluna:{flex:26}}}},
     /* forearm plank: a straight line from the head to the heels, elbows under the shoulders — a hold */
     prancha:{setup:"flexao",hands:"chao",antebraco:true,gx:[0,0],
       a:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:88}),...both("antebraco",{pron:40})},
