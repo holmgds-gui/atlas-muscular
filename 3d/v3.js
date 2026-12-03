@@ -708,7 +708,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     legpress:{setup:"legpress",hands:"fk",eq:["legpress"],pegada:0.85,
       a:{pelve:{pos:[0,0,0],flex:-58},coluna:{flex:0},cervical:{flex:10},...both("quadril",{flex:74,abd:10}),...both("joelho",{flex:10}),...both("ombro",{flex:30,abd:30}),...both("cotovelo",{flex:20}),...both("antebraco",{pron:30})},
       b:{pelve:{pos:[0,0,0],flex:-58},coluna:{flex:0},cervical:{flex:10},...both("quadril",{flex:118,abd:14}),...both("joelho",{flex:100}),...both("ombro",{flex:30,abd:30}),...both("cotovelo",{flex:20}),...both("antebraco",{pron:30})},
-      t:[[0.5,0],[1.4,1],[0.3,1],[1.1,0]],cam:[112,0.8,1.45,0.3],con:0,err:{joelho:22}},
+      t:[[0.5,0],[1.4,1],[0.3,1],[1.1,0]],cam:[112,0.8,1.45,0.3],errCam:[205,0.85,1.15,0.35,1.25],con:0,err:{joelho:22}},
     /* 0.98: face pull — rope at face height, pulled to the face with the elbows high and the upper arms turning out */
     facepull:{setup:"pe",feet:{giro:6},hands:"fk",holds:"corda",rope:"frente",eq:["polia_face"],pegada:1,
       a:{...STAND({pelve:{pos:[0,-0.012,0.02],flex:-4}}),cervical:{flex:-4},...both("ombro",{flex:84,abd:12,rot:0}),...both("cotovelo",{flex:12}),...both("antebraco",{pron:0})},
@@ -1200,8 +1200,9 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     if(m.d.bar==="quadril"&&m.bar){const pad=eqMesh(new THREE.CylinderGeometry(0.042,0.042,0.4,28).rotateZ(Math.PI/2),eqMat(0x2a2d32,0,.85),"pad",m.bar)}
     if(E.includes("banco_inc"))backSeat(m.g,null,0.78);
     addShadow(m);scene.add(m.g);
-    const [deg,ty,dk,tz]=d.cam,a=THREE.MathUtils.degToRad(deg);m.tgt=new THREE.Vector3(0,ty,tz);m.dk=dk;
-    controls.target.copy(m.tgt);const dd=fitD()*dk;camera.position.set(Math.sin(a)*dd,ty+0.08,tz+Math.cos(a)*dd);controls.maxDistance=fitD()*1.6;controls.minDistance=fitD()*0.45;
+    /* 1.02: errCam = the camera for the mistake when it shows better from elsewhere; a 5th value lifts the camera (m) */
+    const [deg,ty,dk,tz,up]=(m.err&&d.errCam)||d.cam,a=THREE.MathUtils.degToRad(deg);m.tgt=new THREE.Vector3(0,ty,tz);m.dk=dk;
+    controls.target.copy(m.tgt);const dd=fitD()*dk;camera.position.set(Math.sin(a)*dd,ty+0.08+(up||0),tz+Math.cos(a)*dd);controls.maxDistance=fitD()*1.6;controls.minDistance=fitD()*0.45;
     need=true;return true}
   /* 0.83: the target muscles glow a little stronger while they work hardest (the step that moves toward `con`, the
      concentric end), softer while lowering and at rest */
