@@ -38,7 +38,7 @@ const ready=p=>p.waitForFunction(()=>HP&&!HPbusy&&HP.rigReady(),null,{timeout:90
   const hid=await p.evaluate(()=>({h:$("hpSh").getBoundingClientRect().height,st:$("hpStage").getBoundingClientRect().height,cls:$("hpIn").classList.contains("hp-hid")}));
   ok(hid.cls&&hid.h<80&&hid.st>600,`arrastar para baixo deixa o boneco em tela cheia (guia ${Math.round(hid.h)} px, boneco ${Math.round(hid.st)} px)`);
   await p.screenshot({path:`${OUT}/como-fazer-tela-cheia.png`});
-  await p.click('#hpGrab');await p.waitForTimeout(1400);{const r=await p.evaluate(()=>({lv:hpLv,h:Math.round($("hpSh").getBoundingClientRect().height)}));ok(r.lv===1&&r.h>250,`tocar na alça traz o guia de volta (${JSON.stringify(r)})`)}
+  await p.click('#hpGrab');try{await p.waitForFunction(()=>hpLv===1&&Math.round($("hpSh").getBoundingClientRect().height)>250,null,{timeout:8000})}catch(_){}{const r=await p.evaluate(()=>({lv:hpLv,h:Math.round($("hpSh").getBoundingClientRect().height)}));ok(r.lv===1&&r.h>250,`tocar na alça traz o guia de volta (${JSON.stringify(r)})`)}
   await p.click('#hpBack');await p.waitForTimeout(400);ok(await p.evaluate(()=>$("howPg").hidden&&!HP.motionInfo()),'Voltar fecha e para o movimento');
   /* menu de segurar: item da página */
   await p.close()}
@@ -101,9 +101,11 @@ for(const loc of ['pt-BR','en-US']){const p=await page({loc,conf:{fig:"3d"}});aw
   const order=await p.evaluate(()=>[...document.querySelectorAll('#msTrack [data-mode]')].map(b=>b.dataset.mode).join(','));
   ok(order==="mus,ex,grp,art,cd",`${loc} ordem dos modos: ${order}`);
   /* 0.79 (dono: "quando eu arrasto ou chego em exercícios, ele volta para músculos"): arrastar a faixa de Articulações até Exercícios/Cardio */
-  for(const to of ['ex','cd']){await p.evaluate(()=>setMode("art"));await p.waitForTimeout(1200);
+  for(const to of ['ex','cd']){await p.evaluate(()=>setMode("art"));try{await p.waitForFunction(()=>{const t=document.getElementById('msTrack'),c=t.scrollLeft+t.clientWidth/2,b=[...t.querySelectorAll('[data-mode]')].find(b=>Math.abs(b.offsetLeft+b.offsetWidth/2-c)<b.offsetWidth/2);return !msLock&&curMode()==="art"&&b&&b.dataset.mode==="art"},null,{timeout:8000})}catch(_){}
     await p.evaluate(to=>{const t=document.getElementById('msTrack'),b=t.querySelector(`[data-mode="${to}"]`);t.scrollTo({left:b.offsetLeft-(t.clientWidth-b.offsetWidth)/2,behavior:"smooth"})},to);
-    await p.waitForTimeout(2600);const r=await p.evaluate(()=>{const t=document.getElementById('msTrack'),c=t.scrollLeft+t.clientWidth/2,b=[...t.querySelectorAll('[data-mode]')].find(b=>Math.abs(b.offsetLeft+b.offsetWidth/2-c)<b.offsetWidth/2);return [curMode(),b&&b.dataset.mode]});
+    try{await p.waitForFunction(to=>{const t=document.getElementById('msTrack'),c=t.scrollLeft+t.clientWidth/2,b=[...t.querySelectorAll('[data-mode]')].find(b=>Math.abs(b.offsetLeft+b.offsetWidth/2-c)<b.offsetWidth/2);return curMode()===to&&b&&b.dataset.mode===to},to,{timeout:8000})}catch(_){}
+    await p.waitForTimeout(1000);
+    const r=await p.evaluate(()=>{const t=document.getElementById('msTrack'),c=t.scrollLeft+t.clientWidth/2,b=[...t.querySelectorAll('[data-mode]')].find(b=>Math.abs(b.offsetLeft+b.offsetWidth/2-c)<b.offsetWidth/2);return [curMode(),b&&b.dataset.mode]});
     ok(r[0]===to&&r[1]===to,`${loc} arrastar de Articulações até ${to} fica em ${to} (${r})`)}
   await p.evaluate(()=>setMode("mus"));await p.waitForTimeout(1200);
   await p.click('#msTrack [data-mode="ex"]');await p.waitForTimeout(1200);
@@ -117,9 +119,9 @@ for(const loc of ['pt-BR','en-US']){const p=await page({loc,conf:{fig:"3d"}});aw
   await p.click('#body [data-exf]');await ready(p);await p.waitForTimeout(500);
   ok(await p.evaluate(()=>!$("howPg").hidden),`${loc} tocar abre a página`);await p.click('#hpBack');await p.waitForTimeout(300);
   ok(await p.evaluate(()=>curMode()==="ex"),`${loc} Voltar volta para Exercícios`);
-  if(loc==='pt-BR'){await p.evaluate(()=>setMode("art"));await p.waitForFunction(()=>V3.bonesReady(),null,{timeout:90000});await p.waitForTimeout(600);
+  if(loc==='pt-BR'){await p.evaluate(()=>setMode("art"));await p.waitForFunction(()=>V3.bonesReady(),null,{timeout:90000});try{await p.waitForFunction(()=>isFinite(V3.boxes().bones.min[0]),null,{timeout:8000})}catch(_){}
     const on=await p.evaluate(()=>isFinite(V3.boxes().bones.min[0]));
-    await p.evaluate(()=>setMode("mus"));await p.waitForTimeout(600);
+    await p.evaluate(()=>setMode("mus"));try{await p.waitForFunction(()=>!isFinite(V3.boxes().bones.min[0]),null,{timeout:8000})}catch(_){}
     const off=await p.evaluate(()=>!isFinite(V3.boxes().bones.min[0]));
     ok(on&&off,`ossos aparecem em Articulações e somem em Músculos (${on}/${off})`)}
   await p.close()}
