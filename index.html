@@ -31,7 +31,7 @@ img{max-width:100%}
 <style>
 /* Layout: figure stage on the left (top on phones), ranked exercise panel on the right (below on phones). */
 :root{
-  --bg:#E9ECEF; --surface:#F7F8F9; --ink:#1A1F26; --muted:#5B6470; --line:#CDD2D8;
+  --bg:#E9ECEF; --surface:#F7F8F9; --ink:#1A1F26; --muted:#525A65; --line:#CDD2D8;
   --skin:#D6DADF; --fig-skin:#CDD3DA; --fig-art:#DCE0E5; --fig-art2:#C9D0D7; --m:#AEB6C0; --m-hi:#C3CAD2; --m-lo:#97A0AB; --m-edge:#E9ECEF; --fiber:rgba(26,31,38,.13);
   --v3-m:#AEB6C0; --v3-mlo:#9AA3AE; --v3-bone:#D3CFC6; --v3-sep:#5E6672; --v3-sepa:.42; --v3-fib:#6E7782; --v3-base:#9AA3AE; --v3-hov:#C9CFD6; --v3-aura:#5D7FA6;
   --target:#D3222A; --target-hi:#F04A50; --target-lo:#A0141B; --danger:#D3222A;
@@ -217,11 +217,9 @@ details.how b{font-size:13px;color:var(--muted)}
 @media (max-width:900px){.sh-grab{display:flex;justify-content:center;padding:8px 0 0;touch-action:none}.sh-grab i{width:42px;height:5px;border-radius:3px;background:var(--line)}
   .sheet{transition:transform .45s var(--ios)}.sheet.dragging{transition:none}}
 .modesw{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;background:var(--chip);border-radius:12px;padding:2px 0 6px;width:320px;max-width:100%}
-.ms-track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}
+.ms-track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x}
 .ms-track::-webkit-scrollbar{display:none}
-.ms-track::before,.ms-track::after{content:"";flex:0 0 22%}
-.ms-track button{flex:0 0 56%;scroll-snap-align:center;border:0;background:none;min-height:44px;padding:10px 0 6px;font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);opacity:.5;transition:opacity .2s,color .2s;white-space:nowrap;cursor:pointer}
+.ms-track button{flex:0 0 100%;scroll-snap-align:center;border:0;background:none;min-height:44px;padding:10px 0 6px;font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);opacity:.5;transition:opacity .2s,color .2s;white-space:nowrap;cursor:pointer}
 .ms-track button[aria-pressed="true"]{color:var(--ink);opacity:1}
 .ms-arr{border:0;background:none;color:var(--muted);font-size:24px;line-height:1;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;cursor:pointer}.ms-arr:disabled{opacity:.25;cursor:default}
 .ms-dots{grid-column:1/-1;display:flex;justify-content:center;gap:6px}.ms-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s}.ms-dots i.on{background:var(--target)}
@@ -361,7 +359,10 @@ html .tgl.tgl-xr[data-xr="raiox"],html .tgl.tgl-xr[data-xr="esq"]{background:var
 .xrpop button[aria-checked="true"]{background:var(--chip);color:var(--accent,var(--ink))}
 .xrpop button small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
 .v3cred{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:-6px;min-height:44px;display:inline-flex;align-items:center;font-size:10px;color:var(--muted);opacity:.8;text-decoration:none}
-.v3hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:12px;color:var(--muted);pointer-events:none;white-space:nowrap}
+.v3hint{flex:none;text-align:center;padding:2px 12px 0;font-size:12px;line-height:1.3;color:var(--muted);pointer-events:none;white-space:nowrap;transition:opacity .22s}
+.v3hint.off{opacity:0;visibility:hidden}
+#tab-atlas:not(.is3d) .v3hint,#tab-atlas.covered .v3hint{display:none}
+html.noanim .v3hint{transition:none}
 /* 3D in Progresso/Força (0.18) */
 .p3{position:relative;height:min(64vh,540px);margin:2px 0 6px}
 .p3bar{position:absolute;right:8px;bottom:8px;z-index:3;display:flex;gap:6px}
@@ -539,6 +540,7 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row.between{justify-content:space-between}
 .muted{color:var(--muted);font-size:14px;margin:0;line-height:1.45}
+.empty-card{gap:12px}.empty-card .btn{margin-top:2px}
 .wx-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .wx-h > div:first-child{min-width:0}
 .wx-n{font-weight:600;font-size:16px;line-height:1.25}
@@ -614,6 +616,7 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
   .seg.model button{flex:1;padding:6px 2px;font-size:13px;letter-spacing:.02em}
   .fi-row{grid-template-columns:62px 80px}.fi-row.dd{grid-template-columns:60px 66px minmax(0,104px)}
   .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  #confBody .cf-inst{order:99}
 }
 @media (min-width:901px){.modal{align-items:center}.sheet{border-radius:16px}}
 .modal{transition:background-color .28s ease}.modal:not([hidden]){animation:mBg .3s ease}@keyframes mBg{from{background-color:transparent}}
@@ -790,7 +793,7 @@ body{-webkit-touch-callout:none}.ex,.plan-h,.v3{-webkit-user-select:none;user-se
 button.wk{border:0;font:inherit;color:inherit;cursor:pointer;width:100%}
 .wk.sel{box-shadow:inset 0 0 0 2px var(--ink)}
 .wk.today.sel{box-shadow:inset 0 0 0 2px var(--target)}
-.wk.fut{opacity:.4}
+.wk.fut{opacity:1;background:color-mix(in srgb,var(--bg) 55%,var(--surface))}.wk.fut b,.wk.fut span.rest,.wk.fut small{color:var(--muted)}
 .wkrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px;align-items:center}
 .wkrow .ib{width:44px;height:44px;font-size:18px}
 .wkrow .ib:disabled{opacity:.3}
@@ -1086,10 +1089,11 @@ html.noanim .hp-ph i s{transition:none}
         <div class="legend" id="legend"><span><i class="lt"></i>Alvo</span><span><i class="ls"></i>Sinergista</span></div>
         <button class="tgl tgl-det" id="detTgl" data-notr>Detalhado</button>
       </div>
+      <div class="v3hint" id="v3hint" data-notr></div>
       <div class="canvas">
         <svg id="fig" preserveAspectRatio="xMidYMid meet" aria-label="Boneco com músculos e articulações clicáveis"></svg>
         <div class="hint" id="hint">Toque num músculo · pinça para zoom · arraste para mover</div>
-        <div class="v3" id="v3" hidden data-notr><div class="v3load" id="v3load" hidden></div><div class="v3hint" id="v3hint"></div>
+        <div class="v3" id="v3" hidden data-notr><div class="v3load" id="v3load" hidden></div>
           <a class="v3cred" href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D · CC BY-SA</a></div>
         <button class="b3d" id="b3d" type="button" aria-pressed="false" data-notr>3D</button>
       </div>
@@ -3064,7 +3068,7 @@ async function p3shot(st){if(CONF.fig==="2d"||P3bad)return null;
     const t=new Promise((_,no)=>setTimeout(()=>no(0),20000));
     await Promise.race([(async()=>{while(!P3){if(P3bad)throw 0;await new Promise(r=>setTimeout(r,100))}await P3.whenReady();if(P3.sexNow()!==sex)await P3.sex(sex)})(),t]);
     const c=P3.shot(st);P3.sync(P3st);return c}catch(e){return null}}
-$("v3").addEventListener("pointerdown",()=>{$("v3hint").hidden=true});   /* the hint goes away once the body is touched */
+$("v3").addEventListener("pointerdown",()=>{$("v3hint").classList.add("off")});   /* the hint goes away once the body is touched */
 
 function chips(){
   const all=[["all","Todos"],...Object.entries(EQ)];
@@ -3810,6 +3814,7 @@ function sortedPlans(){const L=plans.slice(),nm=p=>(p.name||"").trim().toLocaleL
   return L.sort((a,b)=>((st[b.id]||{}).n||0)-((st[a.id]||{}).n||0)||az(a,b))}
 const _sc=new WeakMap();
 function keepScroll(el,key,fn){const same=el&&!el.hidden&&_sc.get(el)===key,st=same?el.scrollTop:0;fn();_sc.set(el,key);if(same)el.scrollTop=st}
+const emptyCard=(msg,btn,txt)=>`<div class="card empty-card"><p class="muted">${msg}</p>${btn?`<button class="btn primary wide" ${btn}>${txt}</button>`:""}</div>`;
 function renderFicha(){
   if(fView==="prontos")return renderProntos();
   keepScroll($("tab-ficha"),"f:"+fView,()=>{
@@ -3826,8 +3831,8 @@ function renderFicha(){
       <div class="row"><button class="btn" data-act="add" data-pid="${p.id}"><span class="b-acc">+</span> Adicionar exercício</button></div>
       <div class="confirm">${askDelPlan===p.id?`<span>Excluir este treino? O que você já fez continua no histórico.</span><button class="btn danger" data-act="delPlan" data-pid="${p.id}">Excluir</button><button class="btn" data-act="noDelPlan">Cancelar</button>`:`<button class="btn danger" data-act="askDelPlan" data-pid="${p.id}">Excluir treino</button>`}</div>`:""}
     </section>`}).join("");
-  if(!plans.length)h+=`<div class="card"><p class="muted">Você ainda não tem treinos. Crie o primeiro, por exemplo "Peito e tríceps", e escolha os dias.</p></div>`;
-  h+=`<button class="btn primary wide" data-act="newPlan">+ ${tx("Novo treino","New workout","Nuevo entreno")}</button>
+  if(!plans.length)h+=emptyCard('Você ainda não tem treinos. Crie o primeiro, por exemplo "Peito e tríceps", e escolha os dias.','data-act="newPlan"',`+ ${tx("Novo treino","New workout","Nuevo entreno")}`);
+  h+=`${plans.length?`<button class="btn primary wide" data-act="newPlan">+ ${tx("Novo treino","New workout","Nuevo entreno")}</button>`:""}
     ${dayDraft?"":`<button class="btn wide" data-dd="open"><span class="b-acc">+</span> ${tx("Treino só para hoje","Workout just for today","Entreno solo para hoy")}<small class="dd-sub">${tx("Monte e já registre, sem o Ao vivo","Build it and log it, no Live needed","Ármalo y regístralo, sin el En vivo")}</small></button>`}
     <button class="btn wide" data-act="byFig">${tx("Montar pelo boneco","Build on the figure","Armar en el muñeco")}</button>`;
   $("fichaBody").innerHTML=h});
@@ -4049,7 +4054,7 @@ function renderTreino(){
     const inner=main.length?main.map(pcard).join("")+(rest.length?`<details class="card more-w"><summary>${tx(`Outros treinos (${rest.length})`,`Other workouts (${rest.length})`,`Otros entrenos (${rest.length})`)}</summary>${rest.map(pcard).join("")}</details>`:"")
       :list.map(pcard).join("");
     h+=list.length?`<details class="card more-w hj-list"${hjList?" open":""}><summary><span class="hj-t">${tx("Meus treinos","My workouts","Mis entrenos")}</span><span class="hj-n">${list.length}${isT?"":` · ${esc(dayName)}`}</span></summary>${inner}</details>`
-      :`<div class="card"><p class="muted">Você ainda não tem treinos montados.</p><div class="row"><button class="btn primary" data-act="goPlans">Montar um treino</button></div></div>`;
+      :emptyCard("Você ainda não tem treinos montados.",'data-act="goPlans"',"Montar um treino");
     const free=tw.filter(x=>!x.planId||!plans.some(p=>p.id===x.planId));
     h+=(free.length?`<h3 class="section-t">${isT?tx("Também hoje","Also today","También hoy"):tx("Também neste dia","Also on this day","También este día")}</h3>`+free.map(wCard).join(""):"")+
       `<button class="btn wide" data-act="addMenu"><span class="b-acc">+</span> ${tx("Adicionar","Add","Agregar")}</button>`;
@@ -4075,9 +4080,9 @@ function renderTreino(){
       ${howHTML(it)}
       <textarea class="inp" data-i="${i}" data-if="notes" placeholder="Anotações deste exercício" aria-label="Anotações de ${esc(dName(it.name,it.ref))}">${esc(it.notes)}</textarea>
     </div>`}).join("");
-    if(!w.items.length)h+=`<p class="muted">Nenhum exercício ainda. Adicione abaixo ou pelo + nos cartões do Atlas.</p>`;
+    if(!w.items.length)h+=emptyCard("Nenhum exercício ainda. Adicione abaixo ou pelo + nos cartões do Atlas.",'data-act="addEx"',`+ ${esc(L("Adicionar exercício"))}`);
     const nSets=w.items.reduce((a,it)=>a+it.sets.length,0);
-    h+=`<button class="btn wide" data-act="addEx"><span class="b-acc">+</span> Adicionar exercício</button>
+    h+=`${w.items.length?`<button class="btn wide" data-act="addEx"><span class="b-acc">+</span> Adicionar exercício</button>`:""}
       <label class="fl">Anotações do treino<textarea class="inp" data-wf="notes" placeholder="Como foi o treino, energia, sono, dores…">${esc(w.notes)}</textarea></label>
       <div class="card donebox${w.done===false?"":" isdone"}">
         <button class="btn${w.done===false?" primary":""} wide donebtn" data-act="done"${w.done===false&&!nSets?" disabled":""}>${w.done===false?"Marcar como feito":"✓ Feito · desmarcar"}</button>
@@ -4255,7 +4260,7 @@ function liveHTML(){
       ${open.length?`<h3 class="section-t">${tx("Continuar","Continue","Continuar")}</h3>`+open.map(x=>`<button class="lv-pick" data-lv="resume" data-wid="${x.id}"><span class="pn">${esc(x.title||"Treino")}</span><span class="ps">${tx(plural(x.items.length,"exercício"),plural(x.items.length,"exercise"),plural(x.items.length,"ejercicio"))} · ${tx("começado hoje","started today","empezado hoy")}</span><b>▶</b></button>`).join(""):""}
       <h3 class="section-t">${tx("Escolha um treino","Pick a workout","Elige un entrenamiento")}</h3>
       ${list.length?list.map(p=>`<button class="lv-pick" data-lv="start" data-pid="${p.id}"${p.items.length?"":" disabled"}><span class="pn">${esc(p.name||"Treino sem nome")}${p.days.includes(d)?` <span class="pill soft">${esc(L("Dia de hoje"))}</span>`:""}</span><span class="ps">${p.items.length?p.items.map(it=>esc(dName(it.name,it.ref))).join(" · "):esc(L("Sem exercícios. Monte na aba Treinos."))}</span><b>▶</b></button>`).join("")
-        :`<p class="muted">${esc(L("Você ainda não tem treinos montados."))}</p>`}
+        :emptyCard(esc(L("Você ainda não tem treinos montados.")),'data-act="goPlans"',esc(L("Montar um treino")))}
       <button class="btn wide" data-lv="startFree"><span class="b-acc">+</span> ${tx("Treino livre (escolher os exercícios agora)","Free workout (pick exercises now)","Entreno libre (elegir los ejercicios ahora)")}</button>`}
   liveFix(w);const it=w.items[live.i],tot=w.items.reduce((a,x)=>a+x.sets.length,0),ok=w.items.reduce((a,x)=>a+x.sets.filter(s=>s.ok).length,0);
   const now=Date.now(),left=rest?(rest.end-now)/1000:0;
@@ -4267,7 +4272,7 @@ function liveHTML(){
       <div class="lv-bar"><i id="restBar" style="width:${rest?(100*left/rest.total).toFixed(1):0}%"></i></div>
       <div class="lv-rsel" role="group" aria-label="${tx("Tempo de descanso","Rest time","Tiempo de descanso")}">${[60,90,120,180].map(v=>`<button data-lv="rSet" data-v="${v}" aria-pressed="${CONF.rest===v}">${mmss(v)}</button>`).join("")}</div>
       <small class="muted-s lv-rnote">${tx("Descansos maiores dão um pouco mais de crescimento.","Longer rests give a bit more growth.","Descansos más largos dan un poco más de crecimiento.")}</small></div>`;
-  if(!it){h+=restCard+`<div class="card"><p class="muted">${esc(L("Nenhum exercício ainda."))}</p><button class="btn primary" data-lv="addEx">+ ${esc(L("Adicionar exercício"))}</button></div>`}
+  if(!it){h+=restCard+emptyCard(esc(L("Nenhum exercício ainda.")),'data-lv="addEx"',`+ ${esc(L("Adicionar exercício"))}`)}
   else{const s=it.sets[live.j],last=lastFor(it.name,w),g=suggest(it,w),allOk=w.items.every(x=>x.sets.every(y=>y.ok));
     const exRef=parseRef(it.ref)||parseRef(refByName(it.name)),mv=exRef&&movOf(exRef.f,exRef.sel);
     const how=isC(it)?"":howHTML(it,howOpen);
@@ -5589,7 +5594,7 @@ function renderProg(){
       return `<details class="pg"><summary><span class="pg-n">${BASIC[g].n}<small class="pg-b"><i style="background:${c}"></i>${B.names[bi]}</small></span><span class="pg-bar"><i style="width:${Math.max(4,Math.round(Math.min(v,top)/top*100))}%;background:${c}"></i></span><b>${nf(v)}</b></summary>
         <div class="pg-parts">${parts.map(([id,x])=>`<div><span>${M[id].n}</span><b>${x?nf(x):"—"}</b></div>`).join("")}</div></details>`}).join("")}</div>
       ${none.length?`<p class="muted">Não treinados: ${none.map(([g])=>BASIC[g].n).join(", ")}.</p>`:""}</div>`
-    :`<div class="card"><p class="muted">Nenhum treino feito ${pMode==="week"?"nesta semana":"neste dia"}. Na aba Hoje, abra o treino e toque em Marcar como feito.</p><button class="btn primary" data-goto="treino">Ir para Hoje</button></div>`}
+    :emptyCard(`Nenhum treino feito ${pMode==="week"?"nesta semana":"neste dia"}. Na aba Hoje, abra o treino e toque em Marcar como feito.`,'data-goto="treino"',"Ir para Hoje")}
   ${T.unk.size?`<p class="muted">Não entram no boneco porque o app não conhece o exercício: ${[...T.unk].map(([n,c])=>`${esc(n)} (${c})`).join(", ")}.</p>`:""}
   ${bandsInfo()}`;
   fig3($("pfigBox"),p3Prog(T.mus,B),p3ProgInfo(T.mus),()=>progFig(T.mus,B));applyRadSel();
@@ -6160,9 +6165,11 @@ function renderConf(){
   keepScroll($("tab-conf"),"conf",()=>{
   const c=CONF,days=["S","T","Q","Q","S","S","D"];
   const conf=(k,txt,btn)=>cfConfirm===k?`<div class="confirm"><span>${txt}</span><button class="btn danger" data-cact="${k}!">${btn}</button><button class="btn" data-cact="cancel">Cancelar</button></div>`:"";
+  const instCard=STANDALONE?"":`<div class="card cf cf-inst">${cfInst()}${instInfo().k==="pc"?cfWin():""}</div>`;
+  const mob=instInfo().k!=="pc"||matchMedia("(max-width:900px)").matches;
   $("confBody").innerHTML=`<div class="page-h"><h2>Configurações<button class="help" data-help="conf" aria-label="Sobre esta página" title="Sobre esta página">?</button></h2>${c.name?`<p class="lead">Olá, ${esc(c.name)}!</p>`:""}</div>
 
-  ${STANDALONE?"":`<div class="card cf cf-inst">${cfInst()}${instInfo().k==="pc"?cfWin():""}</div>`}
+  ${mob?"":instCard}
   <h3 class="section-t">Conta</h3>
   <div class="card cf">
     ${cfAcct(conf)}
@@ -6226,7 +6233,8 @@ function renderConf(){
     ${cfRow(tx("Privacidade e suporte","Privacy and support","Privacidad y soporte"),tx("O que o app guarda e como falar com a gente.","What the app keeps and how to reach us.","Qué guarda la app y cómo contactarnos."),`<a class="btn" href="privacidade.html?lang=${LANG}" target="_blank" rel="noopener">${tx("Privacidade","Privacy","Privacidad")}</a> <a class="btn" href="suporte.html?lang=${LANG}" target="_blank" rel="noopener">${tx("Suporte","Support","Soporte")}</a>`)}
     ${cfRow("Fontes dos estudos","Todos os artigos e links usados no app.",`<a class="btn" href="https://github.com/holmgds-gui/atlas-muscular/blob/main/docs/FONTES.md" target="_blank" rel="noopener">Ver</a>`)}
     ${cfRow("Versão",`<span id="cfVer">—</span>`,"")}
-  </div>`;
+  </div>
+  ${mob?instCard:""}`;
   if(NATIVE)fetch("sw.js").then(r=>r.text()).then(t=>{const m=t.match(/atlas-v([\d.]+)/),el=$("cfVer");if(el&&m)el.textContent=m[1]}).catch(()=>{});   // app das lojas: sem service worker, lê o número do sw.js
   else if("caches" in window)caches.keys().then(k=>{const v=k.filter(x=>/^atlas-v[\d.]+$/.test(x)).sort().pop();const el=$("cfVer");if(el&&v)el.textContent=v.replace("atlas-v","")}).catch(()=>{});
 });}
