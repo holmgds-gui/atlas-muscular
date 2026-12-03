@@ -666,13 +666,13 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     hang:{setup:"pendurado",hands:"bar",bar:"fixa",gx:[0.31,0.28],eq:["barra_fixa"],rise:0,
       a:{pelve:{pos:[0,0,0],flex:-2},coluna:{flex:0},cervical:{flex:0},...both("quadril",{flex:6,abd:4}),...both("joelho",{flex:10}),...both("tornozelo",{flex:-25}),...both("cla",{elev:0}),...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60})},
       b:{pelve:{pos:[0,0,0],flex:-2},coluna:{flex:0},cervical:{flex:0},...both("quadril",{flex:6,abd:4}),...both("joelho",{flex:10}),...both("tornozelo",{flex:-25}),...both("cla",{elev:0}),...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60})},
-      t:[[3,0]],cam:[28,1.45,1.3,0],con:0,err:{a:{...both("cla",{elev:24}),cervical:{flex:14}},b:{...both("cla",{elev:24}),cervical:{flex:14}}}},
+      t:[[3,0]],cam:[28,1.3,1.45,0],con:0,err:{a:{...both("cla",{elev:24}),cervical:{flex:14}},b:{...both("cla",{elev:24}),cervical:{flex:14}}}},
     /* 1.09: scapular depression on the bar — from a loose hang (shoulders by the ears) the shoulder blades pull down with
        straight arms, so the body rises a few cm. Mistake: bending the elbows (it turns into a pull-up) */
     escap:{setup:"pendurado",hands:"bar",bar:"fixa",gx:[0.31,0.28],eq:["barra_fixa"],rise:0,
       a:{pelve:{pos:[0,0,0],flex:-2},coluna:{flex:0},cervical:{flex:6},...both("quadril",{flex:6,abd:4}),...both("joelho",{flex:10}),...both("tornozelo",{flex:-25}),...both("cla",{elev:24}),...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60})},
       b:{pelve:{pos:[0,0,0],flex:-4},coluna:{flex:-4},cervical:{flex:0},...both("quadril",{flex:6,abd:4}),...both("joelho",{flex:10}),...both("tornozelo",{flex:-25}),...both("cla",{elev:-10}),...both("ombro",{flex:12,abd:160,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60})},
-      t:[[0.6,0],[1.0,1],[1.5,1],[1.4,0]],cam:[28,1.45,1.3,0],con:1,err:{rise:0.12}},
+      t:[[0.6,0],[1.0,1],[1.5,1],[1.4,0]],cam:[28,1.3,1.45,0],con:1,err:{rise:0.12}},
     /* push-up — straight body from the toes, hands flat under the shoulders, chest close to the floor */
     flexao:{setup:"flexao",hands:"chao",gx:[0,0],
       a:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-6},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:84,abd:24,rot:0}),...both("cotovelo",{flex:8}),...both("antebraco",{pron:30})},
@@ -805,7 +805,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     drag:{setup:"pe",feet:{giro:6},hands:"fk",holds:"bar",
       a:{...STAND(),...both("ombro",{flex:3,abd:8}),...both("cotovelo",{flex:12}),...both("antebraco",{pron:-72})},
       b:{...STAND(),...both("ombro",{flex:-34,abd:16}),...both("cotovelo",{flex:112}),...both("antebraco",{pron:-72})},
-      t:[[0.5,0],[1.0,1],[0.4,1],[2.0,0]],cam:[30,0.95,1.05,0],con:1,err:{b:{...both("ombro",{flex:20,abd:8}),...both("cotovelo",{flex:136})}}},
+      t:[[0.5,0],[1.0,1],[0.4,1],[2.0,0]],cam:[45,0.95,1.05,0],con:1,err:{b:{...both("ombro",{flex:20,abd:8}),...both("cotovelo",{flex:136})}}},
     /* forearm plank: a straight line from the head to the heels, elbows under the shoulders — a hold */
     prancha:{setup:"flexao",hands:"chao",antebraco:true,gx:[0,0],
       a:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:88}),...both("antebraco",{pron:40})},
