@@ -337,6 +337,9 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
+- **1.18 (dez/2026)**: mais animações, as mais fáceis que faltavam. Dono: "bora, mais, faça os mais fáceis, uns 10".
+  - **Mais 10 movimentos** (de 89 para 99; 89 das 113 famílias já têm movimento): **elevação em Y** de bruços, **coice na polia** em pé, **joelho à frente na polia**, **adução na polia**, **flexão nórdica**, **remada renegada**, **Svend press**, **flexão de joelhos na bola suíça**, **prancha Copenhagen** e **rodinha** de joelhos. Corpo a ±0,6 cm do chão em ♂ e ♀.
+  - 3D: caneleira com polia baixa à frente, atrás ou ao lado; ajoelhado com os joelhos parados (`joelhos`); mãos segurando no chão (halteres, rodinha); anilha entre as mãos; bola suíça; banco ao lado para a perna de cima; no chão, a parte de cima das costas pode ficar apoiada a cada quadro (`costas`).
 - **1.17 (dez/2026)**: mais animações. Dono: "MAIS".
   - **Mais 10 movimentos** (de 79 para 89): de bruços no banco inclinado — **elevação em T**, **Kelso shrug**, **rosca spider** e **remada apoiada** com halteres; deitado de lado — **ostra**, **abdução deitado de lado** e **prancha lateral**; **flexão pike**, **Tate press** e **pistol**. Corpo a ±0,4 cm do chão em ♂ e ♀.
   - 3D: posições novas de bruços no banco inclinado (`brucos`, com o banco `banco_brucos` encaixado no peito) e deitado de lado (`lado`); agachamento numa perna só (`umPe`); flexão com altura de baixo escolhida (`hBot`).
