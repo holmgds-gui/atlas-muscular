@@ -211,7 +211,7 @@ details.how b{font-size:13px;color:var(--muted)}
   #listBtn{display:none!important}
   .p-swipe:not([hidden]){display:block;margin:4px 0 0;font-size:13px;color:var(--muted)}
   #tab-atlas.covered .p-grab{justify-content:flex-start;padding-left:4px}
-  #tab-atlas .pdrag{position:relative;z-index:4;will-change:transform}#tab-atlas .panel.pdrag{overflow:visible;box-shadow:0 -8px 24px rgba(0,0,0,.18)}#tab-atlas .panel.pdrag::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--pd,100vh);background:var(--surface);z-index:-1}
+  #tab-atlas .pdrag{position:relative;z-index:4;will-change:transform}#tab-atlas .panel.pdrag{overflow:visible;box-shadow:0 -8px 24px rgba(0,0,0,.18)}#tab-atlas .panel.pdrag.ptall{position:absolute;left:0;right:0;top:var(--pt);bottom:auto;height:100%}#tab-atlas .panel.pdrag::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--pd,100vh);background:var(--surface);z-index:-1}
 }
 .sh-grab{display:none}
 @media (max-width:900px){.sh-grab{display:flex;justify-content:center;padding:8px 0 0;touch-action:none}.sh-grab i{width:42px;height:5px;border-radius:3px;background:var(--line)}
@@ -965,12 +965,13 @@ html.noanim .hpg:not([hidden]){animation:none}
 .hpg-ctl .seg button{padding:6px 12px}
 .hp-soon{font:700 13px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .hpg-sh{position:relative;z-index:4;flex:0 0 var(--sh);min-height:0;display:flex;flex-direction:column;background:var(--surface);border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.12);border-top:1px solid var(--line);transition:flex-basis .38s var(--ios)}
-.hpg-in.drag .hpg-sh{transition:none;will-change:transform}
-.hpg-in.drag .hpg-sh::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;background:var(--surface);pointer-events:none}
+.hpg-in.drag .hpg-sh{position:absolute;left:0;right:0;top:var(--spt);height:var(--sph);flex:none;transition:none;will-change:transform}
+.hpg-in.drag.up .hpg-stage{flex:0 0 var(--sgh)}
+.hpg-sh::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;background:var(--surface);pointer-events:none}
 html.noanim .hpg-sh{transition:none}
 .hpg-grab{display:flex;justify-content:center;padding:9px 0 7px;cursor:grab;touch-action:none;flex:none}
 .hpg-grab i{width:42px;height:5px;border-radius:3px;background:var(--line2,var(--line))}
-.hpg-in.hp-hid .hpg-body{visibility:hidden}.hpg-in.hp-hid .hpg-sh{box-shadow:0 -2px 12px rgba(0,0,0,.1)}
+.hpg-in.hp-hid:not(.drag) .hpg-body{visibility:hidden}.hpg-in.hp-hid .hpg-sh{box-shadow:0 -2px 12px rgba(0,0,0,.1)}
 .hpg-body{overflow:auto;-webkit-overflow-scrolling:touch;padding:2px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));font-size:15px;line-height:1.45;overscroll-behavior:contain}
 .hpg-body .how-l{display:block;margin:14px 0 4px;font:700 13px var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .hpg-body ol,.hpg-body ul{margin:2px 0 6px;padding-left:22px;display:grid;gap:5px}
@@ -3388,6 +3389,8 @@ $("pGrab").addEventListener("click",()=>{const up=$("tab-atlas").classList.conta
       /* any pull up over the big figure: the sheet grows with the finger (never a blank strip under it); from the hidden
          sheet it comes back as it will be after (title), from the idle sheet the list is already there */
       if(!A.classList.contains("covered")&&!build&&dy<0&&can("up")){g.pre=true;
+        const rP=P.getBoundingClientRect(),rA=A.getBoundingClientRect();
+        P.style.setProperty("--pt",(rP.top-rA.top)+"px");P.classList.add("ptall");
         if(sheetHid){g.unhid=true;A.classList.remove("hid")}else if(A.classList.contains("idle"))A.classList.add("pre")}
       /* owner (0.52): pulling the list down, the small figure in the corner grows with the finger toward its big size.
          Its big place is measured by trying the next layout for a moment (no paint happens in between). */
@@ -3412,10 +3415,10 @@ $("pGrab").addEventListener("click",()=>{const up=$("tab-atlas").classList.conta
     const gr=G.grow&&G.grow.ST;
     if((Math.abs(dy)<45&&!flick)||!can(d)){if(gr){gr.style.transition="transform .45s var(--ios)";gr.style.transform="";setTimeout(()=>{gr.style.transition="";gr.style.transformOrigin="";gr.style.willChange=""},460)}
       G.els.forEach(x=>{x.style.transition="transform .45s var(--ios)";x.style.transform="";
-      setTimeout(()=>{x.style.transition="";x.classList.remove("pdrag");if(G.pre){g0unhid=!!G.unhid;unpre(true)}},460)});if(G.pre)stDim(0,true,true);return}
+      setTimeout(()=>{x.style.transition="";x.classList.remove("pdrag","ptall");x.style.removeProperty("--pt");if(G.pre){g0unhid=!!G.unhid;unpre(true)}},460)});if(G.pre)stDim(0,true,true);return}
     /* FLIP (owner 0.41: no jump on letting go): the title, the list and the figure glide from where they were to their new place */
     const head=P.querySelector(".p-head"),ST=A.querySelector(".stage"),rH=head.getBoundingClientRect(),rB=B.offsetParent?B.getBoundingClientRect():null,rS=ST.getBoundingClientRect();
-    G.els.forEach(x=>{x.style.transition="none";x.style.transform="";x.classList.remove("pdrag")});if(G.pre){unpre();stDim(0,true,true)}
+    G.els.forEach(x=>{x.style.transition="none";x.style.transform="";x.classList.remove("pdrag","ptall");x.style.removeProperty("--pt")});if(G.pre){unpre();stDim(0,true,true)}
     const rF=gr?G.grow.F.getBoundingClientRect():null;
     if(gr){gr.style.transform="";gr.style.transformOrigin="";gr.style.willChange=""}
     buzz();sheetMove(d,dy>innerHeight*.4);if(noanim())return;
@@ -4510,11 +4513,20 @@ const HPSN=[null,0.44,0.8];let hpLv=1;
 function hpSheet(lv,instant){hpLv=Math.max(0,Math.min(2,lv));const el=$("hpIn");if(instant)el.classList.add("drag");el.classList.toggle("hp-hid",hpLv===0);
   el.style.setProperty("--sh",hpLv===0?"calc(30px + env(safe-area-inset-bottom,0px))":(HPSN[hpLv]*100)+"%");if(instant)requestAnimationFrame(()=>el.classList.remove("drag"))}
 {const g=$("hpGrab");let d=null;
-  g.addEventListener("pointerdown",e=>{const H=$("hpIn").getBoundingClientRect().height,sh=$("hpSh");d={y:e.clientY,h:sh.getBoundingClientRect().height,H,t:performance.now(),moved:false,dy:0};g.setPointerCapture(e.pointerId);$("hpIn").classList.add("drag");sh.style.transition="";sh.style.willChange="transform"});
-  g.addEventListener("pointermove",e=>{if(!d)return;const raw=e.clientY-d.y;if(Math.abs(raw)>6)d.moved=true;const dy=Math.max(d.h-d.H*0.9,Math.min(d.h-30,raw));d.dy=dy;$("hpSh").style.transform=`translateY(${dy}px)`;d.last=raw;d.lt=performance.now()});
-  const up=e=>{if(!d)return;const o=d,sh=$("hpSh");d=null;
-    const curH=Math.max(30,Math.min(o.H*0.9,o.h-o.dy));sh.style.transform="";sh.style.willChange="";
-    if(!o.moved){$("hpIn").classList.remove("drag");hpSheet(hpLv===0?1:hpLv===1?2:1);buzz();return}
+  g.addEventListener("pointerdown",e=>{const inp=$("hpIn"),sh=$("hpSh"),sg=$("hpStage"),r0=sh.getBoundingClientRect(),inR=inp.getBoundingClientRect();
+    d={y:e.clientY,h:r0.height,top:r0.top-inR.top,H:inR.height,maxH:Math.round(inR.height*0.9),sgH:sg.getBoundingClientRect().height,t:performance.now(),moved:false,dy:0};
+    g.setPointerCapture(e.pointerId)});
+  g.addEventListener("pointermove",e=>{if(!d)return;const raw=e.clientY-d.y;
+    if(!d.moved){if(Math.abs(raw)<=6)return;d.moved=true;const inp=$("hpIn");
+      inp.style.setProperty("--spt",d.top+"px");inp.style.setProperty("--sph",d.maxH+"px");inp.style.setProperty("--sgh",d.sgH+"px");
+      inp.classList.add("drag");inp.classList.toggle("up",raw<=0)}
+    else $("hpIn").classList.toggle("up",raw<=0);
+    const dy=Math.max(d.h-d.maxH,Math.min(d.h-30,raw));d.dy=dy;$("hpSh").style.transform=`translateY(${dy}px)`;d.last=raw;d.lt=performance.now()});
+  const up=e=>{if(!d)return;const o=d,inp=$("hpIn"),sh=$("hpSh");d=null;
+    const curH=Math.max(30,Math.min(o.maxH,o.h-o.dy));
+    sh.style.transform="";inp.classList.remove("up");
+    inp.style.removeProperty("--spt");inp.style.removeProperty("--sph");inp.style.removeProperty("--sgh");
+    if(!o.moved){inp.classList.remove("drag");hpSheet(hpLv===0?1:hpLv===1?2:1);buzz();return}
     const f=curH/o.H,v=(o.last||0)/Math.max(1,(o.lt||0)-o.t);
     let lv;if(Math.abs(v)>0.5)lv=hpLv+(v<0?1:-1);else{const L=[0.04,HPSN[1],HPSN[2]];lv=L.reduce((b,x,i)=>Math.abs(x-f)<Math.abs(L[b]-f)?i:b,0)}
     hpSheet(lv,true);
