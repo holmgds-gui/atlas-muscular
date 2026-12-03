@@ -337,6 +337,9 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
+- **1.17 (dez/2026)**: mais animações. Dono: "MAIS".
+  - **Mais 10 movimentos** (de 79 para 89): de bruços no banco inclinado — **elevação em T**, **Kelso shrug**, **rosca spider** e **remada apoiada** com halteres; deitado de lado — **ostra**, **abdução deitado de lado** e **prancha lateral**; **flexão pike**, **Tate press** e **pistol**. Corpo a ±0,4 cm do chão em ♂ e ♀.
+  - 3D: posições novas de bruços no banco inclinado (`brucos`, com o banco `banco_brucos` encaixado no peito) e deitado de lado (`lado`); agachamento numa perna só (`umPe`); flexão com altura de baixo escolhida (`hBot`).
 - **1.16 (dez/2026)**: pendências e mais animações. Dono: "corrija os problemas não corrigidos, e logo comece fazer mais animações".
   - **Pendências**: o erro "joelhos para dentro" do agachamento agora é mostrado de frente (`errCam`). A lista de ajustes visuais estava velha: cotovelo do supino, mamas na flexão e erro do leg press já tinham sido resolvidos na 1.02, e o Ao vivo já tem "▶ Ver movimento". A dobra na axila foi testada de novo com raio maior (osso auxiliar com 25 cm piorou; 22 cm sem osso ficou igual) e não entrou; as emendas atrás do ombro continuam abertas (são das malhas, não da pele).
   - **Mais 10 movimentos** (de 69 para 79): tesoura, abdominal bicicleta, rotação russa (sem peso), afundo lateral (peso do corpo), Cuban press, escalador, bird dog, hidrante, Pallof press e rotação externa em pé na polia. Corpo a ±1 cm do chão em ♂ e ♀.
