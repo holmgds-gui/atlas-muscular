@@ -511,7 +511,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
         :(leg&&t&&t.joelho?wq(rig.G.pelve).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),THREE.MathUtils.degToRad(-t.joelho*(sd==="d"?-1:1)))):null);
       const kw=qk?new THREE.Vector3().fromArray(rig.J["joelho_"+sd].mov.find(m=>m.id==="flex").eixo).normalize().applyQuaternion(qk):null;
       ik2(rig.G[(leg?"quadril_":"ombro_")+sd],rig.G[(leg?"joelho_":"cotovelo_")+sd],rig.G[(leg?"tornozelo_":"punho_")+sd],T,(leg?"joelho_":"cotovelo_")+sd,kw);
-      if(flat)setWorldQ(rig.G["tornozelo_"+sd],qf)}
+      if(flat)setWorldQ(rig.G["tornozelo_"+sd],qf);else if(leg&&t.q)setWorldQ(rig.G["tornozelo_"+sd],t.q)}  /* 1.00: q = the foot's world turn */
     /* the Articulações marks follow their joint */
     const MK={pescoco:["C4"],toracica:["T6"],lombar:["L3"]};for(const k of ["ombro","cotovelo","punho","quadril","joelho","tornozelo"])MK[k]=[k+"_d",k+"_e"];
     for(const g of jMarks){const id=(MK[g.userData.j]||[])[g.userData.i],G=id&&rig.G[id];if(!G)continue;G.updateWorldMatrix(true,false);G.getWorldPosition(g.position)}
@@ -759,6 +759,25 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       a:{pelve:{pos:[0,-0.05,-0.15],flex:62},coluna:{flex:2},cervical:{flex:-22},...both("quadril",{abd:6,rot:-6}),...both("ombro",{flex:62,abd:6,rot:0}),...both("cotovelo",{flex:14}),...both("antebraco",{pron:0})},
       b:{pelve:{pos:[0,-0.05,-0.15],flex:62},coluna:{flex:2},cervical:{flex:-22},...both("quadril",{abd:6,rot:-6}),...both("ombro",{flex:60,abd:82,rot:0}),...both("cotovelo",{flex:18}),...both("antebraco",{pron:0})},
       t:[[0.5,0],[1.0,1],[0.5,1],[1.5,0]],cam:[30,0.8,1.15,0],con:1,err:{b:{pelve:{pos:[0,-0.03,-0.1],flex:38},...both("ombro",{flex:20,abd:50,rot:0}),...both("cotovelo",{flex:90})}}},
+    /* 1.00: one-arm dumbbell row (serrote) — right knee and right hand on a flat bench, left foot on the floor, the left
+       arm rows one dumbbell (neutral grip) from hanging straight to beside the ribs, elbow close to the body */
+    serrote:{setup:"serrote",hands:"apoio",holds:"db",um:"e",eq:["banco_serrote"],
+      a:{pelve:{pos:[0,0,0],flex:72},coluna:{flex:0,rot:0},cervical:{flex:-26},quadril_d:{flex:98,abd:4},joelho_d:{flex:112},tornozelo_d:{flex:-45},quadril_e:{abd:10,rot:-8},ombro_e:{flex:74,abd:6,rot:0},cotovelo_e:{flex:6},antebraco_e:{pron:0}},
+      b:{pelve:{pos:[0,0,0],flex:72},coluna:{flex:0,rot:0},cervical:{flex:-26},quadril_d:{flex:98,abd:4},joelho_d:{flex:112},tornozelo_d:{flex:-45},quadril_e:{abd:10,rot:-8},ombro_e:{flex:-8,abd:18,rot:0},cotovelo_e:{flex:102},antebraco_e:{pron:0}},
+      t:[[0.5,0],[1.0,1],[0.4,1],[1.6,0]],cam:[62,0.8,1.2,0],con:1,err:{b:{coluna:{rot:-28},cervical:{flex:-20}}}},
+    /* 1.00: hack squat machine — back on the sled pad (rails at `inc`° from upright), shoulders under the pads, feet on a
+       platform tilted `tilt`° (toes up); the body slides down the rails `travel` m and the knees bend (solve() in the setup) */
+    hack:{setup:"hack",inc:40,tilt:15,travel:0.44,hands:"fk",eq:["hack"],pegada:0.9,
+      a:{pelve:{pos:[0,0,0],flex:-40},coluna:{flex:0},cervical:{flex:8},...both("quadril",{abd:8}),...both("ombro",{flex:22,abd:40,rot:-10}),...both("cotovelo",{flex:128}),...both("antebraco",{pron:20})},
+      b:{pelve:{pos:[0,0,0],flex:-40},coluna:{flex:0},cervical:{flex:8},...both("quadril",{abd:8}),...both("ombro",{flex:22,abd:40,rot:-10}),...both("cotovelo",{flex:128}),...both("antebraco",{pron:20})},
+      t:[[0.5,0],[1.6,1],[0.3,1],[1.1,0]],cam:[70,0.75,1.35,0.1],con:0,err:{half:0.45}},
+    /* 1.00: walking lunge with dumbbells, in place (owner's choice): u 0→.25 the right foot steps out and the body goes down,
+       .25→.5 up and the left foot comes through, .5→1 the same with the left leg; the planted foot slides back so the body
+       stays in the middle (solve() in the setup). The first step lasts 0 s: the loop goes from u=1 straight to u=0 (same pose) */
+    afundo_and:{setup:"andando",hands:"db",db:"hang",passo:0.78,
+      a:{...STAND({pelve:{pos:[0,0,0],flex:6}}),coluna:{flex:0},cervical:{flex:-4},...both("ombro",{flex:0,abd:8}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:0})},
+      b:{...STAND({pelve:{pos:[0,0,0],flex:6}}),coluna:{flex:0},cervical:{flex:-4},...both("ombro",{flex:0,abd:8}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:0})},
+      t:[[0,0],[1.2,0.25],[0.25,0.25],[1.0,0.5],[0.2,0.5],[1.2,0.75],[0.25,0.75],[1.0,1],[0.2,1]],cam:[70,0.62,1.25,0],con:0.5,err:{passo:0.5}},
     /* seated dumbbell shoulder press, bench upright (~80°) */
     desenv_h:{setup:"inclinado",inc:80,hands:"db",db:"ohp",gx:[0.06,0.055],eq:["banco_inc"],
       a:{pelve:{pos:[0,0,0],flex:-10},coluna:{flex:-2},cervical:{flex:0},...both("quadril",{flex:82,abd:16}),...both("joelho",{flex:85}),...both("ombro",{flex:20,abd:80,rot:-60}),...both("cotovelo",{flex:100}),...both("antebraco",{pron:50})},
@@ -911,8 +930,9 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       const fr=sh.clone().cross(X).normalize();/* front of the shin */
       const r=kn.clone().addScaledVector(sh,L*0.86).addScaledVector(fr,m.lever.side*0.075);r.x=0;m.lever.roller.position.copy(r);
       const pv=new THREE.Vector3(0.27,kn.y,kn.z);for(const s of [-1,1]){const a=new THREE.Vector3(s*0.27,pv.y,pv.z),b=new THREE.Vector3(s*0.27,r.y,r.z);setCyl(m.lever.arms[s<0?0:1],a,b)}}
+    if(m.car)m.car.position.copy(jp("pelve")).sub(m.pv0);
     if(m.sled){const k=m.sledK||0;m.sled.position.copy(m.sled0).addScaledVector(m.rail,-m.travel*k)}
-    if(m.db)["d","e"].forEach((sd,i)=>{const h=hook(sd);m.db[i].position.copy(h.c);m.db[i].quaternion.setFromUnitVectors(X,h.ax)});
+    if(m.db)(d.um?[d.um]:["d","e"]).forEach((sd,i)=>{const h=hook(sd);m.db[i].position.copy(h.c);m.db[i].quaternion.setFromUnitVectors(X,h.ax)});
     if(m.rope){const a=hook("d").c,b=hook("e").c,fr=d.rope==="frente",k=a.clone().add(b).multiplyScalar(0.5).add(fr?new THREE.Vector3(0,0.01,0.13):new THREE.Vector3(0,0.075,0.015));m.rope.userData.set(k,a,b,fr?0:0.06);m.knot=k}
     if(m.alcas)["d","e"].forEach((sd,i)=>{const h=hook(sd);m.alcas[i].position.copy(h.c);m.alcas[i].quaternion.setFromUnitVectors(X,h.ax);if(m.cabs)setCyl(m.cabs[i],m.pulleys[i],h.c)});
     if(m.cab){const e=m.knot||(m.bar&&(d.bar==="vpega"?m.bar.position.clone().add(new THREE.Vector3(0,0,0.11)):m.bar.position));if(e)setCyl(m.cab,m.pulley,e)}
@@ -925,13 +945,15 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     if(d.hands==="bar"){const bar=barAt(m,u),gd=d.bar==="vpega"?Y:d.bar==="paralela"?Z:X;gripTo(P,[["d",new THREE.Vector3(-m.gx,bar.y,bar.z),gd],["e",new THREE.Vector3(m.gx,bar.y,bar.z),gd]]);if(m.bar){m.bar.position.copy(bar);m.bar.quaternion.identity()}}
     else if(d.hands==="db"){const p=dbAt(m,u),ax=d.db==="hang"?Z:X;gripTo(P,[["d",p[0],ax],["e",p[1],ax]])}
     else if(d.hands==="chao"){P.pegada_d=P.pegada_e=0;P.ik={...P.ik,mao_d:m.hand[0].toArray(),mao_e:m.hand[1].toArray()};rigPose(P);palmsFlat();MOT.grip=Math.max(jp("punho_d").distanceTo(m.hand[0]),jp("punho_e").distanceTo(m.hand[1]))}
+    else if(d.hands==="apoio"){/* 1.00 (serrote): the right hand flat on the bench, the other hand follows its angles */
+      P.pegada_d=0;P.ik={...P.ik,mao_d:m.hand.toArray()};rigPose(P);palmsFlat(["d"]);MOT.grip=jp("punho_d").distanceTo(m.hand)}
     else MOT.grip=0;
     placeHeld(m);m.u=u;need=true}
   const boxOf=ks=>{const b=new THREE.Box3();updW();for(const k of ks)if(parts[k])b.expandByObject(parts[k],true);return b};
   /* the trunk's frame at the current pose: up along the spine (L3→T1), front, and the side */
   function trunkFrame(){const up=jp("T1").sub(jp("L3")).normalize(),side=new THREE.Vector3(1,0,0),front=side.clone().cross(up).normalize();return {up,front}}
   /* 0.84: the hands flat on the floor, fingers forward (+z), thumbs toward each other (push-up) */
-  function palmsFlat(){for(const [sd,s] of [["d",1],["e",-1]]){const f0=rig.C0["mcf3_"+sd].clone().sub(rig.C0["punho_"+sd]).normalize(),x0=rig.C0["mcf2_"+sd].clone().sub(rig.C0["mcf5_"+sd]).normalize();
+  function palmsFlat(only){for(const [sd,s] of [["d",1],["e",-1]]){if(only&&!only.includes(sd))continue;const f0=rig.C0["mcf3_"+sd].clone().sub(rig.C0["punho_"+sd]).normalize(),x0=rig.C0["mcf2_"+sd].clone().sub(rig.C0["mcf5_"+sd]).normalize();
       const n0=f0.clone().cross(x0).normalize(),x0b=n0.clone().cross(f0).normalize(),f1=new THREE.Vector3(0,0,1),x1=new THREE.Vector3(s,0,0),n1=f1.clone().cross(x1).normalize(),x1b=n1.clone().cross(f1).normalize();
       const B0=new THREE.Matrix4().makeBasis(f0,x0b,n0),B1=new THREE.Matrix4().makeBasis(f1,x1b,n1),q=new THREE.Quaternion().setFromRotationMatrix(B1.multiply(B0.invert()));setWorldQ(rig.G["punho_"+sd],q)}}
   /* toe contact point (tip of the big toe) */
@@ -989,6 +1011,41 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       pose0()}
     else if(d.setup==="bulgaro"){/* front (right) foot ahead, the back (left) foot's instep on a 45 cm bench behind */
       m.feet=[{alvo:[A0.x+0.01,A0.y,A0.z+0.36]},{alvo:[A1.x-0.02,0.45+0.055,A1.z-0.58],plano:false}];m.benchZ=A1.z-0.58-0.03;m.reach=0;pose0()}
+    else if(d.setup==="serrote"){/* 1.00: the right shin lies on a flat bench (its lowest skin on the top), the left foot on the floor
+        beside and a little behind the hip, the right hand flat on the bench under the shoulder */
+      m.feet=null;pose0();const BT=0.445,kn=jp("joelho_d"),an=jp("tornozelo_d"),sh=an.clone().sub(kn).normalize(),c=kn.clone().lerp(an,0.25);
+      m.dy=BT-skinAt(["pele"],c,sh,new THREE.Vector3(0,-1,0),0.12,0.07).y;pose0();
+      const he=jp("quadril_e");m.feet=[null,{alvo:[he.x+0.13,A1.y,he.z-0.06],giro:10}];pose0();
+      const S=jp("ombro_d"),k2=jp("joelho_d"),a2=jp("tornozelo_d");m.hand=new THREE.Vector3(S.x+0.01,BT+0.046,S.z+0.07);
+      m.bench={y:BT,x:(k2.x+m.hand.x)/2,z0:Math.min(a2.z,k2.z)-0.12,z1:m.hand.z+0.16}}
+    else if(d.setup==="hack"){/* 1.00: the legs follow the rail line at the top (knees soft), the feet stay on the platform; the
+        pelvis slides down the rails by `travel` (half with the mistake) and the legs bend by IK, the soles flat on the tilted platform */
+      m.feet=null;const al=THREE.MathUtils.degToRad(d.inc),dn=new THREE.Vector3(0,-Math.cos(al),Math.sin(al));m.railDn=dn;
+      m.trav=d.travel*(m.err&&d.err.half?d.err.half:1);pose0();
+      const L=rig.C0.quadril_d.distanceTo(rig.C0.joelho_d)+rig.C0.joelho_d.distanceTo(rig.C0.tornozelo_d),hm=jp("quadril_d").add(jp("quadril_e")).multiplyScalar(0.5);
+      m.dy=0.2-(hm.y+dn.y*L*0.975);m.dz=-hm.z;pose0();
+      m.footQ=new THREE.Quaternion().setFromAxisAngle(X,-THREE.MathUtils.degToRad(d.tilt||0));
+      m.fa=["d","e"].map((sd,i)=>{const h=jp("quadril_"+sd).addScaledVector(dn,L*0.975);h.x+=(i?1:-1)*0.04;return h});
+      m.solve=(m,u,P)=>{const k=sm(u)*m.trav;P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+m.railDn.y*k,P.pelve.pos[2]+m.railDn.z*k];
+        P.ik={pe_d:{alvo:m.fa[0].toArray(),plano:false},pe_e:{alvo:m.fa[1].toArray(),plano:false}};rigPose(P);for(const sd of ["d","e"])setWorldQ(rig.G["tornozelo_"+sd],m.footQ);P.ik=null};
+      {const P=pose0();m.solve(m,0,P)}m.pv0=jp("pelve")}
+    else if(d.setup==="andando"){/* 1.00: feet by IK; the trailing foot rolls onto its ball (heel up by up to `pmax`, toes flat);
+        m.D = how far the hips go down, set so the back knee stays just above the floor */
+      m.feet=null;const S=d.passo*(m.err&&d.err.passo?d.err.passo:1),pmax=THREE.MathUtils.degToRad(m.err?35:55),c01=v=>Math.min(1,Math.max(0,v));
+      const R={d:{a:rig.C0.tornozelo_d.clone(),b:rig.C0.mtf1_d.clone()},e:{a:rig.C0.tornozelo_e.clone(),b:rig.C0.mtf1_e.clone()}};m.D=0.34;
+      /* foot state at u: [z, lift, pitch] per side */
+      const feet=u=>{const ph=Math.min(3.9999,u*4),sg=Math.floor(ph),f=ph-sg,ld=sg<2?"d":"e",tr=ld==="d"?"e":"d",o={};
+        if(sg%2===0){const a=sm(c01(f/0.45)),h=sm(c01((f-0.25)/0.75));o[ld]=[S/2*a,0.07*Math.sin(Math.PI*a),0];o[tr]=[-S/2*sm(f),0,pmax*h];o.h=h}
+        else{const h=1-sm(c01(f/0.6)),a=sm(c01((f-0.35)/0.65));o[ld]=[S/2*(1-sm(f)),0,0];o[tr]=[-S/2*(1-a),0.07*Math.sin(Math.PI*a),pmax*(1-sm(c01(f/0.5)))];o.h=h}
+        return o};
+      m.solve=(m,u,P)=>{const F=feet(u);P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]-0.012-m.D*F.h,P.pelve.pos[2]];P.ik={};
+        for(const sd of ["d","e"]){const [z,l,p]=F[sd],q=new THREE.Quaternion().setFromAxisAngle(X,p),b=R[sd].b.clone();b.z+=z;b.y+=l;
+          P.ik["pe_"+sd]={alvo:b.clone().add(R[sd].a.clone().sub(R[sd].b).applyQuaternion(q)).toArray(),plano:false,q};
+          for(let i=1;i<=5;i++)P["mtf"+i+"_"+sd]={flex:-THREE.MathUtils.radToDeg(p)}}
+        rigPose(P)};
+      /* the back knee 3 cm above the floor at the bottom */
+      for(let it=0;it<4;it++){const P=pose0();m.solve(m,0.25,P);m.D=Math.min(0.5,Math.max(0.15,m.D+jp("joelho_e").y-0.085))}
+      m.reach=0;pose0()}
     else if(d.setup==="ponta"){/* calf raise: no leg IK; the body is moved so the balls of the feet stay where they are */
       m.feet=null;rigPose({});const b0=jp("mtf1_d").add(jp("mtf1_e")).multiplyScalar(0.5);m.ball=b0;m.foot0={d:jp("mtf1_d").sub(jp("tornozelo_d")),e:jp("mtf1_e").sub(jp("tornozelo_e"))};
       m.solve=(m,u,P)=>{P.ik={};rigPose(P);/* the toes bend back by as much as the foot tips forward (measured, so bent knees count too) */
@@ -1037,7 +1094,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     if((d.hands==="bar"||d.holds==="bar")&&d.bar!=="fixa"&&d.bar!=="paralela"){m.bar=d.bar==="puxada"?latBar():d.bar==="vpega"?vHandle():d.barra==="curta"?curlBar():barbell();m.g.add(m.bar)}
     if(d.holds==="corda"){m.rope=rope();m.g.add(m.rope)}
     if(d.holds==="alcas"){m.alcas=[dHandle(),dHandle()];m.alcas.forEach(a=>m.g.add(a))}
-    if(d.hands==="db"||d.holds==="db"){m.db=[dumbbell(),dumbbell()];m.db.forEach(x=>m.g.add(x))}
+    if(d.hands==="db"||d.holds==="db"){m.db=d.um?[dumbbell()]:[dumbbell(),dumbbell()];m.db.forEach(x=>m.g.add(x))}
     frame(0);
     const E=d.eq||[],FR=()=>eqMat(0x33373d,.45,.45),ST=()=>eqMat(0xc9cdd3,.6,.3);
     if(E.includes("stands"))for(const s of [-1,1])upright(m.g,s*0.6,m.bar.position.z+0.85,-1,m.bar.position.y-0.06,FR(),ST());
@@ -1082,6 +1139,22 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     if(m.pulley){m.cab=cableMesh(m.g);placeHeld(m)}
     if(m.lever||m.sled)placeHeld(m);
     if(E.includes("banco_x")){const sub=new THREE.Group();flatBench(sub,m.E.y-0.004,-0.62,0.62);sub.rotation.y=Math.PI/2;sub.position.set(0,0,m.E.z-0.13);m.g.add(sub)}
+    if(E.includes("hack")){/* 1.00: the sled (back pad on the back, a pad on each shoulder, handles at the hands) rides two rails
+        behind it; the platform under the soles, tilted, on a frame */
+      const pad=eqMat(0x1e2125,0,.6),fr=eqMat(0x33373d,.45,.45),st=eqMat(0xc9cdd3,.6,.3),tf=trunkFrame(),bkN=tf.front.clone().negate();
+      const car=m.car=new THREE.Group();m.g.add(car);const bk=farthest(BACKK,bkN).p,mid=jp("T6");
+      const bp=ebox(car,0.34,0.06,0.78,0,0,0,pad,"pad");bp.quaternion.setFromUnitVectors(Z,tf.up);bp.position.copy(mid).addScaledVector(bkN,bkN.dot(bk.clone().sub(mid))+0.03).addScaledVector(tf.up,-0.08);bp.position.x=0;
+      for(const s of [-1,1]){const sd=s<0?"d":"e",c=jp("ombro_"+sd);c.x-=s*0.03;const top=skinAt(["trapezio_superior","ombro_lateral","ombro_frontal","ombro_posterior"],c,tf.front,tf.up,0.05,0.05);
+        const sp=ebox(car,0.1,0.07,0.24,0,0,0,pad,"pad");sp.quaternion.setFromUnitVectors(Z,tf.front);sp.position.copy(top).addScaledVector(tf.up,0.035);
+        const h=hook(sd),hg=eqMesh(new THREE.CylinderGeometry(0.016,0.016,0.13,18),st,"bar",car);hg.position.copy(h.c);hg.quaternion.setFromUnitVectors(Y,h.ax);
+        setCyl(ebox(car,0.03,1,0.03,0,0,0,fr,"frame"),h.c.clone().addScaledVector(h.ax,s*h.ax.x>0?0.065:-0.065),new THREE.Vector3(s*0.2,sp.position.y,sp.position.z).addScaledVector(tf.front,-0.08))}
+      const up=m.railDn.clone().negate(),rb=bp.position.clone().addScaledVector(bkN,0.09);
+      for(const s of [-1,1]){const a=rb.clone().addScaledVector(up,0.75),b=rb.clone().addScaledVector(up,-m.trav-0.9);if(b.y<0.03)b.addScaledVector(up,(0.03-b.y)/up.y);a.x=b.x=s*0.2;setCyl(ebox(m.g,0.06,1,0.06,0,0,0,fr,"frame"),b,a);
+        ebox(m.g,0.06,Math.max(0.05,a.y),0.06,s*0.2,Math.max(0.05,a.y)/2,a.z,fr,"frame")}
+      const n=new THREE.Vector3(0,1,0).applyQuaternion(m.footQ),fc=m.fa[0].clone().add(m.fa[1]).multiplyScalar(0.5),sole=farthest(["pele"],n.clone().negate());
+      const pc=fc.clone().addScaledVector(n,n.dot(sole.p.clone().sub(fc))-0.016);pc.x=0;const pl=ebox(m.g,0.62,0.03,0.5,0,0,0,fr,"frame");pl.position.copy(pc);pl.quaternion.copy(m.footQ);
+      ebox(m.g,0.6,Math.max(0.04,pc.y-0.02),0.08,0,Math.max(0.04,pc.y-0.02)/2,pc.z+0.12,fr,"frame");ebox(m.g,0.6,0.04,Math.abs(pc.z-rb.z)+0.4,0,0.02,(pc.z+rb.z)/2,fr,"frame");placeHeld(m)}
+    if(E.includes("banco_serrote")){const sub=new THREE.Group(),b=m.bench;flatBench(sub,b.y,b.z0,b.z1);sub.position.x=b.x;m.g.add(sub)}
     if(E.includes("banco_tras")){const sub=new THREE.Group();flatBench(sub,0.45,-0.55,0.55);sub.rotation.y=Math.PI/2;sub.position.set(0,0,m.benchZ-0.04);m.g.add(sub)}
     if(m.d.bar==="quadril"&&m.bar){const pad=eqMesh(new THREE.CylinderGeometry(0.042,0.042,0.4,28).rotateZ(Math.PI/2),eqMat(0x2a2d32,0,.85),"pad",m.bar)}
     if(E.includes("banco_inc"))backSeat(m.g,null,0.78);
