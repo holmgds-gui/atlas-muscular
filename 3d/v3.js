@@ -395,8 +395,8 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
      (elbow, forearm, wrist, fingers, knee, ankle, toes), doubled — so the elbow and knee bands are fully DQ and the
      shoulder/hip/trunk blends are linear */
   const DQJ=/^(cotovelo|antebraco|punho|mcf|ifp|ifd|cmc1|mcf1|if1|joelho|patela|tornozelo|subtalar|mtf|ifh|ifpp|ifdp)/;
-  function dqShare(I,W){const L=rig.R.pele,isD=L.map(k=>DQJ.test(k)),n=I.length/4,out=new Float32Array(n);
-    for(let i=0;i<n;i++){let d=0;for(let k=0;k<4;k++)if(isD[I[i*4+k]])d+=W[i*4+k];out[i]=Math.min(1,d*2)}return out}
+  function dqShare(I,W){const L=rig.R.pele,isD=L.map(k=>DQJ.test(k)),isE=L.map(k=>/^cotovelo/.test(k)),n=I.length/4,out=new Float32Array(n);
+    for(let i=0;i<n;i++){let d=0,e=0;for(let k=0;k<4;k++){if(isD[I[i*4+k]])d+=W[i*4+k];if(isE[I[i*4+k]])e+=W[i*4+k]}out[i]=Math.min(1,d*2)*(1-0.5*e)}return out}
   /* 0.83: the shoulder. Within SH.R of the shoulder joint the share that follows the arm depends on the direction from
      the joint (along the arm's line at rest = arm, toward the trunk = trunk, smooth between), fading into the old weights
      toward SH.R; those vertices are skinned linearly (dqShare), so the armpit stretches like a web instead of folding */
