@@ -105,13 +105,14 @@ export function mount(box, api){
   /* owner 0.17: the female breasts are a see-through "aura" (node "mama"): no tap, no outline, the pectoral shows through */
   const ghosts=[];
   /* aura: almost clear in the middle, stronger toward the outline (like a glow around the shape) */
-  const ghostMat=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.FrontSide,vertexColors:true,uniforms:{col:{value:new THREE.Color()},a0:{value:.14},a1:{value:.45}},
+  const ghostMat=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.FrontSide,vertexColors:true,uniforms:{col:{value:new THREE.Color()},a0:{value:.14},a1:{value:.45},sagP:{value:new THREE.Vector3()},sagN:{value:new THREE.Vector3(0,0,1)},sagK:{value:0}},
     vertexShader:`#include <common>
 #include <skinning_pars_vertex>
-varying vec3 vN;varying vec3 vV;varying float vF;void main(){
+uniform vec3 sagP;uniform vec3 sagN;uniform float sagK;varying vec3 vN;varying vec3 vV;varying float vF;void main(){
 #include <skinbase_vertex>
 #include <begin_vertex>
 #include <skinning_vertex>
+float sgd=dot(transformed-sagP,sagN);if(sgd>0.0)transformed-=sagN*sgd*sagK;
 vec4 mv=modelViewMatrix*vec4(transformed,1.0);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);vF=color.r;gl_Position=projectionMatrix*mv;}`,
     fragmentShader:`uniform vec3 col;uniform float a0;uniform float a1;varying vec3 vN;varying vec3 vV;varying float vF;void main(){float r=1.0-abs(dot(normalize(vN),normalize(vV)));gl_FragColor=vec4(col,(a0+a1*pow(r,3.0))*vF);}`});   /* vF: fades out toward the edge */
   const jScene=new THREE.Scene(),jMarks=[],jFills=[];jScene.visible=false;
@@ -515,7 +516,15 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     /* the Articulações marks follow their joint */
     const MK={pescoco:["C4"],toracica:["T6"],lombar:["L3"]};for(const k of ["ombro","cotovelo","punho","quadril","joelho","tornozelo"])MK[k]=[k+"_d",k+"_e"];
     for(const g of jMarks){const id=(MK[g.userData.j]||[])[g.userData.i],G=id&&rig.G[id];if(!G)continue;G.updateWorldMatrix(true,false);G.getWorldPosition(g.position)}
-    need=true}
+    mamaSag();need=true}
+  /* 1.02 (m): the ♀ breasts (rigid on the trunk) hung like cones with the chest facing the floor (push-up, plank). The part in
+     front of the chest wall is pressed toward it, more the more the chest faces down (up to 30%) */
+  function mamaSag(){const o=parts.mama;if(!o||!o.isSkinnedMesh||!o.material.uniforms||!o.material.uniforms.sagK)return;const U=o.material.uniforms,sk=o.skeleton;
+    if(!o.userData.sag){const g=o.geometry,pa=g.attributes.position,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,tot=new Map();let z0=9,y=0;const v=new THREE.Vector3();
+      for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(o.bindMatrix);if(v.z<z0)z0=v.z;y+=v.y;for(let k=0;k<4;k++){const b=si.getComponent(i,k);tot.set(b,(tot.get(b)||0)+sw.getComponent(i,k))}}
+      const bi=[...tot].sort((a,b)=>b[1]-a[1])[0][0];o.userData.sag={bi,p:new THREE.Vector3(0,y/pa.count,z0+0.01)}}
+    const S=o.userData.sag,M=new THREE.Matrix4().multiplyMatrices(sk.bones[S.bi].matrixWorld,sk.boneInverses[S.bi]),P=S.p.clone().applyMatrix4(M),N=new THREE.Vector3(0,0,1).transformDirection(M);
+    U.sagK.value=0.3*THREE.MathUtils.smoothstep(-N.y,0.2,0.8);U.sagP.value.copy(P).applyMatrix4(o.bindMatrixInverse);U.sagN.value.copy(N).transformDirection(o.bindMatrixInverse)}
   /* for screenshots and checks: dots at the joint centres and short lines along each axis (flexion red, side-to-side
      green, rotation blue) */
   let rigDbg=null;
