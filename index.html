@@ -2859,9 +2859,10 @@ function msCenter(m,smooth){const b=msT.querySelector(`[data-mode="${m}"]`);clea
   const x=b.offsetLeft-(msT.clientWidth-b.offsetWidth)/2;msGoal=x;if(Math.abs(msT.scrollLeft-x)<2){msT.scrollTo({left:x,behavior:"auto"});msLock=false;return}   /* 0.79: stops a smooth scroll still going to another mode (owner: "volta para Músculos") */
   msLock=true;msT.scrollTo({left:x,behavior:smooth&&!document.documentElement.classList.contains("noanim")?"smooth":"auto"});clearTimeout(msTm);msTm=setTimeout(()=>{msLock=false},smooth?700:80)}
 /* swipe: when the strip stops, the item in the middle becomes the mode */
-msT.addEventListener("scroll",()=>{if(msLock){clearTimeout(msTm);msTm=setTimeout(()=>{msLock=false},msGoal!=null&&Math.abs(msT.scrollLeft-msGoal)<4?160:700);return}clearTimeout(msTm);msTm=setTimeout(()=>{if(!msT.clientWidth)return;const c=msT.scrollLeft+msT.clientWidth/2;let best=null,bd=1e9;
+function msSettle(){if(!msT.clientWidth)return;const c=msT.scrollLeft+msT.clientWidth/2;let best=null,bd=1e9;
   msT.querySelectorAll("[data-mode]").forEach(b=>{const d=Math.abs(b.offsetLeft+b.offsetWidth/2-c);if(d<bd){bd=d;best=b}});
-  if(best&&best.dataset.mode!==curMode())setMode(best.dataset.mode);else msCenter(curMode(),true)},130)},{passive:true});
+  if(best&&best.dataset.mode!==curMode())setMode(best.dataset.mode);else msCenter(curMode(),true)}
+msT.addEventListener("scroll",()=>{if(msLock){clearTimeout(msTm);msTm=setTimeout(()=>{msLock=false;if(msGoal!=null&&Math.abs(msT.scrollLeft-msGoal)>4)msSettle()},msGoal!=null&&Math.abs(msT.scrollLeft-msGoal)<4?160:700);return}clearTimeout(msTm);msTm=setTimeout(msSettle,130)},{passive:true});
 /* owner (0.38): while the strip is dragged, the figure darkens toward the half-way point and clears again on the new mode */
 {let msDimT=0;msT.addEventListener("scroll",()=>{if(msLock||!msT.clientWidth)return;const c=msT.scrollLeft+msT.clientWidth/2,bs=[...msT.querySelectorAll("[data-mode]")];
   let bd=1e9,w=1;bs.forEach(b=>{const d=Math.abs(b.offsetLeft+b.offsetWidth/2-c);if(d<bd){bd=d;w=b.offsetWidth}});
