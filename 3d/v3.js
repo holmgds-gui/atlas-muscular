@@ -661,6 +661,18 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       a:{pelve:{pos:[0,0,0],flex:-4},coluna:{flex:0},cervical:{flex:0},...both("quadril",{flex:18,abd:4}),...both("joelho",{flex:55}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:8}),...both("antebraco",{pron:60})},
       b:{pelve:{pos:[0,0,0],flex:-8},coluna:{flex:-6},cervical:{flex:-12},...both("quadril",{flex:22,abd:4}),...both("joelho",{flex:60}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:22,abd:62,rot:0}),...both("cotovelo",{flex:132}),...both("antebraco",{pron:60})},
       t:[[0.6,0],[1.1,1],[0.4,1],[1.8,0]],cam:[28,1.55,1.3,0],con:1,err:{half:0.5}},
+    /* 1.09: dead hang — straight arms, shoulders a little active (not up by the ears); a hold.
+       Mistake: the shoulders sink and the head drops between them */
+    hang:{setup:"pendurado",hands:"bar",bar:"fixa",gx:[0.31,0.28],eq:["barra_fixa"],rise:0,
+      a:{pelve:{pos:[0,0,0],flex:-2},coluna:{flex:0},cervical:{flex:0},...both("quadril",{flex:6,abd:4}),...both("joelho",{flex:10}),...both("tornozelo",{flex:-25}),...both("cla",{elev:0}),...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60})},
+      b:{pelve:{pos:[0,0,0],flex:-2},coluna:{flex:0},cervical:{flex:0},...both("quadril",{flex:6,abd:4}),...both("joelho",{flex:10}),...both("tornozelo",{flex:-25}),...both("cla",{elev:0}),...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60})},
+      t:[[3,0]],cam:[28,1.45,1.3,0],con:0,err:{a:{...both("cla",{elev:24}),cervical:{flex:14}},b:{...both("cla",{elev:24}),cervical:{flex:14}}}},
+    /* 1.09: scapular depression on the bar — from a loose hang (shoulders by the ears) the shoulder blades pull down with
+       straight arms, so the body rises a few cm. Mistake: bending the elbows (it turns into a pull-up) */
+    escap:{setup:"pendurado",hands:"bar",bar:"fixa",gx:[0.31,0.28],eq:["barra_fixa"],rise:0,
+      a:{pelve:{pos:[0,0,0],flex:-2},coluna:{flex:0},cervical:{flex:6},...both("quadril",{flex:6,abd:4}),...both("joelho",{flex:10}),...both("tornozelo",{flex:-25}),...both("cla",{elev:24}),...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60})},
+      b:{pelve:{pos:[0,0,0],flex:-4},coluna:{flex:-4},cervical:{flex:0},...both("quadril",{flex:6,abd:4}),...both("joelho",{flex:10}),...both("tornozelo",{flex:-25}),...both("cla",{elev:-10}),...both("ombro",{flex:12,abd:160,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60})},
+      t:[[0.6,0],[1.0,1],[1.5,1],[1.4,0]],cam:[28,1.45,1.3,0],con:1,err:{rise:0.12}},
     /* push-up — straight body from the toes, hands flat under the shoulders, chest close to the floor */
     flexao:{setup:"flexao",hands:"chao",gx:[0,0],
       a:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-6},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:84,abd:24,rot:0}),...both("cotovelo",{flex:8}),...both("antebraco",{pron:30})},
@@ -1072,8 +1084,9 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     else if(d.setup==="pendurado"){/* the bar high enough that the feet hang clear; the shoulders go from straight-arm hang to the chin over the bar */
       m.feet=null;pose0();const s0=jp("ombro_d").add(jp("ombro_e")).multiplyScalar(0.5),R0=jp("ombro_e").distanceTo(hook("e").c),dx=m.gx-Math.abs(jp("ombro_e").x);
       const vr=Math.sqrt(Math.max(0.01,(R0*0.985)**2-dx*dx)),H=rig.C0["ombro_e"].y+vr+0.2;m.barPt=new THREE.Vector3(0,H,0.02);m.H=H;
-      m.yb=H-vr;m.yt=H-0.11;if(m.err&&d.err.half)m.yb=m.yb+(m.yt-m.yb)*d.err.half;
-      m.solve=(m,u,P)=>{for(let it=0;it<3;it++){rigPose(P);const c=jp("ombro_d").add(jp("ombro_e")).multiplyScalar(0.5),ys=m.yb+(m.yt-m.yb)*sm(u),zs=m.barPt.z-0.05-0.10*sm(u);
+      m.yb=H-vr;m.yt=H-0.11;/* 1.09: rise = how far the shoulders go up (0 = the arms stay straight; the trunk moves by the clavicles) */
+      const rise=m.err&&d.err.rise!=null?d.err.rise:d.rise;if(rise!=null)m.yt=m.yb+rise;if(m.err&&d.err.half)m.yb=m.yb+(m.yt-m.yb)*d.err.half;
+      m.solve=(m,u,P)=>{for(let it=0;it<3;it++){rigPose(P);const c=jp("ombro_d").add(jp("ombro_e")).multiplyScalar(0.5),ys=m.yb+(m.yt-m.yb)*sm(u),zs=m.barPt.z-0.05-(rise!=null?rise:0.10)*sm(u);
         P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+ys-c.y,P.pelve.pos[2]+zs-c.z]}}}
     else if(d.setup==="paralelas"){/* dips: bars along z at x = ±gx, high enough for the bent legs; the shoulders go from straight arms down */
       m.feet=null;pose0();const R0=jp("ombro_e").distanceTo(hook("e").c),dx=m.gx-Math.abs(jp("ombro_e").x),vr=Math.sqrt(Math.max(0.01,(R0*0.985)**2-dx*dx));
