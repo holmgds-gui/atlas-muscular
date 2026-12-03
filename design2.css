@@ -214,6 +214,12 @@ html.d2 .lv-inps .inp{font-family:var(--f-display);font-weight:800;font-style:it
 html.d2 .lv-sug{background:var(--surface2);border:1px solid var(--line);border-radius:12px}
 html.d2 .lv-setn{font-weight:800;letter-spacing:.16em}
 html.d2 .lv-name{font-family:var(--f-display);font-weight:800;font-style:italic;text-transform:uppercase;font-size:28px;line-height:1}
+html.d2 .lv-mhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+html.d2 .lv-mhead .muted-s{flex:1 1 140px;min-width:0}
+html.d2 .lv-mhead .how-pg{flex:none;margin-left:auto;transition:transform .45s var(--spring)}
+@media (hover:none){html.d2 .lv-mhead .how-pg:active{transform:scale(.95)}}
+html.noanim.d2 .lv-mhead .how-pg{transition:none}
+@media (prefers-reduced-motion:reduce){html.d2 .lv-mhead .how-pg{transition:none}}
 html.d2 .restpill{border-radius:999px!important;box-shadow:var(--glow)!important;font-family:var(--f-display);font-weight:700;letter-spacing:.04em}
 html.d2 .lv-pick b{font-family:var(--f-display);font-weight:900;font-style:italic;font-size:24px}
 /* "AO VIVO" pisca como transmissão */
