@@ -757,6 +757,25 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       a:{pelve:{pos:[0,0,0],flex:36},coluna:{flex:46},cervical:{flex:-18},...both("quadril",{flex:122,abd:38}),...both("joelho",{flex:85}),cla_d:{elev:-10},cla_e:{elev:0},ombro_d:{flex:40,abd:-4,rot:20},cotovelo_d:{flex:45},antebraco_d:{pron:-80},ombro_e:{flex:62,abd:12,rot:0},cotovelo_e:{flex:30},antebraco_e:{pron:20}},
       b:{pelve:{pos:[0,0,0],flex:36},coluna:{flex:46},cervical:{flex:-18},...both("quadril",{flex:122,abd:38}),...both("joelho",{flex:85}),cla_d:{elev:-10},cla_e:{elev:0},ombro_d:{flex:40,abd:-4,rot:20},cotovelo_d:{flex:135},antebraco_d:{pron:-80},ombro_e:{flex:62,abd:12,rot:0},cotovelo_e:{flex:30},antebraco_e:{pron:20}},
       t:[[0.5,0],[1.0,1],[0.4,1],[1.8,0]],cam:[40,0.8,1.1,0.1],con:1,err:{b:{ombro_d:{flex:58,abd:-4,rot:20},cotovelo_d:{flex:112},pelve:{pos:[0,0,0],flex:26}}}},
+    /* 1.08: good morning — bar on the back as in the squat, knees soft; the hips go back and the trunk tips forward
+       with a straight back to near parallel. Mistake: rounding the back */
+    bomdia:{setup:"pe",feet:{giro:8},hands:"bar",bar:"costas",gx:[0.34,0.31],
+      a:{pelve:{pos:[0,-0.03,-0.01],flex:2},coluna:{flex:-3},cervical:{flex:0},...both("quadril",{abd:8,rot:-8}),...ARMS_SQ},
+      b:{pelve:{pos:[0,-0.07,-0.19],flex:76},coluna:{flex:-2},cervical:{flex:-22},...both("quadril",{abd:8,rot:-8}),...ARMS_SQ},
+      ease:{"pelve.pos":u=>[u,Math.pow(u,0.8),Math.pow(u,0.85)]},
+      t:[[0.7,0],[2.2,1],[0.3,1],[1.3,0]],cam:[40,0.8,1.25,0],con:0,err:{b:{coluna:{flex:34},cervical:{flex:-30}}}},
+    /* 1.08: triceps kickback, both arms — trunk leaning forward with no support, upper arms held back beside the trunk
+       (a bit above it); only the elbows open. Mistake: the elbows drop and the arm swings */
+    coice:{setup:"pe",feet:{giro:6},hands:"fk",holds:"db",
+      a:{pelve:{pos:[0,-0.06,-0.16],flex:66},coluna:{flex:2},cervical:{flex:-22},...both("quadril",{abd:6,rot:-6}),...both("ombro",{flex:-34,abd:23,rot:0}),...both("cotovelo",{flex:95}),...both("antebraco",{pron:0})},
+      b:{pelve:{pos:[0,-0.06,-0.16],flex:66},coluna:{flex:2},cervical:{flex:-22},...both("quadril",{abd:6,rot:-6}),...both("ombro",{flex:-36,abd:22,rot:0}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:0})},
+      t:[[0.5,0],[0.8,1],[0.7,1],[1.4,0]],cam:[72,0.85,1.15,0],con:1,err:{a:{...both("ombro",{flex:30,abd:20,rot:0})}}},
+    /* 1.08: incline curl — reclined on a 45° bench, arms hanging straight down behind the trunk, palms forward; the
+       upper arms stay vertical and only the forearms move. Mistake: the elbows come forward */
+    rinclinada:{setup:"inclinado",inc:45,hands:"fk",holds:"db",eq:["banco_inc"],
+      a:{pelve:{pos:[0,0,0],flex:-45},coluna:{flex:-4},cervical:{flex:8},...both("quadril",{flex:50,abd:16}),...both("joelho",{flex:85}),...both("ombro",{flex:-42,abd:22,rot:-10}),...both("cotovelo",{flex:8}),...both("antebraco",{pron:-75})},
+      b:{pelve:{pos:[0,0,0],flex:-45},coluna:{flex:-4},cervical:{flex:8},...both("quadril",{flex:50,abd:16}),...both("joelho",{flex:85}),...both("ombro",{flex:-38,abd:30,rot:-12}),...both("cotovelo",{flex:120}),...both("antebraco",{pron:-62})},
+      t:[[0.5,0],[1.0,1],[0.4,1],[2.2,0]],cam:[70,0.85,1.25,-0.1],con:1,err:{b:{...both("ombro",{flex:20,abd:30,rot:-12})}}},
     /* forearm plank: a straight line from the head to the heels, elbows under the shoulders — a hold */
     prancha:{setup:"flexao",hands:"chao",antebraco:true,gx:[0,0],
       a:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:88}),...both("antebraco",{pron:40})},
