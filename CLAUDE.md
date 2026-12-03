@@ -80,7 +80,7 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 
 1. **Expandir animações 3D e polir a malha** (`3d/v3.js` + `MOVK`/`FASES`/`ERRS` em `index.html`; lista atualizada em "Pendências da animação" e o motor em "Motor de movimento", ambos em `docs/DETALHES.md`; revise cada movimento novo com `tools/revisao/quadros.js` em ♂ e ♀, certo e com erro):
    - Animar exercícios e variações restantes (das 113 famílias; desde a 1.15 são 69 — faltam outras variações; ao criar um movimento, meça encostos com `V3.nearest`/`V3.dbSeg` como na 0.99).
-   - Ajustes visuais anotados: dobra na axila com braço elevado de lado, volume do cotovelo no fundo do supino, emendas atrás do ombro no agachamento, mamas translúcidas na flexão e ângulo do erro no leg press; levar o movimento também ao **Ao vivo**.
+   - Ajustes visuais ainda abertos: dobra na axila com o braço acima da cabeça visto de lado e emendas atrás do ombro no agachamento (detalhes e tentativas em "Pendências da animação", itens (a) e (c)). Cotovelo do supino, mamas na flexão e erro do leg press foram resolvidos na 1.02; o Ao vivo já tem "▶ Ver movimento".
 2. **Publicação nas lojas** (`docs/LANCAMENTO.md`):
    - **Android**: configurar segredos no GitHub (`KEYSTORE_B64`, `KEYSTORE_PASS`, `GOOGLE_SERVICES_B64`), testar em Android físico, rodar teste fechado no Play Console (12 pessoas / 14 dias) e vincular o SHA-1 da Play App Signing no Firebase.
    - **iOS**: rodar `npx cap add ios` em `app/` (pasta `app/ios/` ainda não existe), adicionar `GoogleService-Info.plist`, build macOS/Xcode, capturas da App Store e implementar **Entrar com Apple** (obrigatório junto ao login Google).
