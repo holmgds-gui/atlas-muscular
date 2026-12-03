@@ -337,6 +337,9 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
+- **1.10 (dez/2026)**: animações seguindo o mesmo processo (escrever, medir, polir, revisar).
+  - **Mais 2 movimentos** (de 51 para 53): **pendurar na barra** (isometria, braços esticados e ombros firmes; erro = ombros afundando e cabeça entre eles) e **depressão escapular na barra fixa** (braços esticados, os ombros descem e o corpo sobe ~8 cm; erro = dobrar os cotovelos, vira barra fixa). Na barra fixa, o parâmetro `rise` diz quanto os ombros sobem (0 = braços esticados).
+  - Guia do **rack pull** alinhado com a animação: barra em blocos ou nos pinos do rack (Antigravity, PR #13).
 - **1.09 (dez/2026)**: animações seguindo o mesmo processo (escrever, medir, polir, revisar).
   - **Mais 3 movimentos** (de 48 para 51): **remada Pendlay** (tronco paralelo ao chão, a barra para no chão a cada repetição e sobe até a barriga; erro = tronco subindo para ajudar), **rack pull** (terra a partir de blocos sob as anilhas, barra logo abaixo do joelho; erro = jogar o tronco para trás no fim) e **rosca drag** (cotovelos vão para trás e a barra sobe rente ao corpo, a ~1,7 cm da barriga; câmera de 3/4 de frente porque de lado a anilha tapava a barra; erro = cotovelos à frente, vira rosca comum).
 - **1.08 (dez/2026)**: animações seguindo o mesmo processo (escrever, medir, polir, revisar).
