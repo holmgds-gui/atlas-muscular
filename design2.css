@@ -8,7 +8,7 @@
 
 /* ---------- tokens ---------- */
 html.d2{
-  --bg:#EEEDE9; --surface:#FFFFFF; --surface2:#F6F5F2; --ink:#0C0D10; --muted:#60656D; --faint:#9A9EA5; --line:#E1DFD9; --line2:#D3D0C9;
+  --bg:#EEEDE9; --surface:#FFFFFF; --surface2:#F6F5F2; --ink:#0C0D10; --muted:#525760; --faint:#9A9EA5; --line:#E1DFD9; --line2:#D3D0C9;
   --chip:#ECEAE5; --focus:#E61E2D;
   --target:#E61E2D; --target-hi:#FF4A57; --target-lo:#A30E19; --danger:#D61F2C; --k1:#E61E2D;
   --glow:0 10px 30px -12px rgba(230,30,45,.55); --lift:0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(12,13,16,.05), 0 8px 24px -16px rgba(12,13,16,.25);
@@ -18,7 +18,7 @@ html.d2{
   --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){html.d2:not([data-theme="light"]){
-  --bg:#07080A; --surface:#111317; --surface2:#181B20; --ink:#F4F5F7; --muted:#8C939E; --faint:#5C626C; --line:#1F2329; --line2:#2C3138;
+  --bg:#07080A; --surface:#111317; --surface2:#181B20; --ink:#F4F5F7; --muted:#969DA8; --faint:#5C626C; --line:#1F2329; --line2:#2C3138;
   --chip:#181B20; --focus:#FF5A66;
   --target:#FF2D3D; --target-hi:#FF5C69; --target-lo:#B30F1C; --danger:#FF3A47; --k1:#FF3B49;
   --glow:0 12px 34px -12px rgba(255,45,61,.6); --lift:0 1px 0 rgba(255,255,255,.04) inset, 0 12px 30px -18px rgba(0,0,0,.9);
@@ -27,7 +27,7 @@ html.d2{
   --v3-m:#56606C; --v3-mlo:#414A55; --v3-base:#3C4550;
 }}
 html.d2[data-theme="dark"]{
-  --bg:#07080A; --surface:#111317; --surface2:#181B20; --ink:#F4F5F7; --muted:#8C939E; --faint:#5C626C; --line:#1F2329; --line2:#2C3138;
+  --bg:#07080A; --surface:#111317; --surface2:#181B20; --ink:#F4F5F7; --muted:#969DA8; --faint:#5C626C; --line:#1F2329; --line2:#2C3138;
   --chip:#181B20; --focus:#FF5A66;
   --target:#FF2D3D; --target-hi:#FF5C69; --target-lo:#B30F1C; --danger:#FF3A47; --k1:#FF3B49;
   --glow:0 12px 34px -12px rgba(255,45,61,.6); --lift:0 1px 0 rgba(255,255,255,.04) inset, 0 12px 30px -18px rgba(0,0,0,.9);
@@ -206,6 +206,8 @@ html.d2 .wk.did{background:linear-gradient(180deg,color-mix(in srgb,var(--target
 html.d2 .wk.today{box-shadow:inset 0 0 0 1.5px var(--target),0 0 18px -6px var(--target)}
 html.d2 .wk.sel{box-shadow:inset 0 0 0 2px var(--ink)}
 html.d2 .wk.today.sel{box-shadow:inset 0 0 0 2px var(--target),0 0 20px -4px var(--target)}
+html.d2 .wk.fut{opacity:1;background:var(--surface);border-style:dashed;border-color:var(--line2)}
+html.d2 .wk.fut b,html.d2 .wk.fut span.rest,html.d2 .wk.fut small{color:var(--muted)}
 
 /* ---------- Ao vivo: cronômetro de transmissão ---------- */
 html.d2 .lv-clock{font-weight:900;font-style:italic;font-size:46px;letter-spacing:-.01em}
