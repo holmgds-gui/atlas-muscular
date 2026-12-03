@@ -211,7 +211,7 @@ details.how b{font-size:13px;color:var(--muted)}
   #listBtn{display:none!important}
   .p-swipe:not([hidden]){display:block;margin:4px 0 0;font-size:13px;color:var(--muted)}
   #tab-atlas.covered .p-grab{justify-content:flex-start;padding-left:4px}
-  #tab-atlas .pdrag{position:relative;z-index:4;will-change:transform}#tab-atlas .panel.pdrag{box-shadow:0 -8px 24px rgba(0,0,0,.18)}#tab-atlas .panel.pdrag::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--pd,0px);background:var(--surface)}
+  #tab-atlas .pdrag{position:relative;z-index:4;will-change:transform}#tab-atlas .panel.pdrag{overflow:visible;box-shadow:0 -8px 24px rgba(0,0,0,.18)}#tab-atlas .panel.pdrag::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--pd,100vh);background:var(--surface);z-index:-1}
 }
 .sh-grab{display:none}
 @media (max-width:900px){.sh-grab{display:flex;justify-content:center;padding:8px 0 0;touch-action:none}.sh-grab i{width:42px;height:5px;border-radius:3px;background:var(--line)}
@@ -284,11 +284,13 @@ button:not(:disabled):not(.p-grab):not(.hpg-grab):not(.sh-grab):active,a.btn:act
 @media (hover:none){.btn,.ex,.btabs button,.wk,.tgl,.ib,.chip,.plist button,.alist button{transition:transform .45s var(--spring),background-color .2s,color .2s,border-color .2s,box-shadow .2s,opacity .2s}
   .btn:active,.ex:active,.btabs button:active,.wk:active,.tgl:active,.ib:active,.chip:active,.plist button:active,.alist button:active{transform:scale(.96);transition-duration:.12s,.2s,.2s,.2s,.2s,.2s;transition-timing-function:var(--out)}
   .ex:active,.plist button:active,.alist button:active{transform:scale(.98)}}
+.view.tab-in{animation:tabIn .17s var(--ios) both;will-change:opacity,transform}
+@keyframes tabIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .view.sw-l{animation:swL .46s var(--ios)}.view.sw-r{animation:swR .46s var(--ios)}
 @keyframes swL{from{transform:translateX(var(--swf,100%))}to{transform:none}}@keyframes swR{from{transform:translateX(calc(-1 * var(--swf,100%)))}to{transform:none}}
 html.noanim *,html.noanim *::before,html.noanim *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 html.noanim button:active,html.noanim a:active,html.noanim [role="button"]:active,html.noanim summary:active{transform:none!important;filter:none!important}
-@media (prefers-reduced-motion:reduce){button:active,a:active,[role="button"]:active,summary:active{transform:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){button:active,a:active,[role="button"]:active,summary:active{transform:none!important;transition:none!important}.view.tab-in{animation:none!important}}
 @media (max-width:400px){header{gap:4px}.gear{width:44px;height:44px;margin-right:-4px}.sbtn{margin-right:0}.sfield input{padding-right:6px}}
 .results{position:absolute;left:0;right:0;top:calc(100% - 2px);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);max-height:60vh;overflow:auto;z-index:20}
 .results button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -425,7 +427,7 @@ html .tgl.tgl-xr[data-xr="raiox"],html .tgl.tgl-xr[data-xr="esq"]{background:var
 .page-h h2 .help{margin-left:2px;top:-2px}
 .help.sm{width:44px;height:44px;margin:-13px -10px;font-size:14px}
 .kgsl{display:inline-flex;align-items:center}
-.helpb{overflow:auto;padding:0 16px 22px;font-size:15px;line-height:1.5}
+.helpb{overflow:auto;overscroll-behavior:contain;padding:0 16px 22px;font-size:15px;line-height:1.5}
 .helpb p{margin:0 0 6px}
 .helpb h4{margin:14px 0 6px;font-family:var(--f-display);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .helpb ul{margin:0;padding-left:18px;display:grid;gap:6px}
@@ -436,7 +438,7 @@ html .tgl.tgl-xr[data-xr="raiox"],html .tgl.tgl-xr[data-xr="esq"]{background:var
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
 .chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
-.p-body{flex:1;overflow:auto;padding:14px 18px 24px;display:grid;gap:10px;align-content:start;-webkit-overflow-scrolling:touch}
+.p-body{flex:1;overflow:auto;overscroll-behavior:contain;padding:14px 18px 24px;display:grid;gap:10px;align-content:start;-webkit-overflow-scrolling:touch}
 .status{font-size:13px;color:var(--muted);line-height:1.4}
 .status b{color:var(--syn)}
 .link{border:0;background:none;padding:0;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
@@ -498,7 +500,7 @@ details.about p{margin:8px 0 0;line-height:1.45}
 .view{grid-row:2;grid-column:1;min-height:0}
 #swShade{grid-row:2;grid-column:1;background:#000;pointer-events:none;display:none;opacity:0}
 #tab-atlas .stage{position:relative;z-index:0}#tab-atlas{position:relative;z-index:0}#tab-atlas>.st-shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3}#tab-atlas .stage>.st-shade{position:absolute!important;inset:0;background:#000;opacity:0;pointer-events:none;z-index:6!important}
-#tab-atlas.idle.pre .p-body{display:grid}#tab-atlas.pre0 .panel{flex:none;overflow:hidden;display:flex;flex-direction:column}#tab-atlas.pre0 .p-body{flex:1;min-height:0;overflow:hidden}
+#tab-atlas.idle.pre .p-body{display:grid}
 .view.sw-top{background:var(--bg);box-shadow:-12px 0 32px rgba(0,0,0,.28)}
 .view.sw-clone{pointer-events:none}
 .htabs{display:flex;gap:4px}
@@ -506,7 +508,7 @@ details.about p{margin:8px 0 0;line-height:1.45}
 .htabs button{padding:7px 12px;border-radius:8px;font-size:15px}
 .htabs button[aria-current="page"]{color:var(--ink);background:var(--chip)}
 .btabs{display:none}
-.page{overflow:auto;-webkit-overflow-scrolling:touch}
+.page{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .wrap{max-width:760px;margin:0 auto;box-sizing:border-box;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px;align-content:start}
 .page-h h2{margin:0;font-family:var(--f-display);font-weight:700;font-size:32px;letter-spacing:.02em;line-height:1}
 .lead{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.45;max-width:60ch}
@@ -562,7 +564,7 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
 .confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
 
 /* ---- sheets ---- */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center;overscroll-behavior:contain}
 .sheet{background:var(--surface);width:100%;max-width:560px;max-height:86%;border-radius:16px 16px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -10px 40px rgba(0,0,0,.25)}
 .sheet-h{display:flex;gap:8px;padding:14px 16px 10px;align-items:center}
 .sheet-h h3{margin:0;font-family:var(--f-display);font-weight:700;font-size:22px;flex:1}
@@ -623,7 +625,7 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
 
 /* phone: figure fills the screen until something is picked */
 @media (max-width:900px){
-  #tab-atlas{display:flex;flex-direction:column;align-self:stretch;height:100%}
+  #tab-atlas{display:flex;flex-direction:column;align-self:stretch;height:100%;overscroll-behavior-y:contain}
   #tab-atlas .stage{flex:0 0 56%;min-height:0;transition:flex-basis .35s ease}
   #tab-atlas .panel{flex:1 1 0;min-height:0}
   #tab-atlas.idle .stage{flex-basis:calc(100% - 140px)}
@@ -962,8 +964,9 @@ html.noanim .hpg:not([hidden]){animation:none}
 .hpg-ctl .seg{background:color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:0 1px 6px rgba(0,0,0,.12)}
 .hpg-ctl .seg button{padding:6px 12px}
 .hp-soon{font:700 13px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
-.hpg-sh{flex:0 0 var(--sh);min-height:0;display:flex;flex-direction:column;background:var(--surface);border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.12);border-top:1px solid var(--line);transition:flex-basis .38s var(--ios)}
-.hpg-in.drag .hpg-sh{transition:none}
+.hpg-sh{position:relative;z-index:4;flex:0 0 var(--sh);min-height:0;display:flex;flex-direction:column;background:var(--surface);border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.12);border-top:1px solid var(--line);transition:flex-basis .38s var(--ios)}
+.hpg-in.drag .hpg-sh{transition:none;will-change:transform}
+.hpg-in.drag .hpg-sh::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;background:var(--surface);pointer-events:none}
 html.noanim .hpg-sh{transition:none}
 .hpg-grab{display:flex;justify-content:center;padding:9px 0 7px;cursor:grab;touch-action:none;flex:none}
 .hpg-grab i{width:42px;height:5px;border-radius:3px;background:var(--line2,var(--line))}
@@ -3385,8 +3388,7 @@ $("pGrab").addEventListener("click",()=>{const up=$("tab-atlas").classList.conta
       /* any pull up over the big figure: the sheet grows with the finger (never a blank strip under it); from the hidden
          sheet it comes back as it will be after (title), from the idle sheet the list is already there */
       if(!A.classList.contains("covered")&&!build&&dy<0&&can("up")){g.pre=true;
-        if(sheetHid){g.unhid=true;A.classList.remove("hid")}else if(A.classList.contains("idle"))A.classList.add("pre");
-        A.classList.add("pre0");g.h0=P.offsetHeight}
+        if(sheetHid){g.unhid=true;A.classList.remove("hid")}else if(A.classList.contains("idle"))A.classList.add("pre")}
       /* owner (0.52): pulling the list down, the small figure in the corner grows with the finger toward its big size.
          Its big place is measured by trying the next layout for a moment (no paint happens in between). */
       if(A.classList.contains("covered")&&dy>0&&can("down")){const ST=A.querySelector(".stage"),F=figBoxEl(),a=ST.getBoundingClientRect(),aF=F.getBoundingClientRect(),sel=(model==="art"?curJ:cur)||(cdOn?"cardio":null)||(grp?"grp":null),idle=A.classList.contains("idle");
@@ -3401,10 +3403,10 @@ $("pGrab").addEventListener("click",()=>{const up=$("tab-atlas").classList.conta
           g.grow={ST,F,K,D:g.head?Math.max(120,g.head.D*0.6):Math.max(120,bF.bottom-aF.bottom),tx:bF.left+bF.width/2-a.left-K*rx,ty:bF.top+bF.height/2-a.top-K*ry};
           ST.style.transition="none";ST.style.transformOrigin="0 0";ST.style.willChange="transform"}}}
     if(g.lock!=="v")return;e.preventDefault();g.dy=dy;{const y=e.touches[0].clientY,now=Date.now();g.v=(y-g.ly)/Math.max(1,now-g.lt);g.ly=y;g.lt=now}
-    const m=can(dy<0?"up":"down")?dy:rubber(dy,90),th=g.head?Math.max(0,Math.min(1,m/g.head.D)):0;g.els.forEach(x=>{x.style.transform=g.head&&x===g.head.el?`translate(${g.head.dx*th}px,${m}px)`:`translateY(${m}px)`;x.style.setProperty("--pd",g.pre?"0px":Math.max(0,-m)+"px")});
-    if(g.pre){P.style.height=(g.h0+Math.max(0,-m))+"px";stDim(Math.min(.6,.6*Math.max(0,-m)/(A.clientHeight*.45)),false,true)}
+    const m=can(dy<0?"up":"down")?dy:rubber(dy,90),th=g.head?Math.max(0,Math.min(1,m/g.head.D)):0;g.els.forEach(x=>{x.style.transform=g.head&&x===g.head.el?`translate(${g.head.dx*th}px,${m}px)`:`translateY(${m}px)`;x.style.setProperty("--pd",g.pre?"100vh":Math.max(0,-m)+"px")});
+    if(g.pre)stDim(Math.min(.6,.6*Math.max(0,-m)/(A.clientHeight*.45)),false,true);
     if(g.grow){const G=g.grow,t=Math.max(0,Math.min(1,m/G.D)),k=1+(G.K-1)*t;G.ST.style.transform=`translate(${G.tx*t}px,${G.ty*t}px) scale(${k})`}},{passive:false});
-  const unpre=back=>{A.classList.remove("pre","pre0");P.style.height="";if(back&&g0unhid)A.classList.add("hid")};let g0unhid=false;
+  const unpre=back=>{A.classList.remove("pre");if(back&&g0unhid)A.classList.add("hid")};let g0unhid=false;
   const end=()=>{if(!g)return;const G=g;g=null;if(G.lock!=="v")return;const dy=G.dy,d=dy<0?"up":"down",v=Date.now()-G.lt>100?0:G.v;
     const flick=Math.abs(dy)>14&&Math.abs(v)>.45&&Math.sign(v)===Math.sign(dy);
     const gr=G.grow&&G.grow.ST;
@@ -3803,8 +3805,11 @@ function sortedPlans(){const L=plans.slice(),nm=p=>(p.name||"").trim().toLocaleL
   const st={};for(const w of workouts)if(w.planId&&w.done!==false){const x=st[w.planId]||(st[w.planId]={n:0,d:""});x.n++;if(w.date>x.d)x.d=w.date}
   if(fSort==="last")return L.sort((a,b)=>((st[b.id]||{}).d||"").localeCompare((st[a.id]||{}).d||"")||az(a,b));
   return L.sort((a,b)=>((st[b.id]||{}).n||0)-((st[a.id]||{}).n||0)||az(a,b))}
+const _sc=new WeakMap();
+function keepScroll(el,key,fn){const same=el&&!el.hidden&&_sc.get(el)===key,st=same?el.scrollTop:0;fn();_sc.set(el,key);if(same)el.scrollTop=st}
 function renderFicha(){
   if(fView==="prontos")return renderProntos();
+  keepScroll($("tab-ficha"),"f:"+fView,()=>{
   const d=todayIdx();
   let h=`<div class="page-h"><h2>${tx("Treinos","Workouts","Entrenos")}<button class="help" data-help="ficha" aria-label="Sobre esta página" title="Sobre esta página">?</button></h2>${fvSeg()}</div>`;
   if(dayDraft)h+=ddHTML();
@@ -3822,7 +3827,7 @@ function renderFicha(){
   h+=`<button class="btn primary wide" data-act="newPlan">+ ${tx("Novo treino","New workout","Nuevo entreno")}</button>
     ${dayDraft?"":`<button class="btn wide" data-dd="open"><span class="b-acc">+</span> ${tx("Treino só para hoje","Workout just for today","Entreno solo para hoy")}<small class="dd-sub">${tx("Monte e já registre, sem o Ao vivo","Build it and log it, no Live needed","Ármalo y regístralo, sin el En vivo")}</small></button>`}
     <button class="btn wide" data-act="byFig">${tx("Montar pelo boneco","Build on the figure","Armar en el muñeco")}</button>`;
-  $("fichaBody").innerHTML=h;
+  $("fichaBody").innerHTML=h});
 }
 const planOf=el=>plans.find(x=>x.id===el.dataset.pid);
 $("fichaBody").addEventListener("change",e=>{const t=e.target.closest("[data-fsort]");if(!t)return;fSort=t.value;LS.set("atlas-fsort",fSort);renderFicha();buzz()});
@@ -4013,6 +4018,8 @@ function weekDone(){
 function renderTreino(){
   const today=isoDate(new Date()),d=todayIdx();
   const w=openW?workouts.find(x=>x.id===openW):null;if(!w)openW=null;
+  const rk=!w&&hView==="live"?"t:live":!w?"t:reg":"t:w:"+w.id;
+  keepScroll($("tab-treino"),rk,()=>{
   let h="";
   if(!w&&hView==="live"){
     $("treinoBody").innerHTML=`<div class="page-h"><h2>Hoje<button class="help" data-help="treino" aria-label="Sobre esta página" title="Sobre esta página">?</button></h2></div>${hvSeg()}`+liveHTML();tickLive(false);return}
@@ -4074,7 +4081,7 @@ function renderTreino(){
         <p class="muted">${w.done===false?`Enquanto não marcar, este treino não entra no Progresso. Ao marcar, contam as ${plural(nSets,"série")} listada${nSets===1?"":"s"}, preenchidas ou não.`:w.done===true?`Este treino conta no Progresso (${plural(nSets,"série")}).`:"Treino antigo: conta no Progresso pelas séries preenchidas."}</p></div>
       <div class="confirm">${askDel?`<span>Excluir este treino do histórico?</span><button class="btn danger" data-act="del">Excluir</button><button class="btn" data-act="noDel">Cancelar</button>`:`<button class="btn danger" data-act="askDel">Excluir do histórico</button>`}</div>`;
   }
-  $("treinoBody").innerHTML=h;
+  $("treinoBody").innerHTML=h});
 }
 const curW=()=>workouts.find(x=>x.id===openW);
 $("treinoBody").addEventListener("input",e=>{
@@ -4503,13 +4510,18 @@ const HPSN=[null,0.44,0.8];let hpLv=1;
 function hpSheet(lv,instant){hpLv=Math.max(0,Math.min(2,lv));const el=$("hpIn");if(instant)el.classList.add("drag");el.classList.toggle("hp-hid",hpLv===0);
   el.style.setProperty("--sh",hpLv===0?"calc(30px + env(safe-area-inset-bottom,0px))":(HPSN[hpLv]*100)+"%");if(instant)requestAnimationFrame(()=>el.classList.remove("drag"))}
 {const g=$("hpGrab");let d=null;
-  g.addEventListener("pointerdown",e=>{const H=$("hpIn").getBoundingClientRect().height;d={y:e.clientY,h:$("hpSh").getBoundingClientRect().height,H,t:performance.now(),moved:false};g.setPointerCapture(e.pointerId);$("hpIn").classList.add("drag")});
-  g.addEventListener("pointermove",e=>{if(!d)return;const dy=e.clientY-d.y;if(Math.abs(dy)>6)d.moved=true;const h=Math.min(d.H*0.9,Math.max(30,d.h-dy));$("hpIn").style.setProperty("--sh",h+"px");d.last=dy;d.lt=performance.now()});
-  const up=e=>{if(!d)return;const o=d;d=null;$("hpIn").classList.remove("drag");
-    if(!o.moved){hpSheet(hpLv===0?1:hpLv===1?2:1);buzz();return}
-    const f=$("hpSh").getBoundingClientRect().height/o.H,v=(o.last||0)/Math.max(1,(o.lt||0)-o.t);
+  g.addEventListener("pointerdown",e=>{const H=$("hpIn").getBoundingClientRect().height,sh=$("hpSh");d={y:e.clientY,h:sh.getBoundingClientRect().height,H,t:performance.now(),moved:false,dy:0};g.setPointerCapture(e.pointerId);$("hpIn").classList.add("drag");sh.style.transition="";sh.style.willChange="transform"});
+  g.addEventListener("pointermove",e=>{if(!d)return;const raw=e.clientY-d.y;if(Math.abs(raw)>6)d.moved=true;const dy=Math.max(d.h-d.H*0.9,Math.min(d.h-30,raw));d.dy=dy;$("hpSh").style.transform=`translateY(${dy}px)`;d.last=raw;d.lt=performance.now()});
+  const up=e=>{if(!d)return;const o=d,sh=$("hpSh");d=null;
+    const curH=Math.max(30,Math.min(o.H*0.9,o.h-o.dy));sh.style.transform="";sh.style.willChange="";
+    if(!o.moved){$("hpIn").classList.remove("drag");hpSheet(hpLv===0?1:hpLv===1?2:1);buzz();return}
+    const f=curH/o.H,v=(o.last||0)/Math.max(1,(o.lt||0)-o.t);
     let lv;if(Math.abs(v)>0.5)lv=hpLv+(v<0?1:-1);else{const L=[0.04,HPSN[1],HPSN[2]];lv=L.reduce((b,x,i)=>Math.abs(x-f)<Math.abs(L[b]-f)?i:b,0)}
-    hpSheet(lv);buzz()};
+    hpSheet(lv,true);
+    if(!noAnim()){const newH=sh.getBoundingClientRect().height,dy0=newH-curH;
+      if(Math.abs(dy0)>2){sh.style.transition="none";sh.style.transform=`translateY(${dy0}px)`;void sh.offsetHeight;
+        sh.style.transition="transform .32s var(--ios)";sh.style.transform="";setTimeout(()=>{sh.style.transition=""},340)}}
+    buzz()};
   g.addEventListener("pointerup",up);g.addEventListener("pointercancel",up);
   g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hpSheet(hpLv===0?1:hpLv===1?2:1)}})}
 function openHowPage(f,sel){if(!f)return;sel={...f.d,...(sel||{})};HPcur={f,sel,mv:movOf(f,sel)};HPplay=!noAnim();HPerr=false;HPang=null;$("hpPh").hidden=true;$("hpAng").hidden=true;
@@ -4953,6 +4965,7 @@ function openRtFilters(){openG(tx("Filtros","Filters","Filtros"),rtFsheet());
     LS.set("atlas-rttp",rtTp);LS.set("atlas-rtsrc",rtSrc);rtOpen=null;renderFicha();const y=$("gBody").scrollTop;$("gBody").innerHTML=rtFsheet();$("gBody").scrollTop=y}}
 /* the full list (owner: "lista longa demais"): groups and cards start closed; a filter opens them */
 function renderProntos(){
+  keepScroll($("tab-ficha"),"f:prontos",()=>{
   const fil=rtFn()>0,op=k=>fil||rtDO.has(k)?" open":"";
   const wOk=w=>w.lv===rtLv&&(!rtTp||w.sp===rtTp)&&(!rtMus||rtTrains(w,rtMus));
   const sum=(t,s)=>`<summary><span><b>${t}</b><span class="muted-s">${s}</span></span><span class="chev" aria-hidden="true">▾</span></summary>`;
@@ -4981,7 +4994,7 @@ function renderProntos(){
         ${p.w.length>1&&W.length===p.w.length?`<div class="row"><button class="btn" data-rt="prog" data-pg="${p.k}">${tx("Adicionar o programa todo","Add the whole program","Agregar el programa entero")}</button></div>`:""}</div></details>`}
       h+=`</div></details>`}}
   if(!any)h+=`<div class="card"><p class="muted">${tx("Nenhum treino pronto com esses filtros neste nível.","No ready-made workout with these filters at this level.","No hay entrenos listos con esos filtros en este nivel.")}</p></div>`;
-  $("fichaBody").innerHTML=h}
+  $("fichaBody").innerHTML=h})}
 function openPrograms(){fView="prontos";LS.set("atlas-fview",fView);if(tab!=="ficha")setTab("ficha");else renderFicha();$("tab-ficha").scrollTop=0}
 $("fichaBody").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.rk){if(d.open)rtDO.add(d.dataset.rk);else rtDO.delete(d.dataset.rk)}},true);
 $("fichaBody").addEventListener("click",e=>{
@@ -5433,6 +5446,7 @@ function loadData(){
 }
 const setStr=x=>`${fw(x.kg)}${x.r?` × ${x.r}`:""}`;
 function renderKg(){
+  keepScroll($("tab-prog"),"p:kg",()=>{
   const body=$("progBody");kgList=loadData();
   const D=rankData();
   let h=`<div class="page-h"><h2>Progresso<button class="help" data-help="prog" aria-label="Sobre esta página" title="Sobre esta página">?</button></h2></div>${pvSeg()}`;
@@ -5460,7 +5474,7 @@ function renderKg(){
   h+=`<p class="muted">Força estimada = carga × (1 + repetições ÷ 30). É uma estimativa da carga máxima para 1 repetição, útil para comparar treinos com repetições diferentes; fica menos precisa acima de ~12 repetições.</p>${rankAbout()}`;
   body.innerHTML=h;rankAfter(D);
   body.querySelectorAll(".kgchart").forEach(el=>drawKg(el,kgList[+el.dataset.ki][1]));
-}
+});}
 function drawKg(box,all){
   const today=new Date();today.setHours(12,0,0,0);
   const from=kgRange==="all"?"":isoDate(new Date(today.getTime()-(kgRange==="1m"?30:91)*864e5));
@@ -5538,6 +5552,7 @@ function applyRadSel(){
 function renderProg(){
   if(pView==="kg")return renderKg();
   if(pView==="ach"){pView="mus";return setTab("ach")}
+  keepScroll($("tab-prog"),"p:"+pView,()=>{
   const r=pRange(),T=tally(r,true),body=$("progBody"),B=BANDS[pMode];
   const gs=Object.keys(BASIC).map(g=>[g,T.grp[g]||0]);const done=gs.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),none=gs.filter(x=>!x[1]);
   const top=Math.max(B.bar,...done.map(x=>x[1]));
@@ -5566,7 +5581,7 @@ function renderProg(){
   ${T.unk.size?`<p class="muted">Não entram no boneco porque o app não conhece o exercício: ${[...T.unk].map(([n,c])=>`${esc(n)} (${c})`).join(", ")}.</p>`:""}
   ${bandsInfo()}`;
   fig3($("pfigBox"),p3Prog(T.mus,B),p3ProgInfo(T.mus),()=>progFig(T.mus,B));applyRadSel();
-}
+});}
 /* cardio of the week/day (owner: minutes in Progresso). WHO 2020: 150–300 min moderate a week; vigorous minutes
    count double; light is shown but does not count toward the goal. */
 const cRing0=()=>`<svg class="c-ring" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="44" fill="none" stroke="var(--chip)" stroke-width="11"/><text x="55" y="53" text-anchor="middle" class="c-rt">0</text><text x="55" y="70" text-anchor="middle" class="c-rs">/ 30 min</text></svg>`;
@@ -6130,6 +6145,7 @@ function cfInst(){
     `<ol class="cf-steps">${I.st.map(x=>`<li>${x}</li>`).join("")}</ol>${tx("Para ter aqui os treinos do celular, entre com o Google nos dois (<b>Conta</b>, logo abaixo), ou exporte um <b>Backup</b> no celular e importe aqui.","To have your phone's workouts here, sign in with Google on both (<b>Account</b>, just below), or export a <b>Backup</b> on the phone and import it here.","Para tener aquí los entrenos del celular, entra con Google en los dos (<b>Cuenta</b>, justo abajo), o exporta un <b>Backup</b> en el celular e impórtalo aquí.")}`,btn,false,1)}
 const cfRow=(t,sub,ctl,soon,stack)=>`<div class="cf-row${stack?" st":""}"><div class="cf-l"><b>${t}${soon?` <span class="pill soft">em breve</span>`:""}</b>${sub?`<small>${sub}</small>`:""}</div><div class="cf-c">${ctl}</div></div>`;
 function renderConf(){
+  keepScroll($("tab-conf"),"conf",()=>{
   const c=CONF,days=["S","T","Q","Q","S","S","D"];
   const conf=(k,txt,btn)=>cfConfirm===k?`<div class="confirm"><span>${txt}</span><button class="btn danger" data-cact="${k}!">${btn}</button><button class="btn" data-cact="cancel">Cancelar</button></div>`:"";
   $("confBody").innerHTML=`<div class="page-h"><h2>Configurações<button class="help" data-help="conf" aria-label="Sobre esta página" title="Sobre esta página">?</button></h2>${c.name?`<p class="lead">Olá, ${esc(c.name)}!</p>`:""}</div>
@@ -6201,7 +6217,7 @@ function renderConf(){
   </div>`;
   if(NATIVE)fetch("sw.js").then(r=>r.text()).then(t=>{const m=t.match(/atlas-v([\d.]+)/),el=$("cfVer");if(el&&m)el.textContent=m[1]}).catch(()=>{});   // app das lojas: sem service worker, lê o número do sw.js
   else if("caches" in window)caches.keys().then(k=>{const v=k.filter(x=>/^atlas-v[\d.]+$/.test(x)).sort().pop();const el=$("cfVer");if(el&&v)el.textContent=v.replace("atlas-v","")}).catch(()=>{});
-}
+});}
 function cfSet(k,v){CONF[k]=v;saveConf();applyConf()}
 $("confBody").addEventListener("click",e=>{
   const b=e.target.closest("[data-cf]");
@@ -6280,10 +6296,11 @@ function tryPendingReload(){
   location.reload();
   return true;
 }
-function setTab(t){
-  tab=t;LS.set("atlas-tab",t);
+function setTab(t,skipAnim){
+  const prev=tab;tab=t;LS.set("atlas-tab",t);
   if(tryPendingReload())return;
-  ["atlas","ficha","treino","prog","conf","ach"].forEach(x=>$("tab-"+x).hidden=(x!==t));
+  if(prev!==t)_sc.delete($("tab-"+t));
+  ["atlas","ficha","treino","prog","conf","ach"].forEach(x=>{const el=$("tab-"+x);el.hidden=(x!==t);if(x!==t)el.classList.remove("tab-in")});
   $("gearBtn").setAttribute("aria-current",t==="conf"?"page":"false");$("achBtn").setAttribute("aria-current",t==="ach"?"page":"false");
   document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===t?"page":"false"));
   if(t==="ficha")renderFicha();
@@ -6291,6 +6308,8 @@ function setTab(t){
   if(t==="prog"){pOff=0;renderProg()}
   if(t==="conf")renderConf();
   if(t==="ach")renderAch();
+  if(prev!==t&&!skipAnim&&!noAnim()){const el=$("tab-"+t);el.classList.remove("tab-in");el.classList.add("tab-in");
+    el.addEventListener("animationend",()=>el.classList.remove("tab-in"),{once:true});setTimeout(()=>el.classList.remove("tab-in"),220)}
 }
 /* Conquistas: its own page, opened by the trophy next to the title (owner: the trophy is the button for achievements) */
 function renderAch(){$("achBody").innerHTML=`<div class="page-h"><h2>${tx("Conquistas","Achievements","Logros")}<button class="help" data-help="ach" aria-label="Sobre esta página" title="Sobre esta página">?</button></h2></div>`+achHTML()}
@@ -6375,7 +6394,7 @@ function goPage(i,dir,still){const p=PAGES[pageAt(i)];if(!p)return;
   if(p[0]==="treino"){hView=p[1];LS.set("atlas-hview",hView)}
   if(p[0]==="prog"){pView=p[1];LS.set("atlas-pview",pView)}
   if(p[0]===tab){if(tab==="ficha")renderFicha();else if(tab==="treino"){openW=null;renderTreino()}else renderProg()}
-  else setTab(p[0]);
+  else setTab(p[0],true);
   const el=$("tab-"+p[0]);if(p[0]==="atlas")return;el.scrollTop=0;if(still)return;   // still: the drag already showed it sliding in
   el.classList.remove("sw-l","sw-r");void el.offsetWidth;el.classList.add(dir>0?"sw-l":"sw-r");
   setTimeout(()=>el.classList.remove("sw-l","sw-r"),300)}
