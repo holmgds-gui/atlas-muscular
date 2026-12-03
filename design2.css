@@ -85,7 +85,7 @@ html.d2 .htabs button[aria-current="page"]{background:var(--ink);color:var(--bg)
 html.d2 .page-h{position:relative}
 html.d2 .page-h h2{font-weight:900;font-style:italic;font-size:var(--d2-h,44px);white-space:nowrap;line-height:.92;letter-spacing:-.005em;text-transform:uppercase;display:flex;align-items:center}
 html.d2 .page-h h2::before{content:"";flex:none;width:7px;height:.78em;margin-right:12px;background:var(--target);transform:skewX(-14deg);border-radius:1px;box-shadow:0 0 18px color-mix(in srgb,var(--target) 70%,transparent)}
-html.d2 .page-h h2 .help{font-style:normal;transform:translateY(-2px);color:var(--faint)}
+html.d2 .page-h h2 .help{font-style:normal;top:-2px;color:var(--faint)}
 html.d2 .lead{font-size:14px;color:var(--muted);margin-top:8px}
 html.d2 .section-t{font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.2em;color:var(--muted);display:flex;align-items:center;gap:8px;margin-top:22px}
 html.d2 .section-t::before{content:"";width:12px;height:3px;background:var(--target);transform:skewX(-20deg);flex:none}
@@ -109,15 +109,18 @@ html.d2 .xbtn{border-radius:12px}
 html.d2 .help{color:var(--faint)}
 
 /* toque: afunda rápido, volta com mola; o principal brilha */
+html.d2 button:not(:disabled):not(.p-grab):not(.hpg-grab):not(.sh-grab):active,html.d2 a.btn:active,html.d2 a.v3cred:active,html.d2 [role="button"]:not(.p-grab):not(.hpg-grab):not(.sh-grab):active,html.d2 summary:active{transform:scale(.97)}
 @media (hover:none){
   html.d2 .btn:active,html.d2 .tgl:active,html.d2 .ib:active{transform:scale(.95)}
   html.d2 .btn.primary:active{box-shadow:none;filter:brightness(.92)}
   html.d2 .card[data-act]:active,html.d2 .ex:active,html.d2 .lv-pick:active{transform:scale(.98)}
 }
+html.noanim.d2 button:active,html.noanim.d2 a:active,html.noanim.d2 [role="button"]:active,html.noanim.d2 summary:active{transform:none!important;filter:none!important}
+@media (prefers-reduced-motion:reduce){html.d2 button:active,html.d2 a:active,html.d2 [role="button"]:active,html.d2 summary:active{transform:none!important;filter:none!important;transition:none!important}}
 
 /* ---------- barras de abas (seg): trilho escuro, pílula clara ---------- */
 html.d2 .seg{background:color-mix(in srgb,var(--bg) 70%,var(--surface2));border:1px solid var(--line);border-radius:14px;padding:4px}
-html.d2 .seg button{font-weight:700;font-size:13.5px;letter-spacing:.12em;border-radius:10px;padding:8px 14px;color:var(--muted)}
+html.d2 .seg button{font-weight:700;font-size:13.5px;letter-spacing:.12em;border-radius:10px;padding:8px 14px;color:var(--muted);min-width:44px;min-height:44px}
 html.d2 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
 html.d2 .seg .seg-th{top:4px;height:calc(100% - 8px);border-radius:10px;background:var(--ink);box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}
 html.d2 .seg:has(.seg-th) button[aria-pressed="true"]{background:none;color:var(--bg)}
@@ -196,7 +199,7 @@ html.d2 .ex-n{font-weight:700;font-size:15.5px}
 html.d2 .ex.sel{border-color:var(--syn);box-shadow:inset 0 0 0 1px var(--syn),0 16px 36px -20px color-mix(in srgb,var(--syn) 70%,transparent)}
 
 /* ---------- Hoje: semana como placar ---------- */
-html.d2 .wkgrid{gap:4px}
+html.d2 .wkgrid{gap:2px}
 html.d2 .wk{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:8px 2px}
 html.d2 .wk b{font-weight:800;font-size:12px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
 html.d2 .wk.did{background:linear-gradient(180deg,color-mix(in srgb,var(--target) 30%,var(--surface2)),color-mix(in srgb,var(--target) 12%,var(--surface2)));border-color:color-mix(in srgb,var(--target) 55%,transparent)}
