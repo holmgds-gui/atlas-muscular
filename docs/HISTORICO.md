@@ -337,6 +337,9 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
+- **1.14 (dez/2026)**: animações seguindo o mesmo processo (escrever, medir, polir, revisar).
+  - **Mais 1 movimento** (de 58 para 59): **caminhada do fazendeiro** — passos curtos (50 cm) no lugar, corpo ereto, um halter em cada mão a 7–9 cm das coxas; erro = ombros curvados para a frente. O modo "andando" (do afundo) ganhou descida e elevação do calcanhar por movimento; o afundo andando não mudou.
+  - Teste **Como fazer** mais estável: três checagens que usavam esperas fixas (alça do guia, arrastar de Articulações, ossos em Articulações) agora esperam a condição, e a do arrastar confere que a faixa ficou no destino (Antigravity, PR #14). Num dos testes apareceu uma vez "ossos ... (false/false)", que não se repetiu — anotado.
 - **1.13 (dez/2026)**: animações seguindo o mesmo processo (escrever, medir, polir, revisar).
   - **Mais 3 movimentos** (de 55 para 58): **pulldown de braços esticados** (barra) e **pullover na polia** (corda) — de pé na polia alta, tronco a ~25°, braços em arco até as coxas com os cotovelos parados; o pulldown começa na altura dos olhos e o pullover acima da cabeça, como dizem os guias; erro = dobrar os cotovelos. **Rosca na polia alta** (duplo bíceps) nas duas torres do crossover: braços abertos na altura dos ombros, palmas para cima, a mão vai até a orelha; erro = cotovelos caindo.
   - 3D: a polia alta aceita `pz` (polia mais à frente), a barra presa às mãos pode ser a da puxada (`barra:"lat"`), e o cabo é ligado depois de a barra ser posicionada (antes ficava um quadro atrasado).
