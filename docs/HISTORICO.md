@@ -337,6 +337,9 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
+- **1.11 (dez/2026)**: animações seguindo o mesmo processo (escrever, medir, polir, revisar).
+  - **Mais 2 movimentos** (de 53 para 55): **rosca 21** (as poses da rosca direta; a linha do tempo mostra uma meia de baixo, uma meia de cima e uma inteira, em 9 fases; erro = balançar o corpo) e **flexão lateral com halter** (halter na mão direita, mão esquerda na cintura; desce para o lado do halter e volta passando um pouco do meio; erro = inclinar para a frente, mostrado com a câmera de lado). Halter a 6,7–12 cm do corpo em ♂ e ♀.
+  - Polimento: rosca drag com câmera a 45° (os cotovelos indo para trás aparecem) e pendurar/depressão escapular mostrando os pés.
 - **1.10 (dez/2026)**: animações seguindo o mesmo processo (escrever, medir, polir, revisar).
   - **Mais 2 movimentos** (de 51 para 53): **pendurar na barra** (isometria, braços esticados e ombros firmes; erro = ombros afundando e cabeça entre eles) e **depressão escapular na barra fixa** (braços esticados, os ombros descem e o corpo sobe ~8 cm; erro = dobrar os cotovelos, vira barra fixa). Na barra fixa, o parâmetro `rise` diz quanto os ombros sobem (0 = braços esticados).
   - Guia do **rack pull** alinhado com a animação: barra em blocos ou nos pinos do rack (Antigravity, PR #13).
