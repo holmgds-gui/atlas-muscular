@@ -315,6 +315,11 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
 - **1.01 (dez/2026)**: pedido do dono "variações que ainda não têm movimento… reaproveite os movimentos que já existem".
   - **Mais 5 movimentos** (de 37 para 42), reaproveitando o supino reto e o agachamento: **supino inclinado com barra** (banco a 35°, barra no peitoral superior; erro = cotovelos a 90°), **supino declinado** (banco de cabeça para baixo com rolo para as pernas; erro = meia repetição), **supino fechado** (mãos na largura dos ombros, cotovelos junto ao corpo; erro = cotovelos abrindo), **agachamento frontal** (barra na frente dos ombros, tronco mais reto; erro = cotovelos caindo e tronco tombando) e **agachamento sumô** (pés afastados e virados para fora; erro = joelhos para dentro).
   - Na ♀, a barra do supino (reto e variações) encosta por cima da mama, não dentro dela.
+- **1.02 (dez/2026)**: pedido do dono "polir as pendências visuais… uma por vez, com prints de antes e depois".
+  - **Leg press, erro "joelhos para dentro"**: com o erro ligado, a câmera vai para cima e para trás, e os joelhos fechando aparecem (antes a plataforma tapava).
+  - **Mamas da ♀ na flexão**: achatam contra o peito quando o peito vira para o chão, em vez de ficarem penduradas.
+  - **Cotovelo no fundo do supino**: menos volumoso (a pele do cotovelo agora é metade linear).
+  - Investigadas e anotadas, sem mudança: dobra na axila com braço no alto (a tentativa não melhorou) e emendas atrás do ombro (vêm de músculos do modelo que se atravessam, não da pele).
 
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
