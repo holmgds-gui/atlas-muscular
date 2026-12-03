@@ -104,6 +104,7 @@ for(const loc of ['pt-BR','en-US']){const p=await page({loc,conf:{fig:"3d"}});aw
   for(const to of ['ex','cd']){await p.evaluate(()=>setMode("art"));try{await p.waitForFunction(()=>{const t=document.getElementById('msTrack'),c=t.scrollLeft+t.clientWidth/2,b=[...t.querySelectorAll('[data-mode]')].find(b=>Math.abs(b.offsetLeft+b.offsetWidth/2-c)<b.offsetWidth/2);return !msLock&&curMode()==="art"&&b&&b.dataset.mode==="art"},null,{timeout:8000})}catch(_){}
     await p.evaluate(to=>{const t=document.getElementById('msTrack'),b=t.querySelector(`[data-mode="${to}"]`);t.scrollTo({left:b.offsetLeft-(t.clientWidth-b.offsetWidth)/2,behavior:"smooth"})},to);
     try{await p.waitForFunction(to=>{const t=document.getElementById('msTrack'),c=t.scrollLeft+t.clientWidth/2,b=[...t.querySelectorAll('[data-mode]')].find(b=>Math.abs(b.offsetLeft+b.offsetWidth/2-c)<b.offsetWidth/2);return curMode()===to&&b&&b.dataset.mode===to},to,{timeout:8000})}catch(_){}
+    await p.waitForTimeout(1000);
     const r=await p.evaluate(()=>{const t=document.getElementById('msTrack'),c=t.scrollLeft+t.clientWidth/2,b=[...t.querySelectorAll('[data-mode]')].find(b=>Math.abs(b.offsetLeft+b.offsetWidth/2-c)<b.offsetWidth/2);return [curMode(),b&&b.dataset.mode]});
     ok(r[0]===to&&r[1]===to,`${loc} arrastar de Articulações até ${to} fica em ${to} (${r})`)}
   await p.evaluate(()=>setMode("mus"));await p.waitForTimeout(1200);
