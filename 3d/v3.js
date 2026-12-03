@@ -836,6 +836,12 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       a:{...STAND(),cervical:{flex:-4},...both("ombro",{flex:4,abd:88,rot:-75}),...both("cotovelo",{flex:14}),...both("antebraco",{pron:-80})},
       b:{...STAND(),cervical:{flex:-4},...both("ombro",{flex:4,abd:88,rot:-75}),...both("cotovelo",{flex:125}),...both("antebraco",{pron:-80})},
       t:[[0.5,0],[0.9,1],[0.6,1],[1.4,0]],cam:[10,1.25,1.4,0],con:1,err:{b:{...both("ombro",{flex:10,abd:55,rot:-75})}}},
+    /* 1.14: farmer walk — a heavy dumbbell in each hand at the sides, upright, short steps (walking in place: one foot steps,
+       the other comes through). Mistake: the shoulders rounding forward */
+    farmer:{setup:"andando",hands:"db",db:"hang",passo:0.5,D:0.02,pmax:25,
+      a:{...STAND(),coluna:{flex:0},cervical:{flex:0},...both("cla",{elev:-4}),...both("ombro",{flex:0,abd:8}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:0})},
+      b:{...STAND(),coluna:{flex:0},cervical:{flex:0},...both("cla",{elev:-4}),...both("ombro",{flex:0,abd:8}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:0})},
+      t:[[0,0],[0.6,0.25],[0.6,0.5],[0.6,0.75],[0.6,1]],cam:[60,0.95,1.25,0],con:0,err:{a:{toracica:{flex:24},cervical:{flex:-14},...both("cla",{prot:25})},b:{toracica:{flex:24},cervical:{flex:-14},...both("cla",{prot:25})}}},
     /* forearm plank: a straight line from the head to the heels, elbows under the shoulders — a hold */
     prancha:{setup:"flexao",hands:"chao",antebraco:true,gx:[0,0],
       a:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:88}),...both("antebraco",{pron:40})},
@@ -1166,8 +1172,8 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       {const P=pose0();m.solve(m,0,P)}m.pv0=jp("pelve")}
     else if(d.setup==="andando"){/* 1.00: feet by IK; the trailing foot rolls onto its ball (heel up by up to `pmax`, toes flat);
         m.D = how far the hips go down, set so the back knee stays just above the floor */
-      m.feet=null;const S=d.passo*(m.err&&d.err.passo?d.err.passo:1),pmax=THREE.MathUtils.degToRad(m.err?35:55),c01=v=>Math.min(1,Math.max(0,v));
-      const R={d:{a:rig.C0.tornozelo_d.clone(),b:rig.C0.mtf1_d.clone()},e:{a:rig.C0.tornozelo_e.clone(),b:rig.C0.mtf1_e.clone()}};m.D=0.34;
+      m.feet=null;const S=d.passo*(m.err&&d.err.passo?d.err.passo:1),pmax=THREE.MathUtils.degToRad(d.pmax!=null?d.pmax:m.err?35:55),c01=v=>Math.min(1,Math.max(0,v));
+      const R={d:{a:rig.C0.tornozelo_d.clone(),b:rig.C0.mtf1_d.clone()},e:{a:rig.C0.tornozelo_e.clone(),b:rig.C0.mtf1_e.clone()}};m.D=d.D!=null?d.D:0.34;/* 1.14: D and pmax per movement (farmer walk: short steps, no lunge) */
       /* foot state at u: [z, lift, pitch] per side */
       const feet=u=>{const ph=Math.min(3.9999,u*4),sg=Math.floor(ph),f=ph-sg,ld=sg<2?"d":"e",tr=ld==="d"?"e":"d",o={};
         if(sg%2===0){const a=sm(c01(f/0.45)),h=sm(c01((f-0.25)/0.75));o[ld]=[S/2*a,0.07*Math.sin(Math.PI*a),0];o[tr]=[-S/2*sm(f),0,pmax*h];o.h=h}
@@ -1179,7 +1185,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
           for(let i=1;i<=5;i++)P["mtf"+i+"_"+sd]={flex:-THREE.MathUtils.radToDeg(p)}}
         rigPose(P)};
       /* the back knee 3 cm above the floor at the bottom */
-      for(let it=0;it<4;it++){const P=pose0();m.solve(m,0.25,P);m.D=Math.min(0.5,Math.max(0.15,m.D+jp("joelho_e").y-0.085))}
+      if(d.D==null)for(let it=0;it<4;it++){const P=pose0();m.solve(m,0.25,P);m.D=Math.min(0.5,Math.max(0.15,m.D+jp("joelho_e").y-0.085))}
       m.reach=0;pose0()}
     else if(d.setup==="ponta"){/* calf raise: no leg IK; the body is moved so the balls of the feet stay where they are */
       m.feet=null;rigPose({});const b0=jp("mtf1_d").add(jp("mtf1_e")).multiplyScalar(0.5);m.ball=b0;m.foot0={d:jp("mtf1_d").sub(jp("tornozelo_d")),e:jp("mtf1_e").sub(jp("tornozelo_e"))};
