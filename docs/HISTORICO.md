@@ -327,6 +327,11 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - O botão de ajuda ao lado dos títulos virou **?** (antes **+**, que parecia "adicionar").
   - Todo botão responde ao toque (leve encolhida), sem atraso de toque; desligado em "Reduzir animações".
   - Vibra também ao iniciar descanso, salvar treino/cardio e concluir treino; a vibração ao trocar de aba continua.
+- **1.05 (dez/2026)**: fluidez das telas (pedido do dono; plano do Claude Code, feito pelo Antigravity, PR #6).
+  - Troca de aba com uma transição curta (some em "Reduzir animações").
+  - Arrastar a folha do Atlas e a do Como fazer segue o dedo, com o conteúdo já visível embaixo; a página de trás não rola junto.
+  - As listas não pulam para o topo quando a tela se redesenha (Treinos, Hoje, Progresso, Configurações).
+  - Medida: as travadas ao trocar de aba quase não mudaram (3 → 2 acima de 50 ms).
 
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
