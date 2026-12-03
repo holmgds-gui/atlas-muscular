@@ -332,6 +332,11 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Arrastar a folha do Atlas e a do Como fazer segue o dedo, com o conteúdo já visível embaixo; a página de trás não rola junto.
   - As listas não pulam para o topo quando a tela se redesenha (Treinos, Hoje, Progresso, Configurações).
   - Medida: as travadas ao trocar de aba quase não mudaram (3 → 2 acima de 50 ms).
+- **1.06 (dez/2026)**: pente fino de layout (pedido do dono; plano do Claude Code, feito pelo Antigravity, PR #7).
+  - Atlas: o aviso "Arraste para girar · toque num músculo" saiu de cima dos pés do boneco e some no primeiro toque; o seletor de modos não mostra mais o vizinho cortado.
+  - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
+  - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
+  - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
 
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
