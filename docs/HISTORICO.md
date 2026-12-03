@@ -312,6 +312,9 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - **Mais 3 movimentos no Como fazer** (de 34 para 37): **serrote** (remada unilateral com halter; joelho, canela e mão de um lado no banco reto, o pé para fora da ponta do banco; erro = girar o tronco para puxar), **agachamento hack** na máquina (o carro com encosto e almofadas nos ombros desce pelo trilho a 40°, pés na plataforma inclinada; erro = descer só até a metade) e **afundo andando** com halteres (escolha do dono: **anda no lugar**, passos alternados com o pé de trás na ponta; erro = passo curto, com o joelho passando muito da ponta do pé).
   - Medidas: canela no banco a 0,1–0,4 cm, solas a 0,1 cm da plataforma, halteres a pelo menos 6 cm do corpo, nada abaixo do chão (♂ e ♀, certo e com erro).
   - **Equipe**: o GitHub Copilot saiu; agora são só o Claude Code (que também revisa cada PR) e o Antigravity.
+- **1.01 (dez/2026)**: pedido do dono "variações que ainda não têm movimento… reaproveite os movimentos que já existem".
+  - **Mais 5 movimentos** (de 37 para 42), reaproveitando o supino reto e o agachamento: **supino inclinado com barra** (banco a 35°, barra no peitoral superior; erro = cotovelos a 90°), **supino declinado** (banco de cabeça para baixo com rolo para as pernas; erro = meia repetição), **supino fechado** (mãos na largura dos ombros, cotovelos junto ao corpo; erro = cotovelos abrindo), **agachamento frontal** (barra na frente dos ombros, tronco mais reto; erro = cotovelos caindo e tronco tombando) e **agachamento sumô** (pés afastados e virados para fora; erro = joelhos para dentro).
+  - Na ♀, a barra do supino (reto e variações) encosta por cima da mama, não dentro dela.
 
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
