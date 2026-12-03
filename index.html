@@ -62,6 +62,7 @@ html{height:100%;touch-action:pan-x pan-y}body{height:100%;touch-action:pan-x pa
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
+button,a,[role="button"],summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 
 .app{height:100%;display:grid;grid-template-rows:auto 1fr;min-height:0}
@@ -84,9 +85,9 @@ header{position:relative}
 .sfield input{flex:1;min-width:0;box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px 9px 34px;font-size:16px;color:var(--ink)}
 .sfield .smag{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted)}
 .sfield input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
-.sclose{flex:none;width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--muted);font-size:18px}
+.sclose{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--muted);font-size:18px}
 .sclose:hover{background:var(--chip);color:var(--ink)}
-.gear{flex:none;display:grid;place-items:center;width:40px;height:40px;margin-right:-6px;border:0;border-radius:10px;background:none;color:var(--muted);padding:0}
+.gear{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:-6px;border:0;border-radius:10px;background:none;color:var(--muted);padding:0}
 .gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .gear:hover,.gear[aria-current="page"]{background:var(--chip);color:var(--ink)}
 #instBtn{color:var(--target)}#instBtn[hidden]{display:none}@media (max-width:480px){#instBtn{display:none}}   /* no room on the phone: there it stays in Configurações */
@@ -171,7 +172,7 @@ details.card.rt-sp{display:block;padding:0!important}details.rt-sp>.rt-in{paddin
 .lv-inps label>span,.rk-inps label>span{display:flex;align-items:center;height:18px}
 #hBody ul+p{margin-top:12px}
 .kgh{display:block;font-size:11px;font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0;line-height:1.25;margin-top:1px}
-.set.set-h span .help.sm,.rk-inps .help.sm{width:16px;height:16px;font-size:16px}
+.set.set-h span .help.sm,.rk-inps .help.sm{width:44px;height:44px;font-size:13px;margin:-13px -12px -13px -6px}
 .lv-inps .inp{font-size:26px;font-weight:600;padding:10px 12px;width:100%;box-sizing:border-box;text-align:center}
 .lv-done{margin-top:10px;font-size:17px;padding:14px}
 .lv-sets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -205,7 +206,7 @@ details.how b{font-size:13px;color:var(--muted)}
 .p-grab,.p-swipe{display:none}
 @media (max-width:900px){
   /* owner: drag the panel instead of a "Ver lista" button */
-  .p-grab{display:flex;justify-content:center;width:100%;border:0;background:none;padding:4px 0 6px;margin:-8px 0 -4px;cursor:grab;touch-action:none}
+  .p-grab{display:flex;justify-content:center;align-items:center;width:100%;min-height:44px;border:0;background:none;padding:14px 0 25px;margin:-18px 0 -21px;cursor:grab;touch-action:none}
   .p-grab i{width:42px;height:5px;border-radius:3px;background:var(--line)}
   #listBtn{display:none!important}
   .p-swipe:not([hidden]){display:block;margin:4px 0 0;font-size:13px;color:var(--muted)}
@@ -215,19 +216,19 @@ details.how b{font-size:13px;color:var(--muted)}
 .sh-grab{display:none}
 @media (max-width:900px){.sh-grab{display:flex;justify-content:center;padding:8px 0 0;touch-action:none}.sh-grab i{width:42px;height:5px;border-radius:3px;background:var(--line)}
   .sheet{transition:transform .45s var(--ios)}.sheet.dragging{transition:none}}
-.modesw{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;background:var(--chip);border-radius:12px;padding:4px 0 7px;width:320px;max-width:100%}
+.modesw{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;background:var(--chip);border-radius:12px;padding:2px 0 6px;width:320px;max-width:100%}
 .ms-track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}
 .ms-track::-webkit-scrollbar{display:none}
 .ms-track::before,.ms-track::after{content:"";flex:0 0 22%}
-.ms-track button{flex:0 0 56%;scroll-snap-align:center;border:0;background:none;padding:7px 0 3px;font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);opacity:.5;transition:opacity .2s,color .2s;white-space:nowrap;cursor:pointer}
+.ms-track button{flex:0 0 56%;scroll-snap-align:center;border:0;background:none;min-height:44px;padding:10px 0 6px;font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);opacity:.5;transition:opacity .2s,color .2s;white-space:nowrap;cursor:pointer}
 .ms-track button[aria-pressed="true"]{color:var(--ink);opacity:1}
-.ms-arr{border:0;background:none;color:var(--muted);font-size:24px;line-height:1;padding:4px 0;cursor:pointer}.ms-arr:disabled{opacity:.25;cursor:default}
+.ms-arr{border:0;background:none;color:var(--muted);font-size:24px;line-height:1;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;cursor:pointer}.ms-arr:disabled{opacity:.25;cursor:default}
 .ms-dots{grid-column:1/-1;display:flex;justify-content:center;gap:6px}.ms-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s}.ms-dots i.on{background:var(--target)}
 @media (max-width:900px){.modesw{width:100%}}
 @media (max-width:900px){#tab-atlas .p-head{position:relative}#tab-atlas #clear.xbtn{position:absolute;top:10px;right:max(12px,env(safe-area-inset-right,0px))}#tab-atlas .p-top > div:first-child{padding-right:40px}}
 .eqbtn{justify-self:start;font-size:13px;color:var(--muted);padding:5px 10px}.eqbtn b{color:var(--ink);font-weight:600}
-.tgl-det{font-size:13px;min-width:0;padding:9px 12px}
+.tgl-det{font-size:13px;min-width:44px;min-height:44px;padding:9px 12px}
 .buildbar{display:flex;flex-direction:column;gap:6px;flex:none}
 .buildbar .btn{padding:6px 12px;font-size:14px;min-height:0}
 .buildbar[hidden]{display:none}
@@ -277,13 +278,18 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .sw input:checked+i{background:var(--accent,var(--target))}.sw input:checked+i::after{transform:translateX(18px)}
 .sw input:disabled+i{opacity:.45}.sw input:focus-visible+i{outline:2px solid var(--focus);outline-offset:2px}
 .cin{animation:cardIn .5s var(--ios) both}@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+button:not(:disabled):not(.p-grab):not(.hpg-grab):not(.sh-grab),a.btn,a.v3cred,[role="button"]:not(.p-grab):not(.hpg-grab):not(.sh-grab),summary{transition:transform .35s var(--spring),background-color .18s,color .18s,border-color .18s,box-shadow .18s,opacity .18s}
+button:not(:disabled):not(.p-grab):not(.hpg-grab):not(.sh-grab):active,a.btn:active,a.v3cred:active,[role="button"]:not(.p-grab):not(.hpg-grab):not(.sh-grab):active,summary:active{transform:scale(.97)}
+.gear:not(:disabled):active,.sclose:not(:disabled):active,.help:not(:disabled):active,.ms-arr:not(:disabled):active{background:var(--chip)}
 @media (hover:none){.btn,.ex,.btabs button,.wk,.tgl,.ib,.chip,.plist button,.alist button{transition:transform .45s var(--spring),background-color .2s,color .2s,border-color .2s,box-shadow .2s,opacity .2s}
   .btn:active,.ex:active,.btabs button:active,.wk:active,.tgl:active,.ib:active,.chip:active,.plist button:active,.alist button:active{transform:scale(.96);transition-duration:.12s,.2s,.2s,.2s,.2s,.2s;transition-timing-function:var(--out)}
   .ex:active,.plist button:active,.alist button:active{transform:scale(.98)}}
 .view.sw-l{animation:swL .46s var(--ios)}.view.sw-r{animation:swR .46s var(--ios)}
 @keyframes swL{from{transform:translateX(var(--swf,100%))}to{transform:none}}@keyframes swR{from{transform:translateX(calc(-1 * var(--swf,100%)))}to{transform:none}}
 html.noanim *,html.noanim *::before,html.noanim *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
-@media (max-width:400px){header{gap:8px}.gear{width:34px;margin-right:-4px}.sbtn{margin-right:0}.sfield input{padding-right:6px}}
+html.noanim button:active,html.noanim a:active,html.noanim [role="button"]:active,html.noanim summary:active{transform:none!important;filter:none!important}
+@media (prefers-reduced-motion:reduce){button:active,a:active,[role="button"]:active,summary:active{transform:none!important;transition:none!important}}
+@media (max-width:400px){header{gap:4px}.gear{width:44px;height:44px;margin-right:-4px}.sbtn{margin-right:0}.sfield input{padding-right:6px}}
 .results{position:absolute;left:0;right:0;top:calc(100% - 2px);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);max-height:60vh;overflow:auto;z-index:20}
 .results button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 14px;border-bottom:1px solid var(--line)}
 .results button:last-child{border-bottom:0}
@@ -296,10 +302,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 430px;min-height:0}
 .stage{display:flex;flex-direction:column;min-height:0;min-width:0}
 .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px}
 .seg{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px}
-.seg button{border:0;background:none;padding:6px 14px;border-radius:8px;font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.tgl{border:0;background:var(--chip);border-radius:10px;padding:9px 16px;font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);min-width:96px}
-.tgl-sex{min-width:0;display:inline-grid;place-items:center;padding:8px 14px}.tgl-sex svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.tgl:active{transform:scale(.96)}
+.seg button{border:0;background:none;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:6px 14px;border-radius:8px;font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tgl{border:0;background:var(--chip);border-radius:10px;padding:9px 16px;font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);min-width:96px;min-height:44px}
+.tgl-sex{min-width:44px;min-height:44px;display:inline-grid;place-items:center;padding:8px 14px}.tgl-sex svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tgl:active{transform:scale(.97)}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 /* owner: the tab bars slide — a thumb under the chosen option that moves on tap and follows the finger when dragged */
 .seg{position:relative;touch-action:pan-y}.seg button{position:relative;z-index:1;transition:color .2s}
@@ -307,7 +313,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 430px;min-height:0}
 .seg.has-th button[aria-pressed="true"]{background:none;box-shadow:none}
 .seg.sdrag .seg-th{transition:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}.seg.sdrag button{color:var(--muted)}.seg.sdrag button.snear{color:var(--ink)}
 .zoom{display:inline-flex;gap:4px}
-.zoom button{border:1px solid var(--line);background:var(--surface);border-radius:10px;min-width:36px;height:36px;font-weight:600;font-size:16px;display:inline-grid;place-items:center;padding:0 8px}
+.zoom button{border:1px solid var(--line);background:var(--surface);border-radius:10px;min-width:44px;height:44px;font-weight:600;font-size:16px;display:inline-grid;place-items:center;padding:0 8px}
 .legend{margin-left:auto;display:flex;gap:14px;font-size:12px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
@@ -352,18 +358,18 @@ html .tgl.tgl-xr[data-xr="raiox"],html .tgl.tgl-xr[data-xr="esq"]{background:var
 .xrpop button svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .xrpop button[aria-checked="true"]{background:var(--chip);color:var(--accent,var(--ink))}
 .xrpop button small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.v3cred{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:8px;font-size:10px;color:var(--muted);opacity:.8;text-decoration:none}
+.v3cred{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:-6px;min-height:44px;display:inline-flex;align-items:center;font-size:10px;color:var(--muted);opacity:.8;text-decoration:none}
 .v3hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:12px;color:var(--muted);pointer-events:none;white-space:nowrap}
 /* 3D in Progresso/Força (0.18) */
 .p3{position:relative;height:min(64vh,540px);margin:2px 0 6px}
 .p3bar{position:absolute;right:8px;bottom:8px;z-index:3;display:flex;gap:6px}
-.p3btn,.p3sw{height:34px;min-width:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.p3btn,.p3sw{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 .p3tip{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;max-width:86%;overflow:hidden;text-overflow:ellipsis;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;white-space:nowrap;pointer-events:none}
 .p3w{position:relative}.p3w>.p3sw{position:absolute;right:6px;top:6px;z-index:3}
 .v3tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;transform:translate(-50%,-140%);white-space:nowrap}
 #tab-atlas.is3d #hint,#tab-atlas.is3d .zoom{display:none}#tab-atlas.is3d #fig{visibility:hidden}
 @media (max-width:900px){#tab-atlas.covered .v3cred,#tab-atlas.covered .v3hint{display:none}
-  #tab-atlas.covered .b3d{right:4px;bottom:4px;min-width:34px;height:28px;padding:0 6px;font-size:13px;border-radius:9px}}
+  #tab-atlas.covered .b3d{right:4px;bottom:4px;min-width:44px;height:44px;padding:0 10px;font-size:15px;border-radius:12px}}
 .hint{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:10px;font-size:12px;color:var(--muted);pointer-events:none}
 
 /* figure */
@@ -415,10 +421,9 @@ html .tgl.tgl-xr[data-xr="raiox"],html .tgl.tgl-xr[data-xr="esq"]{background:var
 .p-top > div{min-width:0;flex:1}
 .eyebrow{font-family:var(--f-display);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--target)}
 .eyebrow-row{display:flex;align-items:center;gap:8px}
-.help{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;padding:0;border:0;background:none;color:var(--muted);font-family:var(--f-body);font-size:22px;font-weight:500;line-height:1;letter-spacing:0;vertical-align:middle;cursor:pointer;position:relative}
-.help::after{content:"";position:absolute;inset:-10px}
-.page-h h2 .help{margin-left:10px;transform:translateY(-3px)}
-.help.sm{width:18px;height:18px;font-size:18px;margin-left:4px}
+.help{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;margin:-11px -7px -11px 0;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);font-family:var(--f-body);font-size:17px;font-weight:700;line-height:1;letter-spacing:0;vertical-align:middle;cursor:pointer;position:relative}
+.page-h h2 .help{margin-left:2px;top:-2px}
+.help.sm{width:44px;height:44px;margin:-13px -10px;font-size:14px}
 .kgsl{display:inline-flex;align-items:center}
 .helpb{overflow:auto;padding:0 16px 22px;font-size:15px;line-height:1.5}
 .helpb p{margin:0 0 6px}
@@ -523,7 +528,7 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
 .fi-act{display:flex;gap:4px}
 .fi-drag{touch-action:none;cursor:grab}.fi-drag svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .fi{background:var(--surface)}.fi.fi-lift{position:relative;z-index:5;border-radius:12px;background:var(--chip);border-top-color:transparent;padding-inline:10px;margin-inline:-10px;padding-bottom:10px;margin-bottom:-10px;box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 0 1px var(--line)}.fi.fi-lift .fi-drag{cursor:grabbing}
-.ib{border:1px solid var(--line);background:var(--bg);border-radius:8px;width:36px;height:36px;display:inline-grid;place-items:center;font-size:15px;padding:0}
+.ib{border:1px solid var(--line);background:var(--bg);border-radius:8px;width:44px;height:44px;display:inline-grid;place-items:center;font-size:15px;padding:0}
 .ib.del{color:var(--danger)}
 .btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px}
 .btn.primary{background:var(--ink);color:var(--surface);border-color:var(--ink)}
@@ -773,7 +778,7 @@ body{-webkit-touch-callout:none}.ex,.plan-h,.v3{-webkit-user-select:none;user-se
 .pfoot{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:0 6px 4px}
 .plist .pfam > button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px}
 /* ---- meus treinos / hoje ---- */
-.wkgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wkgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
 .wk{box-sizing:border-box;background:var(--bg);border-radius:8px;padding:7px 2px;display:grid;gap:3px;text-align:center;align-content:start;min-width:0;width:100%;overflow:hidden}
 .wk b{font-family:var(--f-display);font-size:14px;letter-spacing:.02em;white-space:nowrap}
 .wk span{font-size:11px;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%;padding-top:3px;border-top:1px solid var(--line)}
@@ -784,8 +789,8 @@ button.wk{border:0;font:inherit;color:inherit;cursor:pointer;width:100%}
 .wk.sel{box-shadow:inset 0 0 0 2px var(--ink)}
 .wk.today.sel{box-shadow:inset 0 0 0 2px var(--target)}
 .wk.fut{opacity:.4}
-.wkrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center}
-.wkrow .ib{width:28px;height:44px;font-size:18px}
+.wkrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px;align-items:center}
+.wkrow .ib{width:44px;height:44px;font-size:18px}
 .wkrow .ib:disabled{opacity:.3}
 .pastbox{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;background:var(--surface)}
 .pastbox b{display:block;font-size:15px}
@@ -1090,7 +1095,7 @@ html.noanim .hp-ph i s{transition:none}
         <button class="p-grab" id="pGrab" aria-label="Arrastar painel" title="Arrastar painel"><i></i></button>
         <div class="p-top">
           <div>
-            <div class="eyebrow-row"><div class="eyebrow" id="cat">Escolha um músculo</div><button class="help" data-help="atlas" aria-label="Sobre esta página" title="Sobre esta página">+</button></div>
+            <div class="eyebrow-row"><div class="eyebrow" id="cat">Escolha um músculo</div><button class="help" data-help="atlas" aria-label="Sobre esta página" title="Sobre esta página">?</button></div>
             <h2 class="p-title" id="title">Toque no boneco</h2>
             <p class="p-latin" id="latin">O músculo fica vermelho e a lista mostra os exercícios em ordem.</p>
             <p class="p-swipe" id="pSwipe" hidden data-notr></p>
@@ -3626,7 +3631,7 @@ const KGH={h:["por halter","per dumbbell","por mancuerna"],b:["total, com a barr
   m:["número do pino ou anilhas","pin number or plates","número del pasador o discos"],p:["número da pilha da polia","cable stack number","número de la pila de la polea"],
   bw:["só o peso extra","extra weight only","solo el peso extra"],as:["ajuda da máquina","machine assistance","ayuda de la máquina"],k:["peso da peça","weight of the item","peso de la pieza"]};
 const kgHint=(name,ref)=>{const k=kgKind(name,ref);return k?p3(KGH[k]):""};
-const kgHelpBtn=()=>`<button class="help sm" data-help="peso" aria-label="${tx("Qual peso anotar","Which weight to write","Qué peso anotar")}" title="${tx("Qual peso anotar","Which weight to write","Qué peso anotar")}">+</button>`;
+const kgHelpBtn=()=>`<button class="help sm" data-help="peso" aria-label="${tx("Qual peso anotar","Which weight to write","Qué peso anotar")}" title="${tx("Qual peso anotar","Which weight to write","Qué peso anotar")}">?</button>`;
 HELP.peso=[tx("Qual peso anotar","Which weight to write","Qué peso anotar"),tx(
 `<ul><li><b>Halteres:</b> o peso de <b>um</b> halter. Dois de 20 kg → anote 20.</li>
 <li><b>Barra:</b> o <b>total, contando a barra</b>. Barra olímpica (20 kg) + 30 kg de cada lado → 80. Barra W ou reta curta: some o peso dela (uns 7–10 kg).</li>
@@ -3801,7 +3806,7 @@ function sortedPlans(){const L=plans.slice(),nm=p=>(p.name||"").trim().toLocaleL
 function renderFicha(){
   if(fView==="prontos")return renderProntos();
   const d=todayIdx();
-  let h=`<div class="page-h"><h2>${tx("Treinos","Workouts","Entrenos")}<button class="help" data-help="ficha" aria-label="Sobre esta página" title="Sobre esta página">+</button></h2>${fvSeg()}</div>`;
+  let h=`<div class="page-h"><h2>${tx("Treinos","Workouts","Entrenos")}<button class="help" data-help="ficha" aria-label="Sobre esta página" title="Sobre esta página">?</button></h2>${fvSeg()}</div>`;
   if(dayDraft)h+=ddHTML();
   if(plans.length>1)h+=`<label class="fsort">${tx("Ordem","Order","Orden")}<select data-fsort aria-label="${tx("Ordem dos treinos","Workout order","Orden de los entrenos")}">${F_SORTS.map(([k,n])=>`<option value="${k}"${fSort===k?" selected":""}>${n()}</option>`).join("")}</select></label>`;
   h+=sortedPlans().map(p=>{const open=openPlan===p.id;
@@ -3952,7 +3957,7 @@ function openCardio(date){cq.min="";cq.km="";
     else if(g==="save"){const m=cNum(cq.min);if(!m){toast(tx("Coloque os minutos","Enter the minutes","Pon los minutos"));$("cqMin").focus();return}
       const c=CARDIO[cq.k];workouts.push({id:uid(),date,title:cName(cq.k),planId:null,done:true,notes:"",
         items:[{name:c.n[0],ref:"cardio:"+cq.k,target:"",notes:"",sets:[{min:String(m),km:c.km&&cNum(cq.km)?String(cNum(cq.km)):"",int:cq.int,ok:true}]}]});
-      saveW();closeModals();toast(tx(`${cName(cq.k)}: ${m} min salvos`,`${cName(cq.k)}: ${m} min saved`,`${cName(cq.k)}: ${m} min guardados`));setTimeout(()=>checkAch(),0);renderTreino();return}
+      saveW();closeModals();buzz("ok");toast(tx(`${cName(cq.k)}: ${m} min salvos`,`${cName(cq.k)}: ${m} min saved`,`${cName(cq.k)}: ${m} min guardados`));setTimeout(()=>checkAch(),0);renderTreino();return}
     const y=$("gBody").scrollTop;$("gBody").innerHTML=cqForm();$("gBody").scrollTop=y};
 }
 $("gBody").addEventListener("input",e=>{if(e.target.id!=="cqMin"&&e.target.id!=="cqKm")return;cqRead();const m=cNum(cq.min),el=$("cqKc");if(!el)return;
@@ -4010,13 +4015,13 @@ function renderTreino(){
   const w=openW?workouts.find(x=>x.id===openW):null;if(!w)openW=null;
   let h="";
   if(!w&&hView==="live"){
-    $("treinoBody").innerHTML=`<div class="page-h"><h2>Hoje<button class="help" data-help="treino" aria-label="Sobre esta página" title="Sobre esta página">+</button></h2></div>${hvSeg()}`+liveHTML();tickLive(false);return}
+    $("treinoBody").innerHTML=`<div class="page-h"><h2>Hoje<button class="help" data-help="treino" aria-label="Sobre esta página" title="Sobre esta página">?</button></h2></div>${hvSeg()}`+liveHTML();tickLive(false);return}
   if(!w){
     const sel=selDate(),isT=sel===today,sd=dayIdxOf(sel),dayName=isT?"hoje":`${LANG==="en"?DAYS[sd]:DAYS[sd].toLowerCase()}, ${fromIso(sel).getDate()}`;
     const tw=workouts.filter(x=>x.date===sel);
     const list=[...plans].sort((x,y)=>(y.days.includes(sd)?1:0)-(x.days.includes(sd)?1:0));
     const nDone=tw.filter(x=>x.done!==false).length;
-    h=`<div class="page-h"><h2>Hoje<button class="help" data-help="treino" aria-label="Sobre esta página" title="Sobre esta página">+</button></h2><p class="lead">${CONF.name?`Olá, ${esc(CONF.name)}! `:""}${cap(fmtLong(new Date()))}${isT&&nDone?` · ${plural(nDone,"treino")} feito${nDone===1?"":"s"}`:""}</p></div>
+    h=`<div class="page-h"><h2>Hoje<button class="help" data-help="treino" aria-label="Sobre esta página" title="Sobre esta página">?</button></h2><p class="lead">${CONF.name?`Olá, ${esc(CONF.name)}! `:""}${cap(fmtLong(new Date()))}${isT&&nDone?` · ${plural(nDone,"treino")} feito${nDone===1?"":"s"}`:""}</p></div>
       ${hvSeg()}
       ${weekDone()}
       ${isT?"":`<div class="pastbox"><div><b>Registrando ${esc(fmtLong(fromIso(sel)))}</b><span>${nDone?`${plural(nDone,"treino")} feito${nDone===1?"":"s"} neste dia. `:""}O que você marcar agora fica nesse dia.</span></div><button class="btn" data-act="toToday">Voltar para hoje</button></div>`}
@@ -4107,7 +4112,7 @@ $("treinoBody").addEventListener("click",e=>{
     const pl={id:uid(),name:x.title&&x.title!=="Treino personalizado"?x.title:"",days:[],
       items:x.items.map(it=>{if(isC(it)){const b=it.sets[0]||{};return {name:it.name,ref:it.ref,min:cNum(b.min)||cNum(it.target)||20,int:b.int||"m"}}
         return {name:it.name,ref:it.ref||null,sets:it.sets.length,reps:it.target||(it.sets.find(st=>(st.r??"")!=="")||{}).r||"8-12"}})};
-    plans.push(pl);x.planId=pl.id;savePlans();saveW();openPlan=pl.id;openW=null;toast(pl.name?`${pl.name} salvo em Meus treinos`:"Salvo em Meus treinos. Dê um nome a ele");setTab("ficha");
+    plans.push(pl);x.planId=pl.id;savePlans();saveW();openPlan=pl.id;openW=null;buzz("ok");toast(pl.name?`${pl.name} salvo em Meus treinos`:"Salvo em Meus treinos. Dê um nome a ele");setTab("ficha");
     const c=document.querySelector(`.plan[data-pid="${pl.id}"]`);if(c){c.scrollIntoView({block:"start"});if(!pl.name){const i=c.querySelector("[data-pf]");if(i)i.focus({preventScroll:true})}}return}
   else if(a==="back"){openW=null;askDel=false}
   else if(a==="export")return exportBackup();
@@ -4284,7 +4289,7 @@ function liveFinish(w){w.done=true;w.dur=Math.round((Date.now()-(w.start||Date.n
   /* (a load alone, without reps, doesn't keep a set) */
   w.items.forEach(it=>it.sets=it.sets.filter(s=>s.ok||[s.r,s.min].some(v=>v!=null&&String(v).trim()!=="")));w.items=w.items.filter(it=>it.sets.length);
   const prs=workoutPRs(w);saveW();liveSumW=w.id;checkAch();liveSum={dur:w.dur,sets:w.items.reduce((a,it)=>a+it.sets.length,0),prs};live=null;saveLive();stopRest();
-  if(prs.length)beep(2);toast(tx("Treino marcado como feito","Workout marked as done","Entreno marcado como hecho"))}
+  buzz(prs.length?"pr":"ok");if(prs.length)beep(2);toast(tx("Treino marcado como feito","Workout marked as done","Entreno marcado como hecho"))}
 $("treinoBody").addEventListener("click",e=>{
   const v=e.target.closest("[data-hv]");if(v){e.stopPropagation();hView=v.dataset.hv;LS.set("atlas-hview",hView);openW=null;renderTreino();$("tab-treino").scrollTop=0;return}
   const b=e.target.closest("[data-lv]");if(!b)return;e.stopPropagation();unlockAudio();
@@ -4296,7 +4301,7 @@ $("treinoBody").addEventListener("click",e=>{
   else if(a==="resume"){const x=workouts.find(y=>y.id===b.dataset.wid);if(x){x.start=x.start||Date.now();live={wid:x.id,i:0,j:0};liveNext(x);saveW();saveLive()}}
   else if(a==="sumOk"){liveSum=null}
   else if(a==="rSet"){CONF.rest=+b.dataset.v;saveConf();if(rest){rest.total=CONF.rest;rest.end=Date.now()+CONF.rest*1000;LS.set("atlas-rest",rest)}}
-  else if(a==="rStart")startRest(restFor(w&&w.items[live.i]));
+  else if(a==="rStart"){buzz();startRest(restFor(w&&w.items[live.i]))}
   else if(a==="rStop")stopRest();
   else if(a==="r-15"||a==="r+15"){if(rest){rest.end+=a==="r+15"?15000:-15000;rest.total=Math.max(rest.total,(rest.end-Date.now())/1000);LS.set("atlas-rest",rest);tickLive(false);return}}
   else if(!w)return;
@@ -4564,7 +4569,7 @@ function buildPlan(){const gs=[...build],per=gs.length<=2?3:gs.length<=4?2:1,max
 function buildDone(){const items=buildPlan();if(!items.length)return;const names=[...build].map(g=>BASIC[g].n);
   gAct=b=>{const k=b.dataset.g;closeModals();const title=names.join(" + ");
     if(k==="live"){const pl={name:title,items};const w=startPlan(pl);w.start=Date.now();live={wid:w.id,i:0,j:0};saveW();saveLive();hView="live";LS.set("atlas-hview",hView);build=null;paint();render();setTab("treino");return}
-    if(k==="save"){const pl=newPlan();pl.name=title;pl.items=items;savePlans();openPlan=pl.id;build=null;paint();render();setTab("ficha");toast(tx("Salvo em Meus treinos","Saved to My workouts","Guardado en Mis entrenamientos"));return}};
+    if(k==="save"){const pl=newPlan();pl.name=title;pl.items=items;savePlans();openPlan=pl.id;build=null;paint();render();setTab("ficha");buzz("ok");toast(tx("Salvo em Meus treinos","Saved to My workouts","Guardado en Mis entrenamientos"));return}};
   openG(tx("Treino montado","Workout built","Entreno armado"),`<p class="muted">${tx("Os exercícios mais bem colocados nos estudos para","The best-ranked exercises in the studies for","Los ejercicios mejor clasificados en los estudios para")} <b>${esc(names.join(", "))}</b>${tx(", sem repetir exercício. Dá para trocar qualquer um depois.",", without repeating an exercise. You can swap any of them later.",", sin repetir ejercicio. Puedes cambiar cualquiera después.")}</p>
     <ol class="blist">${items.map(it=>`<li><b>${esc(it.name)}</b><span>${it.sets} × ${esc(it.reps)} · ${esc(muscleLabel(it.name,it.ref))}</span></li>`).join("")}</ol>
     <div class="row"><button class="btn primary" data-g="live">▶ ${tx("Treinar agora","Train now","Entrenar ahora")}</button><button class="btn" data-g="save">${tx("Salvar em Meus treinos","Save to My workouts","Guardar en Mis entrenamientos")}</button></div>`)}
@@ -4951,7 +4956,7 @@ function renderProntos(){
   const fil=rtFn()>0,op=k=>fil||rtDO.has(k)?" open":"";
   const wOk=w=>w.lv===rtLv&&(!rtTp||w.sp===rtTp)&&(!rtMus||rtTrains(w,rtMus));
   const sum=(t,s)=>`<summary><span><b>${t}</b><span class="muted-s">${s}</span></span><span class="chev" aria-hidden="true">▾</span></summary>`;
-  let h=`<div class="page-h"><h2>${tx("Treinos","Workouts","Entrenos")}<button class="help" data-help="prontos" aria-label="${tx("Sobre esta página","About this page","Sobre esta página")}" title="${tx("Sobre esta página","About this page","Sobre esta página")}">+</button></h2>${fvSeg()}</div>
+  let h=`<div class="page-h"><h2>${tx("Treinos","Workouts","Entrenos")}<button class="help" data-help="prontos" aria-label="${tx("Sobre esta página","About this page","Sobre esta página")}" title="${tx("Sobre esta página","About this page","Sobre esta página")}">?</button></h2>${fvSeg()}</div>
   ${rtQuiz()}
   <h3 class="rt-fh">${tx("Todos os treinos prontos","All ready-made workouts","Todos los entrenos listos")}</h3>
   <p class="muted-s rt-fn0">${tx("Abra um grupo para ver as opções. Os programas conhecidos foram adaptados aos exercícios do app (fontes em Configurações › Fontes).","Open a group to see the options. Well-known programs are adapted to the app's exercises (sources in Settings › Sources).","Abre un grupo para ver las opciones. Los programas conocidos están adaptados a los ejercicios de la app (fuentes en Ajustes › Fuentes).")}</p>
@@ -4992,12 +4997,12 @@ $("fichaBody").addEventListener("click",e=>{
   if(b.dataset.rt==="fclear"){rtTp="";rtSrc="";rtMus=null;LS.set("atlas-rttp","");LS.set("atlas-rtsrc","");rtOpen=null;renderFicha();return}
   if(b.dataset.rt==="open"){rtOpen=rtOpen===w.id?null:w.id;renderFicha();const c=document.querySelector(`.rt-w.open`);if(c)c.scrollIntoView({block:"nearest",behavior:"smooth"});return}
   if(b.dataset.rt==="live"){const pl={name:rtTitle(w),items:rtItems(w)};const wk=startPlan(pl);wk.start=Date.now();live={wid:wk.id,i:0,j:0};saveW();saveLive();hView="live";LS.set("atlas-hview",hView);setTab("treino");return}
-  if(b.dataset.rt==="save"){plans.push({id:uid(),name:rtTitle(w),days:[],items:rtItems(w)});savePlans();toast(tx("Salvo em Meus treinos","Saved to My workouts","Guardado en Mis entrenos"));return}
+  if(b.dataset.rt==="save"){plans.push({id:uid(),name:rtTitle(w),days:[],items:rtItems(w)});savePlans();buzz("ok");toast(tx("Salvo em Meus treinos","Saved to My workouts","Guardado en Mis entrenos"));return}
   if(b.dataset.rt==="prog"){const p=RF_BY[b.dataset.pg],n=p.w.length;
-    p.w.forEach((x,i)=>{const w=RT.find(y=>y.id==="f_"+p.k+"_"+i);plans.push({id:uid(),name:rtTitle(w),days:p.dy?p.dy[i]:[RF_DAYS[n][i]],items:rtItems(w)})});savePlans();
+    p.w.forEach((x,i)=>{const w=RT.find(y=>y.id==="f_"+p.k+"_"+i);plans.push({id:uid(),name:rtTitle(w),days:p.dy?p.dy[i]:[RF_DAYS[n][i]],items:rtItems(w)})});savePlans();buzz("ok");
     toast(tx(`${n} treinos adicionados em Meus treinos`,`${n} workouts added to My workouts`,`${n} entrenos agregados a Mis entrenos`));return}
   if(b.dataset.rt==="week"){const sp=RT_SP.find(x=>x.k===b.dataset.sp);const wk=sp.w[rtLv];
-    wk.forEach(([id,d])=>{const x=RT.find(y=>y.id===id);plans.push({id:uid(),name:rtTitle(x),days:[d],items:rtItems(x)})});savePlans();
+    wk.forEach(([id,d])=>{const x=RT.find(y=>y.id===id);plans.push({id:uid(),name:rtTitle(x),days:[d],items:rtItems(x)})});savePlans();buzz("ok");
     toast(tx(`${wk.length} treinos adicionados em Meus treinos`,`${wk.length} workouts added to My workouts`,`${wk.length} entrenos agregados a Mis entrenos`))}});
 HELP.prontos=[tx("Treinos prontos","Ready-made workouts","Entrenos listos"),tx(
 `<p>Treinos montados pelo app com base nos estudos e programas conhecidos da musculação, adaptados aos exercícios do app, em 2 níveis.</p><ul>
@@ -5430,12 +5435,12 @@ const setStr=x=>`${fw(x.kg)}${x.r?` × ${x.r}`:""}`;
 function renderKg(){
   const body=$("progBody");kgList=loadData();
   const D=rankData();
-  let h=`<div class="page-h"><h2>Progresso<button class="help" data-help="prog" aria-label="Sobre esta página" title="Sobre esta página">+</button></h2></div>${pvSeg()}`;
+  let h=`<div class="page-h"><h2>Progresso<button class="help" data-help="prog" aria-label="Sobre esta página" title="Sobre esta página">?</button></h2></div>${pvSeg()}`;
   h+=rankHTML(D);
   h+=`<h3 class="section-t rk-sec">Evolução por exercício</h3>`;
   if(!kgList.length){
     body.innerHTML=h+`<div class="card"><p class="muted">Nenhuma carga anotada ainda. Na aba Hoje, toque em <b>Anotar séries</b>, preencha a carga (kg) e as repetições e marque o treino como feito.</p><button class="btn primary" data-goto="treino">Ir para Hoje</button></div>${rankAbout()}`;rankAfter(D);return}
-  h+=`<div class="kglegend"><span><i class="k1"></i>Maior carga do dia</span><span><i class="k2"></i>Força estimada<button class="help sm" data-help="forca" aria-label="O que é força estimada" title="O que é força estimada">+</button></span></div>`;
+  h+=`<div class="kglegend"><span><i class="k1"></i>Maior carga do dia</span><span><i class="k2"></i>Força estimada<button class="help sm" data-help="forca" aria-label="O que é força estimada" title="O que é força estimada">?</button></span></div>`;
   h+=kgList.map(([name,pts],i)=>{const first=pts[0],last=pts[pts.length-1],diff=last.kg-first.kg,open=kgOpen===name;
     const rec=pts.reduce((a,x)=>x.kg>a.kg||(x.kg===a.kg&&x.r>a.r)?x:a,pts[0]);
     const eAll=pts.filter(x=>x.e),eLast=eAll.length?eAll[eAll.length-1].e:null,eRec=eAll.length?Math.max(...eAll.map(x=>x.e)):null;
@@ -5448,7 +5453,7 @@ function renderKg(){
         <div><span>Recorde</span><b>${setStr(rec)}</b><small>${fmtDate(rec.date)}</small></div>
         <div><span>Última</span><b>${setStr(last)}</b><small>${fmtDate(last.date)}</small></div>
         <div><span>Desde o início</span><b>${diff>0?"+":""}${fw(diff)}</b><small>${pts.length>1?`desde ${fmtDate(first.date)}`:"1 treino só"}</small></div>
-        <div><span class="kgsl">Força estimada<button class="help sm" data-help="forca" aria-label="O que é força estimada" title="O que é força estimada">+</button></span><b>${eLast?fw(eLast):"—"}</b><small>${eRec?`recorde ${fw(eRec)}`:"anote as reps"}</small></div>
+        <div><span class="kgsl">Força estimada<button class="help sm" data-help="forca" aria-label="O que é força estimada" title="O que é força estimada">?</button></span><b>${eLast?fw(eLast):"—"}</b><small>${eRec?`recorde ${fw(eRec)}`:"anote as reps"}</small></div>
       </div>
       <div class="kgtab"><div class="kgrow kghead"><span>Data</span><span>Maior carga</span><span>Força est.</span></div>${[...pts].reverse().slice(0,8).map(x=>`<div class="kgrow"><span>${fmtDate(x.date)}</span><span>${setStr(x)}</span><span>${x.e?fw(x.e):"—"}</span></div>`).join("")}</div>`:""}
     </section>`}).join("");
@@ -5537,7 +5542,7 @@ function renderProg(){
   const gs=Object.keys(BASIC).map(g=>[g,T.grp[g]||0]);const done=gs.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),none=gs.filter(x=>!x[1]);
   const top=Math.max(B.bar,...done.map(x=>x[1]));
   const over=pMode==="day"?done.filter(([,v])=>v>B.t[2]):[];
-  body.innerHTML=`<div class="page-h"><h2>Progresso<button class="help" data-help="prog" aria-label="Sobre esta página" title="Sobre esta página">+</button></h2></div>
+  body.innerHTML=`<div class="page-h"><h2>Progresso<button class="help" data-help="prog" aria-label="Sobre esta página" title="Sobre esta página">?</button></h2></div>
   ${pvSeg()}
   <div class="card">
     <div class="row between"><div class="seg" role="group" aria-label="Período"><button data-pm="week" aria-pressed="${pMode==="week"}">Semana</button><button data-pm="day" aria-pressed="${pMode==="day"}">Dia</button></div></div>
@@ -5566,7 +5571,7 @@ function renderProg(){
    count double; light is shown but does not count toward the goal. */
 const cRing0=()=>`<svg class="c-ring" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="44" fill="none" stroke="var(--chip)" stroke-width="11"/><text x="55" y="53" text-anchor="middle" class="c-rt">0</text><text x="55" y="70" text-anchor="middle" class="c-rs">/ 30 min</text></svg>`;
 function cardioCard(r){const C=cardioIn(r.from,r.to),wk=pMode==="week",who=Math.round(C.who),pct=Math.min(1,C.who/150);
-  const head=`<div class="row between"><h3 class="section-t" style="margin:0">🏃 Cardio<button class="help sm" data-help="cardio" aria-label="${tx("Sobre o cardio","About cardio","Sobre el cardio")}">+</button></h3></div>`;
+  const head=`<div class="row between"><h3 class="section-t" style="margin:0">🏃 Cardio<button class="help sm" data-help="cardio" aria-label="${tx("Sobre o cardio","About cardio","Sobre el cardio")}">?</button></h3></div>`;
   if(!C.min&&!wk)return `<div class="card cbox">${head}<div class="c-charts c-day"><div class="c-ringbox">${cRing0()}<span>${tx("Meta do dia","Daily goal","Meta del día")}</span></div><p class="muted" style="margin:0;flex:1">${tx("Nenhum cardio neste dia. Registre em Hoje › + Registrar cardio, ou ponha no seu treino.","No cardio on this day. Log it in Today › + Log cardio, or add it to your workout.","Ningún cardio este día. Regístralo en Hoy › + Registrar cardio, o ponlo en tu entreno.")}</p></div></div>`;
   if(!C.min)return `<div class="card cbox">${head}<p class="muted" style="margin:0">${wk?tx("Nenhum cardio nesta semana.","No cardio this week.","Ningún cardio esta semana."):tx("Nenhum cardio neste dia.","No cardio on this day.","Ningún cardio este día.")} ${tx("Registre em Hoje › + Registrar cardio, ou ponha no seu treino.","Log it in Today › + Log cardio, or add it to your workout.","Regístralo en Hoy › + Registrar cardio, o ponlo en tu entreno.")}</p></div>`;
   const sum=`<div class="c-big">${Math.round(C.min)}<small>min</small></div>
@@ -5900,7 +5905,7 @@ function rankHTML(D){
       <div class="rk-inps"><label><span>${lab}${kgHelpBtn()}</span><input class="inp" id="rkKg" inputmode="decimal" placeholder="${rBody(st)?"0":UNIT==="lb"?"ex.: 135":"ex.: 60"}">${(h=>h&&!rBody(st)?`<small class="kgh kgb">${esc(h)}</small>`:"")(kgHint(rForm.name,rForm.ref))}</label><label><span>Repetições</span><input class="inp" id="rkR" inputmode="numeric" placeholder="ex.: 8"></label></div>
       <span class="muted-s" style="margin:0">${tx("Use a série mais pesada que você faz hoje, com boa execução.","Use the heaviest set you do today, with good form.","Usa la serie más pesada que haces hoy, con buena ejecución.")}</span>
       <div class="row"><button class="btn primary" data-ract="save">Salvar</button><button class="btn" data-ract="cancel">Cancelar</button></div></div>`})():"";
-  return `<h3 class="section-t rk-sec">Ranking de força<button class="help sm" data-help="rank" aria-label="Como funciona o ranking" title="Como funciona o ranking">+</button></h3>
+  return `<h3 class="section-t rk-sec">Ranking de força<button class="help sm" data-help="rank" aria-label="Como funciona o ranking" title="Como funciona o ranking">?</button></h3>
   <div class="card rk-me"><label class="rk-bw"><span>Seu peso</span><span class="rk-bwi"><input class="inp" id="rkBw" inputmode="decimal" value="${rank.bw>0?fkg(toU(rank.bw)):""}" placeholder="${Math.round(toU(RSW[sex]))}"><small>${UNIT}</small></span></label>
     <div class="rk-sexw"><span>Corpo</span><div class="seg sex" role="group" aria-label="Corpo"><button data-rsex="m" aria-pressed="${sex==="m"}" aria-label="Masculino" title="Masculino"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="14.5" r="5.5"/><path d="M13.5 10.5 20 4M14.5 4H20v5.5"/></svg></button><button data-rsex="f" aria-pressed="${sex==="f"}" aria-label="Feminino" title="Feminino"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V22M8.5 18.5h7"/></svg></button></div></div>
     ${rank.bw>0?"":`<span class="muted-s rk-note">Coloque seu peso para o ranking ficar certo. Enquanto isso, o app usa ${fw(RSW[sex])}.</span>`}</div>
@@ -6127,7 +6132,7 @@ const cfRow=(t,sub,ctl,soon,stack)=>`<div class="cf-row${stack?" st":""}"><div c
 function renderConf(){
   const c=CONF,days=["S","T","Q","Q","S","S","D"];
   const conf=(k,txt,btn)=>cfConfirm===k?`<div class="confirm"><span>${txt}</span><button class="btn danger" data-cact="${k}!">${btn}</button><button class="btn" data-cact="cancel">Cancelar</button></div>`:"";
-  $("confBody").innerHTML=`<div class="page-h"><h2>Configurações<button class="help" data-help="conf" aria-label="Sobre esta página" title="Sobre esta página">+</button></h2>${c.name?`<p class="lead">Olá, ${esc(c.name)}!</p>`:""}</div>
+  $("confBody").innerHTML=`<div class="page-h"><h2>Configurações<button class="help" data-help="conf" aria-label="Sobre esta página" title="Sobre esta página">?</button></h2>${c.name?`<p class="lead">Olá, ${esc(c.name)}!</p>`:""}</div>
 
   ${STANDALONE?"":`<div class="card cf cf-inst">${cfInst()}${instInfo().k==="pc"?cfWin():""}</div>`}
   <h3 class="section-t">Conta</h3>
@@ -6288,7 +6293,7 @@ function setTab(t){
   if(t==="ach")renderAch();
 }
 /* Conquistas: its own page, opened by the trophy next to the title (owner: the trophy is the button for achievements) */
-function renderAch(){$("achBody").innerHTML=`<div class="page-h"><h2>${tx("Conquistas","Achievements","Logros")}<button class="help" data-help="ach" aria-label="Sobre esta página" title="Sobre esta página">+</button></h2></div>`+achHTML()}
+function renderAch(){$("achBody").innerHTML=`<div class="page-h"><h2>${tx("Conquistas","Achievements","Logros")}<button class="help" data-help="ach" aria-label="Sobre esta página" title="Sobre esta página">?</button></h2></div>`+achHTML()}
 $("achBtn").addEventListener("click",()=>setTab("ach"));
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{if(tab!==b.dataset.tab)buzz();setTab(b.dataset.tab);pageEnter()}));
 /* bottom bar: slide the finger along it to pick a page (owner, 0.39). The tab under the finger lights up as it passes
