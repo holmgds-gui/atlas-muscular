@@ -1,6 +1,6 @@
 # Instruções para o Antigravity (Gemini)
 
-Antes de qualquer tarefa, leia **[AGENTS.md](AGENTS.md)**: as regras e o processo valem para os três agentes. Leia também
+Antes de qualquer tarefa, leia **[AGENTS.md](AGENTS.md)**: as regras e o processo valem para os dois agentes (Claude Code e Antigravity). Leia também
 o **[CLAUDE.md](CLAUDE.md)**, com o contexto do app e as regras de negócio.
 
 Seu papel está na seção 1 do AGENTS.md. Em resumo:

@@ -91,11 +91,10 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 
 ## Fluxo de trabalho
 
-**Regras e processo dos três agentes: [AGENTS.md](AGENTS.md)** (quem faz o quê, ramos, dono de cada arquivo, processo das
+**Regras e processo dos dois agentes: [AGENTS.md](AGENTS.md)** (quem faz o quê, ramos, dono de cada arquivo, processo das
 animações, modelo de PR, revisão e publicação). Resumo:
-- **Claude Code**: animações 3D, revisão dos movimentos, publicação (versão, histórico, merge) e este CLAUDE.md.
+- **Claude Code**: animações 3D, revisão dos movimentos, revisão de cada PR (lista da seção 6 do AGENTS.md), publicação (versão, histórico, merge) e este CLAUDE.md.
 - **Antigravity (Gemini)**: telas, textos, CSS e funções fora do 3D, em ramo `agente/antigravity-*` com PR (instruções em `GEMINI.md`).
-- **GitHub Copilot**: revisão de cada PR com a lista do AGENTS.md (instruções em `.github/copilot-instructions.md`).
 - Comunicação pelo Orca (`orca orchestration send/reply`): "pegando", "bloqueado", "pronto para revisão", "publicado".
 
 ## Testes

@@ -1,6 +1,6 @@
 # Regras para os agentes do Muscle Atlas
 
-Este arquivo vale para **todos os agentes** que mexem no projeto: Claude Code, Antigravity (Gemini) e GitHub Copilot.
+Este arquivo vale para **todos os agentes** que mexem no projeto: Claude Code e Antigravity (Gemini).
 Leia-o inteiro antes de começar qualquer tarefa. Depois leia o `CLAUDE.md`, que traz o contexto do app, e só o trecho de
 `docs/DETALHES.md` da parte que você vai mexer.
 
@@ -13,9 +13,8 @@ e mande **prints** do resultado.
 
 | Agente | Faz | Não faz |
 |---|---|---|
-| **Claude Code** | Animações 3D (`3d/v3.js` e os blocos `MOVK`/`FASES`/`ERRS` do `index.html`), revisão dos movimentos, **publicação** (versão, histórico, merge na `main`), manutenção do `CLAUDE.md` e deste arquivo | Mudanças grandes de tela sem perguntar ao dono |
+| **Claude Code** | Animações 3D (`3d/v3.js` e os blocos `MOVK`/`FASES`/`ERRS` do `index.html`), revisão dos movimentos, **revisão de cada PR** (seção 6), **publicação** (versão, histórico, merge na `main`), manutenção do `CLAUDE.md` e deste arquivo | Mudanças grandes de tela sem perguntar ao dono |
 | **Antigravity** | Telas, textos, traduções, CSS (`design2.css`), novas funções do app fora do 3D, documentação da parte que mexeu | Mexer em `3d/v3.js` ou nos blocos `MOVK`/`FASES`/`ERRS`; subir a versão em `sw.js`; dar push na `main` |
-| **GitHub Copilot** | Revisão de cada Pull Request com a lista da seção 6 | Escrever código novo; aprovar PR com teste falhando |
 
 O **publicador** é o Claude Code. Só ele junta na `main`, sobe a versão em `sw.js` e escreve a entrada da versão em
 `docs/HISTORICO.md`. Se o dono pedir para outro agente publicar, esse agente passa a seguir as mesmas regras do publicador.
@@ -24,7 +23,7 @@ O **publicador** é o Claude Code. Só ele junta na `main`, sobe a versão em `s
 
 ## 2. Regra de ouro: um arquivo, um dono por vez
 
-Os três trabalham no mesmo repositório. Se dois mexerem no mesmo trecho ao mesmo tempo, um apaga o trabalho do outro.
+Os dois trabalham no mesmo repositório. Se dois mexerem no mesmo trecho ao mesmo tempo, um apaga o trabalho do outro.
 
 - **Nunca** trabalhe direto na `main`. Cada tarefa vai num ramo: `agente/<nome>-<tema>`.
   Exemplos: `agente/claude-serrote-hack`, `agente/antigravity-tela-conquistas`.
@@ -56,7 +55,7 @@ Os três trabalham no mesmo repositório. Se dois mexerem no mesmo trecho ao mes
    não em `docs/HISTORICO.md`; o publicador copia de lá.
 7. **Abrir o PR** para a `main` com o modelo da seção 5 e avisar no Orca:
    `orca orchestration send "pronto para revisão: <link do PR>"`.
-8. Esperar a **revisão do Copilot** e corrigir o que ele apontar.
+8. Esperar a **revisão do Claude Code** (seção 6) e corrigir o que ele comentar no PR.
 9. O **publicador** junta e publica (seção 7).
 
 ---
@@ -99,9 +98,10 @@ Pendências: <o que ficou para depois, ou "nenhuma">
 
 ---
 
-## 6. Revisão (GitHub Copilot)
+## 6. Revisão (Claude Code)
 
-Revise cada PR com esta lista e comente item por item:
+O Claude Code revisa cada PR do Antigravity com esta lista, comenta no PR o que precisa corrigir e só junta na `main`
+quando estiver tudo certo e com os testes passando. Os PRs do próprio Claude Code passam pela mesma lista antes de juntar.
 
 - [ ] O ramo é `agente/...` e o PR não mexe em arquivo de outro dono (seção 2).
 - [ ] `sw.js` e a entrada da versão em `HISTORICO.md` só mudam no PR do publicador.
@@ -115,13 +115,13 @@ Revise cada PR com esta lista e comente item por item:
 - [ ] O texto do PR mostra os testes rodados e os prints.
 - [ ] `docs/DETALHES.md` foi atualizado na parte mexida.
 
-Se algum item falhar, peça a correção. Não aprove PR com teste falhando.
+Se algum item falhar, comente no PR pedindo a correção. Não junte PR com teste falhando.
 
 ---
 
 ## 7. Publicação (só o publicador)
 
-1. `git pull` e conferir que o PR está aprovado e com os testes passando.
+1. `git pull` e conferir que o PR passou na revisão (seção 6) e está com os testes passando.
 2. Juntar na `main`.
 3. Subir a versão em `sw.js` (`const CACHE="atlas-v..."`) e atualizar a linha "Versão atual" do `CLAUDE.md`.
 4. Escrever a entrada da versão em `docs/HISTORICO.md` com base no texto do PR.
