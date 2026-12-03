@@ -300,6 +300,15 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
 
 - **0.98 (dez/2026)**: **mais 5 movimentos no Como fazer** (de 24 para 29): **face pull** na polia com corda (cotovelos altos; erro = cotovelos baixos puxando para o peito), **crossover** na polia alta com duas torres, cabos e alças (erro = dobrar demais os cotovelos), **mergulho** nas paralelas (erro = meia repetição), **rosca Scott** sentado com o braço no apoio inclinado e barra curta com anilhas pequenas (erro = não esticar embaixo) e **prancha** nos antebraços (parada; erro = quadril caindo).
 
+- **0.99 (dez/2026)**: pedido do dono "faça mais 5 e confira os existentes e lapide".
+  - **Mais 5 movimentos** (de 29 para 34): **crucifixo com halteres** no banco reto (erro = dobrar os cotovelos), **elevação frontal** com halteres (erro = jogar o corpo para trás e subir demais), **tríceps testa** com barra curta no banco (erro = mexer os ombros), **remada alta** com barra (erro = cotovelos acima dos ombros) e **crucifixo inverso** curvado com halteres (erro = levantar o tronco e dobrar os cotovelos).
+  - **Revisão dos 29 que já existiam**, medindo onde a barra e os halteres encostam no corpo:
+    - **desenvolvimento com barra**: a barra passava raspando no nariz ao subir; agora contorna o rosto (3,5 cm à frente);
+    - **terra e stiff**: a barra entrava ~1 cm nas coxas e, na altura exata do joelho, a conta "perdia" a perna; agora a barra raspa na frente da perna sem entrar;
+    - **agachamento**: barra 1 cm mais para trás, apoiada sobre o trapézio;
+    - **halteres**: no desenvolvimento sentado, os halteres atravessavam a cabeça no meio da subida (agora ficam abertos e só fecham no alto); no búlgaro e na panturrilha, os halteres entravam na coxa (agora ficam do lado do quadril); no martelo e no supino inclinado, um pouco mais afastados;
+    - **remada curvada com erro**: a mão saía da barra quando o tronco subia; corrigido. Na ♀, a barra vai para baixo do peito.
+
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
 - **Atualizações**: o dono pede no Claude, o Claude edita o repositório e o GitHub Pages publica. Se o celular mostrar a versão velha, é só fechar o app por completo.

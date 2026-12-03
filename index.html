@@ -4375,7 +4375,8 @@ const MOVK=[["agach",s=>s.e==="ba"&&s.pe==="md","agach"],["terra",s=>s.st==="co"
   ["hipthrust",s=>s.ap==="bc"&&s.e==="ba"&&s.l==="bi","hipthrust"],["afundo",s=>s.dir==="bu"&&s.e==="ha","bulgaro"],["pant",s=>s.p==="pe"&&s.e==="ha"&&s.j==="es"&&s.l==="bi","pant"],
   ["pushdown",s=>s.g==="co"&&s.l==="bi","pushdown"],["puxada",s=>s.g==="pr"&&s.w==="md"&&s.e==="po"&&s.l==="bi","puxada"],["rembaixa",s=>s.e==="po"&&s.g==="ne"&&s.w==="md"&&s.l==="bi","rembaixa"],
   ["extensora",s=>s.p==="re"&&s.l==="bi","extensora"],["flexora",s=>s.p==="se"&&s.l==="bi","flexora"],["legpress",s=>s.e==="45"&&s.pe==="me"&&s.l==="bi","legpress"],
-  ["facepull",s=>s.e==="po"&&s.p==="pe","facepull"],["crossover",s=>s.h==="al"&&s.l==="bi","crossover"],["mergulho",s=>s.p==="er"&&s.e==="co","mergulho"],["scott",s=>s.g==="su"&&s.e==="bw"&&s.l==="bi","scott"],["prancha",s=>s.v==="an","prancha"]];
+  ["facepull",s=>s.e==="po"&&s.p==="pe","facepull"],["crossover",s=>s.h==="al"&&s.l==="bi","crossover"],["mergulho",s=>s.p==="er"&&s.e==="co","mergulho"],["scott",s=>s.g==="su"&&s.e==="bw"&&s.l==="bi","scott"],["prancha",s=>s.v==="an","prancha"],
+  ["crucifixo",s=>s.b==="re"&&s.e==="ha"&&s.l==="bi","crucifixo"],["elevfront",s=>s.e==="ha"&&s.g==="pr"&&s.l==="bi","elevfront"],["testa",s=>s.e==="bw"&&s.b==="re","testa"],["remalta",s=>s.e==="ba"&&s.w==="md","remalta"],["crucinv",s=>s.e==="ha"&&s.p==="pe"&&s.l==="bi","crucinv"]];
 function movOf(f,sel){if(!f)return null;const s={...f.d,...(sel||{})},r=MOVK.find(([fid,t])=>fid===f.id&&t(s));return r?{k:r[2],deep:r[2]==="agach"&&s.am==="pr"}:null}
 /* the variations that have a movement, one per MOVK rule (cached): [{f, sel, k}] — the Exercícios list shows each one */
 const MOVV=(()=>{let L=null;return ()=>{if(L)return L;L=[];for(const [fid,t,k] of MOVK){const f=FAMBY[fid];if(!f)continue;const ax=f.ax.map(a=>[a[0],a[3].map(o=>o.k)]);
@@ -4411,7 +4412,12 @@ const FASES={agach:[F_UP,F_DOWN,["embaixo","bottom","abajo"],["sobe","going up",
   crossover:[["braços abertos","arms open","brazos abiertos"],["fecha o abraço","close the hug","cierra el abrazo"],["mãos juntas, aperta","hands together, squeeze","manos juntas, aprieta"],["abre devagar","open slowly","abre despacio"]],
   mergulho:[F_STR,F_DOWN,["embaixo","bottom","abajo"],["empurra","push","empuja"]],
   scott:[["braços quase esticados","arms almost straight","brazos casi estirados"],["sobe","curl up","sube"],["contrai em cima","squeeze at the top","contrae arriba"],["desce devagar","lower slowly","baja despacio"]],
-  prancha:[["segura firme, corpo reto","hold tight, body straight","mantén firme, cuerpo recto"]]};
+  prancha:[["segura firme, corpo reto","hold tight, body straight","mantén firme, cuerpo recto"]],
+  crucifixo:[["braços em cima do peito","arms over the chest","brazos sobre el pecho"],["abre em arco","open in an arc","abre en arco"],["alonga embaixo","stretch at the bottom","estira abajo"],["fecha o abraço","close the hug","cierra el abrazo"]],
+  elevfront:[["halteres na frente das coxas","dumbbells in front of the thighs","mancuernas frente a los muslos"],["sobe com o braço reto","raise with straight arms","sube con el brazo recto"],["na altura do ombro","at shoulder height","a la altura del hombro"],["desce devagar","lower slowly","baja despacio"]],
+  testa:[["barra em cima, braços retos","bar up, arms straight","barra arriba, brazos rectos"],["dobra só o cotovelo","bend only the elbows","dobla solo el codo"],["barra perto da testa","bar near the forehead","barra cerca de la frente"],["estica","straighten","estira"]],
+  remalta:[["barra na frente das coxas","bar in front of the thighs","barra frente a los muslos"],["puxa pelos cotovelos","pull with the elbows","tira con los codos"],["cotovelos na altura do ombro","elbows at shoulder height","codos a la altura del hombro"],["desce devagar","lower slowly","baja despacio"]],
+  crucinv:[["tronco inclinado, braços soltos","trunk leaning, arms hanging","tronco inclinado, brazos sueltos"],["abre para os lados","open to the sides","abre hacia los lados"],["aperta as costas","squeeze the upper back","aprieta la espalda"],["desce devagar","lower slowly","baja despacio"]]};
 FASES.rosca_h=FASES.martelo=FASES.rosca;
 const ERRS={agach:["Joelhos para dentro","Knees caving in","Rodillas hacia dentro"],terra:["Costas curvadas","Rounded back","Espalda curvada"],
   supino:["Cotovelos a 90° e barra no pescoço","Elbows flared to 90° and bar to the neck","Codos a 90° y barra al cuello"],
@@ -4435,7 +4441,12 @@ const ERRS={agach:["Joelhos para dentro","Knees caving in","Rodillas hacia dentr
   crossover:["Dobrar demais os cotovelos (vira supino)","Bending the elbows too much (turns into a press)","Doblar demasiado los codos (se vuelve press)"],
   mergulho:["Descer pouco, meia repetição","Not going down enough, half reps","Bajar poco, media repetición"],
   scott:["Não esticar os braços embaixo","Not straightening the arms at the bottom","No estirar los brazos abajo"],
-  prancha:["Quadril caindo e lombar afundando","Hips sagging, lower back dropping","Cadera cayendo y zona lumbar hundida"]};
+  prancha:["Quadril caindo e lombar afundando","Hips sagging, lower back dropping","Cadera cayendo y zona lumbar hundida"],
+  crucifixo:["Dobrar os cotovelos (vira supino)","Bending the elbows (turns into a press)","Doblar los codos (se vuelve press)"],
+  elevfront:["Jogar o corpo para trás e subir demais","Leaning back and raising too high","Echar el cuerpo atrás y subir demasiado"],
+  testa:["Mexer os ombros (vira supino fechado)","Moving the shoulders (turns into a close-grip press)","Mover los hombros (se vuelve press cerrado)"],
+  remalta:["Cotovelos acima dos ombros","Elbows above the shoulders","Codos por encima de los hombros"],
+  crucinv:["Levantar o tronco e dobrar os cotovelos (vira remada)","Raising the trunk and bending the elbows (turns into a row)","Levantar el tronco y doblar los codos (se vuelve remo)"]};
 ERRS.rosca_h=ERRS.martelo=ERRS.rosca;
 const HPANG=[["frente",20,["Frente","Front","Frente"]],["lado",65,["Lado","Side","Lado"]],["costas",180,["Costas","Back","Espalda"]]];
 const HPSV={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>'};

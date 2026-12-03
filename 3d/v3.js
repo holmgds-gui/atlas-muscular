@@ -633,8 +633,8 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       b:{...STAND(),...both("ombro",{flex:12,abd:16,rot:-8}),...both("cotovelo",{flex:138}),...both("antebraco",{pron:-75})},
       t:[[0.5,0],[1.0,1],[0.3,1],[2.0,0]],cam:[40,0.95,1.05,0],con:1,err:{b:{pelve:{pos:[0,-0.012,0],flex:-8},coluna:{flex:-14},...both("ombro",{flex:40,abd:16,rot:-8})}}},
     martelo:{setup:"pe",feet:{giro:6},hands:"fk",holds:"db",
-      a:{...STAND(),...both("ombro",{flex:0,abd:16}),...both("cotovelo",{flex:12}),...both("antebraco",{pron:0})},
-      b:{...STAND(),...both("ombro",{flex:12,abd:13}),...both("cotovelo",{flex:135}),...both("antebraco",{pron:0})},
+      a:{...STAND(),...both("ombro",{flex:0,abd:20}),...both("cotovelo",{flex:12}),...both("antebraco",{pron:0})},
+      b:{...STAND(),...both("ombro",{flex:12,abd:16}),...both("cotovelo",{flex:127}),...both("antebraco",{pron:0})},
       t:[[0.5,0],[1.0,1],[0.3,1],[2.0,0]],cam:[45,0.95,1.05,0],con:1,err:{b:{pelve:{pos:[0,-0.012,0],flex:-8},coluna:{flex:-14},...both("ombro",{flex:40,abd:13})}}},
     /* lateral raise: the arms go out in the scapular plane (~25° forward), elbows slightly bent, hands at shoulder height */
     elevlat:{setup:"pe",feet:{giro:6},hands:"fk",holds:"db",
@@ -734,6 +734,31 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       a:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:88}),...both("antebraco",{pron:40})},
       b:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:88}),...both("antebraco",{pron:40})},
       t:[[3,0]],cam:[62,0.3,1.15,0.2],con:0,err:{a:{lombar:{flex:-16},...both("quadril",{flex:-8,abd:4})},b:{lombar:{flex:-16},...both("quadril",{flex:-8,abd:4})}}},
+    /* 0.99: dumbbell fly on a flat bench — arms open in an arc with the elbows a little bent, then close over the chest */
+    crucifixo:{setup:"deitado",hands:"fk",holds:"db",eq:["banco"],
+      a:{pelve:{pos:[0,-0.42,-0.05],flex:-90},coluna:{flex:-6},cervical:{flex:4},...SUP_LEGS,...both("ombro",{flex:86,abd:6,rot:0}),...both("cotovelo",{flex:14}),...both("antebraco",{pron:0})},
+      b:{pelve:{pos:[0,-0.42,-0.05],flex:-90},coluna:{flex:-6},cervical:{flex:4},...SUP_LEGS,...both("ombro",{flex:14,abd:76,rot:4}),...both("cotovelo",{flex:24}),...both("antebraco",{pron:0})},
+      t:[[0.6,0],[1.6,1],[0.3,1],[1.2,0]],cam:[42,0.68,1.38,-0.3],con:0,err:{b:{...both("ombro",{flex:20,abd:60,rot:10}),...both("cotovelo",{flex:85})}}},
+    /* dumbbell front raise, palms down: straight arms up to shoulder height */
+    elevfront:{setup:"pe",feet:{giro:6},hands:"fk",holds:"db",
+      a:{...STAND(),...both("ombro",{flex:17,abd:12}),...both("cotovelo",{flex:8}),...both("antebraco",{pron:78})},
+      b:{...STAND(),...both("ombro",{flex:88,abd:10}),...both("cotovelo",{flex:8}),...both("antebraco",{pron:78})},
+      t:[[0.5,0],[1.0,1],[0.4,1],[1.6,0]],cam:[50,1.0,1.15,0.1],con:1,err:{b:{pelve:{pos:[0,-0.012,0],flex:-8},coluna:{flex:-14},...both("ombro",{flex:118,abd:10})}}},
+    /* lying triceps extension (skull crusher) with the curl bar: the upper arms stay still, the bar comes to the forehead */
+    testa:{setup:"deitado",hands:"fk",holds:"bar",barra:"curta",eq:["banco"],
+      a:{pelve:{pos:[0,-0.42,-0.05],flex:-90},coluna:{flex:-6},cervical:{flex:4},...SUP_LEGS,...both("ombro",{flex:84,abd:9,rot:0}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:62})},
+      b:{pelve:{pos:[0,-0.42,-0.05],flex:-90},coluna:{flex:-6},cervical:{flex:4},...SUP_LEGS,...both("ombro",{flex:100,abd:9,rot:0}),...both("cotovelo",{flex:118}),...both("antebraco",{pron:62})},
+      t:[[0.6,0],[1.4,1],[0.3,1],[1.1,0]],cam:[62,0.68,1.3,-0.35],con:0,err:{b:{...both("ombro",{flex:58,abd:22,rot:0}),...both("cotovelo",{flex:110})}}},
+    /* barbell upright row: the bar goes up close to the body to the chest, elbows lead and end at shoulder height */
+    remalta:{setup:"pe",feet:{giro:6},hands:"fk",holds:"bar",
+      a:{...STAND(),...both("ombro",{flex:9,abd:-2,rot:0}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:70})},
+      b:{...STAND(),...both("ombro",{flex:14,abd:84,rot:-8}),...both("cotovelo",{flex:128}),...both("antebraco",{pron:70})},
+      t:[[0.5,0],[1.0,1],[0.4,1],[1.6,0]],cam:[38,1.0,1.15,0.1],con:1,err:{b:{...both("ombro",{flex:14,abd:112,rot:-8}),...both("cotovelo",{flex:132})}}},
+    /* bent-over dumbbell reverse fly: trunk leaning forward, arms open out to the sides (rear deltoid) */
+    crucinv:{setup:"pe",feet:{giro:6},hands:"fk",holds:"db",
+      a:{pelve:{pos:[0,-0.05,-0.15],flex:62},coluna:{flex:2},cervical:{flex:-22},...both("quadril",{abd:6,rot:-6}),...both("ombro",{flex:62,abd:6,rot:0}),...both("cotovelo",{flex:14}),...both("antebraco",{pron:0})},
+      b:{pelve:{pos:[0,-0.05,-0.15],flex:62},coluna:{flex:2},cervical:{flex:-22},...both("quadril",{abd:6,rot:-6}),...both("ombro",{flex:60,abd:82,rot:0}),...both("cotovelo",{flex:18}),...both("antebraco",{pron:0})},
+      t:[[0.5,0],[1.0,1],[0.5,1],[1.5,0]],cam:[30,0.8,1.15,0],con:1,err:{b:{pelve:{pos:[0,-0.03,-0.1],flex:38},...both("ombro",{flex:20,abd:50,rot:0}),...both("cotovelo",{flex:90})}}},
     /* seated dumbbell shoulder press, bench upright (~80°) */
     desenv_h:{setup:"inclinado",inc:80,hands:"db",db:"ohp",gx:[0.06,0.055],eq:["banco_inc"],
       a:{pelve:{pos:[0,0,0],flex:-10},coluna:{flex:-2},cervical:{flex:0},...both("quadril",{flex:82,abd:16}),...both("joelho",{flex:85}),...both("ombro",{flex:20,abd:80,rot:-60}),...both("cotovelo",{flex:100}),...both("antebraco",{pron:50})},
@@ -852,28 +877,34 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
         if(Math.abs(d.x)>0.09||d.length()>0.16)continue;const bin=Math.round(t*10);f[bin]=Math.max(f[bin],d.z)}
       out[seg+"_"+sd]={A,B,f}}
     return out}
-  function barClear(m,y){let z=-9;for(const L of Object.values(m.legs)){const g=rig.G[L.A],a=jp(L.A),b=jp(L.B),fr=new THREE.Vector3(0,0,1).applyQuaternion(wq(g));let prev=null;
-      for(let i=0;i<=10;i++){const p=a.clone().lerp(b,i/10).addScaledVector(fr,L.f[i]);if(prev&&(prev.y-y)*(p.y-y)<=0&&prev.y!==p.y){const k=(y-prev.y)/(p.y-prev.y);z=Math.max(z,prev.z+(p.z-prev.z)*k)}prev=p}}
+  /* 0.99: thigh and shin points are chained per side (a bar exactly at knee height fell in the gap between them) */
+  function barClear(m,y){let z=-9;for(const sd of ["d","e"]){let prev=null;for(const seg of ["coxa_","perna_"]){const L=m.legs[seg+sd];if(!L)continue;const g=rig.G[L.A],a=jp(L.A),b=jp(L.B),fr=new THREE.Vector3(0,0,1).applyQuaternion(wq(g));
+      for(let i=0;i<=10;i++){const p=a.clone().lerp(b,i/10).addScaledVector(fr,L.f[i]);if(prev&&(prev.y-y)*(p.y-y)<=0&&prev.y!==p.y){const k=(y-prev.y)/(p.y-prev.y);z=Math.max(z,prev.z+(p.z-prev.z)*k)}prev=p}}}
     return z}
   function easeP(P,d,b,u){const E=d.ease;if(!E)return;for(const [path,f] of Object.entries(E)){const [j,mv]=path.split("."),k=f(u),A=d.a[j]&&d.a[j][mv],B=b[j]&&b[j][mv];if(A==null||B==null)continue;
       P[j][mv]=Array.isArray(A)?A.map((x,i)=>x+(B[i]-x)*k[i]):A+(B-A)*k}}
   /* a hanging bar: where the straight arms reach (shoulder → closed hand), in front of the legs (and on the floor at most) */
   function hangBar(m,zMin,floor){let by=floor?0.225:0,bz=zMin;for(let it=0;it<3;it++){let y=9;for(const [sd,x] of [["d",-m.gx],["e",m.gx]]){const sh=jp("ombro_"+sd),R=sh.distanceTo(hook(sd).c)*0.9985,dx=x-sh.x,dz=bz-sh.z;
-        y=Math.min(y,sh.y-Math.sqrt(Math.max(0,R*R-dx*dx-dz*dz)))}by=floor?Math.max(0.225,y):y;bz=m.legs?Math.max(zMin,barClear(m,by)+0.016):zMin}
+        y=Math.min(y,sh.y-Math.sqrt(Math.max(0,R*R-dx*dx-dz*dz)))}by=floor?Math.max(0.225,y):y;bz=m.legs?Math.max(zMin,barClear(m,by)+0.026):zMin}
     return new THREE.Vector3(0,by,bz)}
   function barAt(m,u){const d=m.d;
-    if(d.bar==="costas"){const t1=jp("T1"),up=t1.clone().sub(jp("T6")).normalize(),bk=new THREE.Vector3(0,up.z,-up.y);const b=t1.clone().addScaledVector(bk,m.sex==="f"?0.075:0.085).addScaledVector(up,-0.015);b.x=0;return b}
+    if(d.bar==="costas"){const t1=jp("T1"),up=t1.clone().sub(jp("T6")).normalize(),bk=new THREE.Vector3(0,up.z,-up.y);const b=t1.clone().addScaledVector(bk,m.sex==="f"?0.08:0.093).addScaledVector(up,-0.015);b.x=0;return b}
     if(d.bar==="pend")return hangBar(m,m.barZ,!!d.floor);
     if(d.bar==="fixa")return m.barPt.clone();
     if(d.bar==="paralela")return new THREE.Vector3(0,m.H,0);
     if(d.bar==="puxada"||d.bar==="vpega")return m.top.clone().lerp(m.low,sm(u));
     if(d.bar==="quadril"){const g=rig.G.pelve,b=jp("pelve").add(m.hipOff.clone().applyQuaternion(wq(g)));b.x=0;return b}
-    if(d.bar==="remo"){const k=sm(u);return m.hang.clone().lerp(m.belly,k)}
-    if(d.bar==="press"){const y=m.low.y+(m.top.y-m.low.y)*sm(u),t=Math.min(1,Math.max(0,(u-0.45)/0.55)),z=m.low.z+(m.top.z-m.low.z)*sm(t);return new THREE.Vector3(0,y,z)}
+    if(d.bar==="remo"){const k=sm(u);/* 0.99: with the mistake the trunk rises, so the start (arms hanging) follows the shoulders */
+      const h=m.err?hangBar(m,(jp("ombro_d").z+jp("ombro_e").z)/2+0.02,false):m.hang;return h.clone().lerp(m.belly,k)}
+    if(d.bar==="press"){const y=m.low.y+(m.top.y-m.low.y)*sm(u),t=Math.min(1,Math.max(0,(u-0.45)/0.55));let z=m.low.z+(m.top.z-m.low.z)*sm(t);
+      /* 0.99: the bar goes around the face (it touched the nose on the way up): in front of the face + 3,5 cm while it passes it */
+      if(m.face){const h=jp("cabeca"),fz=h.z+m.face.z+0.035,lo=h.y+m.face.lo,hi=h.y+m.face.hi,w=y<lo?Math.max(0,1-(lo-y)/0.04):y>hi?Math.max(0,1-(y-hi)/0.04):1;z=Math.max(z,z+(fz-z)*w)}
+      return new THREE.Vector3(0,y,z)}
     const k=sm(u),b=m.top.clone().lerp(m.low,k);b.z=m.top.z+(m.low.z-m.top.z)*Math.pow(u,0.7);return b}
   function dbAt(m,u){if(m.d.db==="hang"){/* hanging at the sides from the shoulders, a little out to clear the thighs */
-      return ["d","e"].map((sd,i)=>{const S=jp("ombro_"+sd);return S.add(new THREE.Vector3(0,-m.reach,0)).add(new THREE.Vector3(i?0.05:-0.05,0,0.02))})}
-    const k=sm(u);return [0,1].map(i=>m.dbA[i].clone().lerp(m.dbB[i],k))}
+      return ["d","e"].map((sd,i)=>{const S=jp("ombro_"+sd),sg=i?1:-1,x=sg*Math.max(Math.abs(S.x)+0.085,Math.abs(jp("quadril_"+sd).x)+0.175);const p=S.add(new THREE.Vector3(0,-m.reach,0.02));p.x=x;return p})}
+    /* 0.99: overhead press — the dumbbells stay wide and only come in near the top (a straight line passed through the head) */
+    const k=sm(u);return [0,1].map(i=>{const p=m.dbA[i].clone().lerp(m.dbB[i],k);if(m.d.db==="ohp")p.x=m.dbA[i].x+(m.dbB[i].x-m.dbA[i].x)*k*k*k;return p})}
   function placeHeld(m){const d=m.d;
     if(m.lever){/* machine lever: pivot at the knee axis beside the seat, the roller against the shin (front) or behind the ankle */
       const sd="d",kn=jp("joelho_"+sd),an=jp("tornozelo_"+sd),sh=an.clone().sub(kn),L=sh.length();sh.normalize();
@@ -986,13 +1017,13 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       const chY=skinAt(["peito_superior","peito_medial","peito_inferior"],new THREE.Vector3(0,(sd.y+se.y)/2+0.15,cz),Z,Y,0.04,0.14).y;
       m.low=new THREE.Vector3(0,chY+0.016,cz);
       const dx=m.gx-Math.abs(sd.x),reach=la*0.988+0.068;m.top=new THREE.Vector3(0,(sd.y+se.y)/2+Math.sqrt(Math.max(0.01,reach*reach-dx*dx)),sz+0.035)}
-    if(d.bar==="remo"){m.legs=m.legs||legFront();m.hang=hangBar(m,(sd.z+se.z)/2+0.02,false);const bl=farthest(["abdomen_supra","abdomen_infra"],tf.front);m.belly=bl.p.clone().addScaledVector(tf.front,0.03);m.belly.x=0}
+    if(d.bar==="remo"){m.legs=m.legs||legFront();m.hang=hangBar(m,(sd.z+se.z)/2+0.02,false);const bl=farthest(["abdomen_supra","abdomen_infra"],tf.front);m.belly=bl.p.clone().addScaledVector(tf.front,0.03);if(m.sex==="f")m.belly.addScaledVector(tf.up,-0.03);m.belly.x=0}
     if(d.bar==="press"){const fr=farthest(["peito_superior"],new THREE.Vector3(0,0,1));const sy=(sd.y+se.y)/2,sz=(sd.z+se.z)/2;
-      m.low=new THREE.Vector3(0,sy+0.02,Math.max(fr.d+0.03,sz+0.12));const dx=m.gx-Math.abs(sd.x),reach=la*0.97+0.075;m.top=new THREE.Vector3(0,sy+Math.sqrt(Math.max(0.01,reach*reach-dx*dx)),sz-0.01)}
+      m.low=new THREE.Vector3(0,sy+0.02,Math.max(fr.d+0.03,sz+0.12));{const hb=boxOf(["cabeca"]),h=jp("cabeca");m.face={z:hb.max.z-h.z,lo:hb.min.y+0.06-h.y,hi:hb.max.y-h.y}}const dx=m.gx-Math.abs(sd.x),reach=la*0.97+0.075;m.top=new THREE.Vector3(0,sy+Math.sqrt(Math.max(0.01,reach*reach-dx*dx)),sz-0.01)}
     if(d.db==="press"||d.db==="ohp"){const reach=la*0.97+0.06;m.dbA=[];m.dbB=[];
       for(const [S,s] of [[sd,-1],[se,1]]){const lat=new THREE.Vector3(s,0,0);
-        if(d.db==="press"){m.dbA.push(S.clone().add(new THREE.Vector3(0,reach,0)).addScaledVector(lat,0.055));m.dbB.push(S.clone().addScaledVector(tf.front,0.11).addScaledVector(tf.up,-0.11).addScaledVector(lat,0.19+(m.err&&d.err.dbLat||0)))}
-        else{m.dbA.push(S.clone().addScaledVector(lat,0.12).addScaledVector(tf.up,0.09).addScaledVector(tf.front,0.03));m.dbB.push(S.clone().addScaledVector(tf.up,reach).addScaledVector(lat,-0.03))}}}
+        if(d.db==="press"){m.dbA.push(S.clone().add(new THREE.Vector3(0,reach,0)).addScaledVector(lat,0.055));m.dbB.push(S.clone().addScaledVector(tf.front,0.11).addScaledVector(tf.up,-0.11).addScaledVector(lat,0.215+(m.err&&d.err.dbLat||0)))}
+        else{m.dbA.push(S.clone().addScaledVector(lat,0.16).addScaledVector(tf.up,0.13).addScaledVector(tf.front,0.06));m.dbB.push(S.clone().addScaledVector(tf.up,reach).addScaledVector(lat,-0.02).addScaledVector(tf.front,0.03))}}}
     if(d.db==="hang")m.reach=la*0.97+0.06;
     if(d.bar==="puxada"){/* top: straight arms overhead (a little in front); bottom: the top of the chest at the end pose */
       const dx=m.gx-Math.abs(sd.x),reach=la*0.97+0.075;m.top=new THREE.Vector3(0,(sd.y+se.y)/2+Math.sqrt(Math.max(0.01,reach*reach-dx*dx)),(sd.z+se.z)/2+0.07);
@@ -1128,12 +1159,14 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     /* 0.76: how many parts are skinned to the joints; each part's box with the pose applied (CPU skinning, slow) */
     skinned(){return [pickables.filter(o=>o.isSkinnedMesh).length,pickables.length]},
     /* 0.84 (tests): the closest any vertex of these parts comes to the segment p0–p1 (metres; JS linear skinning) */
-    nearest(ks,p0,p1){updW();const A=new THREE.Vector3().fromArray(p0),B=new THREE.Vector3().fromArray(p1),ln=new THREE.Line3(A,B),v=new THREE.Vector3(),c=new THREE.Vector3();let best=9,bp=null;
-      for(const k of ks){const o=parts[k];if(!o)continue;const n=o.geometry.attributes.position.count;for(let i=0;i<n;i++){o.getVertexPosition(i,v);v.applyMatrix4(o.matrixWorld);ln.closestPointToPoint(v,true,c);const d=c.distanceTo(v);if(d<best){best=d;bp=v.toArray()}}}
-      return {d:best,p:bp}},
+    nearest(ks,p0,p1){updW();const A=new THREE.Vector3().fromArray(p0),B=new THREE.Vector3().fromArray(p1),ln=new THREE.Line3(A,B),v=new THREE.Vector3(),c=new THREE.Vector3();let best=9,bp=null,bk=null;
+      for(const k of ks){const o=parts[k];if(!o)continue;const n=o.geometry.attributes.position.count;for(let i=0;i<n;i++){o.getVertexPosition(i,v);v.applyMatrix4(o.matrixWorld);ln.closestPointToPoint(v,true,c);const d=c.distanceTo(v);if(d<best){best=d;bp=v.toArray();bk=k}}}
+      return {d:best,p:bp,k:bk}},
     lowest(ks){updW();const v=new THREE.Vector3();let best=null;for(const k of ks||Object.keys(parts)){const o=parts[k];if(!o)continue;const n=o.geometry.attributes.position.count;
       for(let i=0;i<n;i++){o.getVertexPosition(i,v);v.applyMatrix4(o.matrixWorld);if(!best||v.y<best.p[1])best={k,p:v.toArray()}}}return best},
     eqInfo(){const m=MOT;if(!m)return null;const a=v=>v&&v.toArray?v.toArray().map(x=>+x.toFixed(3)):v;return {rail:a(m.rail),travel:m.travel,sled:m.sled&&a(m.sled.position),pulley:a(m.pulley),plate:a(m.plate),plateZ:m.plateZ,plateN:a(m.plateN),seatZ:m.seatZ,top:a(m.top),low:a(m.low),knot:a(m.knot),cab:m.cab?{p:a(m.cab.position),len:+m.cab.scale.y.toFixed(3)}:m.cabs?{len:Math.min(...m.cabs.map(c=>+c.scale.y.toFixed(3)))}:null}},
+    /* 0.99 (tests): the axis of each dumbbell head (4 segments; head radius 7,5 cm) */
+    dbSeg(){if(!MOT||!MOT.db)return null;const r=[];for(const o of MOT.db){const v=new THREE.Vector3(1,0,0).applyQuaternion(o.quaternion);for(const sg of [-1,1])r.push([o.position.clone().addScaledVector(v,sg*0.08).toArray(),o.position.clone().addScaledVector(v,sg*0.165).toArray()])}return r},
     bar(){return MOT&&MOT.barPt?MOT.barPt.toArray():MOT&&MOT.bar?MOT.bar.position.toArray():null},
     partBoxes(){updW();const r={};for(const [k,o] of Object.entries(parts)){const b=new THREE.Box3().expandByObject(o,true);r[k]={min:b.min.toArray(),max:b.max.toArray()}}return r},
     boxes(){if(!bones||!root)return null;const bb=new THREE.Box3();for(const o of boneMs)if(o.visible)bb.expandByObject(o);const cv=root.visible;const v0=Object.values(parts).map(o=>o.visible);Object.values(parts).forEach(o=>o.visible=true);
