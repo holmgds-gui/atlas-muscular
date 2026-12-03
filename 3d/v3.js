@@ -601,6 +601,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
   const both=(j,v)=>({[j+"_d"]:v,[j+"_e"]:v});
   const SUP_LEGS={...both("quadril",{flex:20,abd:20}),...both("joelho",{flex:80})};
   const STAND=(o={})=>({pelve:{pos:[0,-0.012,0],flex:0},coluna:{flex:0},cervical:{flex:0},...both("quadril",{abd:6,rot:-6}),...o});
+  const SB=-40;/* 1.11: side bend toward the right (dumbbell) side; sign checked by the head x */
   const MOV={
     agach:{setup:"pe",feet:{wide:0.07,giro:20},hands:"bar",bar:"costas",gx:[0.34,0.31],eq:["stands"],
       a:{pelve:{pos:[0,-0.035,-0.01],flex:4},coluna:{flex:-3},cervical:{flex:0},quadril_d:{abd:12,rot:-12},quadril_e:{abd:12,rot:-12},...ARMS_SQ},
@@ -806,6 +807,18 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       a:{...STAND(),...both("ombro",{flex:3,abd:8}),...both("cotovelo",{flex:12}),...both("antebraco",{pron:-72})},
       b:{...STAND(),...both("ombro",{flex:-34,abd:16}),...both("cotovelo",{flex:112}),...both("antebraco",{pron:-72})},
       t:[[0.5,0],[1.0,1],[0.4,1],[2.0,0]],cam:[45,0.95,1.05,0],con:1,err:{b:{...both("ombro",{flex:20,abd:8}),...both("cotovelo",{flex:136})}}},
+    /* 1.11: 21s — the barbell curl in three parts shown once each: bottom half (straight arms → 90°), top half (90° → top),
+       full range. Same poses as the curl, only the timeline changes */
+    r21:{setup:"pe",feet:{giro:6},hands:"fk",holds:"bar",
+      a:{...STAND(),...both("ombro",{flex:4,abd:8}),...both("cotovelo",{flex:12}),...both("antebraco",{pron:-72})},
+      b:{...STAND(),...both("ombro",{flex:16,abd:8}),...both("cotovelo",{flex:138}),...both("antebraco",{pron:-72})},
+      t:[[0.4,0],[0.7,0.5],[0.6,0],[0.6,0.5],[0.6,1],[0.6,0.5],[0.7,0],[1.0,1],[1.6,0]],cam:[40,0.95,1.05,0],con:[0.5,1],err:{b:{pelve:{pos:[0,-0.012,0],flex:-8},coluna:{flex:-14},...both("ombro",{flex:42,abd:8})}}},
+    /* 1.11: dumbbell side bend — one dumbbell in the right hand, the left hand on the waist; the trunk bends down to the
+       dumbbell side and comes back a little past the middle (the other side's obliques). Mistake: leaning forward */
+    sidebend:{setup:"pe",feet:{giro:6},hands:"fk",holds:"db",um:"d",
+      a:{...STAND(),coluna:{incl:SB},cervical:{flex:0},ombro_d:{flex:0,abd:32},cotovelo_d:{flex:4},antebraco_d:{pron:0},ombro_e:{flex:-15,abd:45,rot:60},cotovelo_e:{flex:100},antebraco_e:{pron:0}},
+      b:{...STAND(),coluna:{incl:-SB/2},cervical:{flex:0},ombro_d:{flex:0,abd:14},cotovelo_d:{flex:4},antebraco_d:{pron:0},ombro_e:{flex:-15,abd:45,rot:60},cotovelo_e:{flex:100},antebraco_e:{pron:0}},
+      t:[[0.5,0],[1.2,1],[0.4,1],[1.5,0]],cam:[0,0.95,1.1,0],errCam:[60,0.95,1.1,0],con:1,err:{a:{coluna:{incl:SB,flex:26}},b:{coluna:{incl:-SB/2,flex:26}}}},
     /* forearm plank: a straight line from the head to the heels, elbows under the shoulders — a hold */
     prancha:{setup:"flexao",hands:"chao",antebraco:true,gx:[0,0],
       a:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:88}),...both("antebraco",{pron:40})},
