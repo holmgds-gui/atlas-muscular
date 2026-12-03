@@ -819,6 +819,23 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       a:{...STAND(),toracica:{incl:SB*0.6},lombar:{incl:SB*0.4},cervical:{flex:0,incl:-SB*0.45},ombro_d:{flex:0,abd:42},cotovelo_d:{flex:4},antebraco_d:{pron:0},ombro_e:{flex:-15,abd:33,rot:60},cotovelo_e:{flex:100},antebraco_e:{pron:0}},
       b:{...STAND(),toracica:{incl:-SB/2*0.6},lombar:{incl:-SB/2*0.4},cervical:{flex:0,incl:SB/2*0.45},ombro_d:{flex:0,abd:14},cotovelo_d:{flex:4},antebraco_d:{pron:0},ombro_e:{flex:-15,abd:43,rot:60},cotovelo_e:{flex:100},antebraco_e:{pron:0}},
       t:[[0.5,0],[1.2,1],[0.4,1],[1.5,0]],cam:[0,0.95,1.1,0],errCam:[60,0.95,1.1,0],con:1,err:{a:{toracica:{incl:SB*0.6},lombar:{incl:SB*0.4},coluna:{flex:26}},b:{toracica:{incl:-SB/2*0.6},lombar:{incl:-SB/2*0.4},coluna:{flex:26}}}},
+    /* 1.13: straight-arm pulldown at the high pulley, standing, trunk leaning ~25°: the arms go in an arc from overhead
+       to the thighs with the elbows a little bent and still. pulldown = straight bar, pullover = rope (same move).
+       Mistake: bending the elbows (it turns into a row/pulldown) */
+    pulldown:{setup:"pe",feet:{giro:6},hands:"fk",holds:"bar",barra:"lat",gx:[0.3,0.28],eq:["polia_alta"],pz:0.3,
+      a:{...STAND({pelve:{pos:[0,-0.03,-0.04],flex:24}}),coluna:{flex:6},cervical:{flex:-14},...both("ombro",{flex:115,abd:12,rot:0}),...both("cotovelo",{flex:14}),...both("antebraco",{pron:60})},
+      b:{...STAND({pelve:{pos:[0,-0.03,-0.04],flex:24}}),coluna:{flex:6},cervical:{flex:-14},...both("ombro",{flex:14,abd:12,rot:0}),...both("cotovelo",{flex:14}),...both("antebraco",{pron:60})},
+      t:[[0.5,0],[0.9,1],[0.6,1],[1.5,0]],cam:[62,1.15,1.3,0.15],con:1,err:{b:{...both("ombro",{flex:24,abd:30,rot:0}),...both("cotovelo",{flex:95})}}},
+    pullover:{setup:"pe",feet:{giro:6},hands:"fk",holds:"corda",eq:["polia_alta"],pegada:1,pz:0.3,
+      a:{...STAND({pelve:{pos:[0,-0.03,-0.04],flex:24}}),coluna:{flex:6},cervical:{flex:-14},...both("ombro",{flex:140,abd:12,rot:0}),...both("cotovelo",{flex:14}),...both("antebraco",{pron:0})},
+      b:{...STAND({pelve:{pos:[0,-0.03,-0.04],flex:24}}),coluna:{flex:6},cervical:{flex:-14},...both("ombro",{flex:14,abd:14,rot:0}),...both("cotovelo",{flex:14}),...both("antebraco",{pron:0})},
+      t:[[0.5,0],[0.9,1],[0.6,1],[1.5,0]],cam:[62,1.15,1.3,0.15],con:1,err:{b:{...both("ombro",{flex:24,abd:30,rot:0}),...both("cotovelo",{flex:95})}}},
+    /* 1.13: high-cable curl (double biceps) between two high pulleys — arms out at shoulder height, palms up; only the
+       elbows bend, the hands come toward the ears. Mistake: the elbows drop */
+    roscaalta:{setup:"pe",feet:{giro:6,wide:0.04},hands:"fk",holds:"alcas",eq:["polia_dupla"],pegada:1,
+      a:{...STAND(),cervical:{flex:-4},...both("ombro",{flex:4,abd:88,rot:-75}),...both("cotovelo",{flex:14}),...both("antebraco",{pron:-80})},
+      b:{...STAND(),cervical:{flex:-4},...both("ombro",{flex:4,abd:88,rot:-75}),...both("cotovelo",{flex:125}),...both("antebraco",{pron:-80})},
+      t:[[0.5,0],[0.9,1],[0.6,1],[1.4,0]],cam:[10,1.25,1.4,0],con:1,err:{b:{...both("ombro",{flex:10,abd:55,rot:-75})}}},
     /* forearm plank: a straight line from the head to the heels, elbows under the shoulders — a hold */
     prancha:{setup:"flexao",hands:"chao",antebraco:true,gx:[0,0],
       a:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:88}),...both("antebraco",{pron:40})},
@@ -1052,8 +1069,8 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     if(m.db)(d.um?[d.um]:["d","e"]).forEach((sd,i)=>{const h=hook(sd);m.db[i].position.copy(h.c);m.db[i].quaternion.setFromUnitVectors(X,h.ax)});
     if(m.rope){const a=hook("d").c,b=hook("e").c,fr=d.rope==="frente",tr=d.rope==="tras",k=a.clone().add(b).multiplyScalar(0.5).add(fr?new THREE.Vector3(0,0.01,0.13):tr?new THREE.Vector3(0,0.02,-0.12):new THREE.Vector3(0,0.075,0.015));m.rope.userData.set(k,a,b,fr||tr?0:0.06);m.knot=k}
     if(m.alcas)["d","e"].forEach((sd,i)=>{const h=hook(sd);m.alcas[i].position.copy(h.c);m.alcas[i].quaternion.setFromUnitVectors(X,h.ax);if(m.cabs)setCyl(m.cabs[i],m.pulleys[i],h.c)});
-    if(m.cab){const e=m.knot||(m.bar&&(d.bar==="vpega"?m.bar.position.clone().add(new THREE.Vector3(0,0,0.11)):m.bar.position));if(e)setCyl(m.cab,m.pulley,e)}
-    if(d.hands==="fk"&&m.bar){const a=hook("d").c,b=hook("e").c;m.bar.position.copy(a).add(b).multiplyScalar(0.5);m.bar.quaternion.setFromUnitVectors(X,b.clone().sub(a).normalize())}}
+    if(d.hands==="fk"&&m.bar){const a=hook("d").c,b=hook("e").c;m.bar.position.copy(a).add(b).multiplyScalar(0.5);m.bar.quaternion.setFromUnitVectors(X,b.clone().sub(a).normalize())}
+    if(m.cab){const e=m.knot||(m.bar&&(d.bar==="vpega"?m.bar.position.clone().add(new THREE.Vector3(0,0,0.11)):m.bar.position));if(e)setCyl(m.cab,m.pulley,e)}}
   function frame(u){const m=MOT,d=m.d,P=lerpP(m.A,m.B,u);easeP(P,{...d,a:m.A},m.B,u);P.pegada_d=P.pegada_e=d.pegada!=null?d.pegada:1;P.ik=m.feet?{pe_d:m.feet[0],pe_e:m.feet[1]}:{};
     if(m.err&&d.err.joelho&&m.feet)P.ik={pe_d:{...m.feet[0],joelho:d.err.joelho*sm(u)},pe_e:{...m.feet[1],joelho:d.err.joelho*sm(u)}};
     if(m.dy||m.dz)P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+(m.dy||0),P.pelve.pos[2]+(m.dz||0)];
@@ -1214,7 +1231,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       m.top=new THREE.Vector3(0,h,S.z+Math.sqrt(Math.max(0.01,reach*reach-(S.y-h)**2)));
       /* the end: in front of the belly as it is at the end pose (with the mistake, the trunk leans back) */
       {const P=lerpP(m.A,m.B,1);P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+m.dy,P.pelve.pos[2]+m.dz];P.ik={};rigPose(P);const b2=farthest(["abdomen_supra"],Z).p;m.low=new THREE.Vector3(0,h,b2.z+0.07);pose0()}m.pulley=new THREE.Vector3(0,h,Math.max(m.plateZ+0.3,m.top.z+0.3))}
-    if((d.hands==="bar"||d.holds==="bar")&&d.bar!=="fixa"&&d.bar!=="paralela"){m.bar=d.bar==="puxada"?latBar():d.bar==="vpega"?vHandle():d.barra==="curta"?curlBar():barbell();m.g.add(m.bar)}
+    if((d.hands==="bar"||d.holds==="bar")&&d.bar!=="fixa"&&d.bar!=="paralela"){m.bar=d.bar==="puxada"?latBar():d.bar==="vpega"?vHandle():d.barra==="curta"?curlBar():d.barra==="lat"?latBar():barbell();m.g.add(m.bar)}
     if(d.holds==="corda"){m.rope=rope();m.g.add(m.rope)}
     if(d.holds==="alcas"){m.alcas=[dHandle(),dHandle()];m.alcas.forEach(a=>m.g.add(a))}
     if(d.hands==="db"||d.holds==="db"){m.db=d.um?[dumbbell()]:[dumbbell(),dumbbell()];m.db.forEach(x=>{if(d.dbS){x.scale.setScalar(d.dbS);x.userData.s=d.dbS}/* 1.07: a lighter, smaller dumbbell */m.g.add(x)})}
@@ -1251,7 +1268,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     if(E.includes("polia_tras")){const k=m.knot||hook("d").c;m.pulley=new THREE.Vector3(0,0.95,k.z-0.85);cableTower(m.g,m.pulley,m.pulley.z-0.3,false)}
     /* 1.07: a flat bench under the glutes, running backwards (concentration curl) */
     if(E.includes("assento")){const gl=farthest(GLUTK,new THREE.Vector3(0,-1,0)).p;flatBench(m.g,d.seat||0.445,gl.z-1.0,gl.z+0.07)}
-    if(E.includes("polia_alta")){const k=m.knot||hook("d").c;m.pulley=new THREE.Vector3(0,2.05,k.z+0.06);cableTower(m.g,m.pulley,m.pulley.z+0.32,false)}
+    if(E.includes("polia_alta")){const k=m.knot||hook("d").c;m.pulley=new THREE.Vector3(0,2.05,k.z+0.06+(d.pz||0));/* 1.13: pz = pulley further forward (straight-arm pulldown) */cableTower(m.g,m.pulley,m.pulley.z+0.32,false)}
     if(E.includes("polia_puxada")){const kn=jp("joelho_d"),seatTop=d.seat||0.47,sz=farthest(GLUTK,new THREE.Vector3(0,-1,0)).p.z,pad=eqMat(0x1e2125,0,.6),fr=eqMat(0x33373d,.45,.45);
       ebox(m.g,0.36,0.07,0.36,0,seatTop-0.035,sz+0.06,pad,"pad");ebox(m.g,0.06,seatTop-0.07,0.06,0,(seatTop-0.07)/2,sz+0.06,fr,"frame");
       const thigh=boxOf(["quad_reto_femoral","quad_vasto_lateral"]).max.y;for(const s of [-1,1]){const r=eqMesh(new THREE.CylinderGeometry(0.055,0.055,0.2,20).rotateZ(Math.PI/2),pad,"pad",m.g);r.position.set(s*0.13,thigh+0.05,kn.z-0.06)}
