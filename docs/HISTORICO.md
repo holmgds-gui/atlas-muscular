@@ -322,6 +322,11 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Investigadas e anotadas, sem mudança: dobra na axila com braço no alto (a tentativa não melhorou) e emendas atrás do ombro (vêm de músculos do modelo que se atravessam, não da pele).
 - **1.03 (dez/2026)**: pedido do dono "no Ao vivo, quando o exercício atual tiver animação, mostre um botão pequeno 'Ver movimento'…" (feito pelo Antigravity, PR #1).
   - **Ao vivo › "▶ Ver movimento"**: aparece ao lado do músculo quando o exercício tem animação; abre o Como fazer por cima e, ao voltar, a série, os valores digitados, o descanso e o cronômetro continuam de onde estavam.
+- **1.04 (dez/2026)**: pente fino de toques (pedido do dono; plano do Claude Code, feito pelo Antigravity, PR #5).
+  - Botões com área de toque de pelo menos 44×44 px (topo, setas, seletores, ajuda, 3D), sem mudar o visual.
+  - O botão de ajuda ao lado dos títulos virou **?** (antes **+**, que parecia "adicionar").
+  - Todo botão responde ao toque (leve encolhida), sem atraso de toque; desligado em "Reduzir animações".
+  - Vibra também ao iniciar descanso, salvar treino/cardio e concluir treino; a vibração ao trocar de aba continua.
 
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
