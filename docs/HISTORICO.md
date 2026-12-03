@@ -320,6 +320,8 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - **Mamas da ♀ na flexão**: achatam contra o peito quando o peito vira para o chão, em vez de ficarem penduradas.
   - **Cotovelo no fundo do supino**: menos volumoso (a pele do cotovelo agora é metade linear).
   - Investigadas e anotadas, sem mudança: dobra na axila com braço no alto (a tentativa não melhorou) e emendas atrás do ombro (vêm de músculos do modelo que se atravessam, não da pele).
+- **1.03 (dez/2026)**: pedido do dono "no Ao vivo, quando o exercício atual tiver animação, mostre um botão pequeno 'Ver movimento'…" (feito pelo Antigravity, PR #1).
+  - **Ao vivo › "▶ Ver movimento"**: aparece ao lado do músculo quando o exercício tem animação; abre o Como fazer por cima e, ao voltar, a série, os valores digitados, o descanso e o cronômetro continuam de onde estavam.
 
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
