@@ -91,10 +91,12 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 
 ## Fluxo de trabalho
 
-- **Claude Opus**: planeja a arquitetura, revisa diffs, mantém este CLAUDE.md e os docs, publica.
-- **Antigravity (Gemini 4 Hydrogen)**: executa o código pesado (index.html, design2.css, 3d/v3.js, docs).
-- **GitHub Copilot**: revisão final dos Pull Requests.
-- Comunicação: Orca (`orca orchestration send/reply`).
+**Regras e processo dos três agentes: [AGENTS.md](AGENTS.md)** (quem faz o quê, ramos, dono de cada arquivo, processo das
+animações, modelo de PR, revisão e publicação). Resumo:
+- **Claude Code**: animações 3D, revisão dos movimentos, publicação (versão, histórico, merge) e este CLAUDE.md.
+- **Antigravity (Gemini)**: telas, textos, CSS e funções fora do 3D, em ramo `agente/antigravity-*` com PR (instruções em `GEMINI.md`).
+- **GitHub Copilot**: revisão de cada PR com a lista do AGENTS.md (instruções em `.github/copilot-instructions.md`).
+- Comunicação pelo Orca (`orca orchestration send/reply`): "pegando", "bloqueado", "pronto para revisão", "publicado".
 
 ## Testes
 
