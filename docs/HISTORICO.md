@@ -337,6 +337,10 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
+- **1.07 (dez/2026)**: o dono escolheu "braço e ombro" para as próximas animações.
+  - **Mais 3 movimentos** (de 42 para 45): **encolhimento** com barra (só os ombros sobem; erro = cotovelos dobrando, que vira remada alta), **tríceps francês na polia** em pé (de costas para a polia baixa, corda atrás da cabeça; erro = cotovelos abrindo) e **rosca concentrada** (sentado na ponta do banco, cotovelo apoiado na coxa, halter menor; erro = ombro balançando e cotovelo saindo da coxa).
+  - Configurações: o botão "Entrar com e-mail" não quebra mais no meio da palavra (Antigravity, PR #8).
+  - Atlas: corrigido o seletor de modos — arrastar enquanto a faixa ainda deslizava era ignorado e a faixa mostrava um modo com o app em outro (vinha da 1.06; Antigravity, PR #10).
 
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
