@@ -308,6 +308,10 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
     - **agachamento**: barra 1 cm mais para trás, apoiada sobre o trapézio;
     - **halteres**: no desenvolvimento sentado, os halteres atravessavam a cabeça no meio da subida (agora ficam abertos e só fecham no alto); no búlgaro e na panturrilha, os halteres entravam na coxa (agora ficam do lado do quadril); no martelo e no supino inclinado, um pouco mais afastados;
     - **remada curvada com erro**: a mão saía da barra quando o tronco subia; corrigido. Na ♀, a barra vai para baixo do peito.
+- **1.00 (dez/2026)**: pedido do dono "animar serrote, hack e afundo andando".
+  - **Mais 3 movimentos no Como fazer** (de 34 para 37): **serrote** (remada unilateral com halter; joelho, canela e mão de um lado no banco reto, o pé para fora da ponta do banco; erro = girar o tronco para puxar), **agachamento hack** na máquina (o carro com encosto e almofadas nos ombros desce pelo trilho a 40°, pés na plataforma inclinada; erro = descer só até a metade) e **afundo andando** com halteres (escolha do dono: **anda no lugar**, passos alternados com o pé de trás na ponta; erro = passo curto, com o joelho passando muito da ponta do pé).
+  - Medidas: canela no banco a 0,1–0,4 cm, solas a 0,1 cm da plataforma, halteres a pelo menos 6 cm do corpo, nada abaixo do chão (♂ e ♀, certo e com erro).
+  - **Equipe**: o GitHub Copilot saiu; agora são só o Claude Code (que também revisa cada PR) e o Antigravity.
 
 ## 17. Perguntas que o dono fez (respostas resumidas)
 
