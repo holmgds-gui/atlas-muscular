@@ -1080,6 +1080,15 @@ html.d2:not(#t13) .htabs button{border-radius:0}
 html.d2:not(#t13) .htabs button[aria-current="page"]{background:var(--target);color:#fff;clip-path:polygon(var(--cut-s) 0,100% 0,calc(100% - var(--cut-s)) 100%,0 100%)}
 html.d2:not(#t13) .modesw{background:none;border-radius:0;border-bottom:1px solid var(--line2)}
 html.d2:not(#t13) .btabs button[aria-current="page"]{border-radius:0;clip-path:polygon(var(--cut-s) 0,100% 0,calc(100% - var(--cut-s)) 100%,0 100%)}
+/* ---- T13 layer 3: cards. No rounded corners; the top-right corner is cut at the same angle (dx = --cc, dy = 4*--cc, tan14 = .25).
+   The clip polygon reaches far outside the box on every other side, so popovers and shadows that overflow a card are not cut. ---- */
+html.d2{--cc:8px;--cc-s:5px}
+html.d2:not(#t13) :is(.card,.rt-grp,.rt-week,.gl-g,.jl){--c:var(--cc);border-radius:0;
+  clip-path:polygon(-999px calc(-20*var(--c)),calc(100% - 6*var(--c)) calc(-20*var(--c)),100% calc(4*var(--c)),calc(100% + 999px) calc(4*var(--c)),calc(100% + 999px) calc(100% + 999px),-999px calc(100% + 999px))}
+html.d2:not(#t13) :is(.ach,.ex){--c:var(--cc-s);border-radius:0;
+  clip-path:polygon(-999px calc(-20*var(--c)),calc(100% - 6*var(--c)) calc(-20*var(--c)),100% calc(4*var(--c)),calc(100% + 999px) calc(4*var(--c)),calc(100% + 999px) calc(100% + 999px),-999px calc(100% + 999px))}
+html.d2:not(#t13) .rt-grp{overflow:visible}
+html.d2:not(#t13) .inp,html.d2:not(#t13) select.inp,html.d2:not(#t13) select{border-radius:0}
 /* T13-END */
 </style>
 <!-- design Arena = padrão desde a 0.42 (decisão do dono); o clássico ficou no ramo design-classico -->
