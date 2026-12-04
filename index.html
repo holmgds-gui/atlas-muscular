@@ -1046,6 +1046,32 @@ html.noanim .hp-ph i s{transition:none}
 </style>
 <script>document.documentElement.classList.add("d2");try{const c=JSON.parse(localStorage.getItem("atlas-conf")||"{}");if(c.theme==="light"||c.theme==="dark")document.documentElement.setAttribute("data-theme",c.theme);if(c.noanim)document.documentElement.classList.add("noanim")}catch(_){}</script>
 <link rel="stylesheet" href="design2.css"><script defer src="design2.js"></script>
+<style id="t13">
+/* ---- T13 layer 1: token + buttons (corte inclinado). Angle = skewX(-14deg) of the red "/" in the titles: tan(14deg)=0.249, so
+   an 11px cut on a ~44px-high box. The shape is a clip-path; the 1px border is a ::before inset inside the same clip (clip-path
+   would otherwise cut a real border). The text is never skewed. Keyboard focus = the border turns into a 2px focus ring. ---- */
+html.d2{--cut:11px;--cut-s:5px;--cut-pad:5px}
+html.d2:not(#t13) :is(.btn,.tgl,.p3btn,.clear,.group button,.em-go,.empty button) {
+  --bw:1px;--cut-bd:var(--line2);--cut-bg:var(--surface2);
+  border:0;border-radius:0;background:var(--cut-bd);contain:layout;
+  clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%);
+  padding-inline:calc(16px + var(--cut-pad))}
+html.d2:not(#t13) :is(.btn,.tgl,.p3btn,.clear,.group button,.em-go,.empty button)::before{
+  content:"";position:absolute;inset:var(--bw);z-index:-1;background:var(--cut-bg);
+  clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)}
+html.d2:not(#t13) :is(.btn,.tgl,.p3btn,.clear,.group button,.em-go,.empty button):hover{--cut-bd:color-mix(in srgb,var(--ink) 25%,var(--line2))}
+html.d2:not(#t13) :is(.btn,.tgl,.p3btn,.clear,.group button,.em-go,.empty button):focus-visible{--bw:2px;--cut-bd:var(--focus);outline:none}
+html.d2:not(#t13) .btn.primary,html.d2:not(#t13) .empty button{--cut-bd:var(--target);--cut-bg:var(--target)}
+html.d2:not(#t13) .btn.danger{--cut-bd:color-mix(in srgb,var(--danger) 45%,var(--surface2));--cut-bg:color-mix(in srgb,var(--danger) 12%,var(--surface2))}
+html.d2:not(#t13) .btn.primary:focus-visible,html.d2:not(#t13) .btn.danger:focus-visible{--cut-bd:var(--focus)}
+html.d2:not(#t13) .btn.primary:focus-visible::before{background:var(--target)}
+html.d2:not(#t13) .storeupd .btn{padding-inline:calc(12px + var(--cut-pad))}
+html.d2:not(#t13) .p3btn{padding-inline:calc(12px + var(--cut-pad))}
+html.d2:not(#t13) .group button,html.d2:not(#t13) .clear{padding-inline:calc(10px + var(--cut-pad));--cut:8px}
+html.d2:not(#t13) .tgl-sex{padding-inline:calc(14px + var(--cut-pad))}
+html.d2:not(#t13) .btn:disabled{opacity:.45}
+/* T13-END */
+</style>
 <!-- design Arena = padrão desde a 0.42 (decisão do dono); o clássico ficou no ramo design-classico -->
 </head>
 <body>
