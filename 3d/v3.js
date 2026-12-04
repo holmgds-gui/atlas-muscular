@@ -1115,6 +1115,61 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       a:{pelve:{pos:[0,0,0],flex:24},coluna:{flex:30},cervical:{flex:-16},...both("quadril",{flex:110,abd:16}),...both("joelho",{flex:85}),...both("ombro",{flex:28,abd:-6,rot:0}),...both("cotovelo",{flex:88}),...both("antebraco",{pron:-80}),...both("punho",{flex:-55})},
       b:{pelve:{pos:[0,0,0],flex:24},coluna:{flex:30},cervical:{flex:-16},...both("quadril",{flex:110,abd:16}),...both("joelho",{flex:85}),...both("ombro",{flex:28,abd:-6,rot:0}),...both("cotovelo",{flex:88}),...both("antebraco",{pron:-80}),...both("punho",{flex:60})},
       t:[[0.5,0],[0.8,1],[0.4,1],[1.2,0]],cam:[70,0.75,1.0,0.25],con:1,err:{b:{...both("ombro",{flex:42,abd:-6,rot:0}),...both("cotovelo",{flex:110}),...both("punho",{flex:40})}}},
+    /* 1.20: hanging windshield wiper — hanging from the bar with the legs up, the hips turn the legs to one side, back
+       through the middle and to the other (u −1…1: b is the right side, a the middle); the chest stays square. Mistake: the knees bending and the legs dropping */
+    wiper:{setup:"pendurado",hands:"bar",bar:"fixa",gx:[0.31,0.28],eq:["barra_fixa"],rise:0,
+      a:{pelve:{pos:[0,0,0],flex:-2,rot:0},lombar:{flex:18,rot:0},toracica:{flex:0,rot:0},cervical:{flex:0},...both("tornozelo",{flex:-25}),...both("cla",{elev:0}),...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60}),...both("quadril",{flex:100,abd:2}),...both("joelho",{flex:4})},
+      b:{pelve:{pos:[0,0,0],flex:-2,rot:-50},lombar:{flex:18,rot:45},toracica:{flex:0,rot:45},cervical:{flex:0},...both("tornozelo",{flex:-25}),...both("cla",{elev:0}),...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60}),...both("quadril",{flex:100,abd:2}),...both("joelho",{flex:4})},
+      t:[[0.5,0],[1.1,1],[0.4,1],[1.1,0],[1.1,-1],[0.4,-1],[1.1,0]],cam:[8,1.3,1.6,0],con:[1,-1],err:{a:{...both("quadril",{flex:62,abd:2}),...both("joelho",{flex:60})},b:{...both("quadril",{flex:62,abd:2}),...both("joelho",{flex:60})}}},
+    /* 1.20: sissy squat — standing, the knees travel far forward while the trunk leans back: a straight line from the knees
+       to the shoulders (the hips stay open), arms forward for balance. Mistake: bending at the hips (a normal squat) */
+    sissy:{setup:"pe",feet:{wide:0.02,giro:6},hands:"fk",pegada:0.5,
+      a:{...STAND(),...both("ombro",{flex:20,abd:8,rot:0}),...both("cotovelo",{flex:20})},
+      b:{...STAND({pelve:{pos:[0,-0.27,0.14],flex:-32}}),cervical:{flex:22},...both("quadril",{abd:8,rot:-6}),...both("ombro",{flex:55,abd:8,rot:0}),...both("cotovelo",{flex:10})},
+      t:[[0.5,0],[1.8,1],[0.3,1],[1.3,0]],cam:[80,0.8,1.7,0.1],con:1,err:{b:{...STAND({pelve:{pos:[0,-0.34,-0.12],flex:35}}),...both("quadril",{abd:10,rot:-8}),...both("ombro",{flex:80,abd:8,rot:0}),...both("cotovelo",{flex:10})}}},
+    /* 1.20: glute-ham raise — knees just behind the pad of the machine, feet against the plate; from the body straight and
+       level the knees bend and pull it up to vertical (pelve flex + joelho flex stays 95, so the shins stay put). Mistake: bending at the hips */
+    ghr:{setup:"joelhos",kY:0.95,hands:"fk",eq:["ghr"],pegada:0.5,
+      a:{pelve:{pos:[0,0,0],flex:85},coluna:{flex:0},cervical:{flex:-12},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:10}),...both("tornozelo",{flex:-40}),...both("ombro",{flex:30,abd:10,rot:60}),...both("cotovelo",{flex:120})},
+      b:{pelve:{pos:[0,0,0],flex:0},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:95}),...both("tornozelo",{flex:-40}),...both("ombro",{flex:30,abd:10,rot:60}),...both("cotovelo",{flex:120})},
+      t:[[0.5,0],[1.6,1],[0.4,1],[2.0,0]],cam:[80,0.95,1.9,0.1],con:1,err:{a:{pelve:{pos:[0,0,0],flex:85},...both("quadril",{flex:60,abd:4}),...both("joelho",{flex:70})},b:{pelve:{pos:[0,0,0],flex:45},...both("quadril",{flex:45,abd:4}),...both("joelho",{flex:95})}}},
+    /* 1.20: 45° back extension — thighs on the pad, feet under the roller (the knees stay put: setup joelhos with kY), arms
+       crossed on the chest; the trunk bends down at the hips and comes back up to a straight line. Mistake: going past the line, arching the low back */
+    extlombar:{setup:"joelhos",kY:0.5,hands:"fk",eq:["hiper45"],pegada:0.5,
+      a:{pelve:{pos:[0,0,0],flex:45},coluna:{flex:0},cervical:{flex:-6},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:0}),...both("ombro",{flex:30,abd:10,rot:60}),...both("cotovelo",{flex:120})},
+      b:{pelve:{pos:[0,0,0],flex:125},coluna:{flex:8},cervical:{flex:0},...both("quadril",{flex:80,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:0}),...both("ombro",{flex:30,abd:10,rot:60}),...both("cotovelo",{flex:120})},
+      t:[[0.5,0],[1.8,1],[0.3,1],[1.6,0]],cam:[80,0.85,1.9,0.1],con:0,err:{a:{pelve:{pos:[0,0,0],flex:25},...both("quadril",{flex:-20,abd:4}),lombar:{flex:-22},cervical:{flex:-18}}}},
+    /* 1.20: reverse hyperextension — prone on the machine's pad with the hips at its end, hands on the pad's legs; the
+       straight legs swing up from hanging to level with the body, pushing the roller. Mistake: going past level, arching the low back */
+    revhyper:{setup:"brucos",chaoY:0.03,hands:"fk",eq:["banco_brucos","revhyper"],pegada:0.7,
+      a:{pelve:{pos:[0,0,0],flex:88},coluna:{flex:0},cervical:{flex:-10},...both("quadril",{flex:88,abd:4}),...both("joelho",{flex:4}),...both("tornozelo",{flex:-10}),...both("ombro",{flex:45,abd:12,rot:0}),...both("cotovelo",{flex:40}),...both("antebraco",{pron:60})},
+      b:{pelve:{pos:[0,0,0],flex:88},coluna:{flex:0},cervical:{flex:-10},...both("quadril",{flex:2,abd:4}),...both("joelho",{flex:4}),...both("tornozelo",{flex:-10}),...both("ombro",{flex:45,abd:12,rot:0}),...both("cotovelo",{flex:40}),...both("antebraco",{pron:60})},
+      t:[[0.5,0],[1.0,1],[0.4,1],[1.5,0]],cam:[80,0.85,2.0,0],con:1,err:{b:{...both("quadril",{flex:-22,abd:4}),lombar:{flex:-20}}}},
+    /* 1.20: dragon flag — on the back, hands holding a bench behind the head; only the upper back stays down and the body,
+       straight from the shoulders to the feet, lowers slowly to just off the floor. Mistake: bending at the hips */
+    dragon:{setup:"chao",hands:"fk",maosFixas:true,soltos:true,costas:"fixo",pegada:1,eq:["banco_cabeca"],
+      a:{pelve:{pos:[0,0,0],flex:-150},coluna:{flex:0},cervical:{flex:30},...both("quadril",{flex:0,abd:2}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-20}),...both("ombro",{flex:55,abd:16,rot:0}),...both("cotovelo",{flex:90}),...both("antebraco",{pron:0})},
+      b:{pelve:{pos:[0,0,0],flex:-102},coluna:{flex:0},cervical:{flex:20},...both("quadril",{flex:0,abd:2}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-20}),...both("ombro",{flex:150,abd:16,rot:0}),...both("cotovelo",{flex:40}),...both("antebraco",{pron:0})},
+      t:[[0.5,0],[2.4,1],[0.3,1],[1.3,0]],cam:[80,0.55,2.0,0],con:1,err:{b:{pelve:{pos:[0,0,0],flex:-145},...both("quadril",{flex:55,abd:2}),...both("joelho",{flex:20})}}},
+    /* 1.20: wrist roller — standing, arms straight out at shoulder height; the wrists take turns rolling the handle and the
+       plate climbs (u 0 → 1, three turns of each wrist), then unrolls back down. Mistake: letting the arms drop */
+    roller:{setup:"pe",feet:{giro:6},hands:"fk",holds:"rolo",pegada:1,
+      a:{...STAND(),...both("ombro",{flex:88,abd:6,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:80}),punho_d:{flex:-35},punho_e:{flex:35}},
+      b:{...STAND(),...both("ombro",{flex:88,abd:6,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:80}),punho_d:{flex:35},punho_e:{flex:-35}},
+      ease:{"punho_d.flex":u=>0.5-0.5*Math.cos(6*Math.PI*u),"punho_e.flex":u=>0.5-0.5*Math.cos(6*Math.PI*u)},
+      t:[[0.5,0],[3.0,1],[0.4,1],[3.0,0]],cam:[60,1.15,1.6,0.3],con:[0,1],err:{a:{...both("ombro",{flex:40,abd:6,rot:0}),...both("cotovelo",{flex:30})},b:{...both("ombro",{flex:40,abd:6,rot:0}),...both("cotovelo",{flex:30})}}},
+    /* 1.20: seated triceps machine — upper arms on the sloped pad, elbows at the machine's pivot, neutral handles; only
+       the elbows straighten. Mistake: cutting the return short (the elbows never bend far) */
+    tmaq:{setup:"inclinado",seat:0.52,hands:"fk",holds:"alcas",eq:["scott","tmaq"],
+      a:{pelve:{pos:[0,0,0],flex:8},coluna:{flex:0},cervical:{flex:-10},...both("quadril",{flex:80,abd:10}),...both("joelho",{flex:85}),...both("ombro",{flex:55,abd:10,rot:0}),...both("cotovelo",{flex:125}),...both("antebraco",{pron:0})},
+      b:{pelve:{pos:[0,0,0],flex:8},coluna:{flex:0},cervical:{flex:-10},...both("quadril",{flex:80,abd:10}),...both("joelho",{flex:85}),...both("ombro",{flex:55,abd:10,rot:0}),...both("cotovelo",{flex:12}),...both("antebraco",{pron:0})},
+      t:[[0.5,0],[1.0,1],[0.4,1],[1.8,0]],cam:[64,1.0,1.2,0.15],con:1,err:{a:{...both("cotovelo",{flex:60})}}},
+    /* 1.20: handstand push-up — upside down with the heels on the wall, hands a little wider than the shoulders; the elbows
+       bend (a little forward) until the head nears the floor, then press back up. Mistake: flaring the elbows all the way out */
+    hspu:{setup:"parada",hands:"chao",gx:[0.27,0.24],eq:["parede_hs"],
+      a:{pelve:{pos:[0,0,0],flex:178,rot:180},coluna:{flex:0},cervical:{flex:-10},...both("quadril",{flex:0,abd:3}),...both("joelho",{flex:0}),...both("tornozelo",{flex:25}),...both("ombro",{flex:168,abd:14,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:40})},
+      b:{pelve:{pos:[0,0,0],flex:170,rot:180},coluna:{flex:0},cervical:{flex:-14},...both("quadril",{flex:0,abd:3}),...both("joelho",{flex:0}),...both("tornozelo",{flex:25}),...both("ombro",{flex:125,abd:26,rot:0}),...both("cotovelo",{flex:100}),...both("antebraco",{pron:40})},
+      t:[[0.5,0],[1.6,1],[0.3,1],[1.2,0]],cam:[60,0.75,1.9,0],con:0,err:{b:{...both("ombro",{flex:110,abd:70,rot:0}),...both("cotovelo",{flex:100})}}},
     /* forearm plank: a straight line from the head to the heels, elbows under the shoulders — a hold */
     prancha:{setup:"flexao",hands:"chao",antebraco:true,gx:[0,0],
       a:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:88}),...both("antebraco",{pron:40})},
@@ -1359,12 +1414,16 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     if(m.band&&m.bandA){const kd=jp("joelho_d").add(new THREE.Vector3(0,0,-0.055)),ke=jp("joelho_e").add(new THREE.Vector3(0,0,-0.055));setCyl(m.band[0],m.bandA,kd);setCyl(m.band[1],m.bandA,ke);setCyl(m.band[2],kd,ke)}
     if(m.lm&&m.lmP){const a=hook("d").c,b=hook("e").c,c=d.um?hook(d.um).c:a.clone().add(b).multiplyScalar(0.5),dir=c.clone().sub(m.lmP).normalize(),end=c.clone().addScaledVector(dir,0.06);setCyl(m.lm,m.lmP,end);m.lmPl.position.copy(c).addScaledVector(dir,-0.22);m.lmPl.quaternion.setFromUnitVectors(Y,dir)}
     if(m.roller&&m.wallZ!=null){const a=jp("cotovelo_d").lerp(jp("punho_d"),0.55),b=jp("cotovelo_e").lerp(jp("punho_e"),0.55);m.roller.position.set(0,(a.y+b.y)/2,m.wallZ-0.06)}
+    if(m.wrC&&m.bar){const c=m.bar.position.clone().add(new THREE.Vector3(0,-0.02,0)),y=Math.max(0.12,c.y-0.1-(c.y-0.22)*(1-(m.u||0)));const e=new THREE.Vector3(c.x,y,c.z);setCyl(m.wrC,c,e);m.wrP.position.set(c.x,y-0.04,c.z)}/* 1.20: the wrist-roller cord */
+    if(m.tq){[["d",-1],["e",1]].forEach(([sd,sx],i)=>{const h=hook(sd).c,e=m.tqE[i].clone();e.x+=sx*0.09;const hh=h.clone();hh.x+=sx*0.09;setCyl(m.tq[i],e,hh)})}/* 1.20: triceps machine levers */
+    if(m.rhR){const a=jp("tornozelo_d").add(jp("tornozelo_e")).multiplyScalar(0.5),k=jp("joelho_d").add(jp("joelho_e")).multiplyScalar(0.5),r=a.clone().addScaledVector(a.clone().sub(k).normalize(),-0.02).add(new THREE.Vector3(0,0,0)),dn=new THREE.Vector3(0,-k.z+a.z,k.y-a.y).normalize();r.addScaledVector(dn,-0.07);m.rhR.position.copy(r);setCyl(m.rhA,m.rhP,r)}/* 1.20: the reverse-hyper roller rides behind the ankles */
     if(m.alcas)(d.um?[d.um]:["d","e"]).forEach((sd,i)=>{const h=hook(sd);m.alcas[i].position.copy(h.c);m.alcas[i].quaternion.setFromUnitVectors(X,h.ax);if(m.cabs)setCyl(m.cabs[i],m.pulleys[i],h.c);else if(d.um)m.knot=h.c.clone()});
     if(d.hands==="fk"&&m.bar){const a=hook("d").c,b=hook("e").c;m.bar.position.copy(a).add(b).multiplyScalar(0.5);m.bar.quaternion.setFromUnitVectors(X,b.clone().sub(a).normalize())}
     if(m.cab){const e=m.knot||(m.bar&&(d.bar==="vpega"?m.bar.position.clone().add(new THREE.Vector3(0,0,0.11)):m.bar.position));if(e)setCyl(m.cab,m.pulley,e)}}
   function frame(u){const m=MOT,d=m.d,P=lerpP(m.A,m.B,u);easeP(P,{...d,a:m.A},m.B,u);P.pegada_d=P.pegada_e=d.pegada!=null?d.pegada:1;P.ik=m.feet?{pe_d:m.feet[0],pe_e:m.feet[1]}:{};
     if(m.err&&d.err.joelho&&m.feet)P.ik={pe_d:m.feet[0]&&{...m.feet[0],joelho:d.err.joelho*sm(u)},pe_e:m.feet[1]&&{...m.feet[1],joelho:d.err.joelho*sm(u)}};
     if(d.peLivre&&m.feet){const L=d.peLivre,f=m.feet[L.sd==="d"?0:1],k=sm(u);P.ik["pe_"+L.sd]={...f,alvo:[f.alvo[0]+L.fim[0]*k,f.alvo[1]+L.fim[1]*k+0.1*Math.sin(Math.PI*k),f.alvo[2]+L.fim[2]*k]}}/* 1.19: the trailing foot steps up */
+    if(d.maosFixas&&m.hand)P.ik={...P.ik,mao_d:m.hand[0].toArray(),mao_e:m.hand[1].toArray()};
     if(m.dy||m.dz)P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+(m.dy||0),P.pelve.pos[2]+(m.dz||0)];
     let posed=false;if(m.solve){m.solve(m,u,P);if(P.ik===null){posed=true;P.ik={}}}
     if(!posed)rigPose(P);
@@ -1374,7 +1433,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     else if(d.hands==="apoio"){/* 1.00 (serrote): the right hand flat on the bench, the other hand follows its angles */
       P.pegada_d=0;P.ik={...P.ik,mao_d:m.hand.toArray()};rigPose(P);palmsFlat(["d"]);MOT.grip=jp("punho_d").distanceTo(m.hand)}
     else MOT.grip=0;
-    placeHeld(m);m.u=u;need=true}
+    m.u=u;placeHeld(m);need=true}
   const boxOf=ks=>{const b=new THREE.Box3();updW();for(const k of ks)if(parts[k])b.expandByObject(parts[k],true);return b};
   /* the trunk's frame at the current pose: up along the spine (L3→T1), front, and the side */
   function trunkFrame(){const up=jp("T1").sub(jp("L3")).normalize(),side=new THREE.Vector3(1,0,0),front=side.clone().cross(up).normalize();return {up,front}}
@@ -1403,7 +1462,8 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     else if(d.setup==="chao"){/* lying on the floor: the back's lowest point on the floor, feet flat in front with the knees up */
       m.feet=null;rigPose({...m.A,pegada_d:1,pegada_e:1});m.dy=0.006-boxOf(["dorsal_superior","dorsal_inferior","trapezio_medio","gluteo_maximo"]).min.y;
       pose0();const ka=jp("tornozelo_d"),kb=jp("tornozelo_e");m.feet=[{alvo:[ka.x-0.03,A0.y,ka.z]},{alvo:[kb.x+0.03,A1.y,kb.z]}];if(d.soltos)m.feet=null;/* 1.15: legs in the air */pose0();
-      if(d.costas)m.solve=(m,u,P)=>{rigPose(P);const lo=boxOf(["dorsal_superior","trapezio_medio","trapezio_superior","cabeca"]).min.y;P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+0.006-lo,P.pelve.pos[2]]}/* 1.17b: the upper back stays on the floor every frame (ball curl) */}
+      if(d.costas){m.t1z=jp("T1").z;m.solve=(m,u,P)=>{rigPose(P);const lo=boxOf(["dorsal_superior","trapezio_medio","trapezio_superior","cabeca"].concat(d.costas==="fixo"?["trapezio_inferior"]:[])).min.y;P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+0.006-lo,P.pelve.pos[2]+(d.costas==="fixo"?m.t1z-jp("T1").z:0)]}}/* 1.20: "fixo" = T1 stays put along z too (dragon flag) */
+      if(d.maosFixas){const P=pose0();m.solve(m,0,P);rigPose(P);m.hand=[jp("punho_d"),jp("punho_e")]}/* 1.20: the hands stay where the A pose puts them (IK) *//* 1.17b: the upper back stays on the floor every frame (ball curl) */}
     else if(d.setup==="pendurado"){/* the bar high enough that the feet hang clear; the shoulders go from straight-arm hang to the chin over the bar */
       m.feet=null;pose0();const s0=jp("ombro_d").add(jp("ombro_e")).multiplyScalar(0.5),R0=jp("ombro_e").distanceTo(hook("e").c),dx=m.gx-Math.abs(jp("ombro_e").x);
       const vr=Math.sqrt(Math.max(0.01,(R0*0.985)**2-dx*dx)),H=rig.C0["ombro_e"].y+vr+0.2;m.barPt=new THREE.Vector3(0,H,0.02);m.H=H;
@@ -1417,7 +1477,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       m.solve=(m,u,P)=>{for(let it=0;it<3;it++){rigPose(P);const c=jp("ombro_d").add(jp("ombro_e")).multiplyScalar(0.5),ys=m.yt+(m.yb-m.yt)*sm(u),zs=-0.02-0.07*sm(u);
         P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+ys-c.y,P.pelve.pos[2]+zs-c.z]}}}
     else if(d.setup==="brucos"){/* 1.17: prone on an incline bench — chest on the pad (eq banco_brucos), toes on the floor behind */
-      m.feet=null;pose0();m.dy=0.02-Math.min(toeTip("d").y,toeTip("e").y);pose0()}
+      m.feet=null;pose0();m.dy=(d.chaoY||0.02)-Math.min(toeTip("d").y,toeTip("e").y);pose0()}/* 1.20: chaoY = toes higher (reverse hyper swings them lower) */
     else if(d.setup==="lado"){/* 1.17: lying on the left side (pelve incl 90): the lowest point of the body on the floor */
       m.feet=null;pose0();const ks=d.chaoK||Object.keys(parts).filter(k=>!/^(osso|fundo|base|pele_n|mama.*)$/.test(k));m.dy=0.004-boxOf(ks).min.y;pose0()}
     else if(d.setup==="invertido"){/* 1.19: inverted row — heels on the floor, the straight body turns about them; hands on a bar at H */
@@ -1426,8 +1486,12 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
         for(let it=0;it<5;it++){P.pelve.flex=a;rigPose(P);const hc=jp("tornozelo_d").add(jp("tornozelo_e")).multiplyScalar(0.5);P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+0.075-hc.y,P.pelve.pos[2]-hc.z];rigPose(P);
           const sh=jp("ombro_d").add(jp("ombro_e")).multiplyScalar(0.5),L=Math.max(0.5,Math.hypot(sh.y-0.075,sh.z));a+=THREE.MathUtils.radToDeg(Math.asin(Math.max(-1,Math.min(1,(hs-sh.y)/L))))*0.9}m.ang=a};
       const P=pose0();m.solve(m,0,P);rigPose(P);const sd2=jp("ombro_d"),se2=jp("ombro_e");m.barZ=(sd2.z+se2.z)/2;m.hand=[new THREE.Vector3(-m.gx,m.H-0.03,m.barZ),new THREE.Vector3(m.gx,m.H-0.03,m.barZ)];m.ang=null}
+    else if(d.setup==="parada"){/* 1.20: handstand against the wall — the hands flat on the floor, the body upside down; the arm angles set the height, the wall goes at the heels */
+      m.feet=null;m.hand=[new THREE.Vector3(-m.gx,0.046,0),new THREE.Vector3(m.gx,0.046,0)];
+      m.solve=(m,u,P)=>{const ik=P.ik;P.ik={};rigPose(P);const w=jp("punho_d").add(jp("punho_e")).multiplyScalar(0.5);P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+0.046-w.y,P.pelve.pos[2]-w.z];P.ik=ik};
+      const P=pose0();m.solve(m,0,P);rigPose(P);m.wallZ=Math.min(jp("tornozelo_d").z,jp("tornozelo_e").z)-0.075;m.hand=["d","e"].map(sd=>{const v=jp("punho_"+sd);v.y=0.046;return v})}
     else if(d.setup==="joelhos"){/* 1.17b: kneeling upright, shins on the floor; the knees stay where they are (Nordic curl) */
-      m.feet=null;pose0();const k0=jp("joelho_d").add(jp("joelho_e")).multiplyScalar(0.5);m.k0=new THREE.Vector3(0,0.062,k0.z);
+      m.feet=null;pose0();const k0=jp("joelho_d").add(jp("joelho_e")).multiplyScalar(0.5);m.k0=new THREE.Vector3(0,d.kY||0.062,k0.z);/* 1.20: kY = the knees up on a machine (GHR) */
       m.solve=(m,u,P)=>{for(let it=0;it<3;it++){rigPose(P);const k=jp("joelho_d").add(jp("joelho_e")).multiplyScalar(0.5);P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+m.k0.y-k.y,P.pelve.pos[2]+m.k0.z-k.z]}}}
     else if(d.setup==="quatro"){/* 1.16: on hands and knees. The knees in d.joelhos (default both) on the floor; quadril and ombro flex in the poses
          are angles from the vertical (0 = thigh/arm straight down, 90 = forward, -90 = back): the pelvis tilt is added. The trunk
@@ -1551,6 +1615,9 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       {const P=lerpP(m.A,m.B,1);P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+m.dy,P.pelve.pos[2]+m.dz];P.ik={};rigPose(P);const b2=farthest(["abdomen_supra"],Z).p;m.low=new THREE.Vector3(0,h,b2.z+0.07);pose0()}m.pulley=new THREE.Vector3(0,h,Math.max(m.plateZ+0.3,m.top.z+0.3))}
     if((d.hands==="bar"||d.holds==="bar")&&d.bar!=="fixa"&&d.bar!=="paralela"){m.bar=d.bar==="puxada"?latBar():d.bar==="vpega"?vHandle():d.barra==="curta"?curlBar():d.barra==="lat"?latBar():barbell();m.g.add(m.bar)}
     if(d.holds==="corda"){m.rope=rope();m.g.add(m.rope)}
+    if(d.holds==="rolo"){/* 1.20: wrist roller — a short handle, a cord down to a small plate that rises as u goes to 1 */const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.46,16).rotateZ(Math.PI/2),eqMat(0x8a6a48,0,.7)));
+      for(const o of g.children){o.userData.idm=new THREE.ShaderMaterial({uniforms:{clipY:CLIPU,cl:{value:0},id:{value:EQID.bar},sd:{value:0}},vertexShader:idVS,fragmentShader:idFS,side:THREE.DoubleSide});eqMeshes.push(o)}m.bar=g;m.g.add(g);
+      m.wrC=eqMesh(new THREE.CylinderGeometry(0.004,0.004,1,6),eqMat(0xd9d4c7,0,.8),"pad",m.g);m.wrP=eqMesh(plateGeo(),eqMat(0x24272b,.3,.55),"plate",m.g);m.wrP.scale.setScalar(0.4)}
     if(d.holds==="kb"){const g=new THREE.Group(),ir=eqMat(0x24272b,.3,.55);const hd=new THREE.Mesh(new THREE.TorusGeometry(0.055,0.011,10,24,Math.PI),ir);hd.rotation.y=Math.PI/2;g.add(hd);const bl=new THREE.Mesh(new THREE.SphereGeometry(0.095,24,16),ir);bl.position.y=-0.13;g.add(bl);
       for(const o of [hd,bl]){o.userData.idm=new THREE.ShaderMaterial({uniforms:{clipY:CLIPU,cl:{value:0},id:{value:EQID.plate},sd:{value:0}},vertexShader:idVS,fragmentShader:idFS,side:THREE.DoubleSide});eqMeshes.push(o)}m.g.add(g);m.kb=g}
     if(d.holds==="landmine"){m.lm=eqMesh(new THREE.CylinderGeometry(0.014,0.014,1,12),eqMat(0xc9cdd3,.6,.3),"bar",m.g);m.lmPl=eqMesh(plateGeo(),eqMat(0x24272b,.3,.55),"plate",m.g);m.lmPl.scale.setScalar(0.85)}
@@ -1591,6 +1658,24 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     if(E.includes("parede")){const fr=eqMat(0xd8d4cc,0,.9),pad=eqMat(0x3d6f9e,0,.6);const a=jp("punho_d"),b=jp("punho_e");m.wallZ=Math.max(a.z,b.z)+0.12;ebox(m.g,1.6,2.3,0.08,0,1.15,m.wallZ+0.04,fr,"frame");
       m.roller=eqMesh(new THREE.CylinderGeometry(0.06,0.06,0.42,20).rotateZ(Math.PI/2),pad,"pad",m.g)}
     if(E.includes("barra_baixa")){const st=eqMat(0xc9cdd3,.6,.3),fr=eqMat(0x33373d,.45,.45);const br=eqMesh(new THREE.CylinderGeometry(0.016,0.016,1.3,14).rotateZ(Math.PI/2),st,"bar",m.g);br.position.set(0,m.H,m.barZ);for(const s2 of [-1,1]){ebox(m.g,0.06,m.H+0.1,0.06,s2*0.65,(m.H+0.1)/2,m.barZ,fr,"frame");ebox(m.g,0.08,0.04,0.6,s2*0.65,0.02,m.barZ,fr,"frame")}}
+    if(E.includes("ghr")){/* 1.20: glute-ham machine — a pad in front of the knees, a plate behind the feet, on a frame */const fr=eqMat(0x33373d,.45,.45),pad=eqMat(0x1e2125,0,.6),k=m.k0,a=jp("tornozelo_d").add(jp("tornozelo_e")).multiplyScalar(0.5);
+      ebox(m.g,0.34,0.12,0.2,0,k.y-0.11,k.z+0.06,pad,"pad");ebox(m.g,0.34,0.26,0.04,0,a.y,a.z-0.11,fr,"frame");ebox(m.g,0.06,k.y-0.17,0.06,0,(k.y-0.17)/2,k.z+0.06,fr,"frame");
+      ebox(m.g,0.06,a.y,0.06,0,a.y/2,a.z-0.11,fr,"frame");ebox(m.g,0.06,0.04,Math.abs(k.z-a.z)+0.4,0,0.02,(k.z+a.z)/2,fr,"frame");ebox(m.g,0.5,0.04,0.06,0,0.02,k.z+0.2,fr,"frame");ebox(m.g,0.5,0.04,0.06,0,0.02,a.z-0.2,fr,"frame")}
+    if(E.includes("hiper45")){/* 1.20: 45° back-extension bench — a pad under the front of the upper thighs, a plate under the feet and a roller behind the calves, on a slanted beam */
+      const fr=eqMat(0x33373d,.45,.45),pad=eqMat(0x1e2125,0,.6),H=jp("quadril_d").add(jp("quadril_e")).multiplyScalar(0.5),K=jp("joelho_d").add(jp("joelho_e")).multiplyScalar(0.5),A=jp("tornozelo_d").add(jp("tornozelo_e")).multiplyScalar(0.5);
+      const t=H.clone().sub(A).normalize(),n=new THREE.Vector3(0,-t.z,t.y),q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(1,0,0),n,t)),put=(o,p)=>{o.position.copy(p);o.quaternion.copy(q);return o};
+      const pc=K.clone().lerp(H,0.75).addScaledVector(n,0.12);put(ebox(m.g,0.34,0.08,0.32,0,0,0,pad,"pad"),pc);
+      const fc=A.clone().addScaledVector(t,-0.1).addScaledVector(n,0.03);put(ebox(m.g,0.36,0.3,0.03,0,0,0,fr,"frame"),fc);
+      const rl=eqMesh(new THREE.CylinderGeometry(0.045,0.045,0.36,16).rotateZ(Math.PI/2),pad,"pad",m.g);rl.position.copy(A.clone().addScaledVector(t,0.1).addScaledVector(n,-0.09));
+      const b0=fc.clone().addScaledVector(n,0.12),b1=pc.clone().addScaledVector(n,0.06),bm=eqMesh(new THREE.BoxGeometry(0.06,1,0.06),fr,"frame",m.g);setCyl(bm,b0,b1);
+      ebox(m.g,0.06,b1.y,0.06,0,b1.y/2,b1.z,fr,"frame");ebox(m.g,0.06,Math.max(0.05,b0.y),0.06,0,Math.max(0.05,b0.y)/2,b0.z,fr,"frame");ebox(m.g,0.5,0.04,Math.abs(b1.z-b0.z)+0.3,0,0.02,(b0.z+b1.z)/2,fr,"frame")}
+    if(E.includes("revhyper")){/* 1.20: reverse-hyper machine: the roller behind the ankles swings on an arm from under the end of the pad (placeHeld) */
+      const pad=eqMat(0x1e2125,0,.6),fr=eqMat(0x33373d,.45,.45),H=jp("quadril_d").add(jp("quadril_e")).multiplyScalar(0.5);m.rhP=new THREE.Vector3(0,H.y-0.2,H.z-0.05);
+      m.rhR=eqMesh(new THREE.CylinderGeometry(0.05,0.05,0.4,16).rotateZ(Math.PI/2),pad,"pad",m.g);m.rhA=eqMesh(new THREE.BoxGeometry(0.05,1,0.05),fr,"frame",m.g)}
+    if(E.includes("banco_cabeca")){/* 1.20: a bench end behind the head for the hands to hold (dragon flag) */const fr=eqMat(0x33373d,.45,.45),pad=eqMat(0x1e2125,0,.6),a=m.hand[0].clone().add(m.hand[1]).multiplyScalar(0.5),h=a.y-0.02;
+      ebox(m.g,0.3,0.06,0.5,0,h-0.03,a.z-0.25,pad,"pad");ebox(m.g,0.26,h-0.06,0.05,0,(h-0.06)/2,a.z-0.05,fr,"frame");ebox(m.g,0.26,h-0.06,0.05,0,(h-0.06)/2,a.z-0.45,fr,"frame")}
+    if(E.includes("tmaq")){/* 1.20: triceps machine — a lever on each side turning about the elbow, out to the handle (placeHeld) */const fr=eqMat(0x33373d,.45,.45);m.tq=[0,1].map(()=>eqMesh(new THREE.BoxGeometry(0.035,1,0.035),fr,"frame",m.g));m.tqE=[jp("cotovelo_d"),jp("cotovelo_e")]}
+    if(E.includes("parede_hs")){const fr=eqMat(0xd8d4cc,0,.9),mat=eqMat(0x3d6f9e,0,.6);ebox(m.g,1.6,2.6,0.08,0,1.3,m.wallZ-0.04,fr,"frame");ebox(m.g,0.6,0.04,0.4,0,0.02,0.02,mat,"pad")}/* 1.20: the wall behind the heels and a mat under the head */
     if(E.includes("rolo_tornozelo")){const a=jp("tornozelo_d").add(jp("tornozelo_e")).multiplyScalar(0.5),pad=eqMat(0x1e2125,0,.6);const r=eqMesh(new THREE.CylinderGeometry(0.05,0.05,0.42,20).rotateZ(Math.PI/2),pad,"pad",m.g);r.position.set(0,a.y+0.09,a.z)}
     if(E.includes("banco_lado")){const a=jp("tornozelo_d"),top=a.y-0.05,fr=eqMat(0x33373d,.45,.45),pad=eqMat(0x1e2125,0,.6);ebox(m.g,0.45,0.06,0.32,a.x,top-0.03,a.z,pad,"pad");for(const s2 of [-1,1])ebox(m.g,0.05,top-0.06,0.25,a.x+s2*0.17,(top-0.06)/2,a.z,fr,"frame")}
     if(E.includes("polia_chao")){const k=m.knot||jp("tornozelo_"+(d.perna||"d")),pd=d.pd||0.6;m.pulley=new THREE.Vector3(0,0.12,k.z+pd);cableTower(m.g,m.pulley,m.pulley.z+Math.sign(pd)*0.3,false)}
@@ -1634,7 +1719,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       for(const s of [-1,1]){const a=sole.clone().addScaledVector(n,0.25).add(new THREE.Vector3(s*0.4,-0.05,0)),b=sole.clone().addScaledVector(n,-m.travel-0.35);b.x=s*0.4;b.y=Math.max(0.05,b.y-0.05);const r=eqMesh(new THREE.BoxGeometry(0.06,1,0.06),fr,"frame",m.g);setCyl(r,b,a);
         ebox(m.g,0.06,Math.max(0.05,a.y),0.06,s*0.4,Math.max(0.05,a.y)/2,a.z,fr,"frame")}}
     if(m.pulley){m.cab=cableMesh(m.g);placeHeld(m)}
-    if(m.lever||m.sled||m.lm||m.band||m.roller)placeHeld(m);
+    if(m.lever||m.sled||m.lm||m.band||m.roller||m.rhR||m.wrC)placeHeld(m);
     if(E.includes("banco_x")){const sub=new THREE.Group();flatBench(sub,m.E.y-0.004,-0.62,0.62);sub.rotation.y=Math.PI/2;sub.position.set(0,0,m.E.z-0.13);m.g.add(sub)}
     if(E.includes("hack")){/* 1.00: the sled (back pad on the back, a pad on each shoulder, handles at the hands) rides two rails
         behind it; the platform under the soles, tilted, on a frame */
