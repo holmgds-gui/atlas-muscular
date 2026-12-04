@@ -1106,6 +1106,18 @@ html.d2:not(#t13) .sheet{--k:11px;border-radius:0;clip-path:polygon(0 0,calc(100
 html.d2:not(#t13) :is(.xrpop,.ctx,.results){--k:6px;border-radius:0;clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% calc(4*var(--k)),100% 100%,0 100%)}
 html.d2:not(#t13) :is(.toast,.restpill){--k:5px;border-radius:0!important;clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% calc(4*var(--k)),100% 100%,0 100%)}
 html.d2:not(#t13) .restpill button{border-radius:0}
+/* T13 finish (planner): the cut corner gets its own 1px diagonal (the clip-path cuts the real border away there) */
+html.d2:not(#t13) :is(.card,.rt-grp,.rt-week,.gl-g,.jl,.ach,.ex){background-origin:border-box;background-repeat:no-repeat;background-position:right top;
+  background-size:calc(var(--c) + 1px) calc(4*var(--c) + 1px);
+  background-image:linear-gradient(to top right,transparent calc(50% - 1px),var(--line2,var(--line)) calc(50% - .5px),var(--line2,var(--line)) calc(50% + .5px),transparent calc(50% + 1px))}
+/* square icon buttons (⇄, ✕ of an exercise, ‹ › of the week) and "Ver movimento" join the parallelogram buttons */
+html.d2:not(#t13) :is(:where(.ib:not(.sets.rg .ib)),.how-pg.mv){--cut:8px;--bw:1px;--cut-bd:var(--line2);--cut-bg:var(--surface2);
+  border:0;border-radius:0;background:var(--cut-bd);contain:layout;clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)}
+html.d2:not(#t13) :is(:where(.ib:not(.sets.rg .ib)),.how-pg.mv)::before{content:"";position:absolute;inset:var(--bw);z-index:-1;background:var(--cut-bg);
+  clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)}
+html.d2:not(#t13) :is(:where(.ib:not(.sets.rg .ib)),.how-pg.mv):focus-visible{--bw:2px;--cut-bd:var(--focus);outline:none}
+html.d2:not(#t13) .how-pg.mv{--cut-bd:var(--ink);--cut-bg:var(--ink);padding-inline:16px}
+html.d2:not(#t13) .ib:disabled{opacity:.4}
 /* T13-END */
 </style>
 <!-- design Arena = padrão desde a 0.42 (decisão do dono); o clássico ficou no ramo design-classico -->
