@@ -136,7 +136,7 @@ Repositório e conta: **holmgds-gui/atlas-muscular**. Use só a conta `holmgds-g
   - `JOINTS`: Articulações, com aquecimento, mobilidade e alongamento estático.
 - **Painel**
   - `paint()`, `render()`, `exCard()`, `updateIdle()`.
-  - Estados no celular: `.idle` (boneco grande), `.covered` (boneco pequeno no canto e lista cobrindo), `peek` (ampliar boneco).
+  - Estados no celular: `.idle` (boneco grande), `.covered` (boneco pequeno no canto e lista cobrindo), `peek` (ampliar boneco). **1.26**: `.hid` (`sheetHid`, só a alça) é o estado inicial e o de quando nada está escolhido (`sheetHid=!sel` ao trocar a escolha); `sheetMove("up")` vai `.hid` → `.idle` (folhinha) → `.covered` (lista).
 - **Ranking** (antes de `setTab`; desenhado no topo de Progresso › Força por `renderKg()` → `rankHTML(D)` + `rankAfter(D)`; `renderRank()` redesenha mantendo a rolagem; eventos no `#progBody`)
   - `RSTD`: padrões do Strength Level `[nome, unidade l/k, 5 valores ♂, 5 valores ♀, k?]` (Beginner→Elite, 1RM, praticante típico de `RSW` = 77 kg ♂ / 65 kg ♀). Com `k`, os valores são peso **extra** (barra fixa, mergulho, extensão lombar) e `k` é a fração do corpo movida.
   - `rStd(f, sel)`: família/variação → `{k: padrão, x: fator, as?: assistida, bw?: fração do peso corporal}` ou `null` (sem padrão). Com `bw` (flexão ≈ 0,69 no chão / 0,74 pés elevados / 0,45 mãos elevadas, comparada ao supino; remada invertida ≈ 0,55, comparada à remada curvada) a carga é `bw × peso + peso extra`. `rBody()` = exercício que conta o corpo (barra, mergulho, extensão lombar, flexão, remada invertida): nesses a conta aceita até 30 reps (nos outros, 20), e "quanto falta" aparece em repetições só com o corpo. Fator converte a força estimada do exercício na do padrão.
