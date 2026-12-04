@@ -1170,6 +1170,47 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       a:{pelve:{pos:[0,0,0],flex:178,rot:180},coluna:{flex:0},cervical:{flex:-10},...both("quadril",{flex:0,abd:3}),...both("joelho",{flex:0}),...both("tornozelo",{flex:25}),...both("ombro",{flex:168,abd:14,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:40})},
       b:{pelve:{pos:[0,0,0],flex:170,rot:180},coluna:{flex:0},cervical:{flex:-14},...both("quadril",{flex:0,abd:3}),...both("joelho",{flex:0}),...both("tornozelo",{flex:25}),...both("ombro",{flex:125,abd:26,rot:0}),...both("cotovelo",{flex:100}),...both("antebraco",{pron:40})},
       t:[[0.5,0],[1.6,1],[0.3,1],[1.2,0]],cam:[60,0.75,1.9,0],con:0,err:{b:{...both("ombro",{flex:110,abd:70,rot:0}),...both("cotovelo",{flex:100})}}},
+    /* 1.21: Zottman curl — up with the palms up, turn them down at the top, lower slowly palms down, turn back at the
+       bottom (volta). Mistake: the elbows drifting forward */
+    zottman:{setup:"pe",feet:{giro:6},hands:"fk",holds:"db",
+      a:{...STAND(),...both("ombro",{flex:6,abd:22,rot:-8}),...both("cotovelo",{flex:24}),...both("antebraco",{pron:-75})},
+      b:{...STAND(),...both("ombro",{flex:22,abd:18,rot:-8}),...both("cotovelo",{flex:120}),...both("antebraco",{pron:-75})},
+      volta:{antebraco_d:{pron:80},antebraco_e:{pron:80}},
+      t:[[0.6,0],[1.0,1],[0.6,1],[2.4,0]],cam:[40,0.95,1.05,0],con:1,err:{b:{...both("ombro",{flex:45,abd:16,rot:-8})}}},
+    /* 1.21: prone I-Y-T — face down on the incline bench, light dumbbells; each cycle raises the arms into the next letter
+       (bs: I overhead, Y, T out to the sides). Mistake: shrugging */
+    iyt:{setup:"brucos",hands:"fk",holds:"db",dbS:0.6,eq:["banco_brucos"],
+      a:{pelve:{pos:[0,0,0],flex:50},coluna:{flex:0},cervical:{flex:-6},...both("quadril",{flex:6,abd:4}),...both("joelho",{flex:8}),...both("tornozelo",{flex:-25}),...both("cla",{prot:5,elev:0}),...both("ombro",{flex:50,abd:6,rot:0}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:0})},
+      b:{pelve:{pos:[0,0,0],flex:50},coluna:{flex:0},cervical:{flex:-6},...both("quadril",{flex:6,abd:4}),...both("joelho",{flex:8}),...both("tornozelo",{flex:-25}),...both("cla",{prot:-10,elev:10}),...both("ombro",{flex:165,abd:6,rot:-20}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:0})},
+      bs:[null,
+        {pelve:{pos:[0,0,0],flex:50},coluna:{flex:0},cervical:{flex:-6},...both("quadril",{flex:6,abd:4}),...both("joelho",{flex:8}),...both("tornozelo",{flex:-25}),...both("cla",{prot:-12,elev:8}),...both("ombro",{flex:160,abd:32,rot:-30}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:0})},
+        {pelve:{pos:[0,0,0],flex:50},coluna:{flex:0},cervical:{flex:-6},...both("quadril",{flex:6,abd:4}),...both("joelho",{flex:8}),...both("tornozelo",{flex:-25}),...both("cla",{prot:-18,elev:0}),...both("ombro",{flex:4,abd:88,rot:-40}),...both("cotovelo",{flex:8}),...both("antebraco",{pron:0})}],
+      t:[[0.5,0],[1.0,1],[0.8,1],[1.4,0]],cam:[120,0.9,1.5,0.1],con:1,err:{b:{...both("cla",{elev:30})}}},
+    /* 1.21: banded lateral walk — half squat, band above the knees; right foot steps out, left follows, then the left leads
+       back and the right follows (u 0…4, the first step lasts 0 s so 4 → 0 is the same pose). Mistake: the knees caving in */
+    lateralwalk:{setup:"pe",feet:{wide:0.04,giro:8},hands:"fk",pegada:0.6,eq:["elastico_joelhos"],
+      a:{...STAND({pelve:{pos:[0,-0.11,-0.06],flex:22}}),coluna:{flex:4},cervical:{flex:-14},...both("quadril",{abd:10,rot:-8}),...both("ombro",{flex:30,abd:8,rot:0}),...both("cotovelo",{flex:80})},
+      b:{...STAND({pelve:{pos:[0,-0.11,-0.06],flex:22}}),coluna:{flex:4},cervical:{flex:-14},...both("quadril",{abd:10,rot:-8}),...both("ombro",{flex:30,abd:8,rot:0}),...both("cotovelo",{flex:80})},
+      pes:u=>{const S=0.32,L=0.06,i=Math.min(3,Math.max(0,Math.floor(u))),f=Math.min(1,Math.max(0,u-i)),up=L*Math.sin(Math.PI*f);
+        const D=[[0,-S,-S,-S,0],[0,0,-S,0,0]];/* x of the right / left foot at u = 0…4 (right = −x) */
+        const xd=D[0][i]+(D[0][i+1]-D[0][i])*f,xe=D[1][i]+(D[1][i+1]-D[1][i])*f,md=D[0][i]!==D[0][i+1],me=D[1][i]!==D[1][i+1];
+        return {d:[xd,md?up:0,0],e:[xe,me?up:0,0],px:(xd+xe)/2}},
+      t:[[0,0],[0.8,1],[0.8,2],[0.8,3],[0.8,4]],cam:[15,0.7,2.0,0],con:[1,2,3,4],err:{joelho:24}},
+    /* 1.21: jump rope — low hops on the balls of the feet, hands by the hips turning the rope; one turn per hop, the rope
+       under the feet at the top of the hop (u 0 → 1, the first step lasts 0 s). Mistake: jumping too high */
+    corda:{setup:"pe",feet:{wide:0.0,giro:6},hands:"fk",holds:"pular",pegada:1,
+      a:{...STAND({pelve:{pos:[0,-0.03,0],flex:4}}),...both("quadril",{abd:6,rot:-6}),...both("ombro",{flex:-4,abd:28,rot:0}),...both("cotovelo",{flex:35}),...both("antebraco",{pron:20})},
+      b:{...STAND({pelve:{pos:[0,0.03,0],flex:4}}),...both("quadril",{abd:6,rot:-6}),...both("ombro",{flex:-4,abd:28,rot:0}),...both("cotovelo",{flex:35}),...both("antebraco",{pron:20})},
+      ease:{"pelve.pos":u=>[0,Math.sin(Math.PI*u),0]},pes:(u,err)=>{const h=(err?0.25:0.06)*Math.sin(Math.PI*u);return {d:[0,h,0],e:[0,h,0]}},
+      t:[[0,0],[0.5,1]],cam:[70,0.95,2.4,0],con:[1],err:{b:{...STAND({pelve:{pos:[0,0.2,0],flex:4}}),...both("quadril",{flex:30,abd:6,rot:-6}),...both("ombro",{flex:12,abd:26,rot:0}),...both("cotovelo",{flex:70}),...both("antebraco",{pron:20})}}},
+    /* 1.21: muscle-up — from a straight-arm hang a fast pull brings the chest to the bar, the trunk leans over it and the
+       arms press to straight-arm support on top (keys + via); back down the same way. Mistake: one arm going over first */
+    muscleup:{setup:"pendurado",hands:"bar",bar:"fixa",gx:[0.26,0.24],eq:["barra_fixa"],
+      a:{pelve:{pos:[0,0,0],flex:-4,incl:0},coluna:{flex:0},cervical:{flex:0},...both("quadril",{flex:10,abd:4}),...both("joelho",{flex:20}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:60})},
+      b:{pelve:{pos:[0,0,0],flex:8,incl:0},coluna:{flex:0},cervical:{flex:-6},...both("quadril",{flex:15,abd:4}),...both("joelho",{flex:20}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:-12,abd:14,rot:0}),...both("cotovelo",{flex:8}),...both("antebraco",{pron:60})},
+      keys:[[0,{pelve:{pos:[0,0,0],flex:-4,incl:0},coluna:{flex:0},cervical:{flex:0},...both("quadril",{flex:10,abd:4}),...both("joelho",{flex:20}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:60})}],[1,{pelve:{pos:[0,0,0],flex:-12,incl:0},coluna:{flex:-6},cervical:{flex:-10},...both("quadril",{flex:20,abd:4}),...both("joelho",{flex:25}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:5,abd:40,rot:0}),...both("cotovelo",{flex:135}),...both("antebraco",{pron:60})}],[1.4,{pelve:{pos:[0,0,0],flex:30,incl:0},coluna:{flex:10},cervical:{flex:-20},...both("quadril",{flex:40,abd:4}),...both("joelho",{flex:30}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:-35,abd:20,rot:0}),...both("cotovelo",{flex:140}),...both("antebraco",{pron:60})}],[2,{pelve:{pos:[0,0,0],flex:8,incl:0},coluna:{flex:0},cervical:{flex:-6},...both("quadril",{flex:15,abd:4}),...both("joelho",{flex:20}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:-12,abd:14,rot:0}),...both("cotovelo",{flex:8}),...both("antebraco",{pron:60})}]],
+      via:[[0,"b",-0.04],[1,-0.11,-0.17],[1.2,0.03,-0.2],[1.4,0.15,-0.16],[2,"s",-0.15]],
+      t:[[0.6,0],[0.9,1],[0.5,1.4],[0.6,2],[0.5,2],[2.2,0]],cam:[35,1.6,2.3,0],con:[1,1.4,2],err:{b:{pelve:{pos:[0,0,0],incl:10}}}},
     /* forearm plank: a straight line from the head to the heels, elbows under the shoulders — a hold */
     prancha:{setup:"flexao",hands:"chao",antebraco:true,gx:[0,0],
       a:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:88}),...both("antebraco",{pron:40})},
@@ -1416,13 +1457,23 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     if(m.roller&&m.wallZ!=null){const a=jp("cotovelo_d").lerp(jp("punho_d"),0.55),b=jp("cotovelo_e").lerp(jp("punho_e"),0.55);m.roller.position.set(0,(a.y+b.y)/2,m.wallZ-0.06)}
     if(m.wrC&&m.bar){const c=m.bar.position.clone().add(new THREE.Vector3(0,-0.02,0)),y=Math.max(0.12,c.y-0.1-(c.y-0.22)*(1-(m.u||0)));const e=new THREE.Vector3(c.x,y,c.z);setCyl(m.wrC,c,e);m.wrP.position.set(c.x,y-0.04,c.z)}/* 1.20: the wrist-roller cord */
     if(m.tq){[["d",-1],["e",1]].forEach(([sd,sx],i)=>{const h=hook(sd).c,e=m.tqE[i].clone();e.x+=sx*0.09;const hh=h.clone();hh.x+=sx*0.09;setCyl(m.tq[i],e,hh)})}/* 1.20: triceps machine levers */
+    if(m.kband){const a=jp("joelho_d").lerp(jp("quadril_d"),0.12),b=jp("joelho_e").lerp(jp("quadril_e"),0.12);a.x-=0.05;b.x+=0.05;setCyl(m.kband,a,b)}
+    if(m.jr){const a=hook("d").c,b=hook("e").c,C=a.clone().add(b).multiplyScalar(0.5),R=C.y+0.1,bz=jp("pelve").z-C.z,th=2*Math.PI*((m.u||0)-0.5),dir=new THREE.Vector3(0,-Math.cos(th),Math.sin(th)),N=m.jr.length;
+      const pt=s=>{const f=Math.pow(Math.sin(Math.PI*s),0.15);return a.clone().lerp(b,s).add(new THREE.Vector3(0,0.1,bz).addScaledVector(dir,R).multiplyScalar(f))};
+      let p0=pt(0);for(let i=0;i<N;i++){const p1=pt((i+1)/N);setCyl(m.jr[i],p0,p1);p0=p1}}/* 1.21: the rope's bottom reaches the floor when th = 0 (u = 0.5, top of the hop) */
     if(m.rhR){const a=jp("tornozelo_d").add(jp("tornozelo_e")).multiplyScalar(0.5),k=jp("joelho_d").add(jp("joelho_e")).multiplyScalar(0.5),r=a.clone().addScaledVector(a.clone().sub(k).normalize(),-0.02).add(new THREE.Vector3(0,0,0)),dn=new THREE.Vector3(0,-k.z+a.z,k.y-a.y).normalize();r.addScaledVector(dn,-0.07);m.rhR.position.copy(r);setCyl(m.rhA,m.rhP,r)}/* 1.20: the reverse-hyper roller rides behind the ankles */
     if(m.alcas)(d.um?[d.um]:["d","e"]).forEach((sd,i)=>{const h=hook(sd);m.alcas[i].position.copy(h.c);m.alcas[i].quaternion.setFromUnitVectors(X,h.ax);if(m.cabs)setCyl(m.cabs[i],m.pulleys[i],h.c);else if(d.um)m.knot=h.c.clone()});
     if(d.hands==="fk"&&m.bar){const a=hook("d").c,b=hook("e").c;m.bar.position.copy(a).add(b).multiplyScalar(0.5);m.bar.quaternion.setFromUnitVectors(X,b.clone().sub(a).normalize())}
     if(m.cab){const e=m.knot||(m.bar&&(d.bar==="vpega"?m.bar.position.clone().add(new THREE.Vector3(0,0,0.11)):m.bar.position));if(e)setCyl(m.cab,m.pulley,e)}}
-  function frame(u){const m=MOT,d=m.d,P=lerpP(m.A,m.B,u);easeP(P,{...d,a:m.A},m.B,u);P.pegada_d=P.pegada_e=d.pegada!=null?d.pegada:1;P.ik=m.feet?{pe_d:m.feet[0],pe_e:m.feet[1]}:{};
+  /* 1.21: keys = [[u, pose], ...] in order — the pose goes key to key (muscle-up: hang, chest to the bar, over it, support) */
+  const keyAt=(K,u)=>{let i=0;while(i<K.length-2&&u>K[i+1][0])i++;const f=Math.min(1,Math.max(0,(u-K[i][0])/(K[i+1][0]-K[i][0])));return lerpP(K[i][1],K[i+1][1],sm(f))};
+  function frame(u){const m=MOT,d=m.d,B=m.Bs?m.Bs[Math.floor((m.t||0)/tlen(d.t))%m.Bs.length]:m.B,P=m.Ks?keyAt(m.Ks,u):lerpP(m.A,B,u);easeP(P,{...d,a:m.A},B,u);
+    if(d.volta){/* 1.21: volta = the pose on the way back (Zottman: palms down going down); it turns in at the top pause and out at the bottom one */
+      const T=d.t,[i,f]=stepAt(m.t||0,T),u0=T[(i+T.length-1)%T.length][1],u1=T[i][1],hi=Math.max(...T.map(x=>x[1])),k=u1<u0?1:u1>u0?0:u0>=hi?sm(f):1-sm(f);
+      for(const j in d.volta)for(const mv in d.volta[j])if(P[j]&&P[j][mv]!=null)P[j][mv]+=(d.volta[j][mv]-P[j][mv])*k}P.pegada_d=P.pegada_e=d.pegada!=null?d.pegada:1;P.ik=m.feet?{pe_d:m.feet[0],pe_e:m.feet[1]}:{};
     if(m.err&&d.err.joelho&&m.feet)P.ik={pe_d:m.feet[0]&&{...m.feet[0],joelho:d.err.joelho*sm(u)},pe_e:m.feet[1]&&{...m.feet[1],joelho:d.err.joelho*sm(u)}};
     if(d.peLivre&&m.feet){const L=d.peLivre,f=m.feet[L.sd==="d"?0:1],k=sm(u);P.ik["pe_"+L.sd]={...f,alvo:[f.alvo[0]+L.fim[0]*k,f.alvo[1]+L.fim[1]*k+0.1*Math.sin(Math.PI*k),f.alvo[2]+L.fim[2]*k]}}/* 1.19: the trailing foot steps up */
+    if(d.pes&&m.feet){const o=d.pes(u,m.err),jk=m.err&&d.err.joelho?d.err.joelho:0;for(const [sd,i] of [["d",0],["e",1]])if(m.feet[i])P.ik["pe_"+sd]={...m.feet[i],joelho:jk,alvo:m.feet[i].alvo.map((v,j)=>v+(o[sd]?o[sd][j]:0))};if(o.px)P.pelve.pos=[P.pelve.pos[0]+o.px,P.pelve.pos[1],P.pelve.pos[2]]}/* 1.21: pes(u) = feet offsets {d,e:[x,y,z]} and the hips' sideways shift px (lateral walk, jump rope) */
     if(d.maosFixas&&m.hand)P.ik={...P.ik,mao_d:m.hand[0].toArray(),mao_e:m.hand[1].toArray()};
     if(m.dy||m.dz)P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+(m.dy||0),P.pelve.pos[2]+(m.dz||0)];
     let posed=false;if(m.solve){m.solve(m,u,P);if(P.ik===null){posed=true;P.ik={}}}
@@ -1450,7 +1501,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     adjBench(g,seatTop,pz-0.02,seatFront!=null?Math.max(pz+0.2,seatFront):pz+0.36,new THREE.Vector3(0,seatTop,pz),ang,backLen)}
   function motionStart(key,opt){motionStop(true);if(!rig||!MOV[key])return false;const d=MOV[key];opt=opt||{};
     const m=MOT={key,d,opt,t:0,last:performance.now(),play:opt.play!==false,speed:opt.speed||1,sex:curSex,b:opt.deep&&d.deep?d.deep:d.b,dy:0,dz:0,g:new THREE.Group(),err:!!(opt.erro&&d.err)};
-    m.A=m.err?merge(d.a,d.err.a):d.a;m.B=m.err?merge(m.b,d.err.b):m.b;
+    m.A=m.err?merge(d.a,d.err.a):d.a;m.B=m.err?merge(m.b,d.err.b):m.b;m.Bs=d.bs?d.bs.map(b=>b?(m.err?merge(b,d.err.b):b):m.B):null;m.Ks=d.keys?d.keys.map(([k,q],i)=>[k,m.err?merge(q,i?d.err.b:d.err.a):q]):null;/* 1.21: bs = one end pose per cycle (I-Y-T) */
     m.gx=d.gx?d.gx[m.sex==="f"?1:0]:0.25;
     rigPose({});const A0=jp("tornozelo_d"),A1=jp("tornozelo_e");m.barZ=(A0.z+A1.z)/2+0.06;
     const pose0=()=>{const P={...m.A,pegada_d:1,pegada_e:1};P.pelve={...m.A.pelve,pos:[m.A.pelve.pos[0],m.A.pelve.pos[1]+m.dy,m.A.pelve.pos[2]+m.dz]};P.ik=m.feet?{pe_d:m.feet[0],pe_e:m.feet[1]}:{};rigPose(P);return P};
@@ -1469,7 +1520,10 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       const vr=Math.sqrt(Math.max(0.01,(R0*0.985)**2-dx*dx)),H=rig.C0["ombro_e"].y+vr+0.2;m.barPt=new THREE.Vector3(0,H,0.02);m.H=H;
       m.yb=H-vr;m.yt=H-0.11;/* 1.09: rise = how far the shoulders go up (0 = the arms stay straight; the trunk moves by the clavicles) */
       const rise=m.err&&d.err.rise!=null?d.err.rise:d.rise;if(rise!=null)m.yt=m.yb+rise;if(m.err&&d.err.half)m.yb=m.yb+(m.yt-m.yb)*d.err.half;
-      m.solve=(m,u,P)=>{for(let it=0;it<3;it++){rigPose(P);const c=jp("ombro_d").add(jp("ombro_e")).multiplyScalar(0.5),ys=m.yb+(m.yt-m.yb)*sm(u),zs=m.barPt.z-0.05-(rise!=null?rise:0.10)*sm(u);
+      const la=rig.C0["ombro_e"].distanceTo(rig.C0["cotovelo_e"])+rig.C0["cotovelo_e"].distanceTo(rig.C0["punho_e"]);
+      /* 1.21: via = the shoulders' path [[u, y, z], ...] about the bar (y "b" = straight-arm hang, "s" = straight-arm support on top) */
+      const V=d.via&&d.via.map(([k,y,z])=>[k,y==="b"?m.yb:y==="s"?H+la*0.86:H+y,m.barPt.z+z]),viaAt=u=>{let i=0;while(i<V.length-2&&u>V[i+1][0])i++;const f=sm(Math.min(1,Math.max(0,(u-V[i][0])/(V[i+1][0]-V[i][0]))));return [V[i][1]+(V[i+1][1]-V[i][1])*f,V[i][2]+(V[i+1][2]-V[i][2])*f]};
+      m.solve=(m,u,P)=>{for(let it=0;it<3;it++){rigPose(P);const c=jp("ombro_d").add(jp("ombro_e")).multiplyScalar(0.5),vv=V&&viaAt(u),ys=V?vv[0]:m.yb+(m.yt-m.yb)*sm(u),zs=V?vv[1]:m.barPt.z-0.05-(rise!=null?rise:0.10)*sm(u);
         P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+ys-c.y,P.pelve.pos[2]+zs-c.z]}}}
     else if(d.setup==="paralelas"){/* dips: bars along z at x = ±gx, high enough for the bent legs; the shoulders go from straight arms down */
       m.feet=null;pose0();const R0=jp("ombro_e").distanceTo(hook("e").c),dx=m.gx-Math.abs(jp("ombro_e").x),vr=Math.sqrt(Math.max(0.01,(R0*0.985)**2-dx*dx));
@@ -1615,6 +1669,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       {const P=lerpP(m.A,m.B,1);P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+m.dy,P.pelve.pos[2]+m.dz];P.ik={};rigPose(P);const b2=farthest(["abdomen_supra"],Z).p;m.low=new THREE.Vector3(0,h,b2.z+0.07);pose0()}m.pulley=new THREE.Vector3(0,h,Math.max(m.plateZ+0.3,m.top.z+0.3))}
     if((d.hands==="bar"||d.holds==="bar")&&d.bar!=="fixa"&&d.bar!=="paralela"){m.bar=d.bar==="puxada"?latBar():d.bar==="vpega"?vHandle():d.barra==="curta"?curlBar():d.barra==="lat"?latBar():barbell();m.g.add(m.bar)}
     if(d.holds==="corda"){m.rope=rope();m.g.add(m.rope)}
+    if(d.holds==="pular"){/* 1.21: jump rope — 18 short pieces from hand to hand, the loop turns about the line between the hands (placeHeld) */const mt=eqMat(0x2f6f9f,0,.6);m.jr=Array.from({length:18},()=>eqMesh(new THREE.CylinderGeometry(0.006,0.006,1,6),mt,"pad",m.g))}
     if(d.holds==="rolo"){/* 1.20: wrist roller — a short handle, a cord down to a small plate that rises as u goes to 1 */const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.46,16).rotateZ(Math.PI/2),eqMat(0x8a6a48,0,.7)));
       for(const o of g.children){o.userData.idm=new THREE.ShaderMaterial({uniforms:{clipY:CLIPU,cl:{value:0},id:{value:EQID.bar},sd:{value:0}},vertexShader:idVS,fragmentShader:idFS,side:THREE.DoubleSide});eqMeshes.push(o)}m.bar=g;m.g.add(g);
       m.wrC=eqMesh(new THREE.CylinderGeometry(0.004,0.004,1,6),eqMat(0xd9d4c7,0,.8),"pad",m.g);m.wrP=eqMesh(plateGeo(),eqMat(0x24272b,.3,.55),"plate",m.g);m.wrP.scale.setScalar(0.4)}
@@ -1676,6 +1731,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       ebox(m.g,0.3,0.06,0.5,0,h-0.03,a.z-0.25,pad,"pad");ebox(m.g,0.26,h-0.06,0.05,0,(h-0.06)/2,a.z-0.05,fr,"frame");ebox(m.g,0.26,h-0.06,0.05,0,(h-0.06)/2,a.z-0.45,fr,"frame")}
     if(E.includes("tmaq")){/* 1.20: triceps machine — a lever on each side turning about the elbow, out to the handle (placeHeld) */const fr=eqMat(0x33373d,.45,.45);m.tq=[0,1].map(()=>eqMesh(new THREE.BoxGeometry(0.035,1,0.035),fr,"frame",m.g));m.tqE=[jp("cotovelo_d"),jp("cotovelo_e")]}
     if(E.includes("parede_hs")){const fr=eqMat(0xd8d4cc,0,.9),mat=eqMat(0x3d6f9e,0,.6);ebox(m.g,1.6,2.6,0.08,0,1.3,m.wallZ-0.04,fr,"frame");ebox(m.g,0.6,0.04,0.4,0,0.02,0.02,mat,"pad")}/* 1.20: the wall behind the heels and a mat under the head */
+    if(E.includes("elastico_joelhos"))m.kband=eqMesh(new THREE.CylinderGeometry(0.014,0.014,1,8),eqMat(0x3b7a57,0,.6),"pad",m.g);/* 1.21: a band just above the knees (placeHeld) */
     if(E.includes("rolo_tornozelo")){const a=jp("tornozelo_d").add(jp("tornozelo_e")).multiplyScalar(0.5),pad=eqMat(0x1e2125,0,.6);const r=eqMesh(new THREE.CylinderGeometry(0.05,0.05,0.42,20).rotateZ(Math.PI/2),pad,"pad",m.g);r.position.set(0,a.y+0.09,a.z)}
     if(E.includes("banco_lado")){const a=jp("tornozelo_d"),top=a.y-0.05,fr=eqMat(0x33373d,.45,.45),pad=eqMat(0x1e2125,0,.6);ebox(m.g,0.45,0.06,0.32,a.x,top-0.03,a.z,pad,"pad");for(const s2 of [-1,1])ebox(m.g,0.05,top-0.06,0.25,a.x+s2*0.17,(top-0.06)/2,a.z,fr,"frame")}
     if(E.includes("polia_chao")){const k=m.knot||jp("tornozelo_"+(d.perna||"d")),pd=d.pd||0.6;m.pulley=new THREE.Vector3(0,0.12,k.z+pd);cableTower(m.g,m.pulley,m.pulley.z+Math.sign(pd)*0.3,false)}
@@ -1719,7 +1775,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       for(const s of [-1,1]){const a=sole.clone().addScaledVector(n,0.25).add(new THREE.Vector3(s*0.4,-0.05,0)),b=sole.clone().addScaledVector(n,-m.travel-0.35);b.x=s*0.4;b.y=Math.max(0.05,b.y-0.05);const r=eqMesh(new THREE.BoxGeometry(0.06,1,0.06),fr,"frame",m.g);setCyl(r,b,a);
         ebox(m.g,0.06,Math.max(0.05,a.y),0.06,s*0.4,Math.max(0.05,a.y)/2,a.z,fr,"frame")}}
     if(m.pulley){m.cab=cableMesh(m.g);placeHeld(m)}
-    if(m.lever||m.sled||m.lm||m.band||m.roller||m.rhR||m.wrC)placeHeld(m);
+    if(m.lever||m.sled||m.lm||m.band||m.roller||m.rhR||m.wrC||m.kband||m.jr)placeHeld(m);
     if(E.includes("banco_x")){const sub=new THREE.Group();flatBench(sub,m.E.y-0.004,-0.62,0.62);sub.rotation.y=Math.PI/2;sub.position.set(0,0,m.E.z-0.13);m.g.add(sub)}
     if(E.includes("hack")){/* 1.00: the sled (back pad on the back, a pad on each shoulder, handles at the hands) rides two rails
         behind it; the platform under the soles, tilted, on a frame */
@@ -1801,7 +1857,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     motion(k,o){if(!k){motionStop();return true}return motionStart(k,o)},
     play(on){if(MOT){MOT.play=!!on;MOT.last=performance.now()}},speed(x){if(MOT)MOT.speed=x},orbit(deg){orbit(deg)},glow(){return MOT?MOT.glow:null},erro(){return MOT?MOT.err:false},
     camPos(){return camera.position.toArray()},
-    still(u){if(MOT){MOT.play=false;MOT.t=timeAt(u,MOT.d.t);frame(u);glowStep()}},motionInfo(){return MOT?{key:MOT.key,play:MOT.play,speed:MOT.speed,u:MOT.u,t:MOT.t,bar:MOT.bar?MOT.bar.position.toArray():null,grip:MOT.grip,legGap:MOT.legs&&MOT.bar?MOT.bar.position.z-barClear(MOT,MOT.bar.position.y):null,step:stepAt(MOT.t,MOT.d.t),steps:MOT.d.t.length,T:MOT.d.t,err:MOT.err}:null},
+    still(u){if(MOT){MOT.play=false;MOT.t=timeAt(u,MOT.d.t);frame(u);glowStep()}},atTime(t){if(!MOT)return null;MOT.play=false;MOT.t=t;frame(phaseAt(t,MOT.d.t));glowStep();return {u:MOT.u,grip:MOT.grip,len:tlen(MOT.d.t)}},/* 1.21: a still frame at a time of the loop (volta/bs depend on it) */motionInfo(){return MOT?{key:MOT.key,play:MOT.play,speed:MOT.speed,u:MOT.u,t:MOT.t,bar:MOT.bar?MOT.bar.position.toArray():null,grip:MOT.grip,legGap:MOT.legs&&MOT.bar?MOT.bar.position.z-barClear(MOT,MOT.bar.position.y):null,step:stepAt(MOT.t,MOT.d.t),steps:MOT.d.t.length,T:MOT.d.t,err:MOT.err}:null},
     motions(){return Object.keys(MOV)},
     /* for checks/prints only: a thin rod between two points (stands in for a barbell until the equipment exists) */
     marca(id,a,b){scene.children.filter(o=>o.name==="mk_"+id).forEach(o=>{scene.remove(o);o.geometry.dispose()});if(!a)return need=true;
