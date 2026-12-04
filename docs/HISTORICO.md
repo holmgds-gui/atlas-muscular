@@ -337,6 +337,10 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
+- **1.20 (dez/2026)**: mais 9 animações (as que cabem no motor atual). Dono: "prossiga com as animações juntamente com o antigravity".
+  - **Mais 9 movimentos** (de 109 para 118; 108 das 113 famílias já têm movimento): **limpador de para-brisa** pendurado, **sissy squat**, **glute-ham raise**, **extensão lombar 45°**, **hiperextensão reversa**, **dragon flag**, **rolo de punho**, **tríceps na máquina** e **flexão em parada de mão** na parede. Corpo a ±0,2 cm do chão em ♂ e ♀.
+  - 3D: aparelho de glute-ham (setup `joelhos` com `kY`), banco de extensão 45°, aparelho de hiperextensão reversa (rolo acompanha os tornozelos), banco atrás da cabeça com mãos fixas (`maosFixas`, `costas:"fixo"`), rolo de punho com corda e anilha que sobem, alavancas do tríceps na máquina, parede e colchonete da parada de mão (setup `parada`). O limpador usa u de −1 a 1 (os dois lados com uma pose só).
+  - Faltam 5 famílias (zottman, I-Y-T, corda, caminhada lateral, muscle-up): precisam de pose diferente na ida e na volta ou de várias poses finais.
 - **1.19 (dez/2026)**: mais 10 animações. Dono: "prossiga".
   - **Mais 10 movimentos** (de 99 para 109; 99 das 113 famílias já têm movimento): **JM press**, **kettlebell swing**, **lenhador** na polia alta, **pull-through**, **agachamento espanhol**, **landmine press**, **step-up**, **remada invertida**, **wall slide** e **rosca de punho**. Corpo a ±0,2 cm do chão em ♂ e ♀.
   - 3D: kettlebell, faixa elástica presa à frente dos joelhos, barra de landmine com pivô no chão, caixa de step-up (o pé de trás sobe junto: `peLivre`), barra baixa com o corpo reto apoiado nos calcanhares (`invertido`), parede com rolo de espuma.
