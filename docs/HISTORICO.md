@@ -337,6 +337,9 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
+- **1.19 (dez/2026)**: mais 10 animações. Dono: "prossiga".
+  - **Mais 10 movimentos** (de 99 para 109; 99 das 113 famílias já têm movimento): **JM press**, **kettlebell swing**, **lenhador** na polia alta, **pull-through**, **agachamento espanhol**, **landmine press**, **step-up**, **remada invertida**, **wall slide** e **rosca de punho**. Corpo a ±0,2 cm do chão em ♂ e ♀.
+  - 3D: kettlebell, faixa elástica presa à frente dos joelhos, barra de landmine com pivô no chão, caixa de step-up (o pé de trás sobe junto: `peLivre`), barra baixa com o corpo reto apoiado nos calcanhares (`invertido`), parede com rolo de espuma.
 - **1.18 (dez/2026)**: mais animações, as mais fáceis que faltavam. Dono: "bora, mais, faça os mais fáceis, uns 10".
   - **Mais 10 movimentos** (de 89 para 99; 89 das 113 famílias já têm movimento): **elevação em Y** de bruços, **coice na polia** em pé, **joelho à frente na polia**, **adução na polia**, **flexão nórdica**, **remada renegada**, **Svend press**, **flexão de joelhos na bola suíça**, **prancha Copenhagen** e **rodinha** de joelhos. Corpo a ±0,6 cm do chão em ♂ e ♀.
   - 3D: caneleira com polia baixa à frente, atrás ou ao lado; ajoelhado com os joelhos parados (`joelhos`); mãos segurando no chão (halteres, rodinha); anilha entre as mãos; bola suíça; banco ao lado para a perna de cima; no chão, a parte de cima das costas pode ficar apoiada a cada quadro (`costas`).
