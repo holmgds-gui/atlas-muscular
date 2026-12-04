@@ -1043,6 +1043,29 @@ details.how>summary{font:700 15px var(--f-display);letter-spacing:.06em;text-tra
 .hpg-ctl .hp-err{border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 90%,transparent);color:var(--ink);border-radius:999px;padding:8px 12px;font:700 12px var(--f-display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.12)}
 .hpg-ctl .hp-err[aria-pressed="true"]{background:var(--danger,#d33);border-color:var(--danger,#d33);color:#fff}
 html.noanim .hp-ph i s{transition:none}
+/* 1.25 "menos caixas" (dono escolheu entre 4 desenhos redondos, no app inteiro): cartões sem borda, separados pelo tom;
+   ações secundárias dentro de cartões sem caixa (bolinha com › + texto); só o botão principal é uma pílula cheia;
+   chaves de modo com sublinhado vermelho redondo; a faixa de modos do Atlas sem nada em volta (dono gostou na 1.23).
+   O corte inclinado da 1.23 está guardado no ramo design-inclinado. */
+html.d2:not(#rd) :is(.card,.rt-grp,.gl-g,.jl){border:0;border-radius:24px;background-color:color-mix(in srgb,var(--ink) 5%,var(--surface));box-shadow:none}
+html.d2:not(#rd) .btn:not(.g-btn){border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+html.d2:not(#rd) .btn.primary{background:var(--target);color:#fff}
+html.d2:not(#rd) .btn.danger{background:color-mix(in srgb,var(--danger) 14%,var(--surface));color:var(--danger)}
+html.d2:not(#rd) :is(.card) .btn:not(.primary):not(.danger):not(.g-btn){background:none;padding-inline:2px 8px;justify-content:flex-start;gap:0}
+html.d2:not(#rd) :is(.card) .btn:not(.primary):not(.danger):not(.g-btn):not(:has(.b-acc))::before{content:"›";flex:none;display:inline-grid;place-items:center;margin-right:8px;
+  font:800 20px/1 var(--f-body);color:var(--accent,var(--target))}
+html.d2:not(#rd) :is(.card) .btn:not(.primary):not(.danger):not(.g-btn):active{transform:none;opacity:.6}
+html.d2:not(#rd) :is(.tgl,.p3btn){border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,var(--surface))}
+html.d2:not(#rd) .ib{border:0;border-radius:12px;background:none;box-shadow:none}
+html.d2:not(#rd) .sets.rg .set .ib.del{background:none}
+html.d2:not(#rd) .wk{border:0;border-radius:14px;background-color:color-mix(in srgb,var(--ink) 6%,transparent)}
+html.d2:not(#rd) .wk.fut{background-color:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
+html.d2:not(#rd) .seg{background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:0 0 4px;box-shadow:none}
+html.d2:not(#rd) .seg button,html.d2:not(#rd) .seg button[aria-pressed="true"]{background:none;box-shadow:none;border-radius:10px}
+html.d2:not(#rd) .seg button[aria-pressed="true"],html.d2:not(#rd) .seg:has(.seg-th) button[aria-pressed="true"],html.d2:not(#rd) .seg.sdrag button.snear{color:var(--ink)}
+html.d2:not(#rd) .seg:not(:has(.seg-th)) button[aria-pressed="true"]{box-shadow:inset 0 -4px 0 -1px var(--target)}
+html.d2:not(#rd) .seg .seg-th{top:auto;bottom:-2px;height:4px;border-radius:999px;background:var(--target);box-shadow:0 0 14px color-mix(in srgb,var(--target) 65%,transparent)}
+html.d2:not(#rd) .modesw{background:none;border:0;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line)}
 </style>
 <script>document.documentElement.classList.add("d2");try{const c=JSON.parse(localStorage.getItem("atlas-conf")||"{}");if(c.theme==="light"||c.theme==="dark")document.documentElement.setAttribute("data-theme",c.theme);if(c.noanim)document.documentElement.classList.add("noanim")}catch(_){}</script>
 <link rel="stylesheet" href="design2.css"><script defer src="design2.js"></script>
