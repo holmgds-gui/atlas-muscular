@@ -4391,12 +4391,12 @@ function howHTML(it,open){const r=it.f?{f:it.f,sel:it.sel}:parseRef(it.ref)||par
    back squat with the bar, conventional deadlift with the bar, flat bench press with the bar (default width/grip). */
 /* family → movement in 3d/v3.js (MOV): [family, test on the chosen variation, movement key]; 0.83 grew the list */
 const MOVK=[["agach",s=>s.e==="ba"&&s.pe==="md","agach"],["terra",s=>s.st==="co"&&s.e==="ba","terra"],
-  ["supino",s=>s.b==="re"&&s.e==="ba"&&s.w==="md"&&s.g==="pr","supino"],["supino",s=>s.b==="in"&&s.e==="ha"&&s.w==="md"&&s.g==="pr","supino_inc_h"],
+  ["supino",s=>s.b==="re"&&s.e==="ba"&&s.w==="md"&&s.g==="pr","supino"],["supino",s=>s.b==="re"&&s.e==="ba"&&s.w==="ab"&&s.g==="pr","supino_ab"],["supino",s=>s.b==="in"&&s.e==="ha"&&s.w==="md"&&s.g==="pr","supino_inc_h"],
   ["remcurv",s=>s.e==="ba"&&s.g==="pr"&&s.w==="md","remcurv"],["stiff",s=>s.e==="ba"&&s.l==="bi","stiff"],
   ["desenv",s=>s.e==="ba"&&s.p==="pe"&&s.g==="pr"&&s.l==="bi","desenv_ba"],["desenv",s=>s.e==="ha"&&s.p==="se"&&s.g==="pr"&&s.l==="bi","desenv_h"],
   ["rosca",s=>s.e==="ba"&&s.g==="su"&&s.w==="md"&&s.p==="fr"&&s.l==="bi","rosca"],["rosca",s=>s.e==="ha"&&s.g==="su"&&s.p==="fr"&&s.l==="bi","rosca_h"],
   ["rosca",s=>s.e==="ha"&&s.g==="ne"&&s.p==="fr"&&s.l==="bi","martelo"],["elevlat",s=>s.e==="ha"&&s.p==="pe"&&s.c==="es"&&s.l==="bi","elevlat"],
-  ["barrafixa",s=>s.g==="pr"&&s.w==="md"&&s.e==="co","barrafixa"],["flexao",s=>s.b==="ch"&&s.w==="md"&&s.e==="co","flexao"],["crunch",s=>s.e==="co"&&s.v==="tr","crunch"],
+  ["barrafixa",s=>s.g==="pr"&&s.w==="md"&&s.e==="co","barrafixa"],["barrafixa",s=>s.g==="su"&&s.w==="md"&&s.e==="co","barrafixa_su"],["flexao",s=>s.b==="ch"&&s.w==="md"&&s.e==="co","flexao"],["crunch",s=>s.e==="co"&&s.v==="tr","crunch"],
   ["hipthrust",s=>s.ap==="bc"&&s.e==="ba"&&s.l==="bi","hipthrust"],["afundo",s=>s.dir==="bu"&&s.e==="ha","bulgaro"],["pant",s=>s.p==="pe"&&s.e==="ha"&&s.j==="es"&&s.l==="bi","pant"],
   ["pushdown",s=>s.g==="co"&&s.l==="bi","pushdown"],["puxada",s=>s.g==="pr"&&s.w==="md"&&s.e==="po"&&s.l==="bi","puxada"],["rembaixa",s=>s.e==="po"&&s.g==="ne"&&s.w==="md"&&s.l==="bi","rembaixa"],
   ["extensora",s=>s.p==="re"&&s.l==="bi","extensora"],["flexora",s=>s.p==="se"&&s.l==="bi","flexora"],["legpress",s=>s.e==="45"&&s.pe==="me"&&s.l==="bi","legpress"],
@@ -4530,7 +4530,7 @@ const FASES={agach:[F_UP,F_DOWN,["embaixo","bottom","abajo"],["sobe","going up",
   serrote:[["braço esticado","arm straight","brazo estirado"],["puxa o cotovelo para trás","pull the elbow back","tira del codo hacia atrás"],["halter junto às costelas","dumbbell by the ribs","mancuerna junto a las costillas"],["desce devagar","lower slowly","baja despacio"]],
   hack:[["pernas quase esticadas","legs almost straight","piernas casi estiradas"],F_DOWN,["embaixo","bottom","abajo"],["empurra","push","empuja"]],
   afundo_and:[["em pé","standing","de pie"],["passo à frente e desce","step forward and go down","paso adelante y baja"],["embaixo","bottom","abajo"],["sobe e traz o pé de trás","up, bring the back foot through","sube y trae el pie de atrás"],["em pé","standing","de pie"],["passo com a outra perna","step with the other leg","paso con la otra pierna"],["embaixo","bottom","abajo"],["sobe e traz o pé de trás","up, bring the back foot through","sube y trae el pie de atrás"],["em pé","standing","de pie"]]};
-FASES.rosca_h=FASES.martelo=FASES.rosca;FASES.supino_inc=FASES.supino_dec=FASES.supino_fe=FASES.supino;FASES.agach_fr=FASES.agach_su=FASES.agach;
+FASES.rosca_h=FASES.martelo=FASES.rosca;FASES.supino_inc=FASES.supino_dec=FASES.supino_fe=FASES.supino_ab=FASES.supino;FASES.barrafixa_su=FASES.barrafixa;FASES.agach_fr=FASES.agach_su=FASES.agach;
 const ERRS={agach:["Joelhos para dentro","Knees caving in","Rodillas hacia dentro"],terra:["Costas curvadas","Rounded back","Espalda curvada"],
   supino:["Cotovelos a 90° e barra no pescoço","Elbows flared to 90° and bar to the neck","Codos a 90° y barra al cuello"],
   remcurv:["Tronco subindo para roubar","Trunk coming up to cheat","Tronco subiendo para hacer trampa"],stiff:["Costas curvadas","Rounded back","Espalda curvada"],
@@ -4645,7 +4645,7 @@ const ERRS={agach:["Joelhos para dentro","Knees caving in","Rodillas hacia dentr
   supino_inc:["Cotovelos abertos a 90°","Elbows flared to 90°","Codos abiertos a 90°"],supino_dec:["Meia repetição: a barra não chega ao peito","Half reps: the bar never reaches the chest","Media repetición: la barra no llega al pecho"],
   supino_fe:["Cotovelos abrindo para os lados","Elbows flaring out to the sides","Codos abriéndose hacia los lados"],
   agach_fr:["Cotovelos caindo e tronco tombando para a frente","Elbows dropping, trunk tipping forward","Codos cayendo y tronco inclinándose hacia delante"],agach_su:["Joelhos para dentro","Knees caving in","Rodillas hacia dentro"]};
-ERRS.rosca_h=ERRS.martelo=ERRS.rosca;
+ERRS.rosca_h=ERRS.martelo=ERRS.rosca;ERRS.supino_ab=ERRS.supino;ERRS.barrafixa_su=ERRS.barrafixa;
 const HPANG=[["frente",20,["Frente","Front","Frente"]],["lado",65,["Lado","Side","Lado"]],["costas",180,["Costas","Back","Espalda"]]];
 const HPSV={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>'};
 function hpMus(){const c=HPcur;if(!c)return {p:[],s:[]};const v=resolveV(c.f,c.sel);return {p:v.p||[],s:(v.s||[]).filter(k=>!(v.p||[]).includes(k))}}

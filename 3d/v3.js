@@ -1276,6 +1276,16 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       a:{pelve:{pos:[0,-0.42,-0.05],flex:-90},coluna:{flex:-6},cervical:{flex:4},...SUP_LEGS,...both("ombro",{flex:85,abd:4,rot:0}),...both("cotovelo",{flex:2}),...both("antebraco",{pron:60})},
       b:{pelve:{pos:[0,-0.42,-0.05],flex:-90},coluna:{flex:-6},cervical:{flex:4},...SUP_LEGS,...both("ombro",{flex:20,abd:22,rot:10}),...both("cotovelo",{flex:100}),...both("antebraco",{pron:60})},
       t:[[0.7,0],[2.0,1],[0.3,1],[1.15,0]],cam:[42,0.68,1.38,-0.3],con:0,err:{b:{...both("ombro",{flex:6,abd:80,rot:20})}}},
+    /* wide-grip bench press: hands wider than shoulder width, elbows a little more flared at the bottom */
+    supino_ab:{setup:"deitado",hands:"bar",bar:"peito",gx:[0.45,0.41],eq:["banco","suportes"],
+      a:{pelve:{pos:[0,-0.42,-0.05],flex:-90},coluna:{flex:-6},cervical:{flex:4},...SUP_LEGS,...both("ombro",{flex:80,abd:16,rot:0}),...both("cotovelo",{flex:2}),...both("antebraco",{pron:60})},
+      b:{pelve:{pos:[0,-0.42,-0.05],flex:-90},coluna:{flex:-6},cervical:{flex:4},...SUP_LEGS,...both("ombro",{flex:6,abd:68,rot:16}),...both("cotovelo",{flex:90}),...both("antebraco",{pron:60})},
+      t:[[0.7,0],[2.0,1],[0.3,1],[1.15,0]],cam:[42,0.68,1.38,-0.3],con:0,err:{b:{...both("ombro",{flex:0,abd:88,rot:20})},low:-0.14}},
+    /* chin-up: supinated grip, hands narrower, elbows forward and close to the body at the top */
+    barrafixa_su:{setup:"pendurado",hands:"bar",bar:"fixa",gx:[0.22,0.2],eq:["barra_fixa"],
+      a:{pelve:{pos:[0,0,0],flex:-4},coluna:{flex:0},cervical:{flex:0},...both("quadril",{flex:18,abd:4}),...both("joelho",{flex:55}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:14,abd:168,rot:0}),...both("cotovelo",{flex:8}),...both("antebraco",{pron:-75})},
+      b:{pelve:{pos:[0,0,0],flex:-8},coluna:{flex:-6},cervical:{flex:-12},...both("quadril",{flex:22,abd:4}),...both("joelho",{flex:60}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:48,abd:22,rot:0}),...both("cotovelo",{flex:132}),...both("antebraco",{pron:-75})},
+      t:[[0.6,0],[1.1,1],[0.4,1],[1.8,0]],cam:[28,1.55,1.3,0],con:1,err:{half:0.5}},
     /* front squat: the bar on the front of the shoulders (front rack, elbows high), trunk more upright */
     agach_fr:{setup:"pe",feet:{wide:0.07,giro:20},hands:"bar",bar:"frente",gx:[0.25,0.23],eq:["stands"],
       a:{pelve:{pos:[0,-0.035,0],flex:2},coluna:{flex:-3},cervical:{flex:-12},...both("quadril",{abd:12,rot:-12}),...both("ombro",{flex:118,abd:16,rot:0}),...both("cotovelo",{flex:150}),...both("antebraco",{pron:-20})},
