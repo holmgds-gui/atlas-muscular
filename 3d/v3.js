@@ -1202,7 +1202,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       a:{...STAND({pelve:{pos:[0,-0.03,0],flex:4}}),...both("quadril",{abd:6,rot:-6}),...both("ombro",{flex:-4,abd:28,rot:0}),...both("cotovelo",{flex:35}),...both("antebraco",{pron:20})},
       b:{...STAND({pelve:{pos:[0,0.03,0],flex:4}}),...both("quadril",{abd:6,rot:-6}),...both("ombro",{flex:-4,abd:28,rot:0}),...both("cotovelo",{flex:35}),...both("antebraco",{pron:20})},
       ease:{"pelve.pos":u=>[0,Math.sin(Math.PI*u),0]},pes:(u,err)=>{const h=(err?0.25:0.06)*Math.sin(Math.PI*u);return {d:[0,h,0],e:[0,h,0]}},
-      t:[[0,0],[0.5,1]],cam:[70,0.95,2.4,0],con:[1],err:{b:{...STAND({pelve:{pos:[0,0.2,0],flex:4}}),...both("quadril",{flex:30,abd:6,rot:-6}),...both("ombro",{flex:12,abd:26,rot:0}),...both("cotovelo",{flex:70}),...both("antebraco",{pron:20})}}},
+      t:[[0,0],[0.5,1]],cam:[70,0.95,2.4,0],con:[1],err:{b:{pelve:{pos:[0,0.2,0],flex:4}}}},
     /* 1.21: muscle-up — from a straight-arm hang a fast pull brings the chest to the bar, the trunk leans over it and the
        arms press to straight-arm support on top (keys + via); back down the same way. Mistake: one arm going over first */
     muscleup:{setup:"pendurado",hands:"bar",bar:"fixa",gx:[0.26,0.24],eq:["barra_fixa"],
