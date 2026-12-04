@@ -135,6 +135,26 @@ if(runResto)for(const loc of ['pt-BR','en-US']){const p=await page({loc,conf:{fi
     const off=await p.evaluate(()=>!Number.isFinite(V3.boxes()?.bones?.min?.[0]));
     ok(on&&off,`ossos aparecem em Articulações e somem em Músculos (${on}/${off})`)}
   await drop(p)}
+/* 2c) variações com var (pegada e largura) em ♂ e ♀ */
+if(runResto)for(const sx of ['m','f']){const p=await page({sex:sx});
+  for(const [fid,sel,kExp,vExp] of [
+    ["supino",{g:"su"},"supino",{g:"su"}],
+    ["remcurv",{g:"su"},"remcurv",{g:"su"}],
+    ["puxada",{w:"ab"},"puxada",{w:"ab"}],
+    ["puxada",{g:"ne"},"puxada",{g:"ne"}],
+    ["barrafixa",{g:"ne"},"barrafixa",{g:"ne"}],
+    ["flexao",{w:"fe"},"flexao",{w:"fe"}],
+    ["pushdown",{g:"ba"},"pushdown",{g:"ba"}],
+    ["rosca",{g:"pr"},"rosca",{g:"pr"}],
+    ["desenv",{g:"ne"},"desenv_h",{g:"ne"}]
+  ]){
+    await p.evaluate(([f,s])=>openHowPage(FAMBY[f],{...FAMBY[f].d,...s}),[fid,sel]);await ready(p);await p.waitForTimeout(300);
+    const r=await p.evaluate(([f,s])=>{const mv=movOf(FAMBY[f],s);let gr=0;for(let i=0;i<=10;i++){HP.still(i/10);gr=Math.max(gr,HP.motionInfo().grip||0)}
+      const I=HP.motionInfo(),soon=!!document.querySelector("#hpCtl .hp-soon");return {mv,k:I&&I.key,v:I&&I.var,gr,soon}},[fid,sel]);
+    ok(r.mv&&r.mv.k===kExp&&JSON.stringify(r.mv.var)===JSON.stringify(vExp)&&r.k===kExp&&JSON.stringify(r.v)===JSON.stringify(vExp)&&!r.soon,`${sx} ${fid} ${JSON.stringify(sel)}: var=${JSON.stringify(r.v)}, sem "em breve"`);
+    ok(r.gr<0.012,`${sx} ${fid} ${JSON.stringify(sel)}: mãos no equipamento (${(r.gr*100).toFixed(2)} cm)`);
+    await p.evaluate(()=>closeHowPage())}
+  await drop(p)}
 /* 3) Reduzir animações → abre pausado; idiomas */
 if(runResto){const p=await page({conf:{noanim:true}});await p.evaluate(()=>document.documentElement.classList.add("noanim"));
   await p.evaluate(()=>openHowPage(FAMBY.terra,{}));await ready(p);await p.waitForTimeout(800);
