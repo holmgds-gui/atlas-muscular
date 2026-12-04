@@ -3175,10 +3175,11 @@ $("body").addEventListener("click",e=>{if(!grp)return;
   const h=e.target.closest("[data-gk]");if(h){const k=h.dataset.gk;grpOpen=grpOpen===k?null:k;grpHi=grpOpen?"g:"+k:null;paint();render();return}
   const b=e.target.closest("[data-gm]");if(b){const m=b.dataset.gm;grpHi=grpHi===m?"g:"+grpOpen:m;if(grpHi===m)ensureVisible(viewsOf([m]));paint();render()}});
 let listOpen=false;
-let peek=false,lastSel=null,sheetHid=false;
+/* 1.26 (dono): o Atlas abre com o boneco sozinho (só a alça embaixo); arrastar sobe a folhinha, arrastar de novo abre a lista */
+let peek=false,lastSel=null,sheetHid=true;
 function updateIdle(){
   const sel=(model==="art"?curJ:cur)||(cdOn?"cardio":null)||(grp?"grp":null);if(sel)listOpen=false;
-  if(sel!==lastSel){peek=false;sheetHid=false;lastSel=sel}if(listOpen||build)sheetHid=false;
+  if(sel!==lastSel){peek=false;sheetHid=!sel;lastSel=sel}if(listOpen||build)sheetHid=false;
   const cdLow=cdOn&&!cdUp&&!cdSel,grpLow=grp&&!grpUp&&!grpOpen&&!grpHi;
   $("tab-atlas").classList.toggle("idle",(!sel&&!listOpen)||cdLow||grpLow);
   /* the open list (Ver lista) also gets the small figure in the corner, so the list has room (owner: 2–3 items visible) */
