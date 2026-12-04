@@ -18,20 +18,20 @@ html.d2{
   --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){html.d2:not([data-theme="light"]){
-  --bg:#07080A; --surface:#111317; --surface2:#181B20; --ink:#F4F5F7; --muted:#969DA8; --faint:#5C626C; --line:#1F2329; --line2:#2C3138;
-  --chip:#181B20; --focus:#FF5A66;
+  --bg:#0A0A0B; --surface:#141416; --surface2:#1B1B1E; --ink:#F4F5F7; --muted:#9B9BA1; --faint:#606066; --line:#222226; --line2:#2D2D32;
+  --chip:#1B1B1E; --focus:#FF5A66;
   --target:#FF2D3D; --target-hi:#FF5C69; --target-lo:#B30F1C; --danger:#FF3A47; --k1:#FF3B49;
   --glow:0 12px 34px -12px rgba(255,45,61,.6); --lift:0 1px 0 rgba(255,255,255,.04) inset, 0 12px 30px -18px rgba(0,0,0,.9);
-  --hdr:rgba(7,8,10,.72); --nav:rgba(22,24,29,.78); --spot:rgba(255,45,61,.16); --gridl:rgba(255,255,255,.035);
+  --hdr:rgba(10,10,11,.72); --nav:rgba(22,22,25,.80); --spot:rgba(255,45,61,.16); --gridl:rgba(255,255,255,.035);
   --m:#3A424C; --m-hi:#4B5460; --m-lo:#2C333B; --skin:#171A1F; --fig-skin:#4E5763;
   --v3-m:#56606C; --v3-mlo:#414A55; --v3-base:#3C4550;
 }}
 html.d2[data-theme="dark"]{
-  --bg:#07080A; --surface:#111317; --surface2:#181B20; --ink:#F4F5F7; --muted:#969DA8; --faint:#5C626C; --line:#1F2329; --line2:#2C3138;
-  --chip:#181B20; --focus:#FF5A66;
+  --bg:#0A0A0B; --surface:#141416; --surface2:#1B1B1E; --ink:#F4F5F7; --muted:#9B9BA1; --faint:#606066; --line:#222226; --line2:#2D2D32;
+  --chip:#1B1B1E; --focus:#FF5A66;
   --target:#FF2D3D; --target-hi:#FF5C69; --target-lo:#B30F1C; --danger:#FF3A47; --k1:#FF3B49;
   --glow:0 12px 34px -12px rgba(255,45,61,.6); --lift:0 1px 0 rgba(255,255,255,.04) inset, 0 12px 30px -18px rgba(0,0,0,.9);
-  --hdr:rgba(7,8,10,.72); --nav:rgba(22,24,29,.78); --spot:rgba(255,45,61,.16); --gridl:rgba(255,255,255,.035);
+  --hdr:rgba(10,10,11,.72); --nav:rgba(22,22,25,.80); --spot:rgba(255,45,61,.16); --gridl:rgba(255,255,255,.035);
   --m:#3A424C; --m-hi:#4B5460; --m-lo:#2C333B; --skin:#171A1F; --fig-skin:#4E5763;
   --v3-m:#56606C; --v3-mlo:#414A55; --v3-base:#3C4550;
 }
