@@ -1089,6 +1089,23 @@ html.d2:not(#t13) :is(.ach,.ex){--c:var(--cc-s);border-radius:0;
   clip-path:polygon(-999px calc(-20*var(--c)),calc(100% - 6*var(--c)) calc(-20*var(--c)),100% calc(4*var(--c)),calc(100% + 999px) calc(4*var(--c)),calc(100% + 999px) calc(100% + 999px),-999px calc(100% + 999px))}
 html.d2:not(#t13) .rt-grp{overflow:visible}
 html.d2:not(#t13) .inp,html.d2:not(#t13) select.inp,html.d2:not(#t13) select{border-radius:0}
+/* ---- T13 layer 4: pills, chips and weekday tiles = small parallelograms (same angle); sheets, menus, toasts = one cut corner. ---- */
+html.d2:not(#t13) :is(.pill,.tag){border-radius:0;transform:none;--cut:5px;padding-inline:calc(8px + 2px);
+  clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)}
+html.d2:not(#t13) :is(.chips button,.gl-ms button,.wk){--cut:8px;--bw:1px;--cut-bd:var(--line2);--cut-bg:var(--surface2);
+  border:0;border-radius:0;background:var(--cut-bd);contain:layout;box-shadow:none;
+  clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)}
+html.d2:not(#t13) :is(.chips button,.gl-ms button,.wk)::before{content:"";position:absolute;inset:var(--bw);z-index:-1;background:var(--cut-bg);
+  clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)}
+html.d2:not(#t13) :is(.chips button,.gl-ms button){padding-inline:calc(14px + 4px)}
+html.d2:not(#t13) :is(.chips button,.gl-ms button,.wk):focus-visible{--bw:2px;--cut-bd:var(--focus);outline:none}
+html.d2:not(#t13) .chips button[aria-pressed="true"]{--cut-bd:var(--target);--cut-bg:color-mix(in srgb,var(--target) 16%,var(--surface2))}
+html.d2:not(#t13) .gl-ms button[aria-pressed="true"]{--cut-bd:var(--gc,var(--target))}
+html.d2:not(#t13) .wk.did{--cut-bd:color-mix(in srgb,var(--target) 55%,var(--surface2));--cut-bg:color-mix(in srgb,var(--target) 22%,var(--surface2))}
+html.d2:not(#t13) .sheet{--k:11px;border-radius:0;clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% calc(4*var(--k)),100% 100%,0 100%)}
+html.d2:not(#t13) :is(.xrpop,.ctx,.results){--k:6px;border-radius:0;clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% calc(4*var(--k)),100% 100%,0 100%)}
+html.d2:not(#t13) :is(.toast,.restpill){--k:5px;border-radius:0!important;clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% calc(4*var(--k)),100% 100%,0 100%)}
+html.d2:not(#t13) .restpill button{border-radius:0}
 /* T13-END */
 </style>
 <!-- design Arena = padrão desde a 0.42 (decisão do dono); o clássico ficou no ramo design-classico -->
