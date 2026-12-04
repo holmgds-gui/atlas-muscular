@@ -1858,6 +1858,10 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       for(const [i,a] of [[0,0],[1,Math.PI]]){const d=fitD()*1.02;controls.target.set(0,CY,0);camera.position.set(Math.sin(a)*d,CY+0.03,Math.cos(a)*d);camera.lookAt(controls.target);camera.updateMatrixWorld();
         draw();g2.drawImage(canvas,i*w,0,w,h)}
       state=sv.st;renderer.setPixelRatio(sv.pr);camera.position.copy(sv.cp);controls.target.copy(sv.ct);lastSz=null;resize();paint();return out},
+    /* 1.22: a w×h picture (transparent background) of what the camera shows now: the still frames of the exercise list */
+    snap(w=600,h=600){const pr=renderer.getPixelRatio(),asp=camera.aspect;renderer.setPixelRatio(1);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+      draw();const out=document.createElement("canvas");out.width=w;out.height=h;out.getContext("2d").drawImage(canvas,0,0);
+      renderer.setPixelRatio(pr);camera.aspect=asp;lastSz=null;resize();need=true;return out},
     xray(m){XR=m==="raiox"||m==="esq"?m:"off";if(XR==="off")applyXr();else loadBones()},
     xrNow(){return XR},
     /* 0.68: the skeleton's joints (Esqueleto/Raio-X loaded): pose({ombro_d:{flex:90},coluna:{flex:30}…}), rig info, debug marks */

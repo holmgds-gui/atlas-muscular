@@ -994,6 +994,28 @@ details.how summary{display:flex;align-items:center;gap:8px;list-style:none}deta
 details.how summary::before{content:"▸";display:inline-block;transition:transform .2s;color:var(--muted)}details.how[open] summary::before{transform:rotate(90deg)}
 .how-pg{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font:700 13px var(--f-display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
 .how-pg.mv{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* owner (1.22): "Ver no boneco" without the thin outline, in red; "Como fazer" in the same lettering as that button */
+.how-pg:not(.mv){border-color:transparent;background:none;color:var(--accent,var(--target));padding-inline:6px}
+details.how>summary{font:700 15px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+/* owner (1.22): each set is one strip — n.º | reps × carga | ✕ — with scoreboard numbers; the set being typed turns red */
+.sets.rg{gap:8px}
+.rg-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px;min-height:28px}
+.rg-h>span:first-child{font:700 12px var(--f-score,var(--f-display));letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rg-kh{display:flex;align-items:center;gap:2px;min-width:0;text-align:right}.rg-kh small{font-size:12.5px;color:var(--muted);line-height:1.25}
+.sets.rg .set{grid-template-columns:38px minmax(0,1fr) 16px minmax(0,1fr) 42px;gap:0;min-height:58px;background:var(--surface2,var(--chip));border:1px solid var(--line2,var(--line));border-radius:16px;padding:0 2px 0 0;transition:border-color .2s,box-shadow .2s}
+.sets.rg .set:focus-within{border-color:var(--accent,var(--target));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,var(--target)) 20%,transparent)}
+.sets.rg .set-n{align-self:stretch;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line2,var(--line));font-size:20px;transition:color .2s}
+.sets.rg .set:focus-within .set-n{color:var(--accent,var(--target))}
+.rg-f{display:flex;align-items:baseline;justify-content:center;gap:5px;min-width:0;padding:0 4px 0 8px;cursor:text}
+.sets.rg .rg-f .inp{flex:1 1 auto;min-width:0;width:100%;background:none;border:0;box-shadow:none;border-radius:0;padding:12px 0;margin:0;text-align:right;font:800 26px/1 var(--f-score,var(--f-display));font-variant-numeric:tabular-nums;color:var(--ink)}
+.sets.rg .rg-f .inp:focus{outline:none;box-shadow:none;border:0}
+.sets.rg .rg-f .inp::placeholder{color:var(--faint,var(--muted));opacity:1}
+.rg-u{flex:none;font:700 12px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rg-x{text-align:center;font:700 16px var(--f-display);color:var(--faint,var(--muted))}
+.sets.rg .set .ib.del{background:none;border:0;box-shadow:none;width:42px;height:48px;min-width:0}
+.rg-card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.rg-card input,.rg-card textarea{-webkit-user-select:text;user-select:text}
+.rg-sort>.rg-card>:not(.wx-h){display:none}.rg-sort>.rg-card .fi-act{visibility:hidden}
+#treinoBody>.rg-card.rg-lift{position:relative;z-index:5;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 2px var(--accent,var(--target));cursor:grabbing}
 /* 0.78: Atlas › Exercícios */
 .exf-s{margin:0 0 10px}.exf-s .inp{width:100%}
 .exf-h{margin:16px 0 6px;font:700 13px var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.exf-h:first-child{margin-top:4px}
@@ -1001,6 +1023,16 @@ details.how summary::before{content:"▸";display:inline-block;transition:transf
 .exf-mv,.exf-go{grid-column:2;grid-row:1;align-self:center;justify-self:end}
 .exf-mv{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:12px;padding-left:2px}
 .exf-go{color:var(--muted);font-size:22px;line-height:1}
+/* 1.22: bigger card with the still figure on the left (owner: "imagem grande à esquerda") */
+.ex.exf.has-img{grid-template-columns:116px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:4px;align-content:center;padding:10px 14px 10px 10px;min-height:136px}
+.ex.exf.has-img .ex-n{grid-column:2;grid-row:1;align-self:end;font-size:16.5px;line-height:1.25}
+.ex.exf.has-img .ex-en{grid-column:2;grid-row:2;align-self:start}
+.exf-img{grid-column:1;grid-row:1/span 2;position:relative;width:116px;height:116px;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--ink) 10%,var(--surface)) 0,var(--surface) 72%)}
+.exf-img img{display:block;width:100%;height:100%;object-fit:contain}
+.exf-img i{position:absolute;right:6px;bottom:6px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:normal 10px/1 system-ui;padding-left:2px;
+  background:var(--accent,var(--target));color:#fff;box-shadow:0 3px 10px -3px color-mix(in srgb,var(--accent,var(--target)) 80%,transparent)}
+.exf-img.noimg img{display:none}.exf-img.noimg i{right:50%;bottom:50%;transform:translate(50%,50%);width:40px;height:40px;font-size:14px}
 .hp-ph{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:10px;z-index:3;min-width:96px;max-width:46%;padding:5px 9px 6px;border-radius:10px;background:color-mix(in srgb,var(--surface) 90%,transparent);border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .hp-ph[hidden]{display:none}
 .hp-ph b{display:block;font:800 italic 14px/1.1 var(--f-display);letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
@@ -3301,14 +3333,19 @@ $("cdBtn").onclick=openCardioList;
 let exQ="";
 function openExList(){grp=false;cdOn=true;cdEx=true;if(model==="art")setModel(musModel);exQ="";cdSel=null;cur=null;curEx=null;build=null;listOpen=false;cdUp=false;paint();render();$("body").scrollTop=0}
 function exGroupOf(f){const p=(resolveV(f,f.d).p||[])[0];return p?TOB[p]:null}
-function exRow(f,sel){const s0=sel||f.d,mv=!!movOf(f,s0)||(!sel&&!!movSel(f)),v=resolveV(f,s0),tg=[...new Set((v.p||[]).map(m=>M[m]&&M[m].n).filter(Boolean))].slice(0,3);
-  return `<div class="ex exf${mv?" mv":""}" role="button" tabindex="0" data-exf="${f.id}"${sel?` data-exs="${esc(JSON.stringify(sel))}"`:""}>
-    <span class="ex-n">${esc(sel?vName(f,sel):f.n)}</span>${mv?`<span class="exf-mv" aria-hidden="true">▶</span>`:`<span class="exf-go" aria-hidden="true">›</span>`}
+/* owner (1.22): a row with a movement shows the figure standing still in the exercise (img/mov/<key>-<m|f>.webp, made by
+   tools/miniaturas.js, the body chosen in Configurações) instead of the ▶; a tap opens the Como fazer page already moving */
+function exRow(f,sel){const s0=sel||f.d,mo=movOf(f,s0)||(!sel&&movSel(f)?movOf(f,movSel(f)):null),mv=!!mo,v=resolveV(f,s0),tg=[...new Set((v.p||[]).map(m=>M[m]&&M[m].n).filter(Boolean))].slice(0,3);
+  return `<div class="ex exf${mv?" mv has-img":""}" role="button" tabindex="0" data-exf="${f.id}"${sel?` data-exs="${esc(JSON.stringify(sel))}"`:""}>
+    ${mv?`<span class="exf-img" aria-hidden="true"><img src="img/mov/${mo.k}-${sex==="f"?"f":"m"}.webp" alt="" loading="lazy" decoding="async"><i>▶</i></span>`:""}
+    <span class="ex-n">${esc(sel?vName(f,sel):f.n)}</span>${mv?"":`<span class="exf-go" aria-hidden="true">›</span>`}
     <span class="ex-en">${esc(tg.join(" · "))}</span></div>`}
+/* an image that is missing (a movement made after the last tools/miniaturas.js run): the row keeps a plain ▶ */
+document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.parentElement&&t.parentElement.classList.contains("exf-img"))t.parentElement.classList.add("noimg")},true);
 function exListHTML(){const q=norm(exQ.trim()),hit=f=>!q||[f.n,f.en,...(f.aka||[])].some(s=>s&&norm(s).includes(q));
   const fs=FAMS.filter(hit);
   const mv=MOVV().filter(x=>hit(x.f)||(q&&norm(vName(x.f,x.sel)).includes(q))),by={};if(!fs.length&&!mv.length)return `<p class="muted">${tx("Nenhum exercício encontrado.","No exercise found.","No se encontró ningún ejercicio.")}</p>`;fs.forEach(f=>{const g=exGroupOf(f)||"_";(by[g]||(by[g]=[])).push(f)});
-  const sec=(t,L)=>L.length?`<h4 class="exf-h">${t}</h4><div class="list">${L.map(exRow).join("")}</div>`:"";
+  const sec=(t,L)=>L.length?`<h4 class="exf-h">${t}</h4><div class="list">${L.map(f=>exRow(f)).join("")}</div>`:"";
   const secV=(t,L)=>L.length?`<h4 class="exf-h">${t}</h4><div class="list">${L.map(x=>exRow(x.f,x.sel)).join("")}</div>`:"";
   return secV(tx("Com movimento","With movement","Con movimiento"),mv)+Object.keys(BASIC).map(g=>sec(esc(BASIC[g].n),by[g]||[])).join("")+sec(tx("Outros","Others","Otros"),by._||[])}
 function renderExList(body){
@@ -3950,6 +3987,41 @@ $("fichaBody").addEventListener("change",e=>{const t=e.target;if(t.dataset.ddf==
   fb.addEventListener("pointerup",up);fb.addEventListener("pointercancel",up);
 })();
 
+/* owner (1.22): in the Hoje register there are no ↑ ↓ any more. Hold a card still for a moment (anywhere but a field)
+   and it lifts and follows the finger; the others open a gap where it will land and near the top or bottom of the screen
+   the page scrolls. Held still and let go without moving: the usual hold menu opens. */
+(()=>{let D=null,hold=null,eat=0;const tb=$("treinoBody"),NO="input,textarea,select,[contenteditable]";
+  const stopHold=()=>{if(hold){clearTimeout(hold.t);hold=null}};
+  tb.addEventListener("pointerdown",e=>{if(D||(e.pointerType==="mouse"&&e.button))return;const card=e.target.closest(".rg-card");if(!card||e.target.closest(NO))return;
+    stopHold();const id=e.pointerId,x0=e.clientX,y0=e.clientY;hold={id,x0,y0,t:setTimeout(()=>{hold=null;lift(card,id,x0,y0)},380)}});
+  /* the cards fold to their title while one is carried (they are tall), so the folded one is put under the finger */
+  const lift=(card,id,x0,y0)=>{const rows=[...tb.querySelectorAll(":scope > .rg-card")],i=rows.indexOf(card);if(i<0)return;
+    const sc=$("tab-treino"),keep=sc.scrollTop,t0=card.getBoundingClientRect().top;tb.classList.add("rg-sort");
+    sc.scrollTop+=card.getBoundingClientRect().top-t0;
+    const R=rows.map(r=>r.getBoundingClientRect()),gap=R.length>1?Math.max(0,R[1].top-R[0].bottom):12;
+    D={card,rows,i,to:i,R,H:R[i].height+gap,id,x0,y0,y:y0,moved:false,sc,s0:sc.scrollTop,keep,base:y0-R[i].height/2-R[i].top};
+    try{card.setPointerCapture(id)}catch(x){}card.classList.add("rg-lift");if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    rows.forEach(r=>{if(r!==card)r.style.transition=noAnim()?"none":"transform .2s cubic-bezier(.3,.8,.3,1)"});buzz();move();
+    const loop=()=>{if(!D)return;if(D.moved){const sr=D.sc.getBoundingClientRect();let v=0;if(D.y<sr.top+90)v=-9;else if(D.y>sr.bottom-140)v=9;if(v){D.sc.scrollTop+=v;move()}}requestAnimationFrame(loop)};requestAnimationFrame(loop)};
+  const move=()=>{const dy=D.base+D.y-D.y0+D.sc.scrollTop-D.s0,me=D.R[D.i],c=me.top+me.height/2+dy;D.card.style.transform=`translateY(${dy}px) scale(1.02)`;
+    let to=D.i;for(let k=0;k<D.R.length;k++){const m=D.R[k].top+D.R[k].height/2;if(k<D.i&&c<m){to=k;break}if(k>D.i&&c>m)to=k}
+    if(to!==D.to){D.to=to;buzz()}
+    D.rows.forEach((r,k)=>{if(k===D.i)return;const t=D.i<to&&k>D.i&&k<=to?-D.H:D.i>to&&k<D.i&&k>=to?D.H:0;r.style.transform=t?`translateY(${t}px)`:""})};
+  tb.addEventListener("pointermove",e=>{if(hold&&e.pointerId===hold.id&&Math.hypot(e.clientX-hold.x0,e.clientY-hold.y0)>9)stopHold();
+    if(D&&e.pointerId===D.id){D.y=e.clientY;if(!D.moved&&Math.abs(D.y-D.y0)>6)D.moved=true;if(D.moved)move()}});
+  /* while a card is lifted the page must not scroll under the finger */
+  document.addEventListener("touchmove",e=>{if(D)e.preventDefault()},{passive:false});
+  const up=e=>{if(hold&&e.pointerId===hold.id)stopHold();if(!D||e.pointerId!==D.id)return;const {card,rows,i,to,moved,x0,y0,y,sc,keep}=D;D=null;eat=Date.now();
+    rows.forEach(r=>{r.style.transform="";r.style.transition=""});card.classList.remove("rg-lift");tb.classList.remove("rg-sort");
+    const w=curW();
+    if(moved&&to!==i&&w){const [it]=w.items.splice(i,1);w.items.splice(to,0,it);saveW();renderTreino();
+      const nc=tb.querySelectorAll(":scope > .rg-card")[to];if(nc)sc.scrollTop+=nc.getBoundingClientRect().top-Math.max(sc.getBoundingClientRect().top+16,y-60)}
+    else{sc.scrollTop=keep;if(!moved&&e.type==="pointerup")card.dispatchEvent(new MouseEvent("contextmenu",{bubbles:true,cancelable:true,clientX:x0,clientY:y0}))}};
+  tb.addEventListener("pointerup",up);tb.addEventListener("pointercancel",up);
+  /* the tap that ends the drag must not also press what was under the finger */
+  document.addEventListener("click",e=>{if(eat&&Date.now()-eat<600){e.preventDefault();e.stopPropagation();eat=0}},true);
+})();
+
 /* ---- "+ Registrar cardio" in Hoje: a quick cardio session on the chosen day (counts as done right away) */
 let cq={k:"walk",int:"m",min:"",km:""};
 function cqForm(){const c=CARDIO[cq.k],m=cNum(cq.min);
@@ -3988,8 +4060,8 @@ function cBlock(it,w,mode,i){const k=cKey(it);if(!it.sets[0])it.sets[0]={min:"",
     <div class="cint" role="group" aria-label="${tx("Intensidade","Intensity","Intensidad")}">${["l","m","f"].map(x=>`<button ${act} data-v="${x}" aria-pressed="${x===int}"><b>${esc(p3(CINT[x][0]))}</b><small>${esc(p3(CINT[x][1]))}</small></button>`).join("")}</div>
     <div class="ckc" data-kc>${cKcTxt(it,s,w)}</div>`}
 const cHead=(it)=>{const k=cKey(it);return `<div class="wx-n">${CARDIO[k].i} ${esc(cName(k))}</div><span class="muted-s">${esc(muscleLabel(it.name,it.ref))}${cNum(it.target)?tx(` · meta ${cNum(it.target)} min`,` · target ${cNum(it.target)} min`,` · meta ${cNum(it.target)} min`):""}</span>`};
-function cRegCard(it,i,w){return `<div class="card">
-  <div class="wx-h"><div>${cHead(it)}</div><div class="fi-act"><button class="ib" data-act="up" data-i="${i}" aria-label="Subir">↑</button><button class="ib" data-act="down" data-i="${i}" aria-label="Descer">↓</button><button class="ib del" data-act="rmItem" data-i="${i}" aria-label="Remover ${esc(cName(cKey(it)))}">✕</button></div></div>
+function cRegCard(it,i,w){return `<div class="card rg-card" data-ri="${i}">
+  <div class="wx-h"><div>${cHead(it)}</div><div class="fi-act"><button class="ib del" data-act="rmItem" data-i="${i}" aria-label="Remover ${esc(cName(cKey(it)))}">✕</button></div></div>
   ${cBlock(it,w,"reg",i)}
   <textarea class="inp" data-i="${i}" data-if="notes" placeholder="Anotações deste exercício" aria-label="Anotações de ${esc(cName(cKey(it)))}">${esc(it.notes)}</textarea></div>`}
 function cLiveCard(it,w){const s=it.sets[0]||{};return `<div class="card lv-ex"><div class="row between"><div class="eyebrow">${tx(`Exercício ${live.i+1} de ${w.items.length}`,`Exercise ${live.i+1} of ${w.items.length}`,`Ejercicio ${live.i+1} de ${w.items.length}`)}</div>
@@ -4068,15 +4140,15 @@ function renderTreino(){
       <div class="card"><div class="row between"><div class="eyebrow">${isToday?"Treino de hoje":"Treino de "+fmtDate(w.date)}</div>${statusPill(w)}</div>
       <input class="inp title-inp" data-wf="title" value="${esc(w.title)}" placeholder="Nome do treino" aria-label="Nome do treino">
       ${isCustom(w)?`<div class="row">${saveBtn(w)}<span class="muted-s" style="margin:0">Vira um treino fixo na aba Treinos.</span></div>`:""}</div>`;
-    h+=w.items.map((it,i)=>{if(isC(it))return cRegCard(it,i,w);const last=lastFor(it.name,w);return `<div class="card">
+    h+=w.items.map((it,i)=>{if(isC(it))return cRegCard(it,i,w);const last=lastFor(it.name,w);return `<div class="card rg-card" data-ri="${i}">
       <div class="wx-h"><div><div class="wx-n">${esc(dName(it.name,it.ref))}</div><span class="muted-s">${esc(muscleLabel(it.name,it.ref))}${it.target?` · meta ${esc(it.target)} reps`:""}</span></div>
-        <div class="fi-act"><button class="ib" data-act="swapItem" data-i="${i}" aria-label="${tx("Trocar exercício","Swap exercise","Cambiar ejercicio")}" title="${tx("Trocar exercício","Swap exercise","Cambiar ejercicio")}">⇄</button><button class="ib" data-act="up" data-i="${i}" aria-label="Subir">↑</button><button class="ib" data-act="down" data-i="${i}" aria-label="Descer">↓</button><button class="ib del" data-act="rmItem" data-i="${i}" aria-label="Remover ${esc(dName(it.name,it.ref))}">✕</button></div></div>
+        <div class="fi-act"><button class="ib" data-act="swapItem" data-i="${i}" aria-label="${tx("Trocar exercício","Swap exercise","Cambiar ejercicio")}" title="${tx("Trocar exercício","Swap exercise","Cambiar ejercicio")}">⇄</button><button class="ib del" data-act="rmItem" data-i="${i}" aria-label="Remover ${esc(dName(it.name,it.ref))}">✕</button></div></div>
       ${last?`<div class="last">Última vez (${fmtDate(last.date)}): <b>${last.sets.map(setTxt).join(" · ")}</b></div>`:""}
       ${(()=>{const g=suggest(it,w);return g?`<div class="lv-sug${g.up?" up":""}">${sugTxt(g)}</div>`:""})()}
-      <div class="sets"><div class="set set-h"><span></span><span>Reps</span><span>${tx("Carga (kg)","Load (kg)","Carga (kg)")}${kgHelpBtn()}${(h=>h?`<small class="kgh">${esc(h)}</small>`:"")(kgHint(it.name,it.ref))}</span><span></span></div>
-      ${it.sets.map((s,j)=>`<div class="set"><span class="set-n">${j+1}</span>
-        <input class="inp" inputmode="numeric" data-i="${i}" data-s="${j}" data-sf="r" value="${esc(s.r)}" placeholder="${esc(it.target||"reps")}" aria-label="Repetições, série ${j+1}">
-        <input class="inp" inputmode="decimal" data-i="${i}" data-s="${j}" data-sf="kg" value="${esc(kIn(s.kg))}" placeholder="${UNIT}" aria-label="${tx(`Carga, série ${j+1}`,`Load, set ${j+1}`,`Carga, serie ${j+1}`)}">
+      <div class="sets rg"><div class="set-h rg-h"><span>${tx("Séries","Sets","Series")}</span><span class="rg-kh">${(h=>h?`<small class="kgh">${tx("Carga","Load","Carga")}: ${esc(h)}</small>`:`<small>${tx("Carga","Load","Carga")}</small>`)(kgHint(it.name,it.ref))}${kgHelpBtn()}</span></div>
+      ${it.sets.map((s,j)=>`<div class="set rg-set"><span class="set-n">${j+1}</span>
+        <label class="rg-f"><input class="inp" inputmode="numeric" data-i="${i}" data-s="${j}" data-sf="r" value="${esc(s.r)}" placeholder="${esc(it.target||"—")}" aria-label="Repetições, série ${j+1}"><span class="rg-u">reps</span></label><span class="rg-x" aria-hidden="true">×</span>
+        <label class="rg-f"><input class="inp" inputmode="decimal" data-i="${i}" data-s="${j}" data-sf="kg" value="${esc(kIn(s.kg))}" placeholder="—" aria-label="${tx(`Carga, série ${j+1}`,`Load, set ${j+1}`,`Carga, serie ${j+1}`)}"><span class="rg-u">${UNIT}</span></label>
         <button class="ib del" data-act="rmSet" data-i="${i}" data-s="${j}" aria-label="Remover série ${j+1}">✕</button></div>`).join("")}</div>
       <div class="row"><button class="btn" data-act="addSet" data-i="${i}"><span class="b-acc">+</span> Série</button></div>
       ${howHTML(it)}
@@ -6721,7 +6793,7 @@ function goPage(i,dir,still){const p=PAGES[pageAt(i)];if(!p)return;
   addEventListener("keydown",e=>{if(C.hidden)return;if(e.key==="Escape")close();else if(/Arrow(Down|Up)/.test(e.key)){e.preventDefault();const bs=[...C.querySelectorAll("button")],i=bs.indexOf(document.activeElement);bs[(i+(e.key==="ArrowDown"?1:-1)+bs.length)%bs.length].focus()}});
   addEventListener("resize",close);addEventListener("scroll",close,true);
   /* celular: segurar o dedo parado ~0,5 s (o iPhone não manda "contextmenu") */
-  const NOLP=".fi-drag,.seg,.btabs,#pGrab,.sh-grab,#modeSw,.kg-hit,.in-track,.modal,input,textarea,select";
+  const NOLP=".fi-drag,.rg-card,.seg,.btabs,#pGrab,.sh-grab,#modeSw,.kg-hit,.in-track,.modal,input,textarea,select";
   document.addEventListener("touchstart",e=>{if(e.touches.length!==1||e.target.closest(NOLP)){lp=null;return}const t=e.touches[0],el=e.target;
     clearTimeout(lp&&lp.t);lp={x:t.clientX,y:t.clientY,t:setTimeout(()=>{if(!lp)return;if(open(el,lp.x,lp.y)){buzz();eatClick=window.__lpAt=Date.now()}lp=null},520)}},{passive:true});
   document.addEventListener("touchmove",e=>{if(!lp)return;const t=e.touches[0];if(Math.hypot(t.clientX-lp.x,t.clientY-lp.y)>10){clearTimeout(lp.t);lp=null}},{passive:true});

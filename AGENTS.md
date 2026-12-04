@@ -81,7 +81,9 @@ Animação boa não vem de escrever o código, vem de **conferir**. Toda animaç
 5. Ajuste os ângulos e **repita** até passar. Se não houver jeito de passar, troque o erro comum por outro que funcione e
    anote o motivo em "Pendências da animação".
 6. Rode `node tests/como-fazer-pagina.js` até dar **"tudo ok"** e inclua a chave nova na lista do boneco feminino do teste.
-7. Mande ao dono os prints da página Como fazer de cada movimento novo.
+7. Gere a imagem parada do movimento para a lista "Com movimento": `node tools/miniaturas.js mf <chave>` (cria
+   `img/mov/<chave>-m.webp` e `-f.webp`; rode de novo se mudar a pose ou o aparelho de um movimento que já existe).
+8. Mande ao dono os prints da página Como fazer de cada movimento novo.
 
 ---
 

@@ -2,7 +2,7 @@
 
 App de academia (PWA) em pt/en/es, publicado pelo GitHub Pages: **https://holmgds-gui.github.io/atlas-muscular/**
 Repositório **holmgds-gui/atlas-muscular**. Use só a conta `holmgds-gui` (a conta `davigms-pve` **não** é do dono, não use).
-Versão atual no repositório: **`1.21`** (`sw.js`: `atlas-v1.21`, cache 3D `atlas-3d-13`).
+Versão atual no repositório: **`1.22`** (`sw.js`: `atlas-v1.22`, cache 3D `atlas-3d-13`).
 
 **Este arquivo é curto de propósito** (é relido a cada passo). Os detalhes de cada parte do app — nomes de funções, variáveis,
 chaves do `localStorage`, decisões e o porquê — ficam em **[docs/DETALHES.md](docs/DETALHES.md)**. Antes de mexer numa parte,
@@ -45,6 +45,7 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 | `sw.js` | Service worker (offline) e número da versão |
 | `3d/` | Boneco 3D (`v3.js` + modelos `corpo-14.glb`/`corpo-f-12.glb`, esqueletos `ossos-3.glb`/`ossos-f-4.glb`, articulações `rig-3.json`/`rig-f-3.json` gerados por `tools/corpo3d/build.py`; cabeça de manequim ou caveira; aparelhos e movimento dos exercícios em `MOV`) |
 | `how/` | "Como fazer" de cada exercício em pt/en/es (113 chaves em cada) |
+| `img/mov/` | Imagem parada de cada movimento (♂ `-m`, ♀ `-f`) da lista "Com movimento"; gerar com `node tools/miniaturas.js` |
 | `vendor/three/`, `fonts/` | Three.js `0.160.0` e fontes (Barlow, Barlow Condensed, Big Shoulders Display) servidos pelo próprio app |
 | `app/` | App das lojas (Capacitor, Android em `app/android/`, `app/ios/` ainda não criado); `.github/workflows/android.yml` gera `.aab`/`.apk` |
 | `tools/desktop/` | App para Windows (Electron) |
