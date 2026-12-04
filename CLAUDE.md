@@ -2,7 +2,7 @@
 
 App de academia (PWA) em pt/en/es, publicado pelo GitHub Pages: **https://holmgds-gui.github.io/atlas-muscular/**
 Repositório **holmgds-gui/atlas-muscular**. Use só a conta `holmgds-gui` (a conta `davigms-pve` **não** é do dono, não use).
-Versão atual no repositório: **`1.24`** (`sw.js`: `atlas-v1.24`, cache 3D `atlas-3d-13`).
+Versão atual no repositório: **`1.25`** (`sw.js`: `atlas-v1.25`, cache 3D `atlas-3d-13`).
 
 **Este arquivo é curto de propósito** (é relido a cada passo). Os detalhes de cada parte do app — nomes de funções, variáveis,
 chaves do `localStorage`, decisões e o porquê — ficam em **[docs/DETALHES.md](docs/DETALHES.md)**. Antes de mexer numa parte,

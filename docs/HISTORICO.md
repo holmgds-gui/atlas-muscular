@@ -337,6 +337,13 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
+- **1.25 (dez/2026)**: caixas redondas repaginadas, "menos caixas". O dono viu prints de 4 desenhos redondos aplicados no app (teclas, cápsulas, vidro, menos caixas) e escolheu o último, no app inteiro.
+  - Cartões sem borda, separados pelo tom do fundo (cantos de 24 px); botão principal = pílula vermelha cheia; botões soltos = pílula em tom, sem borda.
+  - Ações dentro dos cartões (Ver séries, Desfazer, Salvar em meus treinos…) sem caixa: "›" vermelho + texto. Botões com "+" ficam só com o "+".
+  - Registro|Ao vivo e as outras chaves (`.seg`) sem caixa: sublinhado vermelho redondo no ativo.
+  - Faixa de modos do Atlas (‹ MÚSCULOS ›) sem nada em volta, só o título (dono gostou disso na 1.23).
+  - Setas e botões de ícone (‹ › da semana e do Progresso, ⇄, ✕) sem círculo nem caixa (dono: "não quero esse círculo em volta da setinha").
+  - "Entrar com Google" mantém o visual do Google. Bloco no fim do CSS do `index.html` (seletores `html.d2:not(#rd)`).
 - **1.24 (dez/2026)**: volta das bordas redondas. Dono: "volte com as bordas redondas, deixe de backup"; o corte inclinado ficou feio. O bloco `<style id="t13">` saiu; ele está guardado no ramo **`design-inclinado`** (commit `221ab08`). Ficam a imagem do exercício sem contorno, o × centralizado e a corda sem salto.
 - **1.23 (dez/2026)**: caixas em "corte inclinado", imagem do exercício solta e corda sem salto. Pedidos do dono com prints.
   - **Caixas reimaginadas no app inteiro** (dono escolheu "corte inclinado" entre 4 estilos, aplicado de uma vez): botões, dias da semana, "FEITO ✓", chips e botões de ícone (⇄, ✕, ‹ ›) viram **paralelogramos** no mesmo ângulo da barra vermelha "/" dos títulos (skewX −14°); o texto não inclina. Registro|Ao vivo e as outras chaves perderam a caixa: o ativo é uma faixa vermelha inclinada sobre uma linha fina. Cartões, folhas e menus sem cantos arredondados, com o **canto de cima à direita cortado** (com a linha da borda na diagonal). Tudo num bloco `<style id="t13">` no fim do CSS do `index.html` (`--cut`, `--cc`; forma por `clip-path`, borda por um `::before` dentro do mesmo recorte). Ficam redondos: interruptor, bolinhas, ícones circulares, logo, botão do Google, faixa da série e a barra de baixo.
