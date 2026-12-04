@@ -339,6 +339,7 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
 - **1.21 (dez/2026)**: as 5 famílias que faltavam. Dono: "continue com as animações, tente terminar elas".
   - **Mais 5 movimentos** (de 118 para 123; **as 113 famílias têm movimento**): **rosca Zottman** (sobe com a palma para cima, desce com a palma para baixo), **I-Y-T** de bruços (uma letra por repetição), **caminhada lateral com elástico** (passo para um lado e volta), **pular corda** (a corda gira e passa sob os pés no alto do pulo) e **muscle-up** (puxada, passagem por cima da barra e braços esticados em cima). Medidos em ♂ e ♀ ao longo do ciclo inteiro.
+  - **2 variações de teste** (de 123 para 125): supino reto com pegada aberta (`supino_ab`) e barra fixa supinada (`barrafixa_su`), feitas pelo executor no novo trabalho em trio (planejador, executor e revisor).
   - Motor: `volta`, `bs`, `keys`, `via`, `pes(u)` e `V3.atTime(t)` (ver "Motor de movimento" em DETALHES).
   - Guias da **hiperextensão reversa** (braços soltos à frente do apoio) e do **glute-ham** (frente dos joelhos sobre o apoio) alinhados com a animação.
 - **1.20 (dez/2026)**: mais 9 animações (as que cabem no motor atual). Dono: "prossiga com as animações juntamente com o antigravity".
