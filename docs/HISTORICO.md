@@ -337,6 +337,10 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
+- **1.21 (dez/2026)**: as 5 famílias que faltavam. Dono: "continue com as animações, tente terminar elas".
+  - **Mais 5 movimentos** (de 118 para 123; **as 113 famílias têm movimento**): **rosca Zottman** (sobe com a palma para cima, desce com a palma para baixo), **I-Y-T** de bruços (uma letra por repetição), **caminhada lateral com elástico** (passo para um lado e volta), **pular corda** (a corda gira e passa sob os pés no alto do pulo) e **muscle-up** (puxada, passagem por cima da barra e braços esticados em cima). Medidos em ♂ e ♀ ao longo do ciclo inteiro.
+  - Motor: `volta`, `bs`, `keys`, `via`, `pes(u)` e `V3.atTime(t)` (ver "Motor de movimento" em DETALHES).
+  - Guias da **hiperextensão reversa** (braços soltos à frente do apoio) e do **glute-ham** (frente dos joelhos sobre o apoio) alinhados com a animação.
 - **1.20 (dez/2026)**: mais 9 animações (as que cabem no motor atual). Dono: "prossiga com as animações juntamente com o antigravity".
   - **Mais 9 movimentos** (de 109 para 118; 108 das 113 famílias já têm movimento): **limpador de para-brisa** pendurado, **sissy squat**, **glute-ham raise**, **extensão lombar 45°**, **hiperextensão reversa**, **dragon flag**, **rolo de punho**, **tríceps na máquina** e **flexão em parada de mão** na parede. Corpo a ±0,2 cm do chão em ♂ e ♀.
   - 3D: aparelho de glute-ham (setup `joelhos` com `kY`), banco de extensão 45°, aparelho de hiperextensão reversa (rolo acompanha os tornozelos), banco atrás da cabeça com mãos fixas (`maosFixas`, `costas:"fixo"`), rolo de punho com corda e anilha que sobem, alavancas do tríceps na máquina, parede e colchonete da parada de mão (setup `parada`). O limpador usa u de −1 a 1 (os dois lados com uma pose só).
