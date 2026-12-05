@@ -337,7 +337,11 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
-- **1.26 (dez/2026)**: tons do escuro, título dos modos e boneco primeiro no Atlas. Pedidos do dono com prints.
+- **1.27 (dez/2026)**: boneco primeiro em todos os modos, "?" à direita, variações de pegada e largura. Feito pela dupla (executor Antigravity, revisão do planejador).
+  - **Todos os modos do Atlas abrem com o boneco sozinho** (Exercícios, Grupos, Articulações e Cardio também; dono: "padronize… até o cardio"). Boneco do mesmo tamanho nos 5 modos (o do Grupos abria menor). No Cardio, com a folhinha escondida, a faixa de modos fica visível e é o jeito de sair; subindo a folhinha, o ✕ volta.
+  - **"?" do painel do Atlas na borda direita**, parando à esquerda do ✕ quando ele aparece.
+  - **Variações de pegada e largura** (`MOVK` com `varK`, `movOf` devolve `var`, `vars` no `MOV` do `3d/v3.js`): 56 variações com pose própria em supino, remadas, puxada, barra fixa, rosca, flexão, remada alta, tríceps na polia e outros; as opções sem movimento caíram de 281 para 245.
+  - Teste `tests/como-fazer-pagina.js` em partes (`PARTE=m|f|resto`) e com esperas por condição; não derruba mais o navegador.- **1.26 (dez/2026)**: tons do escuro, título dos modos e boneco primeiro no Atlas. Pedidos do dono com prints.
   - **Tons do tema escuro numa família só** (dono: "os tons de preto e cinza estão muito diferentes, deixe mais natural e combinando"): saiu o cinza azulado; fundo `#0A0A0B`, cartão/folha `#141416`, botão `#1B1B1E`, linhas `#222226`/`#2D2D32` (`design2.css`, os dois blocos escuros); cartões e botões do bloco "menos caixas" usam `--surface`/`--surface2` direto.
   - **Nome do modo do Atlas maior** (MÚSCULOS, EXERCÍCIOS, GRUPOS…): de 22 para 30 px.
   - **Atlas abre com o boneco sozinho** (só a alça embaixo); arrastar para cima sobe a folhinha "Toque no boneco" e arrastar de novo abre a lista; limpar a escolha volta ao boneco sozinho (`sheetHid` começa `true` e volta a `true` quando nada está escolhido). Exercícios, Grupos e Cardio continuam abrindo com a folhinha (senão o ✕ do Cardio sumia).
