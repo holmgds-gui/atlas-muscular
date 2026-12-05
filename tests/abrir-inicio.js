@@ -16,7 +16,8 @@ await p.evaluate(()=>setMode('cd'));await p.waitForTimeout(500);
 const c=await p.evaluate(()=>[curMode(),isCovered(),document.getElementById('tab-atlas').classList.contains('covered')]);console.log(theme,'cardio',c);
 if(c[0]!=='cd'||c[2])errs.push('cardio abriu coberto '+c);
 await p.screenshot({path:`${OUT}/inicio-${theme}-cardio.png`});
-await p.evaluate(()=>sheetMove('up'));await p.waitForTimeout(500);
+/* 1.27: Cardio abre com o boneco sozinho; o 1º puxão sobe a folhinha, o 2º abre a lista */
+await p.evaluate(()=>sheetMove('up'));await p.waitForTimeout(300);await p.evaluate(()=>sheetMove('up'));await p.waitForTimeout(500);
 const u=await p.evaluate(()=>document.getElementById('tab-atlas').classList.contains('covered'));console.log(theme,'puxou: lista',u);if(!u)errs.push('não abriu a lista ao puxar');
 await p.screenshot({path:`${OUT}/inicio-${theme}-cardio-lista.png`});
 await p.evaluate(()=>sheetMove('down'));await p.waitForTimeout(400);

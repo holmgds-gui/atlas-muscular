@@ -13,7 +13,8 @@ const a=await p.evaluate(()=>{const f=document.getElementById('fig');const ms=[.
     rows:document.querySelectorAll('.gl-h').length,covered:document.getElementById('tab-atlas').classList.contains('covered'),btn:document.querySelector('[data-mode="grp"]').textContent}});
 console.log(loc,th,JSON.stringify(a));if(!a.grp||a.nogp.length||a.rows!==6||a.cols<6||a.covered)bad++;
 await p.screenshot({path:`${OUT}/grupos-${loc}-${th}-0.png`});
-await p.evaluate(()=>sheetMove('up'));await p.waitForTimeout(300);
+/* 1.27: Grupos abre com o boneco sozinho; 1º puxão sobe a folhinha, 2º abre a lista */
+await p.evaluate(()=>sheetMove('up'));await p.waitForTimeout(300);await p.evaluate(()=>sheetMove('up'));await p.waitForTimeout(300);
 await p.tap('[data-gk="bracos"]');await p.waitForTimeout(250);
 const names=await p.evaluate(()=>[...document.querySelectorAll('[data-gm]')].map(b=>b.textContent));console.log(' braços:',names.join(' | '));if(names.length!==9)bad++;
 await p.tap('[data-gm="biceps_curta"]');await p.waitForTimeout(250);

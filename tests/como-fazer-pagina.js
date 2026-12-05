@@ -122,7 +122,8 @@ if(runResto)for(const loc of ['pt-BR','en-US']){const p=await page({loc,conf:{fi
   ok(await p.evaluate(()=>curMode()==="ex"&&!!document.querySelector('#body [data-exf="supino"]')),`${loc} modo Exercícios com a lista`);
   const first=await p.evaluate(()=>[...document.querySelectorAll('#body .exf-h')].map(h=>h.textContent).slice(0,2).join(' | '));
   ok(/Com movimento|With movement/.test(first),`${loc} primeiro "Com movimento" (${first})`);
-  await p.evaluate(()=>sheetMove("up"));await p.waitForTimeout(700);
+  /* 1.27: Exercícios abre com o boneco sozinho; o 1º puxão sobe a folhinha, o 2º abre a lista com a busca */
+  await p.evaluate(()=>sheetMove("up"));await p.waitForTimeout(300);await p.evaluate(()=>sheetMove("up"));await p.waitForTimeout(700);
   await p.fill('#exQ',loc==='pt-BR'?'remada':'row');await p.waitForTimeout(300);
   const n=await p.evaluate(()=>document.querySelectorAll('#body [data-exf]').length);ok(n>0&&n<25,`${loc} busca filtra (${n})`);
   await p.screenshot({path:`${OUT}/como-fazer-modo-${loc}.png`});
