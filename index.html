@@ -309,7 +309,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 430px;min-height:0}
 .tgl:active{transform:scale(.97)}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 /* owner: the tab bars slide — a thumb under the chosen option that moves on tap and follows the finger when dragged */
-.seg{position:relative;touch-action:pan-y}.seg button{position:relative;z-index:1;transition:color .2s}
+.seg{position:relative;touch-action:pan-y}.seg button,.seg button:not(#_){position:relative;z-index:1;transition:color .2s}
 .seg .seg-th{position:absolute;top:3px;left:0;height:calc(100% - 6px);border-radius:8px;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:0;pointer-events:none;transition:transform .42s var(--ios),width .42s var(--ios)}
 .seg.has-th button[aria-pressed="true"]{background:none;box-shadow:none}
 .seg.sdrag .seg-th{transition:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}.seg.sdrag button{color:var(--muted)}.seg.sdrag button.snear{color:var(--ink)}
@@ -4407,7 +4407,7 @@ function liveFinish(w){w.done=true;w.dur=Math.round((Date.now()-(w.start||Date.n
   const prs=workoutPRs(w);saveW();liveSumW=w.id;checkAch();liveSum={dur:w.dur,sets:w.items.reduce((a,it)=>a+it.sets.length,0),prs};live=null;saveLive();stopRest();
   buzz(prs.length?"pr":"ok");if(prs.length)beep(2);toast(tx("Treino marcado como feito","Workout marked as done","Entreno marcado como hecho"))}
 $("treinoBody").addEventListener("click",e=>{
-  const v=e.target.closest("[data-hv]");if(v){e.stopPropagation();hView=v.dataset.hv;LS.set("atlas-hview",hView);openW=null;renderTreino();$("tab-treino").scrollTop=0;return}
+  const v=e.target.closest("[data-hv]");if(v){e.stopPropagation();hView=v.dataset.hv;LS.set("atlas-hview",hView);openW=null;renderTreino();$("tab-treino").scrollTop=0;pageEnter();return}
   const b=e.target.closest("[data-lv]");if(!b)return;e.stopPropagation();unlockAudio();
   const a=b.dataset.lv,w=liveW();
   /* 0.75: what was typed for the current set (not yet "Série feita") must survive a redraw caused by + / picking a set or exercise */
@@ -5282,7 +5282,7 @@ function renderProntos(){
 function openPrograms(){fView="prontos";LS.set("atlas-fview",fView);if(tab!=="ficha")setTab("ficha");else renderFicha();$("tab-ficha").scrollTop=0}
 $("fichaBody").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.rk){if(d.open)rtDO.add(d.dataset.rk);else rtDO.delete(d.dataset.rk)}},true);
 $("fichaBody").addEventListener("click",e=>{
-  const v=e.target.closest("[data-fv]");if(v){fView=v.dataset.fv;LS.set("atlas-fview",fView);renderFicha();return}
+  const v=e.target.closest("[data-fv]");if(v){fView=v.dataset.fv;LS.set("atlas-fview",fView);renderFicha();pageEnter();return}
   const l=e.target.closest("[data-rtlv]");if(l){rtLv=l.dataset.rtlv;LS.set("atlas-rtlv",rtLv);rtOpen=null;rtQi=0;renderFicha();return}
   const q=e.target.closest("[data-rtq]");if(q){const [k,v]=q.dataset.rtq.split(":");rtQ[k]=k==="d"?+v:v;LS.set("atlas-rtq",rtQ);rtQi=0;rtOpen=null;renderFicha();return}
   const qi=e.target.closest("[data-rtqi]");if(qi){rtQi=+qi.dataset.rtqi;rtOpen=null;renderFicha();return}
@@ -5900,13 +5900,13 @@ function cardioCard(r){const C=cardioIn(r.from,r.to),wk=pMode==="week",who=Math.
     <div class="c-charts"><div class="c-ringbox">${ring}<span>${ok?tx("Meta da OMS batida! 🎉","WHO goal reached! 🎉","¡Meta de la OMS cumplida! 🎉"):tx("Meta da OMS","WHO goal","Meta de la OMS")}</span></div><div class="c-barbox">${bars}${leg}</div></div>
     <span class="muted-s" style="margin:0">${tx("Na meta, moderado conta 1× e forte 2×; leve não entra.","For the goal, moderate counts 1× and hard 2×; light doesn't count.","En la meta, moderado cuenta 1× e intenso 2×; suave no cuenta.")}</span></div>`}
 $("progBody").addEventListener("click",e=>{
-  const pv=e.target.closest("[data-pv]");if(pv){pView=pv.dataset.pv;LS.set("atlas-pview",pView);return renderProg()}
+  const pv=e.target.closest("[data-pv]");if(pv){pView=pv.dataset.pv;LS.set("atlas-pview",pView);renderProg();pageEnter();return}
   const kx=e.target.closest("[data-kx]");if(kx){const nm=kgList[+kx.dataset.kx][0];kgOpen=kgOpen===nm?null:nm;renderKg();
     const c=document.querySelector(`[data-kx="${kx.dataset.kx}"]`);if(c&&kgOpen)c.scrollIntoView({block:"nearest"});return}
   const kr=e.target.closest("[data-kr]");if(kr){kgRange=kr.dataset.kr;LS.set("atlas-kgrange",kgRange);return renderKg()}
   const m=e.target.closest("[data-pm]");if(m){pMode=m.dataset.pm;LS.set("atlas-pmode",pMode);pOff=0;return renderProg()}
   const n=e.target.closest("[data-pnav]");if(n){pOff=Math.min(0,pOff+ +n.dataset.pnav);return renderProg()}
-  if(e.target.closest("[data-goto]"))return setTab("treino");
+  if(e.target.closest("[data-goto]")){setTab("treino");return pageEnter()}
   const rg=e.target.closest("[data-rg]");if(rg){radSel=radSel===rg.dataset.rg?null:rg.dataset.rg;const y=$("tab-prog").scrollTop;renderProg();$("tab-prog").scrollTop=y;return}
   const g=e.target.closest(".pfig [data-m]");if(g){const t=g.querySelector("title");toast(t?t.textContent:M[g.dataset.m].n)}
 });
@@ -6557,7 +6557,7 @@ $("confBody").addEventListener("change",e=>{
 $("confBody").addEventListener("change",e=>{const t=e.target;if(t.dataset.cfsel!=="lang")return;
   CONF.lang=t.value;saveConf();location.reload();
 });
-$("gearBtn").addEventListener("click",()=>setTab("conf"));$("instBtn").addEventListener("click",doInstall);
+$("gearBtn").addEventListener("click",()=>{if(tab!=="conf")buzz();setTab("conf");pageEnter()});$("instBtn").addEventListener("click",doInstall);
 /* the title goes back to the home page (Atlas) */
 $("brandBtn").addEventListener("click",()=>setTab("atlas"));
 /* owner (0.66): "quando eu abro o aplicativo, sempre na primeira página". On the iPhone, opening the app from the home
@@ -6587,7 +6587,7 @@ function setTab(t,skipAnim){
   const prev=tab;tab=t;LS.set("atlas-tab",t);
   if(tryPendingReload())return;
   if(prev!==t)_sc.delete($("tab-"+t));
-  ["atlas","ficha","treino","prog","conf","ach"].forEach(x=>{const el=$("tab-"+x);el.hidden=(x!==t);if(x!==t)el.classList.remove("tab-in")});
+  ["atlas","ficha","treino","prog","conf","ach"].forEach(x=>{const el=$("tab-"+x);el.hidden=(x!==t);if(x!==t){clearTimeout(el._tabT);el.classList.remove("tab-in")}});
   $("gearBtn").setAttribute("aria-current",t==="conf"?"page":"false");$("achBtn").setAttribute("aria-current",t==="ach"?"page":"false");
   document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===t?"page":"false"));
   if(t==="ficha")renderFicha();
@@ -6595,12 +6595,13 @@ function setTab(t,skipAnim){
   if(t==="prog"){pOff=0;renderProg()}
   if(t==="conf")renderConf();
   if(t==="ach")renderAch();
-  if(prev!==t&&!skipAnim&&!noAnim()){const el=$("tab-"+t);el.classList.remove("tab-in");el.classList.add("tab-in");
-    el.addEventListener("animationend",()=>el.classList.remove("tab-in"),{once:true});setTimeout(()=>el.classList.remove("tab-in"),220)}
+  if(prev!==t&&!skipAnim&&!noAnim()){const el=$("tab-"+t);clearTimeout(el._tabT);el.classList.remove("tab-in");void el.offsetWidth;el.classList.add("tab-in");
+    const done=e=>{if(e.target!==el)return;el.removeEventListener("animationend",done);clearTimeout(el._tabT);el.classList.remove("tab-in")};
+    el.addEventListener("animationend",done);el._tabT=setTimeout(()=>{el.removeEventListener("animationend",done);el.classList.remove("tab-in")},220)}
 }
 /* Conquistas: its own page, opened by the trophy next to the title (owner: the trophy is the button for achievements) */
 function renderAch(){$("achBody").innerHTML=`<div class="page-h"><h2>${tx("Conquistas","Achievements","Logros")}<button class="help" data-help="ach" aria-label="Sobre esta página" title="Sobre esta página">?</button></h2></div>`+achHTML()}
-$("achBtn").addEventListener("click",()=>setTab("ach"));
+$("achBtn").addEventListener("click",()=>{if(tab!=="ach")buzz();setTab("ach");pageEnter()});
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{if(tab!==b.dataset.tab)buzz();setTab(b.dataset.tab);pageEnter()}));
 /* bottom bar: slide the finger along it to pick a page (owner, 0.39). The tab under the finger lights up as it passes
    (same look as the chosen one, with a light buzz); lifting the finger opens that page. A plain tap works as before. */
@@ -6618,8 +6619,13 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
   bar.addEventListener("touchcancel",()=>{if(d&&d.on){d=null;bar.classList.remove("bdrag");show(bs().find(b=>b.dataset.tab===tab))}else d=null},{passive:true})})();
 /* light animation: when a page or sub-page opens, its cards rise in one after the other (not on every redraw) */
 function pageEnter(){if(document.documentElement.classList.contains("noanim"))return;const el=$("tab-"+tab);if(!el||tab==="atlas")return;
-  el.querySelectorAll(".card").forEach((c,i)=>{if(i>7||c.classList.contains("cin"))return;c.style.animationDelay=i*40+"ms";c.classList.add("cin");
-    c.addEventListener("animationend",()=>{c.classList.remove("cin");c.style.animationDelay=""},{once:true})})}
+  const wrap=el.querySelector(".wrap");
+  const els=wrap?[...wrap.children].filter(c=>!c.classList.contains("page-h")):[...el.querySelectorAll(".card")];
+  els.forEach((c,i)=>{if(i>9)return;if(c.classList.contains("cin")){c.classList.remove("cin");void c.offsetWidth}
+    c.style.animationDelay=Math.min(i,7)*35+"ms";c.classList.add("cin");
+    const done=e=>{if(e.target!==c)return;c.removeEventListener("animationend",done);c.classList.remove("cin");c.style.animationDelay=""};
+    c.addEventListener("animationend",done)});
+  if(window.d2Enter)window.d2Enter()}
 /* Swipe sideways from page to page (owner: "de página pra página, dá pra ser arrastável", like Instagram/WhatsApp).
    One line of pages: Atlas → Meus treinos → Treinos prontos → Registro → Ao vivo → Músculos → Força.
    The buttons stay; the swipe only moves to the page next to the current one. Ignored on the figure, charts,
@@ -6668,7 +6674,7 @@ document.querySelectorAll(".seg").forEach(segInit);
     if(b.getAttribute("aria-pressed")==="true")segPlace(g);else b.click();block=Date.now()};
   document.addEventListener("touchend",end,{passive:true});document.addEventListener("touchcancel",end,{passive:true});
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".seg > button");if(!b||b.getAttribute("aria-pressed")==="true"||Date.now()-block<450&&e.isTrusted)return;
-    buzz();if(b.closest(".page"))requestAnimationFrame(pageEnter)},true);
+    buzz()},true);
   /* the finger lifting after a drag must not also tap the button under it */
   document.addEventListener("click",e=>{if(Date.now()-block<450&&e.isTrusted&&e.target.closest&&e.target.closest(".seg")){e.stopPropagation();e.preventDefault()}},true);
 })();
