@@ -125,8 +125,8 @@ for(const loc of ['pt-BR','en-US']){const p=await page({loc,conf:{fig:"3d"}});aw
     const off=await p.evaluate(()=>!isFinite(V3.boxes().bones.min[0]));
     ok(on&&off,`ossos aparecem em Articulações e somem em Músculos (${on}/${off})`)}
   await p.close()}
-/* 2c) variações com var (pegada e largura) em ♂ e ♀ */
-for(const sx of ['m','f']){const p=await page({sex:sx});
+/* 2c) variações com var (pegada, largura e lado unilateral/alternado) em ♂ e ♀, respeitando PARTE */
+for(const sx of ['m','f']){if(process.env.PARTE&&process.env.PARTE!==sx)continue;const p=await page({sex:sx});
   for(const [fid,sel,kExp,vExp] of [
     ["supino",{g:"su"},"supino",{g:"su"}],
     ["remcurv",{g:"su"},"remcurv",{g:"su"}],
@@ -136,13 +136,28 @@ for(const sx of ['m','f']){const p=await page({sex:sx});
     ["flexao",{w:"fe"},"flexao",{w:"fe"}],
     ["pushdown",{g:"ba"},"pushdown",{g:"ba"}],
     ["rosca",{g:"pr"},"rosca",{g:"pr"}],
-    ["desenv",{g:"ne"},"desenv_h",{g:"ne"}]
+    ["desenv",{g:"ne"},"desenv_h",{g:"ne"}],
+    ["rosca",{e:"ha",l:"un"},"rosca_h",{l:"un"}],
+    ["rosca",{e:"ha",l:"al"},"rosca_h",{l:"al"}],
+    ["desenv",{l:"al"},"desenv_h",{l:"al"}],
+    ["crossover",{l:"un"},"crossover",{l:"un"}],
+    ["puxada",{l:"un"},"puxada",{l:"un"}],
+    ["extensora",{l:"un"},"extensora",{l:"un"}],
+    ["stiff",{l:"un"},"stiff",{l:"un"}],
+    ["hipthrust",{l:"un"},"hipthrust",{l:"un"}]
   ]){
     await p.evaluate(([f,s])=>openHowPage(FAMBY[f],{...FAMBY[f].d,...s}),[fid,sel]);await ready(p);await p.waitForTimeout(300);
     const r=await p.evaluate(([f,s])=>{const mv=movOf(FAMBY[f],s);let gr=0;for(let i=0;i<=10;i++){HP.still(i/10);gr=Math.max(gr,HP.motionInfo().grip||0)}
-      const I=HP.motionInfo(),soon=!!document.querySelector("#hpCtl .hp-soon");return {mv,k:I&&I.key,v:I&&I.var,gr,soon}},[fid,sel]);
+      const I=HP.motionInfo(),soon=!!document.querySelector("#hpCtl .hp-soon");
+      let dbc=null,jMove=null,cy=null;
+      if(s.l==="un"){const db=HP.dbSeg();if(db)dbc=db.length;if(!/stiff|hipthrust|puxada/.test(I.key)){const j=/extensora/.test(I.key)?"tornozelo_e":"punho_e";const L=HP.atTime(0).len,p0=HP.jointPos(j);let dm=0;for(let k=1;k<=10;k++){HP.atTime(L*k/10);const q=HP.jointPos(j);dm=Math.max(dm,Math.hypot(p0[0]-q[0],p0[1]-q[1],p0[2]-q[2]))}jMove=dm}}
+      if(s.l==="al"){const L=HP.atTime(0).len,p0D=HP.jointPos("punho_d"),p0E=HP.jointPos("punho_e"),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);let c0d=0,c0e=0,c1d=0,c1e=0;for(let k=1;k<=10;k++){HP.atTime(L*k/10);c0d=Math.max(c0d,d(p0D,HP.jointPos("punho_d")));c0e=Math.max(c0e,d(p0E,HP.jointPos("punho_e")))}HP.atTime(L-1e-4);const aD=HP.jointPos("punho_d"),aE=HP.jointPos("punho_e");HP.atTime(L+1e-4);const bD=HP.jointPos("punho_d"),bE=HP.jointPos("punho_e");for(let k=1;k<=10;k++){HP.atTime(L+L*k/10);c1d=Math.max(c1d,d(p0D,HP.jointPos("punho_d")));c1e=Math.max(c1e,d(p0E,HP.jointPos("punho_e")))}cy={c0d,c0e,c1d,c1e,jump:Math.max(d(aD,bD),d(aE,bE))}}
+      return {mv,k:I&&I.key,v:I&&I.var,gr,soon,dbc,jMove,cy}},[fid,sel]);
     ok(r.mv&&r.mv.k===kExp&&JSON.stringify(r.mv.var)===JSON.stringify(vExp)&&r.k===kExp&&JSON.stringify(r.v)===JSON.stringify(vExp)&&!r.soon,`${sx} ${fid} ${JSON.stringify(sel)}: var=${JSON.stringify(r.v)}, sem "em breve"`);
     ok(r.gr<0.012,`${sx} ${fid} ${JSON.stringify(sel)}: mãos no equipamento (${(r.gr*100).toFixed(2)} cm)`);
+    if(r.dbc!=null)ok(r.dbc===2,`${sx} ${fid} ${JSON.stringify(sel)}: um halter só`);
+    if(r.jMove!=null)ok(r.jMove<0.005,`${sx} ${fid} ${JSON.stringify(sel)}: lado parado imóvel (${(r.jMove*100).toFixed(2)} cm)`);
+    if(r.cy)ok(r.cy.c0d>0.05&&r.cy.c0e<0.005&&r.cy.c1d<0.005&&r.cy.c1e>0.05&&r.cy.jump<0.002,`${sx} ${fid} ${JSON.stringify(sel)}: alternado 2 ciclos sem salto (${(r.cy.jump*100).toFixed(3)} cm)`);
     await p.evaluate(()=>closeHowPage())}
   await p.close()}
 /* 3) Reduzir animações → abre pausado; idiomas */
