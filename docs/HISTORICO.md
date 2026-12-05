@@ -337,6 +337,10 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
+- **1.28 (dez/2026)**: um lado só, alternado e troca de equipamento na página Como fazer. Feito pela dupla (executor Antigravity, revisão do planejador).
+  - **Um lado só e alternado** (`var.l` = `un`/`al`; `lSide`/`freezeSide` no `3d/v3.js`): 52 variações; no alternado os lados trocam a cada ciclo, sem salto.
+  - **Troca de equipamento** (`var.e`: halteres, Smith, barra W, polia, kettlebell, barra hexagonal, elástico, barra T…) com os aparelhos 3D novos.
+  - Das 300 opções (um eixo mudado do padrão), 163 já têm movimento; cada uma com pose própria. Máquinas dedicadas e trocas de apoio ficam para uma rodada própria (`coord/DUVIDAS.md`).
 - **1.27 (dez/2026)**: boneco primeiro em todos os modos, "?" à direita, variações de pegada e largura. Feito pela dupla (executor Antigravity, revisão do planejador).
   - **Todos os modos do Atlas abrem com o boneco sozinho** (Exercícios, Grupos, Articulações e Cardio também; dono: "padronize… até o cardio"). Boneco do mesmo tamanho nos 5 modos (o do Grupos abria menor). No Cardio, com a folhinha escondida, a faixa de modos fica visível e é o jeito de sair; subindo a folhinha, o ✕ volta.
   - **"?" do painel do Atlas na borda direita**, parando à esquerda do ✕ quando ele aparece.
