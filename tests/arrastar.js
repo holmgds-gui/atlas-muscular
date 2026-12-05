@@ -35,7 +35,7 @@ await drag('#pGrab',-140);await p.waitForTimeout(400);s=await st();console.log('
 await drag('#body',-140);await p.waitForTimeout(300);s=await st();if(!s.cov)bad++;
 await p.tap('#clear');await p.waitForTimeout(300);
 // groups: up covers, down uncovers
-await p.evaluate(()=>setMode('grp'));await p.waitForTimeout(400);await drag('#pGrab',-120);await p.waitForTimeout(400);s=await st();console.log(' grupos ↑',JSON.stringify(s));if(!s.cov)bad++;
+await p.evaluate(()=>setMode('grp'));await p.waitForTimeout(400);await drag('#pGrab',-120);await p.waitForTimeout(400);await drag('#pGrab',-120);await p.waitForTimeout(400);s=await st();/* 1.27: Grupos abre com o boneco sozinho; 2 puxões até a lista */console.log(' grupos ↑',JSON.stringify(s));if(!s.cov)bad++;
 await drag('#pGrab',120);await p.waitForTimeout(400);s=await st();if(s.cov)bad++;
 await p.evaluate(()=>setMode('mus'));await p.waitForTimeout(300);
 // owner: down once more (or all the way) hides the sheet and the figure takes the whole screen

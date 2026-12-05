@@ -11,7 +11,7 @@ for(const [loc,theme,vp] of [["pt-BR","light",{width:390,height:844}],["en-US","
   await p.goto(BASE);await p.evaluate(()=>{localStorage.clear();localStorage.setItem("atlas-intro","1");{const c=JSON.parse(localStorage.getItem("atlas-conf")||"{}");if(!c.fig){c.fig="2d";localStorage.setItem("atlas-conf",JSON.stringify(c))}};localStorage.setItem("atlas-rank",JSON.stringify({bw:80,man:[]}))});await p.reload();await p.waitForTimeout(500);
   if(!await p.isVisible('[data-mode="cd"]'))bad.push(loc+": botão Cardio não aparece");
   await shot("0-inicio");
-  await p.click('[data-mode="cd"]');await p.waitForTimeout(300);await p.evaluate(()=>sheetMove('up'));await p.waitForTimeout(300);   // 0.66: Cardio opens with the big figure; the list comes up when the sheet is pulled
+  await p.click('[data-mode="cd"]');await p.waitForTimeout(300);await p.evaluate(()=>sheetMove('up'));await p.waitForTimeout(300);await p.evaluate(()=>sheetMove('up'));await p.waitForTimeout(300);   // 1.27: 1º puxão sobe a folhinha, 2º abre a lista   // 0.66: Cardio opens with the big figure; the list comes up when the sheet is pulled
   const order=await p.$$eval("[data-cd]",x=>x.map(e=>e.dataset.cd));console.log(loc,"moderado 30 min",order.join(" "));
   if(order.length!==16)bad.push(loc+": lista "+order.length);
   await shot("1-lista");
@@ -37,7 +37,7 @@ for(const [loc,theme,vp] of [["pt-BR","light",{width:390,height:844}],["en-US","
   if(!await p.evaluate(()=>cdOn))bad.push(loc+": cardio fechou ao trocar de aba");
   await p.evaluate(()=>selectMuscle("peito_medial"));await p.waitForTimeout(150);
   if(await p.evaluate(()=>cdOn))bad.push(loc+": músculo não saiu do cardio");
-  await p.click('[data-mode="cd"]').catch(()=>{});await p.evaluate(()=>{if(!cdOn)openCardioList()});await p.click("#clear");await p.waitForTimeout(150);
+  await p.click('[data-mode="cd"]').catch(()=>{});await p.evaluate(()=>{if(!cdOn)openCardioList()});await p.evaluate(()=>sheetMove('up'));await p.waitForTimeout(300);/* 1.27: o ✕ aparece com a folhinha */await p.click("#clear");await p.waitForTimeout(150);
   if(await p.evaluate(()=>cdOn||document.querySelectorAll("[data-m].on,[data-m].syn").length))bad.push(loc+": Limpar não saiu");
   await ctx.close();
 }

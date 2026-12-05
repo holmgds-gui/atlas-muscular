@@ -225,7 +225,7 @@ details.how b{font-size:13px;color:var(--muted)}
 .ms-arr{border:0;background:none;color:var(--muted);font-size:24px;line-height:1;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;cursor:pointer}.ms-arr:disabled{opacity:.25;cursor:default}
 .ms-dots{grid-column:1/-1;display:flex;justify-content:center;gap:6px}.ms-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s}.ms-dots i.on{background:var(--target)}
 @media (max-width:900px){.modesw{width:100%}}
-@media (max-width:900px){#tab-atlas .p-head{position:relative}#tab-atlas #clear.xbtn{position:absolute;top:10px;right:max(12px,env(safe-area-inset-right,0px))}#tab-atlas .p-top > div:first-child{padding-right:40px}}
+@media (max-width:900px){#tab-atlas .p-head{position:relative}#tab-atlas #clear.xbtn{position:absolute;top:10px;right:max(12px,env(safe-area-inset-right,0px))}#tab-atlas .p-top:has(#clear:not([hidden])) > div:first-child{padding-right:40px}}
 .eqbtn{justify-self:start;font-size:13px;color:var(--muted);padding:5px 10px}.eqbtn b{color:var(--ink);font-weight:600}
 .tgl-det{font-size:13px;min-width:44px;min-height:44px;padding:9px 12px}
 .buildbar{display:flex;flex-direction:column;gap:6px;flex:none}
@@ -422,9 +422,10 @@ html.noanim .v3hint{transition:none}
 .panel{border-left:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;min-height:0}
 .p-head{padding:16px 18px 12px;border-bottom:1px solid var(--line);display:grid;gap:10px}
 .p-top{display:flex;align-items:flex-start;gap:10px}
-.p-top > div{min-width:0;flex:1}
+.p-top > div:first-child{min-width:0;flex:1}
 .eyebrow{font-family:var(--f-display);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--target)}
 .eyebrow-row{display:flex;align-items:center;gap:8px}
+#tab-atlas .eyebrow-row .help{margin:-11px 0 -11px auto}
 .help{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;margin:-11px -7px -11px 0;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);font-family:var(--f-body);font-size:17px;font-weight:700;line-height:1;letter-spacing:0;vertical-align:middle;cursor:pointer;position:relative}
 .page-h h2 .help{margin-left:2px;top:-2px}
 .help.sm{width:44px;height:44px;margin:-13px -10px;font-size:14px}
@@ -659,7 +660,7 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
   .p-top:has(#peekBtn:not([hidden])){flex-wrap:wrap;gap:8px}
   .p-top:has(#peekBtn:not([hidden])) > div{flex-basis:100%}
 }
-@media (min-width:901px){.listbtn{display:none!important}}
+@media (min-width:901px){.listbtn,.lbtns{display:none!important}}
 .lbtns{display:flex;flex-direction:column;gap:6px;flex:none}.lbtns .clear{white-space:nowrap}.lbtns:not(:has(button:not([hidden]))){display:none}
 .cd-ctl{display:grid;gap:8px;margin-bottom:12px}.cd-ctl .seg{width:100%}.cd-ctl .seg button{flex:1}
 .ex.cd .ex-n{display:flex;align-items:center;gap:6px}.ex.cd .cd-i{font-size:20px}
@@ -2957,7 +2958,7 @@ function ensureVisible(vs){if(view!=="both"&&vs.size&&!vs.has(view))setView(vs.h
 
 function onFigTap(t){
   if(build){if(t.dataset&&t.dataset.m)buildToggle(t.dataset.m);return}
-  if(grp){const m=t.dataset&&t.dataset.m;if(m&&TOB[m]){grpHi=grpHi===m?null:m;grpOpen=radOf(TOB[m]);paint();render();
+  if(grp){const m=t.dataset&&t.dataset.m;if(m&&TOB[m]){grpHi=grpHi===m?null:m;grpOpen=radOf(TOB[m]);sheetHid=false;peek=false;paint();render();
     const b=$("body").querySelector(`[data-gm="${m}"]`);b&&b.scrollIntoView({block:"nearest"})}return}
   if(isCovered()){peek=true;render();return}
   if(!t.dataset)return;
@@ -2969,15 +2970,15 @@ function selectMuscle(id,fromFig){
   if(!M[id])return;build=null;cdOn=false;grp=false;
   if(model==="art")setModel("det");
   if(model==="bas")return selectGroup(TOB[id],fromFig);
-  cur=id;curEx=null;if(!fromFig)ensureVisible(viewsOf([id]));
+  cur=id;curEx=null;sheetHid=false;peek=false;if(!fromFig)ensureVisible(viewsOf([id]));
   paint();render();$("body").scrollTop=0;
 }
 function selectGroup(g,fromFig){
-  cdOn=false;grp=false;cur=g;curEx=null;if(!fromFig)ensureVisible(viewsOf(BASIC[g].m));
+  cdOn=false;grp=false;cur=g;curEx=null;sheetHid=false;peek=false;if(!fromFig)ensureVisible(viewsOf(BASIC[g].m));
   paint();render();$("body").scrollTop=0;
 }
 function selectJoint(j,fromFig){
-  cdOn=false;curJ=j;if(!fromFig)ensureVisible(new Set(JOINTS[j].v));
+  cdOn=false;curJ=j;sheetHid=false;peek=false;if(!fromFig)ensureVisible(new Set(JOINTS[j].v));
   paint();render();$("body").scrollTop=0;
 }
 function selectExercise(i){curEx=(curEx===i)?null:i;paint();render()}
@@ -3176,10 +3177,13 @@ $("body").addEventListener("click",e=>{if(!grp)return;
   const b=e.target.closest("[data-gm]");if(b){const m=b.dataset.gm;grpHi=grpHi===m?"g:"+grpOpen:m;if(grpHi===m)ensureVisible(viewsOf([m]));paint();render()}});
 let listOpen=false;
 /* 1.26 (dono): o Atlas abre com o boneco sozinho (só a alça embaixo); arrastar sobe a folhinha, arrastar de novo abre a lista */
-let peek=false,lastSel=null,sheetHid=true;
+let peek=false,lastMode="mus",lastItem=null,sheetHid=true;
 function updateIdle(){
+  const m=curMode(),item=(m==="art"?curJ:m==="mus"?cur:m==="cd"?cdSel:m==="grp"?(grpOpen||grpHi):null);
   const sel=(model==="art"?curJ:cur)||(cdOn?"cardio":null)||(grp?"grp":null);if(sel)listOpen=false;
-  if(sel!==lastSel){peek=false;sheetHid=!sel;lastSel=sel}if(listOpen||build)sheetHid=false;
+  if(m!==lastMode){peek=false;sheetHid=!item;lastMode=m;lastItem=item}
+  else if(item!==lastItem){if(item){peek=false;sheetHid=false}else if(m==="mus"||m==="art"){peek=false;sheetHid=true}lastItem=item}
+  if(listOpen||build)sheetHid=false;
   const cdLow=cdOn&&!cdUp&&!cdSel,grpLow=grp&&!grpUp&&!grpOpen&&!grpHi;
   $("tab-atlas").classList.toggle("idle",(!sel&&!listOpen)||cdLow||grpLow);
   /* the open list (Ver lista) also gets the small figure in the corner, so the list has room (owner: 2–3 items visible) */
@@ -3425,12 +3429,12 @@ function stDim(v,anim,all){const st=all?$("tab-atlas"):document.querySelector("#
 /* phone: the panel is a sheet. Up = open the list (or bring it back over the figure); down = close it / show the figure big */
 /* the element that holds the figure on screen right now: the 3D box or the 2D drawing */
 const figBoxEl=()=>{const v=$("v3");return v&&!v.hidden&&v.offsetParent?v:$("fig")};
-function sheetMove(d,far){const sel=(model==="art"?curJ:cur)||(cdOn?"cardio":null);
-  if(d==="up"){if(sheetHid){sheetHid=false;return render()}if(peek){peek=false;return render()}if(grp){if(!grpUp){grpUp=true;updateIdle()}return}if(cdOn&&!cdUp&&!cdSel){cdUp=true;return updateIdle()}if(!sel&&!listOpen&&!build){listOpen=true;updateIdle()}return}
-  if(build)return;
+function sheetMove(d,far){const sel=(model==="art"?curJ:cur)||(cdOn?cdSel:null);
+  if(d==="up"){if(sheetHid){sheetHid=false;return render()}if(peek){peek=false;return render()}if(grp){if(!grpUp){grpUp=true;updateIdle()}return}if(cdOn&&!cdUp&&!cdSel){cdUp=true;return updateIdle()}if(!cdOn&&!sel&&!listOpen&&!build){listOpen=true;updateIdle()}return}
+  if(build||sheetHid)return;
   /* all the way down = straight to the full-screen figure; coming back up returns to the figure with the sheet open */
-  if(cdOn&&!cdSel&&!far&&!peek&&!sheetHid){if(cdUp){cdUp=false;return updateIdle()}}
-  if(far){listOpen=false;grpUp=false;if(sel)peek=true;sheetHid=true;return render()}
+  if(cdOn&&!cdSel&&!far&&!peek){if(cdUp){cdUp=false;return updateIdle()}}
+  if(far){listOpen=false;grpUp=false;cdUp=false;if(sel)peek=true;sheetHid=true;return render()}
   if(listOpen){listOpen=false;return updateIdle()}
   if(grp&&grpUp){grpUp=false;return updateIdle()}
   if(sel&&!peek){peek=true;return render()}
@@ -3439,9 +3443,9 @@ $("pGrab").addEventListener("click",()=>{const up=$("tab-atlas").classList.conta
 /* owner: the sheet follows the finger up and down (same feel as the side swipe). Past 45 px the move happens and
    the header glides to its new place (FLIP); shorter, it springs back; with nothing to open/close it only stretches. */
 (()=>{const P=document.querySelector("#tab-atlas .panel"),B=$("body"),A=$("tab-atlas");let g=null;
-  const can=d=>{const sel=(model==="art"?curJ:cur)||(cdOn?"cardio":null);if(build)return false;
-    if(d==="up")return sheetHid||peek||(grp&&!grpUp)||(cdOn&&!cdUp&&!cdSel)||(!grp&&!sel&&!listOpen);
-    return listOpen||(grp&&grpUp)||(!!sel&&!peek)||!sheetHid};
+  const can=d=>{const item=(model==="art"?curJ:cur)||(cdOn?cdSel:null);if(build)return false;
+    if(d==="up")return sheetHid||peek||(grp&&!grpUp)||(cdOn&&!cdUp&&!cdSel)||(!grp&&!cdOn&&!item&&!listOpen);
+    return !sheetHid};
   const noanim=()=>document.documentElement.classList.contains("noanim");
   P.addEventListener("touchstart",e=>{g=null;if(e.touches.length>1||!matchMedia("(max-width:900px)").matches)return;
     if(e.target.closest("input,select,textarea,.chips,.vopts,.ms-track,.seg")||(B.contains(e.target)&&B.scrollTop>0))return;
