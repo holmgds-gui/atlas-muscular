@@ -666,7 +666,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       b:{...STAND(),...both("ombro",{flex:12,abd:16,rot:-8}),...both("cotovelo",{flex:138}),...both("antebraco",{pron:-75})},
       t:[[0.5,0],[1.0,1],[0.3,1],[2.0,0]],cam:[40,0.95,1.05,0],con:1,err:{b:{pelve:{pos:[0,-0.012,0],flex:-8},coluna:{flex:-14},...both("ombro",{flex:40,abd:16,rot:-8})}}},
     martelo:{setup:"pe",feet:{giro:6},hands:"fk",holds:"db",
-      vars:{"l.un":{lSide:"arm",um:"d",restE:REST_E_HANG},"l.al":{lSide:"arm"}},
+      vars:{"p.cz":{lSide:"arm",b:{...both("ombro",{flex:16,abd:2,rot:45})}},"l.un":{lSide:"arm",um:"d",restE:REST_E_HANG},"l.al":{lSide:"arm"}},
       a:{...STAND(),...both("ombro",{flex:0,abd:20}),...both("cotovelo",{flex:12}),...both("antebraco",{pron:0})},
       b:{...STAND(),...both("ombro",{flex:12,abd:16}),...both("cotovelo",{flex:127}),...both("antebraco",{pron:0})},
       t:[[0.5,0],[1.0,1],[0.3,1],[2.0,0]],cam:[45,0.95,1.05,0],con:1,err:{b:{pelve:{pos:[0,-0.012,0],flex:-8},coluna:{flex:-14},...both("ombro",{flex:40,abd:13})}}},
@@ -793,7 +793,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       b:{...STAND({pelve:{pos:[0,-0.02,0],flex:16}}),coluna:{flex:4},cervical:{flex:-12},...both("ombro",{flex:52,abd:-6,rot:22}),...both("cotovelo",{flex:22}),...both("antebraco",{pron:20})},
       t:[[0.5,0],[0.9,1],[0.6,1],[1.4,0]],cam:[24,1.15,1.35,0],con:1,err:{b:{...both("ombro",{flex:20,abd:24,rot:22}),...both("cotovelo",{flex:92})}}},
     /* dips on parallel bars, upright: from straight arms down until the upper arms are about level, and back up */
-    mergulho:{setup:"paralelas",hands:"bar",bar:"paralela",gx:[0.25,0.23],eq:["paralelas"],
+    mergulho:{vars:{"p.fr":{a:{pelve:{pos:[0,0,0],flex:22},...both("quadril",{flex:30,abd:4}),...both("joelho",{flex:85})},b:{pelve:{pos:[0,0,0],flex:30},...both("quadril",{flex:32,abd:4}),...both("joelho",{flex:86}),...both("ombro",{flex:-44,abd:22,rot:10})}}},setup:"paralelas",hands:"bar",bar:"paralela",gx:[0.25,0.23],eq:["paralelas"],
       a:{pelve:{pos:[0,0,0],flex:4},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:12,abd:4}),...both("joelho",{flex:75}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:-6,abd:14,rot:10}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:0})},
       b:{pelve:{pos:[0,0,0],flex:14},coluna:{flex:2},cervical:{flex:-6},...both("quadril",{flex:16,abd:4}),...both("joelho",{flex:78}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:-40,abd:18,rot:10}),...both("cotovelo",{flex:95}),...both("antebraco",{pron:0})},
       t:[[0.5,0],[1.3,1],[0.25,1],[1.0,0]],cam:[62,1.2,1.35,0],con:0,err:{half:0.55}},
@@ -1055,7 +1055,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       t:[[0.5,0],[1.0,1],[0.4,1],[1.6,0]],cam:[75,0.75,1.3,0.1],con:1,err:{b:{...both("ombro",{flex:88,abd:6,rot:0}),...both("cotovelo",{flex:120})}}},
     /* 1.17: chest-supported dumbbell row, elbows close — the elbows go back past the trunk, shoulder blades together. Mistake: the chest leaving the pad */
     remapoiada:{setup:"brucos",hands:"fk",holds:"db",eq:["banco_brucos"],
-      vars:{"g.pr":{a:{...both("antebraco",{pron:75})},b:{...both("antebraco",{pron:75})}},"g.su":{a:{...both("antebraco",{pron:-75})},b:{...both("antebraco",{pron:-75})}},"l.un":{lSide:"arm",um:"d",restE:{ombro_e:{flex:42,abd:12,rot:0},cotovelo_e:{flex:14},antebraco_e:{pron:0}}},"l.al":{lSide:"arm"}},
+      vars:{"c.ab":{a:{...both("ombro",{flex:50,abd:14,rot:0}),...both("antebraco",{pron:75})},b:{...both("ombro",{flex:0,abd:62,rot:0}),...both("cotovelo",{flex:95}),...both("antebraco",{pron:75})}},"g.pr":{a:{...both("antebraco",{pron:75})},b:{...both("antebraco",{pron:75})}},"g.su":{a:{...both("antebraco",{pron:-75})},b:{...both("antebraco",{pron:-75})}},"l.un":{lSide:"arm",um:"d",restE:{ombro_e:{flex:42,abd:12,rot:0},cotovelo_e:{flex:14},antebraco_e:{pron:0}}},"l.al":{lSide:"arm"}},
       a:{pelve:{pos:[0,0,0],flex:50},coluna:{flex:0},cervical:{flex:-6},...both("quadril",{flex:6,abd:4}),...both("joelho",{flex:8}),...both("tornozelo",{flex:-25}),...both("cla",{prot:10}),...both("ombro",{flex:50,abd:8,rot:0}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:0})},
       b:{pelve:{pos:[0,0,0],flex:50},coluna:{flex:0},cervical:{flex:-6},...both("quadril",{flex:6,abd:4}),...both("joelho",{flex:8}),...both("tornozelo",{flex:-25}),...both("cla",{prot:-15}),...both("ombro",{flex:-12,abd:14,rot:0}),...both("cotovelo",{flex:100}),...both("antebraco",{pron:0})},
       t:[[0.5,0],[0.9,1],[0.4,1],[1.4,0]],cam:[75,0.8,1.35,0.05],con:1,err:{b:{toracica:{flex:-14},lombar:{flex:-10},cervical:{flex:-14}}}},
@@ -1090,7 +1090,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       b:{...STAND({pelve:{pos:[-0.06,-0.44,-0.16],flex:30}}),coluna:{flex:24},cervical:{flex:-20},quadril_e:{flex:118,abd:4},joelho_e:{flex:4},...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:6})},
       t:[[0.5,0],[1.8,1],[0.3,1],[1.4,0]],cam:[60,0.6,1.4,0.1],errCam:[15,0.6,1.3,0,0.3],con:0,err:{joelho:22}},
     /* 1.17b: Y raise lying face down on the incline bench — the arms go from hanging to overhead in a Y, thumbs up. Mistake: shrugging */
-    yraise:{setup:"brucos",hands:"fk",holds:"db",dbS:0.65,eq:["banco_brucos"],
+    yraise:{vars:{"e.po":{setup:"pe",feet:{giro:6},holds:"alcas",dbS:null,eq:["polia_dupla"],px:1.25,py:0.15,pz:0.05,pegada:1,a:{...STAND({pelve:{pos:[0,-0.02,0],flex:8}}),...both("cla",{prot:0}),...both("ombro",{flex:30,abd:-14,rot:0}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:20})},b:{...STAND({pelve:{pos:[0,-0.02,0],flex:8}}),...both("cla",{prot:-8,elev:8}),...both("ombro",{flex:150,abd:40,rot:-20}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:20})},cam:[0,1.1,1.6,0],err:{b:{...STAND({pelve:{pos:[0,-0.02,0],flex:8}}),...both("cla",{prot:-8,elev:30})}}}},setup:"brucos",hands:"fk",holds:"db",dbS:0.65,eq:["banco_brucos"],
       a:{pelve:{pos:[0,0,0],flex:50},coluna:{flex:0},cervical:{flex:-6},...both("quadril",{flex:6,abd:4}),...both("joelho",{flex:8}),...both("tornozelo",{flex:-25}),...both("cla",{prot:5}),...both("ombro",{flex:50,abd:6,rot:0}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:0})},
       b:{pelve:{pos:[0,0,0],flex:50},coluna:{flex:0},cervical:{flex:-6},...both("quadril",{flex:6,abd:4}),...both("joelho",{flex:8}),...both("tornozelo",{flex:-25}),...both("cla",{prot:-12,elev:8}),...both("ombro",{flex:160,abd:32,rot:-30}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:0})},
       t:[[0.5,0],[1.0,1],[0.8,1],[1.4,0]],cam:[120,0.9,1.5,0.1],con:1,err:{b:{...both("cla",{prot:-8,elev:30})}}},
