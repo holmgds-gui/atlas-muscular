@@ -1575,7 +1575,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       const fr=sh.clone().cross(X).normalize();/* front of the shin */
       const r=kn.clone().addScaledVector(sh,L*0.86).addScaledVector(fr,m.lever.side*0.075);r.x=d.umPe?an.x:0;m.lever.roller.position.copy(r);
       const pv=new THREE.Vector3(0.27,kn.y,kn.z);for(const s of d.umPe?[-1]:[-1,1]){const a=new THREE.Vector3(s*0.27,pv.y,pv.z),b=new THREE.Vector3(s*0.27,r.y,r.z);setCyl(m.lever.arms[s<0?0:1],a,b)}}
-    if(m.maq)for(const sd of m.maq.sides){const h=hook(sd),P=m.maq.P[sd];setCyl(m.maq.arms[sd],P,h.c);m.maq.hd[sd].position.copy(h.c);m.maq.hd[sd].quaternion.setFromUnitVectors(Y,h.ax)}
+    if(m.maq)for(const sd of m.maq.sides){const h=hook(sd),P=m.maq.P[sd];setCyl(m.maq.arms[sd],P,h.c);m.maq.hd[sd].position.copy(h.c);m.maq.hd[sd].quaternion.setFromUnitVectors(Y,h.ax);m.maq.cap[sd].position.copy(h.c).addScaledVector(h.ax,0.075);m.maq.cap[sd].quaternion.copy(m.maq.hd[sd].quaternion)}
     if(m.car)m.car.position.copy(jp("pelve")).sub(m.pv0);
     if(m.sled){const k=m.sledK||0;m.sled.position.copy(m.sled0).addScaledVector(m.rail,-m.travel*k)}
     if(m.db){if(d.dbCen){const a=hook("d").c,b=hook("e").c,c=a.clone().add(b).multiplyScalar(0.5),ax=d.dbCen==="Y"?c.clone().sub(jp("cotovelo_d").add(jp("cotovelo_e")).multiplyScalar(0.5)).normalize():b.clone().sub(a).normalize();m.db[0].position.copy(c);m.db[0].quaternion.setFromUnitVectors(X,ax)}
@@ -1937,15 +1937,22 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
         for(const s of [-1,1])ebox(m.g,0.04,0.22,0.04,s*0.24,top+0.0,kn.z-0.12,fr,"frame")}}
     /* 1.39: generic plate/stack machine (e=ma): seat + back pad, a weight stack behind, and per side a lever from a fixed pivot
        (d.maq.pv = [out, up, back] from the shoulder at the start pose) to a handle in the hand; d.maq.stack = z offset of the stack */
-    if(E.includes("maq")){const Q=d.maq||{},fr=eqMat(0x33373d,.45,.45),st=eqMat(0xc9cdd3,.6,.3),wt=eqMat(0x24272b,.3,.55);
+    if(E.includes("maq")){const Q=d.maq||{},fr=eqMat(0x33373d,.45,.45),st=eqMat(0xc9cdd3,.6,.3),wt=eqMat(0x24272b,.3,.55),pad=eqMat(0x1e2125,0,.6),sh=eqMat(0x2a2d32,.2,.5);
       if(Q.seat!==false)backSeat(m.g,null,Q.back??0.75);
-      const zb=jp("pelve").z+(Q.stack??-0.6),H=Q.H??1.55;for(const s of [-1,1])ebox(m.g,0.06,H,0.06,s*0.2,H/2,zb,fr,"frame");ebox(m.g,0.46,0.06,0.06,0,H,zb,fr,"frame");ebox(m.g,0.6,0.04,0.5,0,0.02,zb,fr,"frame");
-      for(let i=0;i<10;i++)ebox(m.g,0.3,0.045,0.11,0,0.08+i*0.05,zb,wt,"frame");ebox(m.g,0.012,0.8,0.012,0,0.48,zb,st,"frame");
-      const pv=Q.pv||[0.1,0.45,-0.15],sides=d.um?[d.um]:["d","e"];m.maq={sides,P:{},arms:{},hd:{}};
+      const pz=jp("pelve").z,zb=pz+(Q.stack??-0.6),H=Q.H??1.55,zs=Math.sign(zb-pz)||-1;
+      /* base plate from the stack to under the seat, two uprights with a top bar, guide rods, the plates and a cover in front */
+      const z0=Math.min(zb,pz+0.25*zs*-1),z1=Math.max(zb,pz+0.25*zs*-1);ebox(m.g,0.72,0.035,Math.abs(z1-z0)+0.4,0,0.018,(z0+z1)/2,fr,"frame");
+      for(const s of [-1,1]){ebox(m.g,0.07,H,0.07,s*0.21,H/2,zb,fr,"frame");ebox(m.g,0.014,H-0.12,0.014,s*0.09,H/2,zb,st,"frame")}
+      ebox(m.g,0.5,0.07,0.12,0,H,zb,fr,"frame");for(let i=0;i<10;i++)ebox(m.g,0.3,0.045,0.11,0,0.08+i*0.05,zb,wt,"frame");ebox(m.g,0.3,0.03,0.12,0,0.62,zb,st,"frame");ebox(m.g,0.012,0.8,0.012,0,0.48,zb,st,"frame");
+      ebox(m.g,0.36,H*0.62,0.012,0,H*0.31+0.04,zb-zs*0.075,sh,"frame");ebox(m.g,0.36,0.1,0.012,0,H-0.12,zb-zs*0.075,sh,"frame");
+      const top=new THREE.Vector3(0,H-0.04,zb);
+      const pv=Q.pv||[0.1,0.45,-0.15],sides=d.um?[d.um]:["d","e"];m.maq={sides,P:{},arms:{},hd:{},cap:{}};
       for(const sd of sides){const o=jp("ombro_"+sd),s=Math.sign(o.x)||1,P=new THREE.Vector3(o.x+s*pv[0],o.y+pv[1],o.z-pv[2]);m.maq.P[sd]=P;
-        const c=eqMesh(new THREE.CylinderGeometry(0.045,0.045,0.09,20).rotateZ(Math.PI/2),st,"frame",m.g);c.position.copy(P);
-        setCyl(eqMesh(new THREE.BoxGeometry(0.06,1,0.06),fr,"frame",m.g),new THREE.Vector3(P.x,0,P.z),P);
-        m.maq.arms[sd]=eqMesh(new THREE.BoxGeometry(0.05,1,0.05),fr,"frame",m.g);m.maq.hd[sd]=eqMesh(new THREE.CylinderGeometry(0.017,0.017,0.15,16),st,"frame",m.g)}}
+        const c=eqMesh(new THREE.CylinderGeometry(0.075,0.075,0.05,28).rotateZ(Math.PI/2),fr,"frame",m.g);c.position.copy(P);const c2=eqMesh(new THREE.CylinderGeometry(0.03,0.03,0.09,20).rotateZ(Math.PI/2),st,"frame",m.g);c2.position.copy(P);
+        setCyl(eqMesh(new THREE.CylinderGeometry(0.04,0.045,1,20),fr,"frame",m.g),new THREE.Vector3(P.x,0,P.z),P);
+        setCyl(eqMesh(new THREE.CylinderGeometry(0.004,0.004,1,6),st,"frame",m.g),top,P);
+        m.maq.arms[sd]=eqMesh(new THREE.CylinderGeometry(0.03,0.03,1,20),fr,"frame",m.g);
+        m.maq.hd[sd]=eqMesh(new THREE.CylinderGeometry(0.021,0.021,0.13,18),pad,"pad",m.g);m.maq.cap[sd]=eqMesh(new THREE.CylinderGeometry(0.024,0.024,0.02,18),st,"frame",m.g)}}
     if(E.includes("legpress")){const pad=eqMat(0x1e2125,0,.6),fr=eqMat(0x33373d,.45,.45),st=eqMat(0xc9cdd3,.6,.3);backSeat(m.g,null,0.8);
       /* sled: a plate under the soles, square to the rails; two rails from the floor up past the start */
       const c=(m.fa.length===1?m.fa[0].clone():m.fa[0].clone().add(m.fa[1]).multiplyScalar(0.5)),n=m.rail,sole=c.clone().addScaledVector(n,0.085);sole.x=0;m.sled=new THREE.Group();m.g.add(m.sled);
