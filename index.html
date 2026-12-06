@@ -351,8 +351,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 430px;min-height:0}
 .ld-brand{font-family:var(--f-display);font-weight:900;font-style:italic;font-size:clamp(28px,7.4vw,38px);letter-spacing:.02em;text-transform:uppercase;color:var(--ink);line-height:1;margin-bottom:2px}
 .ld-brand b{color:var(--accent,var(--target));font-weight:900}
 .ld-svg{width:72px;height:auto;display:block;overflow:visible}.bootload .ld-svg{width:96px}.v3load.sm .ld-svg{width:52px}
-.ld-spin{transform-box:view-box;transform-origin:50px 50px;animation:ldSpin 1.1s linear infinite}
-@keyframes ldSpin{to{transform:rotate(360deg)}}
+.ld-spin{transform-box:view-box;transform-origin:50px 50px;animation:ldSpin 1.55s infinite}
+@keyframes ldSpin{0%{transform:rotate(0deg) scale(1);animation-timing-function:cubic-bezier(.55,.04,.72,.22)}48%{transform:rotate(210deg) scale(1.04);animation-timing-function:cubic-bezier(.16,.88,.24,1)}90%,100%{transform:rotate(360deg) scale(1)}}
 .ld-bar{width:100%;height:6px;border-radius:999px;background:var(--line);overflow:hidden}
 .v3load:not(.bootload) .ld-bar{height:5px}
 .ld-bar i{display:block;height:100%;width:14%;border-radius:999px;background:var(--accent,var(--target));transition:width .2s var(--out)}
