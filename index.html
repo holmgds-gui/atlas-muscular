@@ -576,6 +576,12 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
 .set-n{font-family:var(--f-display);font-weight:700;font-size:18px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
 .set.set-h span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
 .hist{display:grid;gap:6px}
+.hist-d{display:grid;gap:4px;margin:-4px 0 0}
+.hist-d>summary{list-style:none;cursor:pointer;justify-self:end;display:inline-flex;align-items:center;gap:5px;min-height:44px;min-width:44px;padding:6px 2px;font-size:13.5px;font-weight:500;color:var(--muted);background:none;border:0}
+.hist-d>summary::-webkit-details-marker{display:none}
+.hist-d>summary::after{content:"▾";font-size:12px;color:currentColor}
+.hist-d[open]>summary::after{content:"▴"}
+.hist-d>summary:hover,.hist-d[open]>summary{color:var(--ink)}
 .hist button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 12px}
 .hist b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hist span{color:var(--muted);font-size:13px;text-align:right;min-width:0}
@@ -4213,7 +4219,7 @@ function renderTreino(){
     h+=(free.length?`<h3 class="section-t">${isT?tx("Também hoje","Also today","También hoy"):tx("Também neste dia","Also on this day","También este día")}</h3>`+free.map(wCard).join(""):"")+
       `<button class="btn wide" data-act="addMenu"><span class="b-acc">+</span> ${tx("Adicionar","Add","Agregar")}</button>`;
     const past=workouts.filter(x=>x.date!==sel).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
-    if(past.length)h+=`<details class="card more-w hist-d"><summary>${tx(`Histórico (${past.length})`,`History (${past.length})`,`Historial (${past.length})`)}</summary><div class="hist">${past.slice(0,80).map(x=>`<button data-open="${x.id}"><b>${fmtDate(x.date)}</b><span>${esc(x.title||"Treino")} · ${x.done===false?"não feito":plural(x.items.length,"exercício")}</span></button>`).join("")}</div></details>`;
+    if(past.length)h+=`<details class="hist-d"><summary>${tx(`Histórico (${past.length})`,`History (${past.length})`,`Historial (${past.length})`)}</summary><div class="hist">${past.slice(0,80).map(x=>`<button data-open="${x.id}"><b>${fmtDate(x.date)}</b><span>${esc(x.title||"Treino")} · ${x.done===false?"não feito":plural(x.items.length,"exercício")}</span></button>`).join("")}</div></details>`;
   }else{
     const isToday=w.date===today;
     h=`<div class="row"><button class="link" data-act="back">‹ ${isToday?"Hoje":"Voltar"}</button></div>
