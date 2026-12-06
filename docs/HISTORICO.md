@@ -337,6 +337,10 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
+- **1.32 (dez/2026)**: "Qual treino é para mim?" com mais opções e recolher (T22). Feito pela dupla (executor Antigravity, revisão do planejador).
+  - 5 perguntas: onde treina (academia / casa com halteres / só peso do corpo), tempo por treino (30–90 min), dias 1–7, há quanto tempo treina (3 níveis; o do meio aparece como Intermediário) e 7 objetivos (+ perder gordura, parte de cima, saúde e condicionamento, abdômen e core, com avisos curtos de alimentação/cardio e meta da OMS).
+  - Equipamento, duração e foco calculados dos exercícios de cada treino; 4 divisões novas (casa: corpo inteiro e superior/inferior; peso do corpo: corpo inteiro e cima + core).
+  - O quiz recolhe sozinho ao responder a última pergunta (vira uma linha com o resumo; a seta abre de novo; `atlas-rtqc`). Respostas antigas continuam valendo.
 - **1.31 (dez/2026)**: contraste, toques e menos bordas (T21). Feito pela dupla (executor Antigravity, revisão do planejador).
   - Textos cinza claros (`--faint`) com contraste ≥ 4,5:1; conquistas bloqueadas sem texto apagado; ✕, +, Equipamento, cores de destaque e a marca com área de toque de 44 px (os dias da semana ficam como exceção: não cabem).
   - Escolhas do dono pelos prints: nomes inativos da faixa de modos mais visíveis (`--muted` a 75%); bordas que sobraram da 1.25 removidas, com contorno só no item escolhido; vermelhos mantidos.
