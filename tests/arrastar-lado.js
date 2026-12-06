@@ -73,18 +73,18 @@ const {chromium}=require('playwright');
     chk(segRealMs>=150&&segRealMs<=280,'tempo real do deslize .seg-th fora do esperado: '+segRealMs+'ms');
     chk(segStyle.cdInt==='m','cdInt inicial esperado m, veio '+segStyle.cdInt);
 
-    // 1a. Peteleco curto para direita (+24px em ~16ms -> v ~1.5 px/ms > 0.4) vai de 'm' para 'f'
-    await swipe('#body .seg[aria-label="Intensidade"]',24,{steps:1,stepMs:16,holdMs:0});
+    // 1a. Peteleco curto para direita (+34px < metade em ~12ms -> > 0.4 px/ms mesmo com jitter do timer) vai de 'm' para 'f'
+    await swipe('#body .seg[aria-label="Intensidade"]',34,{steps:1,stepMs:12,holdMs:0});
     await p.waitForTimeout(300);
     const afterFlickR=await p.evaluate(()=>cdInt);
-    console.log(th,'.seg peteleco +24px →',afterFlickR);
+    console.log(th,'.seg peteleco +34px →',afterFlickR);
     chk(afterFlickR==='f','.seg peteleco curto para direita devia ir para f, foi '+afterFlickR);
 
-    // 1b. Peteleco curto para esquerda (-24px) volta para 'm'
-    await swipe('#body .seg[aria-label="Intensidade"]',-24,{steps:1,stepMs:16,holdMs:0});
+    // 1b. Peteleco curto para esquerda (-34px) volta para 'm'
+    await swipe('#body .seg[aria-label="Intensidade"]',-34,{steps:1,stepMs:12,holdMs:0});
     await p.waitForTimeout(300);
     const afterFlickL=await p.evaluate(()=>cdInt);
-    console.log(th,'.seg peteleco -24px →',afterFlickL);
+    console.log(th,'.seg peteleco -34px →',afterFlickL);
     chk(afterFlickL==='m','.seg peteleco curto para esquerda devia ir para m, foi '+afterFlickL);
 
     // 1c. Arrasto lento < metade (+24px com pausa antes de soltar -> v=0) volta para 'm'
@@ -188,13 +188,13 @@ const {chromium}=require('playwright');
     await p.waitForTimeout(300);
 
     // 3f. .seg.pview (Registro | Ao vivo): peteleco curto vai para Ao vivo; lento volta
-    await swipe('.seg.hview',24,{steps:1,stepMs:16});
+    await swipe('.seg.hview',34,{steps:1,stepMs:12});
     await p.waitForTimeout(450);
     chk((await p.evaluate(()=>hView))==='live','.seg.hview peteleco curto devia ir para Ao vivo');
     await swipe('.seg.hview',-24,{steps:2,stepMs:40,holdMs:140});
     await p.waitForTimeout(450);
     chk((await p.evaluate(()=>hView))==='live','.seg.hview arrasto lento < metade devia continuar em Ao vivo');
-    await swipe('.seg.hview',-24,{steps:1,stepMs:16});
+    await swipe('.seg.hview',-34,{steps:1,stepMs:12});
     await p.waitForTimeout(450);
     chk((await p.evaluate(()=>hView))==='reg','.seg.hview peteleco curto de volta devia ir para Registro');
 
