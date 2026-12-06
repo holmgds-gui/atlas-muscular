@@ -771,7 +771,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       t:[[0.5,0],[0.9,1],[0.6,1],[1.5,0]],cam:[62,0.6,1.2,0.25],con:1,err:{b:{...both("joelho",{flex:50})}}},
     /* 45° leg press: back on the reclined pad, feet flat on the sled; the sled runs down its rails toward the chest */
     legpress:{setup:"legpress",hands:"fk",eq:["legpress"],pegada:0.85,
-      vars:{"l.un":{lSide:"leg",umPe:"d",restE:{quadril_e:{flex:48,abd:16,rot:0},joelho_e:{flex:112},tornozelo_e:{flex:-15}}}},
+      vars:{"pe.al":{peS:0.12,travK:0.9},"pe.bx":{peS:-0.12,travK:0.92},"pe.ab":{a:{...both("quadril",{flex:74,abd:24,rot:-12}),...both("joelho",{flex:10})},b:{...both("quadril",{flex:118,abd:30,rot:-16}),...both("joelho",{flex:100})}},"l.un":{lSide:"leg",umPe:"d",restE:{quadril_e:{flex:48,abd:16,rot:0},joelho_e:{flex:112},tornozelo_e:{flex:-15}}}},
       a:{pelve:{pos:[0,0,0],flex:-58},coluna:{flex:0},cervical:{flex:10},...both("quadril",{flex:74,abd:10}),...both("joelho",{flex:10}),...both("ombro",{flex:30,abd:30}),...both("cotovelo",{flex:20}),...both("antebraco",{pron:30})},
       b:{pelve:{pos:[0,0,0],flex:-58},coluna:{flex:0},cervical:{flex:10},...both("quadril",{flex:118,abd:14}),...both("joelho",{flex:100}),...both("ombro",{flex:30,abd:30}),...both("cotovelo",{flex:20}),...both("antebraco",{pron:30})},
       t:[[0.5,0],[1.4,1],[0.3,1],[1.1,0]],cam:[112,0.8,1.45,0.3],errCam:[205,0.85,1.15,0.35,1.25],con:0,err:{joelho:22}},
@@ -1340,6 +1340,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     /* 1.00: hack squat machine — back on the sled pad (rails at `inc`° from upright), shoulders under the pads, feet on a
        platform tilted `tilt`° (toes up); the body slides down the rails `travel` m and the knees bend (solve() in the setup) */
     hack:{setup:"hack",inc:40,tilt:15,travel:0.44,hands:"fk",eq:["hack"],pegada:0.9,
+      vars:{"pe.al":{peU:0.10,travel:0.41},"pe.bx":{peU:-0.09,travel:0.44}},
       a:{pelve:{pos:[0,0,0],flex:-40},coluna:{flex:0},cervical:{flex:8},...both("quadril",{abd:8}),...both("ombro",{flex:22,abd:40,rot:-10}),...both("cotovelo",{flex:128}),...both("antebraco",{pron:20})},
       b:{pelve:{pos:[0,0,0],flex:-40},coluna:{flex:0},cervical:{flex:8},...both("quadril",{abd:8}),...both("ombro",{flex:22,abd:40,rot:-10}),...both("cotovelo",{flex:128}),...both("antebraco",{pron:20})},
       t:[[0.5,0],[1.6,1],[0.3,1],[1.1,0]],cam:[70,0.75,1.35,0.1],con:0,err:{half:0.45}},
@@ -1726,7 +1727,8 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       const L=rig.C0.quadril_d.distanceTo(rig.C0.joelho_d)+rig.C0.joelho_d.distanceTo(rig.C0.tornozelo_d),hm=jp("quadril_d").add(jp("quadril_e")).multiplyScalar(0.5);
       m.dy=0.2-(hm.y+dn.y*L*0.975);m.dz=-hm.z;pose0();
       m.footQ=new THREE.Quaternion().setFromAxisAngle(X,-THREE.MathUtils.degToRad(d.tilt||0));
-      m.fa=["d","e"].map((sd,i)=>{const h=jp("quadril_"+sd).addScaledVector(dn,L*0.975);h.x+=(i?1:-1)*0.04;return h});
+      const upPl=new THREE.Vector3(0,0,1).applyQuaternion(m.footQ);
+      m.fa=["d","e"].map((sd,i)=>{const h=jp("quadril_"+sd).addScaledVector(dn,L*0.975);h.x+=(i?1:-1)*0.04;if(d.peU)h.addScaledVector(upPl,d.peU);return h});
       m.solve=(m,u,P)=>{const k=sm(u)*m.trav;P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+m.railDn.y*k,P.pelve.pos[2]+m.railDn.z*k];
         P.ik={pe_d:{alvo:m.fa[0].toArray(),plano:false},pe_e:{alvo:m.fa[1].toArray(),plano:false}};rigPose(P);for(const sd of ["d","e"])setWorldQ(rig.G["tornozelo_"+sd],m.footQ);P.ik=null};
       {const P=pose0();m.solve(m,0,P)}m.pv0=jp("pelve")}
@@ -1762,7 +1764,8 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       m.feet=null;pose0();m.dy=0.5-farthest(GLUTK,new THREE.Vector3(0,-1,0)).p.y;pose0();const S=d.umPe?[d.umPe]:["d","e"],fa=S.map(sd=>jp("tornozelo_"+sd));
       {const P=lerpP(m.A,m.B,1);P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+m.dy,P.pelve.pos[2]];P.ik={};rigPose(P)}const fb=S.map(sd=>jp("tornozelo_"+sd));
       const sum=a=>a.reduce((x,y)=>x.add(y),new THREE.Vector3());
-      m.rail=sum(fa).sub(sum(fb)).normalize();m.travel=sum(fa).sub(sum(fb)).length()/S.length;m.fa=fa;
+      m.rail=sum(fa).sub(sum(fb)).normalize();m.travel=sum(fa).sub(sum(fb)).length()/S.length*(d.travK||1);m.fa=fa;
+      if(d.peS){const upS=new THREE.Vector3(0,m.rail.z,-m.rail.y);m.fa.forEach(p=>p.addScaledVector(upS,d.peS))}
       const th=Math.atan2(m.rail.z,m.rail.y);/* sole normal = rest "down" turned about x so that it points up the rails */m.footQ=new THREE.Quaternion().setFromAxisAngle(X,-Math.PI+th);
       m.solve=(m,u,P)=>{const k=sm(u),j=m.err&&d.err.joelho?d.err.joelho*k:0;P.ik={};S.forEach((sd,i)=>{P.ik["pe_"+sd]={alvo:m.fa[i].clone().addScaledVector(m.rail,-m.travel*k).toArray(),plano:false,joelho:j}});
         m.sledK=k;rigPose(P);for(const sd of S)setWorldQ(rig.G["tornozelo_"+sd],m.footQ);P.ik=null};pose0()}
@@ -1914,7 +1917,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
         for(const s of [-1,1])ebox(m.g,0.04,0.22,0.04,s*0.24,top+0.0,kn.z-0.12,fr,"frame")}}
     if(E.includes("legpress")){const pad=eqMat(0x1e2125,0,.6),fr=eqMat(0x33373d,.45,.45),st=eqMat(0xc9cdd3,.6,.3);backSeat(m.g,null,0.8);
       /* sled: a plate under the soles, square to the rails; two rails from the floor up past the start */
-      const c=(m.fa.length===1?m.fa[0].clone():m.fa[0].clone().add(m.fa[1]).multiplyScalar(0.5)),n=m.rail,sole=c.clone().addScaledVector(n,0.085);sole.x=0;m.sled=new THREE.Group();m.g.add(m.sled);
+      const c=(m.fa.length===1?m.fa[0].clone():m.fa[0].clone().add(m.fa[1]).multiplyScalar(0.5)),n=m.rail,upS=new THREE.Vector3(0,n.z,-n.y),sole=c.clone().addScaledVector(n,0.085).addScaledVector(upS,-(d.peS||0));sole.x=0;m.sled=new THREE.Group();m.g.add(m.sled);
       const pl=ebox(m.sled,0.7,0.5,0.04,0,0,0,fr,"frame");pl.quaternion.setFromUnitVectors(Z,n);pl.position.copy(n.clone().multiplyScalar(0.02));
       for(const s of [-1,1]){const h=ebox(m.sled,0.06,0.06,0.3,s*0.33,0,0,st,"frame");h.quaternion.setFromUnitVectors(Z,n);h.position.copy(n.clone().multiplyScalar(0.17)).add(new THREE.Vector3(s*0.33,0,0))}
       m.sled0=sole.clone();m.sled.position.copy(sole);
@@ -1935,8 +1938,8 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       const up=m.railDn.clone().negate(),rb=bp.position.clone().addScaledVector(bkN,0.09);
       for(const s of [-1,1]){const a=rb.clone().addScaledVector(up,0.75),b=rb.clone().addScaledVector(up,-m.trav-0.9);if(b.y<0.03)b.addScaledVector(up,(0.03-b.y)/up.y);a.x=b.x=s*0.2;setCyl(ebox(m.g,0.06,1,0.06,0,0,0,fr,"frame"),b,a);
         ebox(m.g,0.06,Math.max(0.05,a.y),0.06,s*0.2,Math.max(0.05,a.y)/2,a.z,fr,"frame")}
-      const n=new THREE.Vector3(0,1,0).applyQuaternion(m.footQ),fc=m.fa[0].clone().add(m.fa[1]).multiplyScalar(0.5),sole=farthest(["pele"],n.clone().negate());
-      const pc=fc.clone().addScaledVector(n,n.dot(sole.p.clone().sub(fc))-0.016);pc.x=0;const pl=ebox(m.g,0.62,0.03,0.5,0,0,0,fr,"frame");pl.position.copy(pc);pl.quaternion.copy(m.footQ);m.plate=pc.clone().addScaledVector(n,0.015);m.plateN=n;
+      const n=new THREE.Vector3(0,1,0).applyQuaternion(m.footQ),upPl=new THREE.Vector3(0,0,1).applyQuaternion(m.footQ),fc=m.fa[0].clone().add(m.fa[1]).multiplyScalar(0.5),sole=farthest(["pele"],n.clone().negate());
+      const pc=fc.clone().addScaledVector(n,n.dot(sole.p.clone().sub(fc))-0.016).addScaledVector(upPl,-(d.peU||0));pc.x=0;const pl=ebox(m.g,0.62,0.03,0.56,0,0,0,fr,"frame");pl.position.copy(pc);pl.quaternion.copy(m.footQ);m.plate=pc.clone().addScaledVector(n,0.015);m.plateN=n;
       ebox(m.g,0.6,Math.max(0.04,pc.y-0.02),0.08,0,Math.max(0.04,pc.y-0.02)/2,pc.z+0.12,fr,"frame");ebox(m.g,0.6,0.04,Math.abs(pc.z-rb.z)+0.4,0,0.02,(pc.z+rb.z)/2,fr,"frame");placeHeld(m)}
     if(E.includes("banco_serrote")){const sub=new THREE.Group(),b=m.bench;flatBench(sub,b.y,b.z0,b.z1);sub.position.x=b.x;m.g.add(sub)}
     if(E.includes("banco_tras")){const sub=new THREE.Group();flatBench(sub,0.45,-0.55,0.55);sub.rotation.y=Math.PI/2;sub.position.set(0,0,m.benchZ-0.04);m.g.add(sub)}
