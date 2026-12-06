@@ -268,7 +268,7 @@ details.how b{font-size:13px;color:var(--muted)}
 .cf-l{min-width:0;display:grid;gap:2px}.cf-l b{font-weight:600;font-size:15px}.cf-l small{color:var(--muted);font-size:12px;line-height:1.35}
 .cf-l .pill{vertical-align:2px;margin-left:4px}
 .cf-c{flex:none;max-width:62%;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
-.cf-in{width:auto;max-width:180px}.cf-in.sm{width:74px;text-align:center}.cf-in.xs{width:48px;text-align:center}
+.cf-in{width:auto;max-width:180px}.cf-in[type="time"]{min-width:116px;min-height:44px;text-align:center}.cf-in.sm{width:74px;text-align:center}.cf-in.xs{width:48px;text-align:center}
 .cf-unit{display:flex;align-items:center;gap:6px}.cf-unit small{color:var(--muted);font-size:13px}
 .cf-seg{flex-wrap:wrap;justify-content:flex-end}.cf-seg button{padding:6px 10px;font-size:13px}
 .cf-seg button:disabled{opacity:.4;cursor:default}
@@ -277,7 +277,7 @@ details.how b{font-size:13px;color:var(--muted)}
 .cf-dots button::before{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line);pointer-events:none}
 .cf-dots button[aria-pressed="true"]::before{box-shadow:0 0 0 2px var(--ink)}
 .cf-sub{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 0 12px}
-.cf-days{display:flex;gap:4px}.cf-days button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:600;color:var(--muted);padding:0}
+.cf-days{display:flex;gap:4px}.cf-days button{width:36px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:600;color:var(--muted);padding:0}
 .cf-days button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .cf .confirm{padding:0 0 12px}
 .cf-row.st{flex-direction:column;align-items:stretch;gap:8px}.cf-row.st .cf-c{max-width:none;justify-content:flex-start}
@@ -3879,7 +3879,7 @@ function planFromFicha(f){
 }
 let plans=LS.get("atlas-plans",null);
 if(!Array.isArray(plans)){plans=planFromFicha(LS.get("atlas-ficha",null));LS.set("atlas-plans",plans)}else plans=cleanP(plans);
-function savePlans(){if(!LS.set("atlas-plans",plans))toast("Não foi possível salvar neste aparelho")}
+function savePlans(){if(!LS.set("atlas-plans",plans))toast("Não foi possível salvar neste aparelho");syncReminders(false)}
 function saveW(){if(!LS.set("atlas-workouts",workouts))toast("Não foi possível salvar neste aparelho")}
 function newPlan(){const pl={id:uid(),name:"",days:[],items:[]};plans.push(pl);return pl}
 function mkItem(name,sets,reps,ref,min,int){if(cRef(ref))return {name,ref,target:cNum(min)?String(cNum(min)):"",notes:"",sets:[{min:"",km:"",int:int||"m"}]};
@@ -6442,6 +6442,62 @@ const cfSw=(key,on,dis)=>`<label class="sw"><input type="checkbox" data-cfsw="${
 /* app das lojas (Capacitor, 0.44): o mesmo site dentro de um app Android/iPhone */
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const STANDALONE=NATIVE||!!window.muscleDesktop||matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: window-controls-overlay)").matches||navigator.standalone===true;
+const hasRemind=()=>NATIVE||!!window.muscleDesktop;
+const REM_IDS=[9100,9101,9102,9103,9104,9105,9106];
+const remTime=v=>{const m=String(v||"").match(/^([01]?\d|2[0-3]):([0-5]\d)$/);return m?m[1].padStart(2,"0")+":"+m[2]:"18:00"};
+const remDays=()=>[...new Set((Array.isArray(CONF.rdays)?CONF.rdays:[]).map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<=6))].sort((a,b)=>a-b);
+function remTitle(){return tx("Hora do treino","Workout time","Hora de entrenar")}
+function remBody(d){
+  const ns=plans.filter(p=>Array.isArray(p.days)&&p.days.includes(d)&&(p.name||"").trim()).map(p=>p.name.trim());
+  return ns.length?ns.join(" · "):tx("Seu treino de hoje está esperando.","Today's workout is waiting for you.","Tu entrenamiento de hoy te espera.");
+}
+let remSeq=0,remDeskT=null;
+async function syncReminders(askPerm){
+  const seq=++remSeq;
+  const LN=NATIVE&&window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
+  if(LN){
+    try{if(LN.cancel)await LN.cancel({notifications:REM_IDS.map(id=>({id}))})}catch(_){}
+    if(seq!==remSeq)return;
+    const days=remDays();
+    if(!CONF.remind||!days.length)return;
+    try{
+      let perm=LN.checkPermissions?await LN.checkPermissions():{display:"granted"};
+      if(seq!==remSeq)return;
+      if(perm&&perm.display!=="granted"){
+        if(!askPerm||!LN.requestPermissions)return;
+        perm=await LN.requestPermissions();
+        if(seq!==remSeq)return;
+        if(!perm||perm.display!=="granted"){
+          CONF.remind=false;saveConf();if(tab==="conf")renderConf();
+          toast(tx("Ative as notificações do app nas configurações do aparelho.","Enable app notifications in your device settings.","Activa las notificaciones de la app en los ajustes del dispositivo."));
+          return;
+        }
+      }
+      if(LN.createChannel)await LN.createChannel({id:"workout-reminders",name:tx("Lembrete de treino","Workout reminder","Recordatorio de entrenamiento"),importance:4}).catch(()=>{});
+      if(seq!==remSeq)return;
+      const [h,m]=remTime(CONF.rtime).split(":").map(Number);
+      const title=remTitle();
+      await LN.schedule({notifications:days.map(d=>({id:9100+d,title,body:remBody(d),channelId:"workout-reminders",schedule:{on:{weekday:d===6?1:d+2,hour:h,minute:m},allowWhileIdle:true}}))});
+    }catch(_){}
+    return;
+  }
+  if(window.muscleDesktop){
+    if(remDeskT){clearInterval(remDeskT);remDeskT=null}
+    if(!CONF.remind||!remDays().length)return;
+    const tick=()=>{
+      if(!CONF.remind||!window.muscleDesktop||typeof window.muscleDesktop.notify!=="function")return;
+      const now=new Date(),d=todayIdx();
+      if(!remDays().includes(d))return;
+      const hhmm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+      if(hhmm!==remTime(CONF.rtime))return;
+      const key=isoDate(now)+"@"+hhmm;
+      try{if(localStorage.getItem("atlas-rem-last")===key)return;localStorage.setItem("atlas-rem-last",key)}catch(_){}
+      window.muscleDesktop.notify(remTitle(),remBody(d));
+    };
+    tick();
+    remDeskT=setInterval(tick,20000);
+  }
+}
 /* iPhone, app instalado (owner 0.37, iOS 26): the page is drawn from the very top of the screen (status bar
    "black-translucent"), but the window height comes out shorter by the status bar, so the bottom bar sat ~47 px too
    high with an empty strip under it. When that happens, the page takes the real screen height. */
@@ -6610,7 +6666,7 @@ function cfInst(){
 const cfRow=(t,sub,ctl,soon,stack)=>`<div class="cf-row${stack?" st":""}"><div class="cf-l"><b>${t}${soon?` <span class="pill soft">em breve</span>`:""}</b>${sub?`<small>${sub}</small>`:""}</div><div class="cf-c">${ctl}</div></div>`;
 function renderConf(){
   keepScroll($("tab-conf"),"conf",()=>{
-  const c=CONF,days=["S","T","Q","Q","S","S","D"];
+  const c=CONF,days=LANG==="en"?["M","T","W","T","F","S","S"]:LANG==="es"?["L","M","X","J","V","S","D"]:["S","T","Q","Q","S","S","D"];
   const conf=(k,txt,btn)=>cfConfirm===k?`<div class="confirm"><span>${txt}</span><button class="btn danger" data-cact="${k}!">${btn}</button><button class="btn" data-cact="cancel">Cancelar</button></div>`:"";
   const instCard=STANDALONE?"":`<div class="card cf cf-inst">${cfInst()}${instInfo().k==="pc"?cfWin():""}</div>`;
   const mob=instInfo().k!=="pc"||matchMedia("(max-width:900px)").matches;
@@ -6653,7 +6709,7 @@ function renderConf(){
   <h3 class="section-t">Lembretes e metas</h3>
   <div class="card cf">
     ${cfRow("Meta semanal","Treinos por semana. Aparece na grade da aba Hoje.",cfSeg("goal",[["0","Sem meta"],["2","2"],["3","3"],["4","4"],["5","5"],["6","6"]],c.goal,"Meta semanal"),false,1)}
-    ${/* lembrete de treino: escondido até o app das lojas (notificação local do Capacitor; decisão do dono, 0.42) */""}
+    ${hasRemind()?cfRow(tx("Lembrete de treino","Workout reminder","Recordatorio de entrenamiento"),tx("Notificação nos dias e horário escolhidos.","Notification on the chosen days and time.","Notificación en los días y horario elegidos."),cfSw("remind",c.remind),false)+(c.remind?`<div class="cf-sub"><div class="cf-days" role="group" aria-label="${tx("Dias do lembrete","Reminder days","Días del recordatorio")}" data-notr>${days.map((d,i)=>`<button data-cfday="${i}" aria-pressed="${remDays().includes(i)}" aria-label="${DAYS[i]}">${d}</button>`).join("")}</div><input type="time" class="inp cf-in" data-cfin="rtime" aria-label="${tx("Horário do lembrete","Reminder time","Horario del recordatorio")}" value="${esc(remTime(c.rtime))}" data-notr></div>`:""):""}
 
     ${cfRow("Sons","Ao acabar o descanso e ao marcar treino como feito.",cfSw("sound",c.sound),false)}
     ${cfRow("Vibração","",cfSw("vibe",c.vibe),false)}
@@ -6696,7 +6752,7 @@ $("confBody").addEventListener("click",e=>{
     else if(k==="goal"||k==="rest")cfSet(k,+v);
     else cfSet(k,k==="exp"&&CONF.exp===v?"":v);
     return renderConf()}
-  const d=e.target.closest("[data-cfday]");if(d){const i=+d.dataset.cfday,a=CONF.rdays;CONF.rdays=a.includes(i)?a.filter(x=>x!==i):[...a,i].sort();saveConf();return renderConf()}
+  const d=e.target.closest("[data-cfday]");if(d){const i=+d.dataset.cfday,a=remDays();CONF.rdays=a.includes(i)?a.filter(x=>x!==i):[...a,i].sort((x,y)=>x-y);saveConf();syncReminders(false);return renderConf()}
   const a=e.target.closest("[data-cact]");if(!a)return;const k=a.dataset.cact;
   if(k==="install")return doInstall();
   if(k==="login")return syncLogin();
@@ -6725,14 +6781,14 @@ $("confBody").addEventListener("click",e=>{
 });
 $("confBody").addEventListener("change",e=>{
   const t=e.target;
-  if(t.dataset.cfsw){CONF[t.dataset.cfsw]=t.checked;saveConf();applyConf();return renderConf()}
+  if(t.dataset.cfsw){CONF[t.dataset.cfsw]=t.checked;saveConf();applyConf();if(t.dataset.cfsw==="remind")syncReminders(t.checked);return renderConf()}
   const k=t.dataset.cfin;if(!k)return;const v=t.value.trim();
   if(k==="name"){CONF.name=v.slice(0,30);saveConf();return renderConf()}
   if(k==="bw"){const n=numKg(kOut(v));if(v===""){delete rank.bw}else if(n>=30&&n<=250){rank.bw=Math.round(n*100)/100}else{toast(bwBad());return renderConf()}saveRank();return}
   if(k==="age"||k==="height"){const n=parseInt(v);CONF[k]=v===""?null:(n>0&&n<(k==="age"?120:260)?n:CONF[k]);saveConf();return renderConf()}
   if(k==="sets"){const n=parseInt(v);CONF.sets=n>=1&&n<=10?n:CONF.sets;saveConf();return renderConf()}
   if(k==="reps"){CONF.reps=v.slice(0,10);saveConf();return}
-  if(k==="rtime"){CONF.rtime=v||"18:00";saveConf();return}
+  if(k==="rtime"){CONF.rtime=remTime(v);t.value=CONF.rtime;saveConf();syncReminders(false);return}
 });
 $("confBody").addEventListener("change",e=>{const t=e.target;if(t.dataset.cfsel!=="lang")return;
   CONF.lang=t.value;saveConf();location.reload();
@@ -7259,6 +7315,7 @@ else if(!LS.get("atlas-intro",0)){
 if(matchMedia("(max-width:900px)").matches)q.placeholder="Buscar";
 matchMedia("(max-width:900px)").addEventListener("change",()=>setView(view));
 if((syncUser||localStorage.getItem("atlas-sync-redir"))&&syncCfg())syncLoad();   // signed in before (or coming back from Google's sign-in page): connect to the account
+syncReminders(false);
 </script>
 <script>
 if("serviceWorker" in navigator&&!NATIVE){
