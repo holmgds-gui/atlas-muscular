@@ -724,25 +724,29 @@ body{-webkit-touch-callout:none}.ex,.plan-h,.v3{-webkit-user-select:none;user-se
 .in-track{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth;touch-action:pan-x}
 .in-track::-webkit-scrollbar{display:none}
 .in-s{flex:0 0 100%;width:100%;position:relative;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 0 8px;box-sizing:border-box;overflow:visible;text-align:center}
-.in-stage{position:relative;flex:1;min-height:190px;width:100%;overflow:visible;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.in-line{position:absolute;left:0;top:80px;width:100%;height:280px;overflow:visible;pointer-events:none;z-index:0}
-.in-seam{position:absolute;right:0;top:220px;transform:translate(50%,-50%);z-index:25;pointer-events:none;white-space:nowrap}
+.in-stage{position:relative;flex:1;min-height:190px;width:100%;overflow:visible;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:6px;box-sizing:border-box}
+.in-line{position:absolute;left:0;top:24px;width:100%;height:460px;overflow:visible;pointer-events:none;z-index:0}
+.in-seam{position:absolute;right:0;top:254px;transform:translate(50%,-50%);z-index:25;pointer-events:none;white-space:nowrap}
 .in-seam-pill{background:var(--target);color:#fff;font-family:var(--f-display);font-weight:800;font-style:italic;font-size:15px;letter-spacing:.04em;text-transform:uppercase;padding:7px 13px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
 .in-seam-card{background:var(--surface);border:1.5px solid var(--target);border-radius:14px;padding:7px 11px;box-shadow:0 12px 26px rgba(0,0,0,.26);display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);font-weight:600}
 .in-seam-card b{font-family:var(--f-display);font-weight:800;font-style:italic;font-size:17px;color:var(--ink)}
-.in-seam-ph{top:220px;width:118px;height:180px;border-radius:16px;overflow:hidden;border:2px solid var(--target);background:var(--surface);box-shadow:0 14px 32px rgba(0,0,0,.3);transform:translate(50%,-50%) rotate(-4deg)}
+.in-seam-ph{top:254px;width:118px;height:180px;border-radius:16px;overflow:hidden;border:2px solid var(--target);background:var(--surface);box-shadow:0 14px 32px rgba(0,0,0,.3);transform:translate(50%,-50%) rotate(-4deg)}
 .in-seam-ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.in-duo-st{position:relative;width:min(84vw,336px);height:min(36vh,284px);margin:0 auto}
-.in-ph{position:absolute;height:86%;aspect-ratio:390/600;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:0 14px 32px rgba(0,0,0,.22)}
+.in-duo-st{position:relative;width:min(92vw,358px);height:clamp(310px,52vh,445px);margin:0 auto}
+.in-ph{position:absolute;height:74%;aspect-ratio:390/600;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:0 14px 32px rgba(0,0,0,.22)}
 .in-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.in-ph.a{left:4%;top:2%;transform:rotate(-5deg);z-index:2}.in-ph.b{right:4%;top:12%;transform:rotate(4deg);z-index:3}
-.in-brand{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:8px;position:relative;z-index:2}
-.in-logo{width:50px;height:50px;border-radius:13px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
-.in-word{font-family:var(--f-display);font-weight:900;font-style:italic;font-size:30px;letter-spacing:.03em;line-height:1}.in-word b{color:var(--target)}
-.in-hooks{position:relative;z-index:2;display:grid;gap:6px;justify-items:center;padding:0 28px}
-.in-hook{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;color:var(--muted);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.in-ph.a{left:1%;top:0;transform:rotate(-4deg);z-index:2}.in-ph.b{right:1%;top:24%;transform:rotate(4deg);z-index:3}
+.in-duo-st.alt .in-ph.a{top:24%;transform:rotate(-3deg);z-index:3}.in-duo-st.alt .in-ph.b{top:0;transform:rotate(4deg);z-index:2}
+.in-brand{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:8px;position:relative;z-index:3}
+.in-logo{width:46px;height:46px;border-radius:13px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.in-word{font-family:var(--f-display);font-weight:900;font-style:italic;font-size:28px;letter-spacing:.03em;line-height:1}.in-word b{color:var(--target)}
+.in-hooks{position:relative;z-index:3;display:grid;gap:5px;justify-items:center;padding:0 24px}
+.in-hook{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--muted);box-shadow:0 8px 20px rgba(0,0,0,.12)}
 .in-hook b{color:var(--target)}
-.in-open .in-stage{justify-content:flex-start;padding-top:10px}
+.in-open .in-stage{justify-content:flex-start;padding-top:6px;gap:8px}
+.in-hero-st{position:relative;flex:1;min-height:190px;width:100%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
+.in-hero{height:clamp(225px,40vh,345px);aspect-ratio:390/600;border-radius:20px;overflow:hidden;border:1.5px solid var(--line);background:var(--surface);box-shadow:0 18px 42px rgba(0,0,0,.32);transform:translateX(38%) rotate(-5deg)}
+.in-hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .in-txt{position:relative;z-index:2;width:100%;padding:2px 24px 0;box-sizing:border-box;display:grid;gap:6px;justify-items:center}
 .in-s h2{margin:0;font-family:var(--f-display);font-weight:900;font-style:italic;font-size:clamp(25px,6.8vw,31px);line-height:1.02;letter-spacing:.01em;text-transform:uppercase}
 .in-s p{margin:0;max-width:34ch;font-size:15px;line-height:1.4;color:var(--muted)}
@@ -753,9 +757,12 @@ body{-webkit-touch-callout:none}.ex,.plan-h,.v3{-webkit-user-select:none;user-se
 .in-steps svg{width:16px;height:16px;vertical-align:-3px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .in-note{font-size:12.5px!important;line-height:1.35!important;max-width:36ch!important;margin-top:2px!important}
 .in-bot{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 18px 14px}
-.in-start{min-height:44px;padding:10px 18px;font-size:14.5px;border-radius:999px;flex:none}
-.in-nav{display:flex;align-items:center;gap:8px;margin-left:auto}
-.in-back,.in-next{min-height:44px;min-width:44px;font-size:15px;border-radius:999px;padding:10px 14px}
+.in-start{border:0;background:none;color:var(--muted);font:inherit;font-size:14.5px;font-weight:600;min-height:44px;padding:8px 6px;flex:none;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--muted) 45%,transparent)}
+.in-start:hover{color:var(--ink)}
+.in-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.in-back{border:0;background:none;color:var(--muted);min-width:44px;min-height:44px;padding:0;display:inline-grid;place-items:center;font:inherit;font-size:26px;line-height:1;cursor:pointer;border-radius:10px}
+.in-back:hover{color:var(--ink)}
+.in-next{min-height:44px;font-size:15px;border-radius:999px;padding:10px 20px}
 .in-inst{width:min(86vw,330px);min-height:44px;position:relative;z-index:2;margin-top:6px}
 .ins-demo{position:relative;z-index:2;flex:none;overflow:hidden;background:var(--bg);border:3px solid var(--ink);border-radius:24px;box-shadow:0 10px 26px rgba(0,0,0,.16);width:128px;height:198px;cursor:pointer;margin-bottom:8px}
 .ins-demo.pc{width:236px;height:152px;border-radius:12px;border-width:2px}
@@ -788,8 +795,8 @@ body{-webkit-touch-callout:none}.ex,.plan-h,.v3{-webkit-user-select:none;user-se
 .ins-win .tb{display:flex;align-items:center;gap:5px;height:16px;padding:0 6px;font-size:7.5px;font-weight:700;color:var(--ink);background:var(--chip)}.ins-win .tb img{width:10px;height:10px;border-radius:2px}
 .ins-task{position:absolute;left:0;right:0;bottom:0;height:22px;display:flex;justify-content:center;align-items:center;gap:7px;background:var(--surface);border-top:1px solid var(--line)}
 .ins-task i{width:14px;height:14px;border-radius:4px;background:var(--chip)}.ins-task img{width:16px;height:16px;border-radius:4px;box-shadow:0 0 0 2px var(--target)}
-.in-s.in-inst-s .in-line{opacity:.38}.in-s.in-inst-s .in-stage{flex:0 0 226px;min-height:0;padding-top:18px;justify-content:center}.in-s.in-inst-s{justify-content:flex-start;gap:6px;padding-inline:18px;padding-top:4px}
-@media (max-height:700px){.ins-demo{width:110px;height:172px;border-radius:20px}.ins-demo .ins-pg{top:24px}.in-ph{height:76%}}
+.in-s.in-inst-s .in-line{opacity:.75}.in-s.in-inst-s .in-stage{flex:0 0 282px;min-height:0;padding-top:22px;justify-content:center}.in-s.in-inst-s{justify-content:flex-start;gap:6px;padding-inline:18px;padding-top:4px}
+@media (max-height:700px){.ins-demo{width:110px;height:172px;border-radius:20px}.ins-demo .ins-pg{top:24px}.in-duo-st{height:290px}.in-hero{height:215px}.in-s.in-inst-s .in-stage{flex:0 0 190px;padding-top:10px}}
 .in-steps li.on{border-color:var(--target);box-shadow:0 0 0 1px var(--target)}
 .in-steps li[data-f]{cursor:pointer}
 html.noanim .in-track{scroll-behavior:auto!important}
@@ -1275,7 +1282,7 @@ html.d2:not(#rd) .ms-track button{font-size:30px;line-height:1;padding:12px 0 8p
   <div class="in-box" role="dialog" aria-modal="true" aria-labelledby="inT0">
     <div class="in-top"><div class="in-bars" id="inBars" aria-hidden="true"></div><button class="in-skip" id="inSkip"></button></div>
     <div class="in-track" id="inTrack"></div>
-    <div class="in-bot"><button class="btn primary in-start" id="inStart"></button><div class="in-nav"><button class="btn in-back" id="inBack"></button><button class="btn in-next" id="inNext"></button></div></div>
+    <div class="in-bot"><button class="in-start" id="inStart"></button><div class="in-nav"><button class="in-back" id="inBack"></button><button class="btn primary in-next" id="inNext"></button></div></div>
   </div>
 </div>
 <div class="ctx" id="ctx" role="menu" hidden data-notr></div>
@@ -7089,14 +7096,19 @@ function introSlides(){
     and=/Android/i.test(ua),notSafari=ios&&/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Instagram|FBAN|FBAV|Line|WhatsApp|Snapchat|TikTok/i.test(ua);
   const dk=CONF.theme==="dark"||(CONF.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
   const src=k=>`intro/${LANG}-${dk?"dark":"light"}-${k}.webp`;
-  const duo=(k1,k2)=>`<div class="in-duo-st"><div class="in-ph a"><img src="${src(k1)}" alt="" decoding="async"></div><div class="in-ph b"><img src="${src(k2)}" alt="" decoding="async"></div></div>`;
+  const duo=(k1,k2,alt)=>`<div class="in-duo-st${alt?" alt":""}"><div class="in-ph a"><img src="${src(k1)}" alt="" decoding="async"></div><div class="in-ph b"><img src="${src(k2)}" alt="" decoding="async"></div></div>`;
   const stageLine=i=>{
-    const pk=180+(i%2===0?-84:76);
-    const d=`M0 180 C 90 180, 120 ${pk}, 195 ${pk} C 270 ${pk}, 300 180, 390 180`;
-    return `<svg class="in-line" viewBox="0 0 390 360" preserveAspectRatio="none" aria-hidden="true">
-      <ellipse cx="195" cy="180" rx="200" ry="155" fill="url(#inSpot)"/>
-      <path d="${d}" fill="none" stroke="var(--target)" stroke-opacity=".16" stroke-width="22" stroke-linecap="round"/>
-      <path d="${d}" fill="none" stroke="var(--target)" stroke-opacity=".34" stroke-width="10" stroke-linecap="round"/>
+    const d=i===0
+      ?"M0 230 C 48 230, 50 420, 128 420 C 205 420, 215 170, 315 185 C 358 192, 360 230, 390 230"
+      :i===5
+      ?"M0 230 C 52 230, 70 48, 195 48 C 320 48, 338 230, 390 230"
+      :i%2===1
+      ?"M0 230 C 48 230, 48 422, 118 422 C 205 422, 195 40, 290 40 C 350 40, 348 230, 390 230"
+      :"M0 230 C 48 230, 48 40, 118 40 C 205 40, 195 422, 290 422 C 350 422, 348 230, 390 230";
+    return `<svg class="in-line" viewBox="0 0 390 460" preserveAspectRatio="none" aria-hidden="true">
+      <ellipse cx="195" cy="230" rx="205" ry="185" fill="url(#inSpot)"/>
+      <path d="${d}" fill="none" stroke="var(--target)" stroke-opacity=".22" stroke-width="22" stroke-linecap="round"/>
+      <path d="${d}" fill="none" stroke="var(--target)" stroke-opacity=".42" stroke-width="10" stroke-linecap="round"/>
       <path d="${d}" fill="none" stroke="var(--target)" stroke-width="4.5" stroke-linecap="round"/>
     </svg>`;
   };
@@ -7110,28 +7122,29 @@ function introSlides(){
        <div class="in-hook">${tx("Planilha cara que nunca muda?","Expensive plan that never adapts?","¿Rutina cara que nunca cambia?")}</div>
        <div class="in-hook">${tx("Vídeo solto sem base científica?","Random clips with no science behind them?","¿Videos sueltos sin base científica?")}</div>
        <div class="in-hook">${tx("Treinando no <b>chute</b> sem saber evoluir?","Training by <b>guesswork</b> with no clue?","¿Entrenando al <b>tanteo</b> sin saber progresar?")}</div>
-     </div>`,
+     </div>
+     <div class="in-hero-st"><div class="in-hero"><img src="${src("atlas")}" alt="" decoding="async"></div></div>`,
     `<div class="in-seam in-seam-pill" aria-hidden="true">${tx("TUDO NUM APP SÓ →","ALL IN ONE APP →","TODO EN UNA APP →")}</div>`,
     `<h2 id="inT0">${tx("Pare de treinar no chute.","Stop training by guesswork.","Deja de entrenar al tanteo.")}</h2>`,
     `<p>${tx("Exercícios <b>ranqueados por estudos</b>, treinos prontos e evolução real — tudo num app só.","Exercises <b>ranked by research</b>, ready-made plans and real progress — all in one app.","Ejercicios <b>ordenados por estudios</b>, entrenos listos y progreso real — todo en una app.")}</p>`)});
   // Tela 2: Atlas 3D + estudos + 3D do movimento
-  S.push({cls:"",html:slide(1,duo("atlas","ex"),
+  S.push({cls:"",html:slide(1,duo("atlas","ex",false),
     `<div class="in-seam in-seam-card" aria-hidden="true"><b>98%</b><span>${tx("do supino · EMG","of bench press · EMG","del press · EMG")}</span></div>`,
     `<h2>${tx("Toque no músculo. Veja a ciência.","Tap a muscle. See the science.","Toca un músculo. Mira la ciencia.")}</h2>`,
     `<p>${tx("Atlas em <b>3D</b> + <b>3D do movimento</b>: escolha pegada ou banco e veja alvo e sinergistas mudarem na hora.","<b>3D</b> Atlas + <b>movement 3D</b>: switch grip or bench and see targets and helpers change right away.","Atlas en <b>3D</b> + <b>3D del movimiento</b>: cambia agarre o banco y mira cómo cambian músculo y ayuda.")}</p>`)});
   // Tela 3: Treinos prontos + quiz
-  S.push({cls:"",html:slide(2,duo("prontos","cardio"),
+  S.push({cls:"",html:slide(2,duo("prontos","cardio",true),
     `<div class="in-seam in-seam-ph" aria-hidden="true"><img src="${src("live")}" alt=""></div>`,
     `<h2>${tx("Seu treino pronto em segundos.","Your plan ready in seconds.","Tu entreno listo en segundos.")}</h2>`,
     `<p>${tx("Responda <b>5 perguntas</b> (academia, casa ou peso do corpo, tempo e dias) e a semana sai montada.","Answer <b>5 questions</b> (gym, home or bodyweight, time and days) and your week comes built.","Responde <b>5 preguntas</b> (gimnasio, casa o peso corporal, tiempo y días) y tu semana sale armada.")}</p>`)});
   // Tela 4: Ao vivo + Progresso
-  S.push({cls:"",html:slide(3,duo("prog","cprog"),
+  S.push({cls:"",html:slide(3,duo("prog","cprog",false),
     `<div class="in-seam in-seam-card" aria-hidden="true"><b>🔥 4 SEM</b><span>${tx("150 min OMS","150 min WHO","150 min OMS")}</span></div>`,
     `<h2>${tx("Treine no ritmo. Veja evoluir.","Train on pace. Watch it grow.","Entrena al ritmo. Mira el avance.")}</h2>`,
     `<p>${tx("Descanso cronometrado, <b>carga sugerida</b>, alerta de recorde e mapa semanal dos músculos na faixa ideal.","Timed rest, <b>suggested load</b>, PR alerts and a weekly muscle map in the ideal range.","Descanso cronometrado, <b>carga sugerida</b>, aviso de récord y mapa semanal en el rango ideal.")}</p>`)});
   // Tela 5: Força + Conquistas + 🔥 + Cardio
   const s5Seam=!STANDALONE?`<div class="in-seam in-seam-pill" aria-hidden="true">${tx("SEM INTERNET · 1 TOQUE →","OFFLINE · 1 TAP →","SIN INTERNET · 1 TOQUE →")}</div>`:loopSeam;
-  S.push({cls:"",html:slide(4,duo("rank","ach"),s5Seam,
+  S.push({cls:"",html:slide(4,duo("rank","ach",true),s5Seam,
     `<h2>${tx("Do Ameba ao Bizarro.","From Amoeba to Freak.","De Ameba a Fenómeno.")}</h2>`,
     `<p>${tx("Compare seu <b>nível de força</b>, desbloqueie conquistas 🏆, mantenha o <b>🔥</b> e feche a meta de 150 min.","Compare your <b>strength level</b>, unlock 🏆 badges, keep the <b>🔥</b> going and hit 150 cardio minutes.","Compara tu <b>nivel de fuerza</b>, logra medallas 🏆, mantén la <b>🔥</b> y cumple la meta de 150 min.")}</p>`)});
   // Tela 6: Instale no aparelho (só no navegador)
