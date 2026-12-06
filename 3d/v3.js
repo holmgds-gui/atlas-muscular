@@ -625,7 +625,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       deep:{pelve:{pos:[0,-0.50,-0.10],flex:40},coluna:{flex:-2},cervical:{flex:-10},quadril_d:{abd:22,rot:-18},quadril_e:{abd:22,rot:-18},...ARMS_SQ},
       t:[[0.7,0],[2.0,1],[0.35,1],[1.25,0]],cam:[60,0.86,1.22,0],errCam:[15,0.62,1.15,0,0.3],con:0,err:{joelho:26}},
     terra:{setup:"pe",feet:{giro:8},hands:"bar",bar:"pend",floor:true,legs:true,gx:[0.24,0.22],
-      vars:{"e.hx":{holds:"hx",gd:"Z",gx:[0.31,0.29],a:{...both("antebraco",{pron:0})},b:{...both("antebraco",{pron:0})}},"e.ha":{hands:"fk",bar:null,holds:"db",a:{...both("ombro",{flex:74,abd:18}),...both("antebraco",{pron:0})},b:{...both("ombro",{flex:4,abd:18}),...both("antebraco",{pron:0})}}},
+      vars:{"e.hx":{holds:"hx",gd:"Z",gx:[0.31,0.29],a:{...both("antebraco",{pron:0})},b:{...both("antebraco",{pron:0})}},"e.ha":{hands:"fk",bar:null,holds:"db",a:{...both("ombro",{flex:74,abd:18}),...both("antebraco",{pron:0})},b:{...both("ombro",{flex:4,abd:18}),...both("antebraco",{pron:0})}},"st.su":{feet:{wide:0.2,giro:35},gx:[0.18,0.16],cam:[28,0.62,1.25,0],a:{pelve:{pos:[0,-0.22,-0.16],flex:58},coluna:{flex:0},cervical:{flex:-18},...both("quadril",{abd:30,rot:-25}),...both("ombro",{flex:58,abd:0})},b:{pelve:{pos:[0,-0.055,0],flex:-2},coluna:{flex:-2},cervical:{flex:0},...both("quadril",{abd:22,rot:-22}),...both("ombro",{flex:4,abd:0})}},"st.su,e.ha":{hands:"fk",bar:null,holds:"db",a:{...both("ombro",{flex:58,abd:6}),...both("antebraco",{pron:0})},b:{...both("ombro",{flex:4,abd:6}),...both("antebraco",{pron:0})}}},
       a:{pelve:{pos:[0,-0.145,-0.25],flex:76},coluna:{flex:0},cervical:{flex:-24},...both("quadril",{abd:8,rot:-8}),...both("ombro",{flex:74,abd:4}),...both("cotovelo",{flex:0}),...both("antebraco",{pron:70})},
       b:{pelve:{pos:[0,-0.012,0],flex:-2},coluna:{flex:-2},cervical:{flex:0},...both("quadril",{abd:8,rot:-8}),...both("ombro",{flex:4,abd:4}),...both("cotovelo",{flex:0}),...both("antebraco",{pron:70})},
       ease:{"pelve.pos":u=>[u,Math.pow(u,0.75),Math.pow(u,2.4)],"pelve.flex":u=>Math.pow(u,1.8),"coluna.flex":u=>Math.pow(u,1.8),"ombro_d.flex":u=>Math.pow(u,1.6),"ombro_e.flex":u=>Math.pow(u,1.6)},
@@ -722,7 +722,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     /* 0.84: hip thrust — the upper back on the edge of a bench (sideways), feet flat, a padded bar on the hips; the hips go
        from low to the top where trunk and thighs make a line (solve() keeps the back on the edge, the feet stay put) */
     hipthrust:{setup:"ponte",hands:"bar",bar:"quadril",gx:[0.3,0.27],eq:["banco_x"],
-      vars:{"e.sm":{eq:["banco_x","smith"]},"e.ha":{hands:"fk",bar:null,holds:"db",dbCen:true,a:{...both("ombro",{flex:30,abd:10,rot:0}),...both("cotovelo",{flex:20}),...both("antebraco",{pron:0})},b:{...both("ombro",{flex:30,abd:10,rot:0}),...both("cotovelo",{flex:20}),...both("antebraco",{pron:0})}},"e.co":{hands:"fk",bar:null,pegada:0.4},"l.un":{lSide:"leg",noFreeze:true,umPe:"d",a:{quadril_e:{flex:56,abd:10,rot:0},joelho_e:{flex:58},tornozelo_e:{flex:-10}},b:{quadril_e:{flex:4,abd:10,rot:0},joelho_e:{flex:72},tornozelo_e:{flex:-10}}}},
+      vars:{"e.sm":{eq:["banco_x","smith"]},"e.ha":{hands:"fk",bar:null,holds:"db",dbCen:true,a:{...both("ombro",{flex:30,abd:10,rot:0}),...both("cotovelo",{flex:20}),...both("antebraco",{pron:0})},b:{...both("ombro",{flex:30,abd:10,rot:0}),...both("cotovelo",{flex:20}),...both("antebraco",{pron:0})}},"e.co":{hands:"fk",bar:null,pegada:0.4},"ap.ch":{setup:"chao",costas:"fixo",eq:[],cam:[35,0.35,1.35,0.15],a:{pelve:{pos:[0,0,0],flex:-90},coluna:{flex:4},cervical:{flex:10},...both("quadril",{flex:64,abd:10}),...both("joelho",{flex:96}),...both("ombro",{flex:24,abd:24,rot:0}),...both("cotovelo",{flex:18})},b:{pelve:{pos:[0,0,0],flex:-114},coluna:{flex:2},cervical:{flex:18},...both("quadril",{flex:2,abd:8}),...both("joelho",{flex:112}),...both("ombro",{flex:24,abd:24,rot:0}),...both("cotovelo",{flex:18})},err:{b:{pelve:{pos:[0,0,0],flex:-102},lombar:{flex:-24},...both("quadril",{flex:16,abd:8})}}},"l.un":{lSide:"leg",noFreeze:true,umPe:"d",a:{quadril_e:{flex:56,abd:10,rot:0},joelho_e:{flex:58},tornozelo_e:{flex:-10}},b:{quadril_e:{flex:4,abd:10,rot:0},joelho_e:{flex:72},tornozelo_e:{flex:-10}}}},
       a:{pelve:{pos:[0,0,0],flex:-56},coluna:{flex:6},cervical:{flex:18},...both("quadril",{flex:64,abd:10}),...both("joelho",{flex:80}),...both("ombro",{flex:30,abd:22}),...both("cotovelo",{flex:20}),...both("antebraco",{pron:60})},
       b:{pelve:{pos:[0,0,0],flex:-92},coluna:{flex:4},cervical:{flex:30},...both("quadril",{flex:2,abd:8}),...both("joelho",{flex:90}),...both("ombro",{flex:30,abd:22}),...both("cotovelo",{flex:20}),...both("antebraco",{pron:60})},
       t:[[0.5,0],[0.9,1],[0.7,1],[1.3,0]],cam:[32,0.42,1.3,0.2],con:1,err:{b:{lombar:{flex:-20},...both("quadril",{flex:16,abd:8})}}},
@@ -1348,7 +1348,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
        .25→.5 up and the left foot comes through, .5→1 the same with the left leg; the planted foot slides back so the body
        stays in the middle (solve() in the setup). The first step lasts 0 s: the loop goes from u=1 straight to u=0 (same pose) */
     afundo_and:{setup:"andando",hands:"db",db:"hang",passo:0.78,
-      vars:{"e.ba":{hands:"bar",bar:"costas",db:null,gx:[0.34,0.31],a:{...ARMS_SQ},b:{...ARMS_SQ}},"e.co":{hands:"fk",db:null,pegada:0.4,a:{...both("ombro",{flex:14,abd:10}),...both("cotovelo",{flex:70})},b:{...both("ombro",{flex:14,abd:10}),...both("cotovelo",{flex:70})}}},
+      vars:{"e.ba":{hands:"bar",bar:"costas",db:null,gx:[0.34,0.31],a:{...ARMS_SQ},b:{...ARMS_SQ}},"e.co":{hands:"fk",db:null,pegada:0.4,a:{...both("ombro",{flex:14,abd:10}),...both("cotovelo",{flex:70})},b:{...both("ombro",{flex:14,abd:10}),...both("cotovelo",{flex:70})}},"dir.fr":{modo:"fr",passo:0.8,t:[[0.5,0],[1.3,1],[0.3,1],[1.1,0]],con:1},"dir.tr":{modo:"tr",passo:0.78},"dir.cz":{modo:"cz",passo:0.76,cx:0.26,cam:[25,0.62,1.25,0],a:{...both("ombro",{flex:0,abd:14})},b:{...both("ombro",{flex:0,abd:14})}}},
       a:{...STAND({pelve:{pos:[0,0,0],flex:6}}),coluna:{flex:0},cervical:{flex:-4},...both("ombro",{flex:0,abd:8}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:0})},
       b:{...STAND({pelve:{pos:[0,0,0],flex:6}}),coluna:{flex:0},cervical:{flex:-4},...both("ombro",{flex:0,abd:8}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:0})},
       t:[[0,0],[1.2,0.25],[0.25,0.25],[1.0,0.5],[0.2,0.5],[1.2,0.75],[0.25,0.75],[1.0,1],[0.2,1]],cam:[70,0.62,1.25,0],con:[0.5,1],err:{passo:0.5}},
@@ -1644,6 +1644,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       m.feet=null;rigPose({...m.A,pegada_d:1,pegada_e:1});m.dy=0.006-boxOf(["dorsal_superior","dorsal_inferior","trapezio_medio","gluteo_maximo"]).min.y;
       pose0();const ka=jp("tornozelo_d"),kb=jp("tornozelo_e");m.feet=[{alvo:[ka.x-0.03,A0.y,ka.z]},{alvo:[kb.x+0.03,A1.y,kb.z]}];if(d.soltos)m.feet=null;/* 1.15: legs in the air */pose0();
       if(d.costas){m.t1z=jp("T1").z;m.solve=(m,u,P)=>{rigPose(P);const lo=boxOf(["dorsal_superior","trapezio_medio","trapezio_superior","cabeca"].concat(d.costas==="fixo"?["trapezio_inferior"]:[])).min.y;P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+0.006-lo,P.pelve.pos[2]+(d.costas==="fixo"?m.t1z-jp("T1").z:0)]}}/* 1.20: "fixo" = T1 stays put along z too (dragon flag) */
+      if(d.bar==="quadril"){const hc=jp("quadril_d").add(jp("quadril_e")).multiplyScalar(0.5),qp=wq(rig.G.pelve),pu=new THREE.Vector3(0,1,0).applyQuaternion(qp),pf=new THREE.Vector3(0,0,1).applyQuaternion(qp),hp=skinAt(["abdomen_infra","quad_reto_femoral","sartorio","adutores","deco"],hc,pu,pf,0.035);hp.addScaledVector(pf,0.05);hp.x=hc.x;m.hipOff=hp.sub(jp("pelve")).applyQuaternion(wq(rig.G.pelve).invert())}
       if(d.maosFixas){const P=pose0();m.solve(m,0,P);rigPose(P);m.hand=[jp("punho_d"),jp("punho_e")]}/* 1.20: the hands stay where the A pose puts them (IK) *//* 1.17b: the upper back stays on the floor every frame (ball curl) */}
     else if(d.setup==="pendurado"){/* the bar high enough that the feet hang clear; the shoulders go from straight-arm hang to the chin over the bar */
       m.feet=null;pose0();const s0=jp("ombro_d").add(jp("ombro_e")).multiplyScalar(0.5),R0=jp("ombro_e").distanceTo(hook("e").c),dx=m.gx-Math.abs(jp("ombro_e").x);
@@ -1737,17 +1738,22 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       m.feet=null;const S=d.passo*(m.err&&d.err.passo?d.err.passo:1),pmax=THREE.MathUtils.degToRad(d.pmax!=null?d.pmax:m.err?35:55),c01=v=>Math.min(1,Math.max(0,v));
       const R={d:{a:rig.C0.tornozelo_d.clone(),b:rig.C0.mtf1_d.clone()},e:{a:rig.C0.tornozelo_e.clone(),b:rig.C0.mtf1_e.clone()}};m.D=d.D!=null?d.D:0.34;/* 1.14: D and pmax per movement (farmer walk: short steps, no lunge) */
       /* foot state at u: [z, lift, pitch] per side */
-      const feet=u=>{const ph=Math.min(3.9999,u*4),sg=Math.floor(ph),f=ph-sg,ld=sg<2?"d":"e",tr=ld==="d"?"e":"d",o={};
+      const feet=u=>{if(d.modo==="fr"){const h=sm(u);return {d:[0,0,S*0.48],e:[0,0,-S*0.52],pD:0,pE:pmax*(0.35+0.65*h),h,pz:0}}
+        const ph=Math.min(3.9999,u*4),sg=Math.floor(ph),f=ph-sg,ld=sg<2?"d":"e",tr=ld==="d"?"e":"d",o={};
+        if(d.modo==="tr"||d.modo==="cz"){const cx=d.cx?d.cx*(tr==="d"?1:-1):0;
+          if(sg%2===0){const a=sm(c01(f/0.55)),h=sm(c01((f-0.2)/0.8));o[ld]=[0,0,0];o[tr]=[cx*a,0.07*Math.sin(Math.PI*a),-S*a];o.h=h;o.pz=-S*0.42*h}
+          else{const h=1-sm(c01(f/0.6)),a=1-sm(c01((f-0.35)/0.65));o[ld]=[0,0,0];o[tr]=[cx*a,0.07*Math.sin(Math.PI*a),-S*a];o.h=h;o.pz=-S*0.42*h}
+          o["p"+tr.toUpperCase()]=pmax*o.h;o["p"+ld.toUpperCase()]=0;return o}
         if(sg%2===0){const a=sm(c01(f/0.45)),h=sm(c01((f-0.25)/0.75));o[ld]=[S/2*a,0.07*Math.sin(Math.PI*a),0];o[tr]=[-S/2*sm(f),0,pmax*h];o.h=h}
         else{const h=1-sm(c01(f/0.6)),a=sm(c01((f-0.35)/0.65));o[ld]=[S/2*(1-sm(f)),0,0];o[tr]=[-S/2*(1-a),0.07*Math.sin(Math.PI*a),pmax*(1-sm(c01(f/0.5)))];o.h=h}
         return o};
-      m.solve=(m,u,P)=>{const F=feet(u);P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]-0.012-m.D*F.h,P.pelve.pos[2]];P.ik={};
-        for(const sd of ["d","e"]){const [z,l,p]=F[sd],q=new THREE.Quaternion().setFromAxisAngle(X,p),b=R[sd].b.clone();b.z+=z;b.y+=l;
+      m.solve=(m,u,P)=>{const F=feet(u),y0=d.modo==="fr"?0.068:0.012;P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]-y0-m.D*F.h,P.pelve.pos[2]+(F.pz||0)];P.ik={};
+        for(const sd of ["d","e"]){const st=Array.isArray(F[sd])?F[sd]:null,dx=st&&st.length===3&&d.modo?st[0]:0,dz=st&&st.length===3&&d.modo?st[2]:F[sd][0],l=st?st[1]:0,p=d.modo?F["p"+sd.toUpperCase()]:st[2],q=new THREE.Quaternion().setFromAxisAngle(X,p),b=R[sd].b.clone();b.x+=dx;b.z+=dz;b.y+=l;
           P.ik["pe_"+sd]={alvo:b.clone().add(R[sd].a.clone().sub(R[sd].b).applyQuaternion(q)).toArray(),plano:false,q};
           for(let i=1;i<=5;i++)P["mtf"+i+"_"+sd]={flex:-THREE.MathUtils.radToDeg(p)}}
         rigPose(P)};
       /* the back knee 3 cm above the floor at the bottom */
-      if(d.D==null)for(let it=0;it<4;it++){const P=pose0();m.solve(m,0.25,P);m.D=Math.min(0.5,Math.max(0.15,m.D+jp("joelho_e").y-0.085))}
+      if(d.D==null)for(let it=0;it<4;it++){const P=pose0();m.solve(m,d.modo==="fr"?1:0.25,P);m.D=Math.min(0.5,Math.max(0.1,m.D+jp("joelho_e").y-0.085))}
       m.reach=0;pose0()}
     else if(d.setup==="ponta"){/* calf raise: no leg IK; the body is moved so the balls of the feet stay where they are */
       m.feet=null;rigPose({});const S=d.umPe?[d.umPe]:["d","e"],b0=S.reduce((a,sd)=>a.add(jp("mtf1_"+sd)),new THREE.Vector3()).multiplyScalar(1/S.length);m.ball=b0;m.foot0={d:jp("mtf1_d").sub(jp("tornozelo_d")),e:jp("mtf1_e").sub(jp("tornozelo_e"))};
