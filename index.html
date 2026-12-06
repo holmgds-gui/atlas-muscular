@@ -763,6 +763,42 @@ body{-webkit-touch-callout:none}.ex,.plan-h,.v3{-webkit-user-select:none;user-se
 .in-steps svg{width:16px;height:16px;vertical-align:-3px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .in-note{font-size:12.5px!important;line-height:1.35!important;max-width:36ch!important;margin-top:2px!important}
 .in-bot{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 18px 14px}
+/* ---- T34 onboarding ("Conte sobre você": estilo A = quiz, estilo B = tela cheia / roda) ---- */
+.onb .in-box{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+.onb-top{display:flex;align-items:center;gap:8px;padding:12px 14px 6px 12px;flex:none}
+.onb-back{border:0;background:none;color:var(--muted);min-width:44px;min-height:44px;padding:0;display:inline-grid;place-items:center;font:inherit;font-size:24px;border-radius:12px;cursor:pointer}
+.onb-back[hidden]{visibility:hidden;display:inline-grid!important}
+.onb-body{flex:1;min-height:0;overflow-y:auto;padding:8px 18px 14px;display:flex;flex-direction:column;gap:12px}
+.onb-h{display:grid;gap:4px}.onb-h h2{margin:0;font-family:var(--f-display);font-weight:900;font-style:italic;font-size:28px;line-height:1.02;text-transform:uppercase}
+.onb-h p{margin:0;font-size:14px;line-height:1.4;color:var(--muted)}
+.onb-q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card,18px);padding:14px;display:grid;gap:10px}
+.onb-ql{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.onb-numgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.onb-nf{display:grid;gap:4px}.onb-nf span{font-size:12px;font-weight:600;color:var(--muted)}.onb-nf .inp{width:100%;box-sizing:border-box;min-height:44px;text-align:center;font-weight:700;font-size:16px}
+.onb-bot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 18px 4px;border-top:1px solid var(--line)}
+.onb-bot .btn.primary{flex:1;min-height:46px;border-radius:999px;font-size:15px}
+.onb-skip1{border:0;background:none;color:var(--muted);font:inherit;font-weight:600;font-size:14.5px;min-height:44px;padding:8px 10px;cursor:pointer}
+/* Estilo B: foco full-screen, tipografia grande, cards com destaque e seletor de roda */
+.onb.st-b .onb-h h2{font-size:34px;letter-spacing:.01em}.onb.st-b .onb-h p{font-size:15px}
+.onb-wheels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.onb-wheel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:10px 6px;display:grid;gap:6px;text-align:center;position:relative}
+.onb-wl{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.onb-drum{position:relative;height:132px;overflow:hidden;display:grid;place-items:center;mask-image:linear-gradient(to bottom,transparent,#000 32%,#000 68%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 32%,#000 68%,transparent)}
+.onb-drum::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:42px;transform:translateY(-50%);border-radius:12px;background:color-mix(in srgb,var(--target) 14%,var(--surface2));border:1.5px solid color-mix(in srgb,var(--target) 55%,transparent);pointer-events:none}
+.onb-drum-l{display:grid;gap:2px;width:100%;position:relative;z-index:1}
+.onb-drum-l button{border:0;background:none;padding:0;height:40px;font-family:var(--f-display);font-size:20px;font-weight:700;color:var(--muted);cursor:pointer;line-height:40px;transition:transform .15s,color .15s}
+.onb-drum-l button[aria-selected="true"]{font-size:32px;font-weight:900;font-style:italic;color:var(--ink)}
+.onb-drum-l button[aria-selected="true"] small{font-family:var(--f-body);font-style:normal;font-size:12px;font-weight:700;color:var(--target);margin-left:2px}
+.onb-cards{display:grid;gap:9px}
+.onb-card{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);cursor:pointer;min-height:58px;box-sizing:border-box}
+.onb-card>span{display:grid;gap:2px}.onb-card b{font-size:16px;font-weight:700}.onb-card small{font-size:12.5px;color:var(--muted)}
+.onb-card i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:transparent}
+.onb-card[aria-pressed="true"]{background:linear-gradient(120deg,color-mix(in srgb,var(--target) 16%,var(--surface)) 0%,var(--surface) 75%);border-color:var(--target)}
+.onb-card[aria-pressed="true"] i{background:var(--target);border-color:var(--target);color:#fff}
+.onb-hero-b{background:linear-gradient(145deg,color-mix(in srgb,var(--target) 18%,var(--surface)) 0%,var(--surface) 70%);border:1.5px solid color-mix(in srgb,var(--target) 45%,var(--line));border-radius:22px;padding:16px;display:grid;gap:10px}
+.onb-bigstat{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.onb-bigstat strong{font-family:var(--f-display);font-weight:900;font-style:italic;font-size:38px;line-height:.95;color:var(--ink)}.onb-bigstat span{font-size:13px;font-weight:600;color:var(--target)}
+.onb-seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.onb.st-b .onb-bot{border-top:0;padding-top:4px}
 .in-start{border:0;background:none;color:var(--muted);font:inherit;font-size:14.5px;font-weight:600;min-height:44px;padding:8px 6px;flex:none;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--muted) 45%,transparent)}
 .in-start:hover{color:var(--ink)}
 .in-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
@@ -1291,6 +1327,7 @@ html.d2:not(#rd) .ms-track button{font-size:30px;line-height:1;padding:12px 0 8p
     <div class="in-bot"><button class="in-start" id="inStart"></button><div class="in-nav"><button class="in-back" id="inBack"></button><button class="btn primary in-next" id="inNext"></button></div></div>
   </div>
 </div>
+<div class="intro onb" id="onboard" hidden data-notr><div class="in-box" role="dialog" aria-modal="true" aria-labelledby="onbT" id="onbBox"></div></div>
 <div class="ctx" id="ctx" role="menu" hidden data-notr></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="restpill" id="restPill" hidden><span id="restPillT"></span><button data-rp="plus" aria-label="+15 s">+15</button><button data-rp="stop" aria-label="Pular" title="Pular">✕</button></div>
@@ -2792,7 +2829,7 @@ const SYNCK=new Set(["atlas-workouts","atlas-plans","atlas-rank","atlas-conf","a
 /* security (0.61): data read from storage, from a backup file or from the account is cleaned before use: text never
    carries < > or " (so a name, note or id can never turn into HTML/script on screen), odd keys (__proto__…) are
    dropped, very long values are cut, and lists/records get the shapes the app expects (cleanW/cleanP). */
-const SAFEK=new Set(["atlas-plans","atlas-workouts","atlas-rank","atlas-ach","atlas-conf","atlas-live","atlas-ficha","atlas-daydraft"]);
+const SAFEK=new Set(["atlas-plans","atlas-workouts","atlas-rank","atlas-ach","atlas-conf","atlas-live","atlas-ficha","atlas-daydraft","atlas-perfil"]);
 function clean(v,d=0){if(d>10)return null;
   if(typeof v==="string")return (v.length>20000?v.slice(0,20000):v).replace(/[<>]/g,"").replace(/"/g,"”");
   if(Array.isArray(v))return v.slice(0,50000).map(x=>clean(x,d+1));
@@ -2815,6 +2852,9 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 /* app settings (Configurações). Some are saved but not active yet; see renderConf. */
 const CONF_DEF={name:"",age:null,height:null,exp:"",theme:"auto",accent:"",fs:"m",noanim:false,lang:null,unit:"kg",sets:3,reps:"8-12",rest:90,goal:0,remind:false,rdays:[0,2,4],rtime:"18:00",sound:true,vibe:true,fig:"3d",head:"mq"};
 let CONF=(()=>{const c=LS.get("atlas-conf",null);return {...CONF_DEF,...(c&&typeof c==="object"?c:{})}})();
+const PERFIL_DEF={goal:"",daysN:3,rdays:[0,2,4],rtime:"18:00",mins:45,exp:"",where:"acad",muscles:[],done:false};
+let PERFIL=(()=>{const c=LS.get("atlas-perfil",null);return {...PERFIL_DEF,...(isO(c)?c:{})}})();
+const savePerfil=()=>LS.set("atlas-perfil",PERFIL);
 const saveConf=()=>{if(!LS.set("atlas-conf",CONF))toast("Não foi possível salvar neste aparelho")};
 function accMix(a,b,t){const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);
   return "#"+A.map((x,i)=>Math.round(x+(B[i]-x)*t).toString(16).padStart(2,"0")).join("")}
@@ -5759,7 +5799,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-share]");i
 function streakNow(){const goal=ACH_GOAL,wk={},u=wUnits(workouts);workouts.forEach(w=>{const v=u(w);if(v){const k=monOf(w.date);wk[k]=(wk[k]||0)+v}});
   let n=0,m=fromIso(monOf(isoDate(new Date())));if((wk[isoDate(m)]||0)<goal)m.setDate(m.getDate()-7);while((wk[isoDate(m)]||0)>=goal){n++;m.setDate(m.getDate()-7)}return n}
 function exportBackup(){
-  const data=JSON.stringify({app:"atlas-muscular",version:2,exported:new Date().toISOString(),plans,workouts,rank,conf:CONF});
+  const data=JSON.stringify({app:"atlas-muscular",version:2,exported:new Date().toISOString(),plans,workouts,rank,conf:CONF,perfil:PERFIL});
   const name=`atlas-backup-${isoDate(new Date())}.json`;
   let file;try{file=new File([data],name,{type:"application/json"})}catch(e){file=null}
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:"Backup do Muscle Atlas"}).catch(()=>{});return}
@@ -5771,7 +5811,7 @@ $("importFile").addEventListener("change",async e=>{
   try{if(f.size>30e6)throw 0;const d=clean(JSON.parse(await f.text()));
     if(d.app!=="atlas-muscular"||!Array.isArray(d.workouts))throw 0;
     const pl=Array.isArray(d.plans)?cleanP(d.plans.filter(p=>p&&Array.isArray(p.items)&&Array.isArray(p.days))):planFromFicha(d.ficha);
-    pendingImport={plans:pl,workouts:cleanW(d.workouts),rank:d.rank&&typeof d.rank==="object"&&Array.isArray(d.rank.man)?{...d.rank,man:d.rank.man.filter(x=>isO(x)&&okD(x.date)).map(migIt)}:null,conf:d.conf&&typeof d.conf==="object"?d.conf:null};if(tab==="conf")renderConf();else renderTreino();
+    pendingImport={plans:pl,workouts:cleanW(d.workouts),rank:d.rank&&typeof d.rank==="object"&&Array.isArray(d.rank.man)?{...d.rank,man:d.rank.man.filter(x=>isO(x)&&okD(x.date)).map(migIt)}:null,conf:d.conf&&typeof d.conf==="object"?d.conf:null,perfil:isO(d.perfil)?d.perfil:null};if(tab==="conf")renderConf();else renderTreino();
   }catch(_){toast("Esse arquivo não é um backup do Muscle Atlas")}
 });
 
@@ -6636,9 +6676,9 @@ function openLogin(wait){lgOn=true;syncLoad();
   $("login").hidden=false;if(wait||syncUser)lgWait()}
 function lgWait(){if(!lgOn)return;$("lgWait").hidden=false;$("lgF").style.display="none";clearTimeout(lgT);lgT=setTimeout(lgDone,12000)}
 function lgDone(){if(!lgOn)return;lgOn=false;clearTimeout(lgT);LS.set("atlas-login",1);$("login").hidden=true;
-  if(workouts.length||plans.length){LS.set("atlas-intro",1);try{syncRedraw()}catch(e){}}else openIntro()}
+  if(workouts.length||plans.length||PERFIL.done){try{syncRedraw()}catch(e){}}else openOnb(0)}
 $("login").addEventListener("click",e=>{const b=e.target.closest("[data-lg]");if(!b)return;
-  if(b.dataset.lg==="skip"){lgOn=false;LS.set("atlas-login",1);$("login").hidden=true;openIntro();return}
+  if(b.dataset.lg==="skip"){lgOn=false;LS.set("atlas-login",1);$("login").hidden=true;if(!(workouts.length||plans.length||PERFIL.done))openOnb(0);return}
   if(b.dataset.lg==="google")syncLogin()});
 function cfAcct(conf){
   if(!syncCfg())return cfRow("Conta e sincronização","Entrar com uma conta e salvar na nuvem, para usar em outro celular.",`<button class="btn" disabled>Entrar</button>`,true);
@@ -6685,6 +6725,7 @@ function renderConf(){
     ${cfRow("Idade","Ajusta o ranking de força a partir dos 40.",`<span class="cf-unit"><input class="inp cf-in sm" data-cfin="age" inputmode="numeric" value="${c.age||""}" placeholder="—"><small>anos</small></span>`)}
     ${cfRow("Altura","",`<span class="cf-unit"><input class="inp cf-in sm" data-cfin="height" inputmode="numeric" value="${c.height||""}" placeholder="—"><small>cm</small></span>`)}
     ${cfRow("Experiência","Há quanto tempo você treina.",cfSeg("exp",[["ini","Iniciante"],["int","Intermediário"],["ava","Avançado"]],c.exp,"Experiência"),false,1)}
+    ${cfRow(tx("Perfil inicial","Starter profile","Perfil inicial"),tx("Refazer as perguntas para montar um plano.","Redo the setup questions to build a plan.","Rehacer las preguntas para armar un plan."),`<button class="btn" data-cact="perfil">${tx("Refazer perfil","Redo profile","Rehacer perfil")}</button>`)}
   </div>
 
   <h3 class="section-t">Aparência</h3>
@@ -6764,6 +6805,7 @@ $("confBody").addEventListener("click",e=>{
   if(k==="import")return $("importFile").click();
   if(k==="doImport"){plans=pendingImport.plans;workouts=pendingImport.workouts;if(pendingImport.rank){rank=pendingImport.rank;saveRank()}
     if(pendingImport.conf){CONF={...CONF_DEF,...pendingImport.conf};saveConf();applyConf()}
+    if(pendingImport.perfil){PERFIL={...PERFIL_DEF,...pendingImport.perfil};savePerfil()}
     pendingImport=null;openW=null;savePlans();saveW();toast("Backup importado");return renderConf()}
   if(k==="noImport"){pendingImport=null;return renderConf()}
   if(k==="cancel"){cfConfirm=null;return renderConf()}
@@ -6774,6 +6816,7 @@ $("confBody").addEventListener("click",e=>{
   if(k==="delAll!"){try{Object.keys(localStorage).filter(x=>x.startsWith("atlas-")).forEach(x=>localStorage.removeItem(x))}catch(_){}location.reload();return}
   if(k.endsWith("!")){cfConfirm=null;toast("Apagado");return renderConf()}
   if(k==="intro"){openIntro();return}
+  if(k==="perfil"){openOnb(0);return}
   if(k==="share"){const url="https://holmgds-gui.github.io/atlas-muscular/";
     if(navigator.share)navigator.share({title:"Muscle Atlas",text:L("App de academia: músculos, treinos e ranking de força"),url}).catch(()=>{});
     else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast("Link copiado")).catch(()=>toast(url));
@@ -7277,7 +7320,149 @@ function inGo(i){
   inI=i;inUpd();
   t.scrollTo({left:(i+1)*w,behavior:instant?"auto":"smooth"});
 }
-function closeIntro(){clearTimeout(inGoT);clearTimeout(inWrapT);clearInterval(insT);LS.set("atlas-intro",1);$("intro").hidden=true}
+function closeIntro(){clearTimeout(inGoT);clearTimeout(inWrapT);clearInterval(insT);const first=!LS.get("atlas-intro",0);LS.set("atlas-intro",1);$("intro").hidden=true;
+  if(first&&!(workouts.length||plans.length||PERFIL.done)){
+    if(syncCfg()&&!LS.get("atlas-login",0))openLogin();
+    else if(!PERFIL.done)openOnb(0);
+  }}
+/* ---- T34: primeira vez (4 telas + plano montado; Passo 1 compara estilo A e estilo B) ---- */
+const ONB_DAYS={2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,3,4],6:[0,1,2,3,4,5]};
+const ONB_MUS=[["peito","Peito","Chest","Pecho"],["costas","Costas","Back","Espalda"],["ombro","Ombros","Shoulders","Hombros"],["biceps","Braços","Arms","Brazos"],["gluteo","Glúteos","Glutes","Glúteos"],["quadriceps","Pernas","Legs","Piernas"],["abdomen","Abdômen","Abs","Abdomen"]];
+const ONB_GO=[
+  ["h",tx("Ganhar músculo","Build muscle","Ganar músculo"),tx("Foco em hipertrofia e volume","Hypertrophy and muscle volume focus","Enfoque en hipertrofia y volumen")],
+  ["f",tx("Ficar mais forte","Get stronger","Ganar fuerza"),tx("Cargas maiores nos básicos","Heavier compound lifts","Más carga en los básicos")],
+  ["p",tx("Emagrecer e definir","Lose fat & tone","Bajar grasa y definir"),tx("Equilíbrio de força e gasto","Balanced strength and burn","Equilibrio entre fuerza y gasto")],
+  ["c",tx("Saúde e condicionamento","Health & fitness","Salud y estado físico"),tx("Energia e rotina consistente","Energy and steady routine","Energía y rutina constante")]
+];
+let onbStep=0,onbStyle="a";
+function onbPickPlan(){
+  const sv={...rtQ};
+  rtQ={w:PERFIL.where||"acad",t:PERFIL.mins||45,d:PERFIL.daysN||3,l:PERFIL.exp==="ava"?"a":PERFIL.exp==="ini"?"b":"m",g:PERFIL.goal||"h"};
+  const R=rtPick();rtQ=sv;
+  if(!R.length)return null;
+  if(PERFIL.muscles&&PERFIL.muscles.length){
+    const scored=R.map(c=>{let sc=c.s;for(const g of PERFIL.muscles)if(c.groups&&c.groups[g])sc+=3;return {c,sc}}).sort((a,b)=>b.sc-a.sc);
+    return scored[0].c;
+  }
+  return R[0];
+}
+function renderOnb(){
+  const box=$("onbBox"),el=$("onboard"),B=onbStyle==="b";
+  el.classList.toggle("st-b",B);
+  const days=LANG==="en"?["M","T","W","T","F","S","S"]:LANG==="es"?["L","M","X","J","V","S","D"]:["S","T","Q","Q","S","S","D"];
+  const bwVal=rank.bw>0?Math.round(toU(rank.bw)):Math.round(toU(sex==="f"?62:75));
+  const ageVal=CONF.age||26,hVal=CONF.height||(sex==="f"?164:176);
+  const drum=(k,val,unit,step=1)=>{const vs=[val-step,val,val+step];return `<div class="onb-wheel"><span class="onb-wl">${esc(k==="age"?tx("Idade","Age","Edad"):k==="bw"?tx("Peso","Weight","Peso"):tx("Altura","Height","Altura"))}</span><div class="onb-drum"><div class="onb-drum-l">${vs.map((v,idx)=>`<button type="button" data-onbv="${k}:${v}" aria-selected="${idx===1}">${v}${idx===1?`<small>${esc(unit)}</small>`:""}</button>`).join("")}</div></div></div>`};
+  const hdr=(t,sub)=>`<div class="onb-h"><h2 id="onbT">${t}</h2><p>${sub}</p></div>`;
+  let body="";
+  if(onbStep===0){
+    body=hdr(tx("Conte sobre seu corpo","About your body","Sobre tu cuerpo"),tx("Usamos esses dados só para o ranking e para ajustar suas cargas iniciais.","Used only for the strength ranking and initial targets.","Se usan solo para el ranking de fuerza y referencias."))
+      +(B?`<div class="onb-seg2">
+          <button type="button" class="onb-card" data-onbsx="m" aria-pressed="${sex==="m"}"><span><b>♂ ${tx("Masculino","Male","Masculino")}</b><small>${tx("Boneco e faixas ♂","Male figure & bands","Muñeco y rangos ♂")}</small></span><i>✓</i></button>
+          <button type="button" class="onb-card" data-onbsx="f" aria-pressed="${sex==="f"}"><span><b>♀ ${tx("Feminino","Female","Femenino")}</b><small>${tx("Boneco e faixas ♀","Female figure & bands","Muñeco y rangos ♀")}</small></span><i>✓</i></button>
+        </div>
+        <div class="onb-wheels">${drum("age",ageVal,tx("anos","yrs","años"))}${drum("bw",bwVal,UNIT)}${drum("ht",hVal,"cm")}</div>`
+      :`<div class="onb-q"><span class="onb-ql"><span class="rt-qn">1</span>${tx("Sexo no boneco e ranking","Body figure & ranking","Sexo en el muñeco y ranking")}</span>
+          <div class="chips cwrap"><button type="button" data-onbsx="m" aria-pressed="${sex==="m"}">♂ ${tx("Masculino","Male","Masculino")}</button><button type="button" data-onbsx="f" aria-pressed="${sex==="f"}">♀ ${tx("Feminino","Female","Femenino")}</button></div></div>
+        <div class="onb-q"><span class="onb-ql"><span class="rt-qn">2</span>${tx("Medidas (opcional)","Measurements (optional)","Medidas (opcional)")}</span>
+          <div class="onb-numgrid">
+            <label class="onb-nf"><span>${tx("Idade (anos)","Age (years)","Edad (años)")}</span><input class="inp" type="number" inputmode="numeric" data-onbin="age" value="${CONF.age||""}" placeholder="26"></label>
+            <label class="onb-nf"><span>${tx("Peso","Weight","Peso")} (${UNIT})</span><input class="inp" type="number" inputmode="decimal" data-onbin="bw" value="${rank.bw>0?fkg(toU(rank.bw)):""}" placeholder="${bwVal}"></label>
+            <label class="onb-nf"><span>${tx("Altura (cm)","Height (cm)","Altura (cm)")}</span><input class="inp" type="number" inputmode="numeric" data-onbin="ht" value="${CONF.height||""}" placeholder="175"></label>
+          </div></div>`);
+  }else if(onbStep===1){
+    body=hdr(tx("Qual é seu objetivo principal?","What is your main goal?","¿Cuál es tu objetivo principal?"),tx("O plano da semana será escolhido pelo seu foco.","Your weekly split will match this focus.","La semana se armará según este enfoque."))
+      +(B?`<div class="onb-cards">${ONB_GO.map(([k,t,d])=>`<button type="button" class="onb-card" data-onbgo="${k}" aria-pressed="${PERFIL.goal===k}"><span><b>${esc(t)}</b><small>${esc(d)}</small></span><i>✓</i></button>`).join("")}</div>`
+      :`<div class="onb-q"><span class="onb-ql"><span class="rt-qn">1</span>${tx("Escolha o que você mais quer","Pick what matters most","Elige lo que más quieres")}</span>
+        <div class="chips cwrap">${ONB_GO.map(([k,t])=>`<button type="button" data-onbgo="${k}" aria-pressed="${PERFIL.goal===k}">${esc(t)}</button>`).join("")}</div></div>`);
+  }else if(onbStep===2){
+    const dN=PERFIL.daysN||3;
+    body=hdr(tx("Quando você quer treinar?","When do you want to train?","¿Cuándo quieres entrenar?"),tx("Definimos os dias do plano e deixamos o horário salvo.","We'll map your workouts to these days and save the time.","Asignaremos los entrenos a estos días y guardaremos la hora."))
+      +(B?`<div class="onb-hero-b"><div class="onb-bigstat"><strong>${dN}×</strong><span>${tx("por semana","a week","por semana")} · ${PERFIL.mins||45} min</span></div>
+          <div class="chips cwrap">${[2,3,4,5,6].map(n=>`<button type="button" data-onbd="${n}" aria-pressed="${dN===n}">${n} ${tx("dias","days","días")}</button>`).join("")}</div></div>`:
+        `<div class="onb-q"><span class="onb-ql"><span class="rt-qn">1</span>${tx("Quantos dias por semana?","Days per week?","¿Cuántos días por semana?")}</span>
+          <div class="chips cwrap">${[2,3,4,5,6].map(n=>`<button type="button" data-onbd="${n}" aria-pressed="${dN===n}">${n} ${tx("dias","days","días")}</button>`).join("")}</div></div>`)
+      +`<div class="onb-q"><span class="onb-ql">${B?"":'<span class="rt-qn">2</span>'}${tx("Quais dias da semana?","Which weekdays?","¿Qué días de la semana?")}</span>
+          <div class="cf-days" role="group">${days.map((d,i)=>`<button type="button" data-onbday="${i}" aria-pressed="${(PERFIL.rdays||[]).includes(i)}" aria-label="${DAYS[i]}">${d}</button>`).join("")}</div></div>
+        <div class="onb-q"><span class="onb-ql">${B?"":'<span class="rt-qn">3</span>'}${tx("Tempo por treino e horário","Time per session & schedule","Duración y horario")}</span>
+          <div class="cf-sub"><div class="chips cwrap">${RT_TIME.map(m=>`<button type="button" data-onbm="${m}" aria-pressed="${(PERFIL.mins||45)===m}">${m} min</button>`).join("")}</div>
+          <input type="time" class="inp cf-in" data-onbin="rtime" value="${esc(remTime(PERFIL.rtime))}"></div>
+          <small class="muted-s">${hasRemind()?tx("O lembrete será ativado nos dias escolhidos.","Reminders will turn on for your chosen days.","Los recordatorios se activarán en esos días."):tx("No app de celular/Windows, ativa o lembrete nesse horário.","In the phone/Windows app, this turns reminders on.","En la app móvil/Windows, activa los recordatorios.")}</small></div>`;
+  }else if(onbStep===3){
+    const exps=[["ini",tx("Iniciante","Beginner","Principiante"),"<6m"],["int",tx("Intermediário","Intermediate","Intermedio"),"6m–2a"],["ava",tx("Avançado","Advanced","Avanzado"),"2a+"]];
+    const whs=[["acad",tx("Academia","Gym","Gimnasio")],["casa",tx("Em casa (halteres)","At home (dumbbells)","En casa (mancuernas)")],["peso",tx("Peso do corpo","Bodyweight","Peso corporal")]];
+    body=hdr(tx("Experiência e onde treina","Experience & where you train","Experiencia y lugar"),tx("Ajusta o volume, os aparelhos e o foco muscular.","Adjusts volume, equipment and muscle focus.","Ajusta volumen, equipo y enfoque muscular."))
+      +(B?`<div class="onb-cards">${exps.map(([k,t,s])=>`<button type="button" class="onb-card" data-onbex="${k}" aria-pressed="${(PERFIL.exp||"int")===k}"><span><b>${esc(t)}</b><small>${s}</small></span><i>✓</i></button>`).join("")}</div>`
+      :`<div class="onb-q"><span class="onb-ql"><span class="rt-qn">1</span>${tx("Experiência","Experience","Experiencia")}</span>
+          <div class="chips cwrap">${exps.map(([k,t,s])=>`<button type="button" data-onbex="${k}" aria-pressed="${(PERFIL.exp||"int")===k}">${esc(t)} · ${s}</button>`).join("")}</div></div>`)
+      +`<div class="onb-q"><span class="onb-ql">${B?"":'<span class="rt-qn">2</span>'}${tx("Onde você treina?","Where do you train?","¿Dónde entrenas?")}</span>
+          <div class="chips cwrap">${whs.map(([k,t])=>`<button type="button" data-onbw="${k}" aria-pressed="${(PERFIL.where||"acad")===k}">${esc(t)}</button>`).join("")}</div></div>
+        <div class="onb-q"><span class="onb-ql">${B?"":'<span class="rt-qn">3</span>'}${tx("Priorizar algum músculo? (opcional)","Prioritize any muscle? (optional)","¿Priorizar algún músculo? (opcional)")}</span>
+          <div class="chips cwrap">${ONB_MUS.map(([k,pt,en,es])=>`<button type="button" data-onbmu="${k}" aria-pressed="${(PERFIL.muscles||[]).includes(k)}">${LANG==="en"?en:LANG==="es"?es:pt}</button>`).join("")}</div></div>`;
+  }else{
+    const rec=onbPickPlan(),rd=(PERFIL.rdays&&PERFIL.rdays.length?PERFIL.rdays:ONB_DAYS[PERFIL.daysN||3]||[0,2,4]);
+    const wkList=rec?(rec.t==="sp"?rec.week:RF_BY[rec.k].w.map((x,i)=>["f_"+rec.k+"_"+i,rd[i%rd.length]])):[];
+    body=hdr(tx("Seu plano está pronto","Your plan is ready","Tu plan está listo"),tx("Já montamos sua semana. Você pode editar tudo em Meus treinos depois.","Your week is ready. You can edit everything in My workouts anytime.","Ya armamos tu semana. Puedes editar todo luego en Mis entrenos."))
+      +(rec?`<div class="${B?"onb-hero-b":"rt-res card"}"><span class="rt-tag">${tx("Indicado para você","Suggested for you","Indicado para ti")}</span>
+        <h4 style="margin:0;font-size:21px">${esc(rec.n)}</h4>
+        <p class="muted-s">${nDias(rec.days)} · ~${rec.estMin} min · ${esc(p3(RT_WHERE_S[rec.where]||RT_WHERE_S.acad))}</p>
+        <ul class="rt-wk">${wkList.slice(0,6).map(([id,d],idx)=>`<li><b>${DSH[rd[idx%rd.length]??d]}</b><span>${esc(p3((RT.find(w=>w.id===id)||{n:{pt:"Treino"}}).n))}</span></li>`).join("")}</ul>
+        <p class="rt-note">${hasRemind()?tx(`Lembrete ativado às ${remTime(PERFIL.rtime)} nos dias escolhidos.`,`Reminders set for ${remTime(PERFIL.rtime)} on chosen days.`,`Recordatorio activado a las ${remTime(PERFIL.rtime)} en los días elegidos.`):tx(`Horário salvo (${remTime(PERFIL.rtime)}) — no app de celular/Windows você pode ativar notificações.`,`Time saved (${remTime(PERFIL.rtime)}) — enable notifications in the phone/Windows app.`,`Horario guardado (${remTime(PERFIL.rtime)}) — en la app móvil/Windows puedes activar notificaciones.`)}</p></div>`:"");
+  }
+  const last=onbStep===4;
+  box.innerHTML=`<div class="onb-top"><button type="button" class="onb-back" data-onb="back"${onbStep===0?" hidden":""} aria-label="${tx("Voltar","Back","Atrás")}">‹</button>
+    <div class="in-bars">${[0,1,2,3,4].map(i=>`<i${i<=onbStep?' class="on"':""}></i>`).join("")}</div>
+    <button type="button" class="in-skip" data-onb="later">${tx("Fazer depois","Do later","Luego")}</button></div>
+    <div class="onb-body">${body}</div>
+    <div class="onb-bot"><button type="button" class="onb-skip1" data-onb="skip">${tx("Pular","Skip","Saltar")}</button>
+    <button type="button" class="btn primary" data-onb="${last?"finish":"next"}">${last?tx("Salvar plano e começar","Save plan & start","Guardar plan y empezar"):tx("Continuar","Continue","Continuar")+" ›"}</button></div>`;
+}
+function onbCommit(withPlan){
+  CONF.exp=PERFIL.exp||CONF.exp;
+  if(PERFIL.goal)CONF.goal=PERFIL.daysN||CONF.goal;
+  if(Array.isArray(PERFIL.rdays)&&PERFIL.rdays.length)CONF.rdays=[...PERFIL.rdays];
+  CONF.rtime=remTime(PERFIL.rtime);
+  if(hasRemind()&&CONF.rdays.length)CONF.remind=true;
+  saveConf();applyConf();syncReminders(false);
+  if(withPlan){
+    const rec=onbPickPlan(),rd=PERFIL.rdays&&PERFIL.rdays.length?PERFIL.rdays:ONB_DAYS[PERFIL.daysN||3]||[0,2,4];
+    if(rec){
+      const wk=rec.t==="sp"?rec.week:RF_BY[rec.k].w.map((x,i)=>["f_"+rec.k+"_"+i,rd[i%rd.length]]);
+      wk.forEach(([id,d],i)=>{const w=RT.find(y=>y.id===id);if(w)plans.push({id:uid(),name:rtTitle(w),days:[rd[i%rd.length]??d],items:rtItems(w)})});
+      savePlans();
+    }
+  }
+  PERFIL.done=true;savePerfil();$("onboard").hidden=true;
+  if(withPlan)setTab("ficha");
+}
+function openOnb(step=0,style){onbStep=step;if(style)onbStyle=style;closeModals();renderOnb();$("onboard").hidden=false}
+$("onboard").addEventListener("click",e=>{
+  const sx=e.target.closest("[data-onbsx]");if(sx){setSex(sx.dataset.onbsx);return renderOnb()}
+  const v=e.target.closest("[data-onbv]");if(v){const [k,val]=v.dataset.onbv.split(":");const n=+val;
+    if(k==="age"){CONF.age=Math.max(12,Math.min(100,n));saveConf()}
+    else if(k==="bw"){rank.bw=Math.round(fromU(Math.max(30,Math.min(250,n)))*100)/100;saveRank()}
+    else if(k==="ht"){CONF.height=Math.max(120,Math.min(230,n));saveConf()}
+    return renderOnb()}
+  const g=e.target.closest("[data-onbgo]");if(g){PERFIL.goal=g.dataset.onbgo;savePerfil();return renderOnb()}
+  const d=e.target.closest("[data-onbd]");if(d){PERFIL.daysN=+d.dataset.onbd;PERFIL.rdays=[...(ONB_DAYS[PERFIL.daysN]||[0,2,4])];savePerfil();return renderOnb()}
+  const dy=e.target.closest("[data-onbday]");if(dy){const i=+dy.dataset.onbday,a=PERFIL.rdays||[];PERFIL.rdays=a.includes(i)?a.filter(x=>x!==i):[...a,i].sort((x,y)=>x-y);PERFIL.daysN=Math.max(1,PERFIL.rdays.length);savePerfil();return renderOnb()}
+  const m=e.target.closest("[data-onbm]");if(m){PERFIL.mins=+m.dataset.onbm;savePerfil();return renderOnb()}
+  const ex=e.target.closest("[data-onbex]");if(ex){PERFIL.exp=ex.dataset.onbex;savePerfil();return renderOnb()}
+  const w=e.target.closest("[data-onbw]");if(w){PERFIL.where=w.dataset.onbw;savePerfil();return renderOnb()}
+  const mu=e.target.closest("[data-onbmu]");if(mu){const k=mu.dataset.onbmu,a=PERFIL.muscles||[];PERFIL.muscles=a.includes(k)?a.filter(x=>x!==k):[...a,k];savePerfil();return renderOnb()}
+  const b=e.target.closest("[data-onb]");if(!b)return;const act=b.dataset.onb;
+  if(act==="back"&&onbStep>0){onbStep--;return renderOnb()}
+  if(act==="later"){onbCommit(false);return}
+  if(act==="skip"){if(onbStep<4){onbStep++;return renderOnb()}onbCommit(false);return}
+  if(act==="next"&&onbStep<4){onbStep++;return renderOnb()}
+  if(act==="finish"){onbCommit(true)}
+});
+$("onboard").addEventListener("change",e=>{const t=e.target;const k=t.dataset.onbin;if(!k)return;const v=t.value.trim();
+  if(k==="age"){const n=parseInt(v,10);if(n>=12&&n<120){CONF.age=n;saveConf()}}
+  else if(k==="bw"){const n=numKg(kOut(v));if(n>=30&&n<=250){rank.bw=Math.round(n*100)/100;saveRank()}}
+  else if(k==="ht"){const n=parseInt(v,10);if(n>=120&&n<260){CONF.height=n;saveConf()}}
+  else if(k==="rtime"){PERFIL.rtime=remTime(v);savePerfil()}
+});
 /* install demo: tapping a step shows its picture (and stops the loop); tapping the picture goes to the next one */
 $("inTrack").addEventListener("pointerdown",()=>{inLock=false;clearTimeout(inWrapT);clearTimeout(inGoT)},{passive:true});
 $("inTrack").addEventListener("click",e=>{const li=e.target.closest(".in-steps li[data-f]");if(li){clearInterval(insT);insShow(+li.dataset.f);return}
@@ -7306,10 +7491,11 @@ const bootDone=()=>{ldHide($("bootLoad"));try{const C=window.Capacitor&&Capacito
 if(document.fonts&&document.fonts.status==="loading")document.fonts.ready.then(bootDone,bootDone);else bootDone();
 if(/[?&]login\b/.test(location.search))openLogin();
 else if(/[?&]intro\b/.test(location.search))openIntro();
+else if(/[?&]onb\b/.test(location.search))openOnb(0);
 else if(!LS.get("atlas-intro",0)){
-  let used=false;try{used=!!(workouts.length||plans.length||rank.bw||rank.man.length||localStorage.getItem("atlas-conf"))}catch(_){}
+  let used=false,redir=false;try{used=!!(workouts.length||plans.length||rank.bw||rank.man.length||localStorage.getItem("atlas-conf"));redir=!!localStorage.getItem("atlas-sync-redir")}catch(_){}
   if(used)LS.set("atlas-intro",1);
-  else if(syncCfg()&&!LS.get("atlas-login",0)){let r=false;try{r=!!localStorage.getItem("atlas-sync-redir")}catch(_){}openLogin(r)}   // 1ª vez: login (opcional) antes do carrossel
+  else if(redir&&syncCfg())openLogin(true);
   else openIntro();
 }
 if(matchMedia("(max-width:900px)").matches)q.placeholder="Buscar";
