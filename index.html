@@ -128,7 +128,7 @@ header{position:relative}
 .addm{display:grid;gap:10px}.addm .btn{display:grid;gap:2px;text-align:left;padding:14px 16px}.addm small{color:var(--muted);font-weight:400;font-size:13px}
 .rt-fbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 4px}.rt-fbar .muted-s{flex:1;min-width:0;margin:0}
 .rt-fn{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--target);color:#fff;font-size:12px;font-weight:700;margin-left:4px;padding:0 5px}
-.rt-fs{display:grid;gap:8px}.rt-fs h4{margin:8px 0 0}.chips.cwrap{flex-wrap:wrap;overflow:visible;padding:0}.rt-fs .chips button{font-size:14px;padding:7px 12px}
+.rt-fs{display:grid;gap:8px}.rt-fs h4{margin:8px 0 0}.chips.cwrap{flex-wrap:wrap;overflow:visible;padding:0;touch-action:auto;overscroll-behavior-x:auto}.rt-fs .chips button{font-size:14px;padding:7px 12px}
 
 .rt-fh{font-family:var(--f-display);font-size:18px;letter-spacing:.04em;text-transform:uppercase;margin:22px 2px 2px}.rt-fn{margin:0 2px 12px}.rt-est{margin:0;font-style:italic}
 .rt-q{display:grid;gap:10px}.rt-qt{margin:0;font-size:20px}.rt-q>.muted-s{margin:-4px 0 2px}
@@ -289,7 +289,7 @@ button:not(:disabled):not(.p-grab):not(.hpg-grab):not(.sh-grab):active,a.btn:act
 @keyframes swL{from{transform:translateX(var(--swf,100%))}to{transform:none}}@keyframes swR{from{transform:translateX(calc(-1 * var(--swf,100%)))}to{transform:none}}
 html.noanim *,html.noanim *::before,html.noanim *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 html.noanim button:active,html.noanim a:active,html.noanim [role="button"]:active,html.noanim summary:active{transform:none!important;filter:none!important}
-@media (prefers-reduced-motion:reduce){button:active,a:active,[role="button"]:active,summary:active{transform:none!important;transition:none!important}.view.tab-in{animation:none!important}}
+@media (prefers-reduced-motion:reduce){button:active,a:active,[role="button"]:active,summary:active{transform:none!important;transition:none!important}.view.tab-in{animation:none!important}.seg .seg-th,.wkgrid{transition:none!important}}
 @media (max-width:400px){header{gap:4px}.gear{width:44px;height:44px;margin-right:-4px}.sbtn{margin-right:0}.sfield input{padding-right:6px}}
 .results{position:absolute;left:0;right:0;top:calc(100% - 2px);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);max-height:60vh;overflow:auto;z-index:20}
 .results button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -310,7 +310,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 430px;min-height:0}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 /* owner: the tab bars slide — a thumb under the chosen option that moves on tap and follows the finger when dragged */
 .seg{position:relative;touch-action:pan-y}.seg button,.seg button:not(#_){position:relative;z-index:1;transition:color .2s}
-.seg .seg-th{position:absolute;top:3px;left:0;height:calc(100% - 6px);border-radius:8px;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:0;pointer-events:none;transition:transform .42s var(--ios),width .42s var(--ios)}
+.seg .seg-th{position:absolute;top:3px;left:0;height:calc(100% - 6px);border-radius:8px;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:0;pointer-events:none;transition:transform .2s var(--out),width .2s var(--out)}
 .seg.has-th button[aria-pressed="true"]{background:none;box-shadow:none}
 .seg.sdrag .seg-th{transition:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}.seg.sdrag button{color:var(--muted)}.seg.sdrag button.snear{color:var(--ink)}
 .zoom{display:inline-flex;gap:4px}
@@ -437,7 +437,7 @@ html.noanim .v3hint{transition:none}
 .p-title{margin:2px 0 0;font-family:var(--f-display);font-weight:700;font-size:28px;line-height:1.02;text-wrap:balance}
 .p-latin{margin:4px 0 0;font-size:13px;color:var(--muted);font-style:italic}
 .clear{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:13px}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch;padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
 .chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
@@ -785,7 +785,8 @@ body{-webkit-touch-callout:none}.ex,.plan-h,.v3{-webkit-user-select:none;user-se
 .pfoot{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:0 6px 4px}
 .plist .pfam > button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px}
 /* ---- meus treinos / hoje ---- */
-.wkgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.wkclip{min-width:0;overflow:hidden}
+.wkgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;touch-action:pan-y}
 .wk{box-sizing:border-box;background:var(--bg);border-radius:8px;padding:7px 2px;display:grid;gap:3px;text-align:center;align-content:start;min-width:0;width:100%;overflow:hidden}
 .wk b{font-family:var(--f-display);font-size:14px;letter-spacing:.02em;white-space:nowrap}
 .wk span{font-size:11px;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%;padding-top:3px;border-top:1px solid var(--line)}
@@ -3129,10 +3130,13 @@ async function p3shot(st){if(CONF.fig==="2d"||P3bad)return null;
     const c=P3.shot(st);P3.sync(P3st);return c}catch(e){return null}}
 $("v3").addEventListener("pointerdown",()=>{$("v3hint").classList.add("off")});   /* the hint goes away once the body is touched */
 
-function chips(){
+function chips(smooth){
+  const el=$("chips"),sl=el.scrollLeft;
   const all=[["all","Todos"],...Object.entries(EQ)];
-  $("chips").innerHTML=all.map(([k,v])=>`<button data-eq="${k}" aria-pressed="${eq===k}">${v}</button>`).join("");
-  $("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{eq=b.dataset.eq;eqOpen=false;curEx=null;paint();chips();render()});
+  el.innerHTML=all.map(([k,v])=>`<button data-eq="${k}" aria-pressed="${eq===k}">${v}</button>`).join("");
+  el.scrollLeft=sl;
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{eq=b.dataset.eq;eqOpen=false;curEx=null;paint();chips(true);render()});
+  if(!el.hidden){const act=el.querySelector('[aria-pressed="true"]');if(act)act.scrollIntoView({inline:"center",block:"nearest",behavior:smooth&&!noAnim()?"smooth":"auto"})}
 }
 function synNames(syn){
   if(model==="bas")return [...new Set(syn.map(s=>TOB[s]).filter(g=>g!==cur))].map(g=>BASIC[g].n);
@@ -3423,7 +3427,7 @@ function renderCardio(body){
 }
 $("listBtn").onclick=()=>{listOpen=!listOpen;updateIdle()};
 $("peekBtn").onclick=()=>{peek=!peek;render()};
-$("eqBtn").onclick=()=>{eqOpen=!eqOpen;render()};
+$("eqBtn").onclick=()=>{eqOpen=!eqOpen;render();if(eqOpen){const act=$("chips").querySelector('[aria-pressed="true"]');if(act)act.scrollIntoView({inline:"center",block:"nearest",behavior:noAnim()?"auto":"smooth"})}};
 /* a dark veil over the Atlas figure (0 = none … 1 = black); used while a sheet or the modes strip moves over it */
 function stDim(v,anim,all){const st=all?$("tab-atlas"):document.querySelector("#tab-atlas .stage");if(!st)return;let sh=st.querySelector(":scope > .st-shade");
   if(!sh){sh=document.createElement("div");sh.className="st-shade";sh.setAttribute("aria-hidden","true");st.appendChild(sh)}
@@ -3547,9 +3551,13 @@ function openPicker(title,cb){
   renderPChips();renderPList();$("picker").hidden=false;
   if(!matchMedia("(max-width:900px)").matches)setTimeout(()=>$("pq").focus(),30);
 }
-function renderPChips(){
+function renderPChips(smooth){
+  const el=$("pchips"),sl=el.scrollLeft;
   const all=[["all","Todos"],["cardio","🏃 Cardio"],...Object.entries(BASIC).map(([g,o])=>[g,o.n])];
-  $("pchips").innerHTML=all.map(([k,v])=>`<button data-pg="${k}" aria-pressed="${pickG===k}">${v}</button>`).join("");
+  el.innerHTML=all.map(([k,v])=>`<button data-pg="${k}" aria-pressed="${pickG===k}">${v}</button>`).join("");
+  el.scrollLeft=sl;
+  const act=el.querySelector('[aria-pressed="true"]');
+  if(act)act.scrollIntoView({inline:"center",block:"nearest",behavior:smooth&&!noAnim()?"smooth":"auto"});
 }
 function renderPList(){
   const raw=$("pq").value.trim(),t=norm(raw);
@@ -3573,7 +3581,7 @@ function renderPList(){
   $("plist").innerHTML=h;
 }
 $("pq").addEventListener("input",()=>{pickOpen=null;renderPList();$("plist").scrollTop=0});
-$("pchips").addEventListener("click",e=>{const b=e.target.closest("[data-pg]");if(!b)return;pickG=b.dataset.pg;pickOpen=null;renderPChips();renderPList();$("plist").scrollTop=0});
+$("pchips").addEventListener("click",e=>{const b=e.target.closest("[data-pg]");if(!b)return;pickG=b.dataset.pg;pickOpen=null;renderPChips(true);renderPList();$("plist").scrollTop=0});
 $("plist").addEventListener("click",e=>{
   const sp=e.target.closest("[data-psp]");if(sp){pickSp=!pickSp;const y=$("plist").scrollTop;renderPList();$("plist").scrollTop=y;return}
   const c=e.target.closest("[data-pick]");if(c){const cb=pickCb;closeModals();if(cb)cb(c.dataset.pick,null);return}
@@ -4123,7 +4131,7 @@ function weekDone(){
   const sun=new Date(mon);sun.setDate(mon.getDate()+6);
   const u=wUnits(workouts),n=workouts.filter(x=>x.done!==false&&x.date>=isoDate(mon)&&x.date<=isoDate(sun)).reduce((a,x)=>a+u(x),0);
   return `<div class="card"><div class="row between"><h3 class="section-t" style="margin:0">${hWeek===0?"Sua semana":hWeek===-1?"Semana passada":`${dm(mon)} – ${dm(sun)}`}</h3><span class="muted-s" style="margin:0">${(()=>{const k=streakNow();return k?`<button class="streak" data-streak title="${tx("Semanas seguidas com 3 treinos ou mais. Toque para ver as conquistas.","Weeks in a row with 3+ workouts. Tap to see your achievements.","Semanas seguidas con 3 entrenos o más. Toca para ver tus logros.")}">🔥 ${k} ${k===1?tx("semana","week","semana"):tx("semanas","weeks","semanas")}</button> · `:""})()}${CONF.goal?`${nTr(n)} de ${CONF.goal} treinos${n>=CONF.goal?" · meta batida!":""}`:n?`${nTr(n)} treino${n===1?"":"s"} feito${n===1?"":"s"}`:"Nenhum treino feito"}</span></div>
-    <div class="wkrow"><button class="ib" data-act="wkPrev" aria-label="Semana anterior">‹</button><div class="wkgrid">${cells}</div><button class="ib" data-act="wkNext" aria-label="Próxima semana"${hWeek>=0?" disabled":""}>›</button></div>
+    <div class="wkrow"><button class="ib" data-act="wkPrev" aria-label="Semana anterior">‹</button><div class="wkclip"><div class="wkgrid">${cells}</div></div><button class="ib" data-act="wkNext" aria-label="Próxima semana"${hWeek>=0?" disabled":""}>›</button></div>
     <span class="muted-s" style="margin:0">Esqueceu de registrar? Toque num dia que já passou.</span></div>`;
 }
 function renderTreino(){
@@ -4192,7 +4200,7 @@ function renderTreino(){
         <p class="muted">${w.done===false?`Enquanto não marcar, este treino não entra no Progresso. Ao marcar, contam as ${plural(nSets,"série")} listada${nSets===1?"":"s"}, preenchidas ou não.`:w.done===true?`Este treino conta no Progresso (${plural(nSets,"série")}).`:"Treino antigo: conta no Progresso pelas séries preenchidas."}</p></div>
       <div class="confirm">${askDel?`<span>Excluir este treino do histórico?</span><button class="btn danger" data-act="del">Excluir</button><button class="btn" data-act="noDel">Cancelar</button>`:`<button class="btn danger" data-act="askDel">Excluir do histórico</button>`}</div>`;
   }
-  $("treinoBody").innerHTML=h});
+  $("treinoBody").innerHTML=h;if(window._wkEnter)window._wkEnter($("treinoBody").querySelector(".wkgrid"))});
 }
 const curW=()=>workouts.find(x=>x.id===openW);
 $("treinoBody").addEventListener("input",e=>{
@@ -6653,11 +6661,13 @@ new MutationObserver(ms=>{for(const m of ms){
   .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-pressed"]});
 document.querySelectorAll(".seg").forEach(segInit);
 (()=>{let d=null,block=0;
-  document.addEventListener("touchstart",e=>{d=null;const g=e.target.closest&&e.target.closest(".seg");if(!g||!g._th||e.touches.length>1)return;
+  document.addEventListener("touchstart",e=>{block=0;d=null;const g=e.target.closest&&e.target.closest(".seg");if(!g||!g._th||e.touches.length>1)return;
     const th=g.querySelector(":scope > .seg-th");if(th.hidden)return;
-    d={g,th,x0:e.touches[0].clientX,y0:e.touches[0].clientY,s:new DOMMatrix(getComputedStyle(th).transform).m41,on:false}},{passive:true});
-  document.addEventListener("touchmove",e=>{if(!d)return;const dx=e.touches[0].clientX-d.x0,dy=e.touches[0].clientY-d.y0;
+    const cx=e.touches[0].clientX;
+    d={g,th,x0:cx,y0:e.touches[0].clientY,lx:cx,lt:Date.now(),v:0,s:new DOMMatrix(getComputedStyle(th).transform).m41,on:false}},{passive:true});
+  document.addEventListener("touchmove",e=>{if(!d)return;const cx=e.touches[0].clientX,dx=cx-d.x0,dy=e.touches[0].clientY-d.y0;
     if(!d.on){if(Math.abs(dx)<8)return;if(Math.abs(dy)>Math.abs(dx)){d=null;return}d.on=true;d.g.classList.add("sdrag")}
+    const now=Date.now(),dt=now-d.lt;if(dt>0||cx!==d.lx){d.v=(cx-d.lx)/Math.max(1,dt);d.lx=cx;d.lt=now}
     const max=d.g.clientWidth-d.th.offsetWidth-3,raw=d.s+dx,o=raw>max?raw-max:raw<3?raw-3:0,x=Math.max(3,Math.min(max,raw))+Math.sign(o)*Math.min(28,Math.abs(o)*.35),c=x+d.th.offsetWidth/2;
     /* pulled past the end = goes round to the other end (owner: "ciclo infinito") */d.over=o>30?1:o<-30?-1:0;d.th.style.transform=`translateX(${x}px)`;
     /* a sub-page tab bar (2 pages): the page beside comes in with the pill, like the side swipe */
@@ -6666,19 +6676,57 @@ document.querySelectorAll(".seg").forEach(segInit);
         if(on<0||!swApi.open(d.pd))d.pg=null}}
     if(d.pg){d.f=Math.max(0,Math.min(1,Math.max((x-d.s)*d.pd/d.span,Math.abs(o)*2/d.span)));swApi.move(-d.pd*d.f*innerWidth)}   // pulled past the end also goes to the other page (ring)
     d.g.querySelectorAll(":scope > button").forEach(b=>b.classList.toggle("snear",c>=b.offsetLeft&&c<b.offsetLeft+b.offsetWidth))},{passive:true});
-  const end=()=>{if(!d)return;const {g,th,on,over,pg,f}=d;d=null;if(!on)return;g.classList.remove("sdrag");g.querySelectorAll(".snear").forEach(b=>b.classList.remove("snear"));
-    if(pg){const go=(f||0)>.5;th.style.transition="";if(!go)segPlace(g);swApi.close(go);block=Date.now();return}
-    const x=new DOMMatrix(getComputedStyle(th).transform).m41,c=x+th.offsetWidth/2;
-    const bs=[...g.querySelectorAll(":scope > button")].filter(b=>b.offsetWidth);
+  const end=()=>{if(!d)return;const {g,th,on,over,pg,f,pd,lt,v:rawV}=d;d=null;if(!on)return;g.classList.remove("sdrag");g.querySelectorAll(".snear").forEach(b=>b.classList.remove("snear"));
+    const v=Date.now()-lt>100?0:rawV,x=new DOMMatrix(getComputedStyle(th).transform).m41,k=segKey(g);
+    if(pg){const go=(f||0)>.5||(Math.abs(v)>.4&&Math.sign(v)===pd);th.style.transition="";if(go&&k)segLast[k]={x,w:th.offsetWidth};if(!go)segPlace(g);swApi.close(go);block=Date.now();return}
+    const c=x+th.offsetWidth/2;
+    const bs=[...g.querySelectorAll(":scope > button")].filter(b=>b.offsetWidth&&!b.disabled);
     const near=bs.reduce((a,t)=>Math.abs(t.offsetLeft+t.offsetWidth/2-c)<Math.abs(a.offsetLeft+a.offsetWidth/2-c)?t:a);
-    const b=over===1&&near===bs[bs.length-1]?bs[0]:over===-1&&near===bs[0]?bs[bs.length-1]:near;
-    const k=segKey(g);if(k)segLast[k]={x,w:th.offsetWidth};
+    const curI=bs.findIndex(t=>t.getAttribute("aria-pressed")==="true");
+    let b=over===1&&near===bs[bs.length-1]?bs[0]:over===-1&&near===bs[0]?bs[bs.length-1]:near;
+    if(!over&&Math.abs(v)>.4&&curI>=0&&b===bs[curI])b=bs[Math.max(0,Math.min(bs.length-1,curI+(v>0?1:-1)))];
+    if(k)segLast[k]={x,w:th.offsetWidth};
     if(b.getAttribute("aria-pressed")==="true")segPlace(g);else b.click();block=Date.now()};
   document.addEventListener("touchend",end,{passive:true});document.addEventListener("touchcancel",end,{passive:true});
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".seg > button");if(!b||b.getAttribute("aria-pressed")==="true"||Date.now()-block<450&&e.isTrusted)return;
     buzz()},true);
   /* the finger lifting after a drag must not also tap the button under it */
   document.addEventListener("click",e=>{if(Date.now()-block<450&&e.isTrusted&&e.target.closest&&e.target.closest(".seg")){e.stopPropagation();e.preventDefault()}},true);
+})();
+/* Sua semana (.wkgrid): swipe sideways to switch weeks (right → previous week, left → next week, spring back if blocked) */
+(()=>{let d=null,block=0,wkAnim=0;
+  document.addEventListener("touchstart",e=>{block=0;d=null;const g=e.target.closest&&e.target.closest(".wkgrid");if(!g||e.touches.length>1)return;
+    const row=g.closest(".wkrow"),cx=e.touches[0].clientX;
+    d={g,x0:cx,y0:e.touches[0].clientY,lx:cx,lt:Date.now(),dx:0,v:0,on:false,
+      w:g.clientWidth||1,prevDis:!!row?.querySelector('[data-act="wkPrev"]')?.disabled,nextDis:!!row?.querySelector('[data-act="wkNext"]')?.disabled}},{passive:true});
+  document.addEventListener("touchmove",e=>{if(!d)return;if(e.touches.length>1){d.g.style.transition="";d.g.style.transform="";d=null;return}
+    const cx=e.touches[0].clientX,dx=cx-d.x0,dy=e.touches[0].clientY-d.y0;
+    if(!d.on){if(Math.abs(dx)<8)return;if(Math.abs(dy)>Math.abs(dx)){d=null;return}d.on=true}
+    if(e.cancelable)e.preventDefault();
+    const now=Date.now(),dt=now-d.lt;if(dt>0||cx!==d.lx){d.v=(cx-d.lx)/Math.max(1,dt);d.lx=cx;d.lt=now}
+    d.dx=dx;
+    const blocked=(dx>0&&d.prevDis)||(dx<0&&d.nextDis);
+    const tx=blocked?rubber(dx,Math.min(48,d.w*.2)):dx;
+    d.g.style.transition="none";d.g.style.transform=`translateX(${tx}px)`},{passive:false});
+  const end=()=>{if(!d)return;const {g,dx,v:rawV,on,w,prevDis,nextDis,lt}=d;d=null;if(!on)return;
+    const v=Date.now()-lt>100?0:rawV,blocked=(dx>0&&prevDis)||(dx<0&&nextDis);
+    const pass=!blocked&&(Math.abs(dx)>w*.25||(Math.abs(v)>.4&&Math.sign(v)===Math.sign(dx)));
+    block=Date.now();
+    if(pass){const dir=dx>0?-1:1;
+      const btn=g.closest(".wkrow")?.querySelector(dir<0?'[data-act="wkPrev"]':'[data-act="wkNext"]');
+      if(btn&&!btn.disabled){wkAnim=noAnim()?0:dir;btn.click();return}}
+    g.style.transition=noAnim()?"none":"transform .28s var(--spring)";
+    g.style.transform="translateX(0)";
+    const clr=()=>{g.style.transition="";g.style.transform=""};
+    if(noAnim())clr();else{g.addEventListener("transitionend",clr,{once:true});setTimeout(clr,320)}};
+  document.addEventListener("touchend",end,{passive:true});document.addEventListener("touchcancel",end,{passive:true});
+  document.addEventListener("click",e=>{if(Date.now()-block<450&&e.isTrusted&&e.target.closest&&e.target.closest(".wkgrid")){e.stopPropagation();e.preventDefault()}},true);
+  window._wkEnter=g=>{if(!wkAnim||!g)return;const dir=wkAnim;wkAnim=0;
+    const off=dir<0?-Math.min(48,(g.clientWidth||240)*.18):Math.min(48,(g.clientWidth||240)*.18);
+    g.style.transition="none";g.style.transform=`translateX(${off}px)`;void g.offsetWidth;
+    g.style.transition="transform .2s var(--out)";g.style.transform="translateX(0)";
+    const clr=()=>{g.style.transition="";g.style.transform=""};
+    g.addEventListener("transitionend",clr,{once:true});setTimeout(clr,240)};
 })();
 const PAGES=[["atlas"],["ficha","meus"],["ficha","prontos"],["treino","reg"],["treino","live"],["prog","mus"],["prog","kg"]];
 function pageIdx(){const s=tab==="ficha"?fView:tab==="treino"?hView:tab==="prog"?(pView==="kg"?"kg":"mus"):null;
@@ -6701,7 +6749,7 @@ function goPage(i,dir,still){const p=PAGES[pageAt(i)];if(!p)return;
    tab's real element; a page of the same tab (Meus treinos ↔ Treinos prontos, Registro ↔ Ao vivo, Músculos ↔ Força)
    is a copy made on the spot (its 3D figure appears when the finger lets go). */
 (()=>{let s=null,anim=0;
-  const skip=t=>{if(t.closest("input,select,textarea,.seg,.stage,.ms-track,.modesw,.zwrap,.kg-hit,.chips,.vopts,.lv-tips,.fi-drag,[data-noswipe]"))return true;
+  const skip=t=>{if(t.closest("input,select,textarea,.seg,.stage,.ms-track,.modesw,.zwrap,.kg-hit,.chips,.vopts,.cint,.cq-types,.lv-rsel,.lv-sets,.gl-ms,.cf-dots,.dpick,.wkrow,.wkgrid,.lv-tips,.fi-drag,[data-noswipe]"))return true;
     for(let n=t;n&&n!==document.body;n=n.parentElement){if(n.scrollWidth>n.clientWidth+2){const o=getComputedStyle(n).overflowX;if(o==="auto"||o==="scroll")return true}}
     return false};
   const VW={ficha:["fView",()=>fView,v=>fView=v,()=>renderFicha()],treino:["hView",()=>hView,v=>hView=v,()=>{openW=null;renderTreino()}],prog:["pView",()=>pView,v=>pView=v,()=>renderProg()]};
