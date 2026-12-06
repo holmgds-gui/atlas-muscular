@@ -200,7 +200,8 @@ def build(posed,skull,to_app,dir_app):
     tp=V(f"proximal phalanx of {side} thumb");td=V(f"distal phalanx of {side} thumb");c2,a2=long_axis(tp,toward=td.mean(0));t2=(tp-c2)@a2;ip=sphere_refit(tp[t2>t2.max()-7])[0]
     d1=nz(mh-base)
     add(f"cmc1_{s}",f"punho_{s}",base,[dof("flex",signed_axis(np.cross(d1,FRONT),d1,MED),[-20,15],0,"flexão (atravessa a palma) / extensão"),
-      dof("abd",signed_axis(np.cross(d1,MED),d1,FRONT),[0,70],0,"abdução palmar (afasta da palma)")],f"Polegar CMC {'direito' if s=='d' else 'esquerdo'}")
+      dof("abd",signed_axis(np.cross(d1,MED),d1,FRONT),[0,70],0,"abdução palmar (afasta da palma)"),
+        dof("rot",d1,[-45,45],0,"rotação (oposição: a polpa vira para os dedos; 1.38, rig-4: sem ela o polegar não fecha na barra)")],f"Polegar CMC {'direito' if s=='d' else 'esquerdo'}")
     d2=nz(tp.mean(0)-mh);add(f"mcf1_{s}",f"cmc1_{s}",mh,[dof("flex",signed_axis(np.cross(d2,FRONT),d2,MED),[-10,50],0,"flexão")],f"Polegar MCF {'direito' if s=='d' else 'esquerdo'}")
     d3=nz(td.mean(0)-ip);add(f"if1_{s}",f"mcf1_{s}",ip,[dof("flex",signed_axis(np.cross(d3,FRONT),d3,MED),[-20,80],0,"flexão")],f"Polegar IF {'direito' if s=='d' else 'esquerdo'}")
     # ---- hip: sphere on the femoral head

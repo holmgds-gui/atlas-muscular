@@ -336,7 +336,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
      "esq" = bone (ivory, baked shadow), "cart" = costal cartilages and intervertebral discs (bluish). Downloaded only when
      Raio-X or Esqueleto is chosen. Raio-X: the muscles turn glassy (front faces only, no depth write) and the deep
      filler/skull/tendon nodes of the body hide (the skeleton replaces them). Esqueleto: only the bones, with an outline. */
-  const SKF={m:"./ossos-3.glb",f:"./ossos-f-4.glb"},RIGF={m:"./rig-3.json",f:"./rig-f-3.json"};
+  const SKF={m:"./ossos-3.glb",f:"./ossos-f-4.glb"},RIGF={m:"./rig-4.json",f:"./rig-f-4.json"};
   const xrOn=()=>XR!=="off"&&!!bones&&bonesSex===curSex&&bonesVis;
   /* 0.78: since 0.76 the bone meshes live on the joints (attachBones), not under "bones": they are shown/hidden one by one
      (the 0.76/0.77 bug — bones stayed visible through the muscles after leaving Esqueleto/Raio-X) */
@@ -471,10 +471,10 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       setWorldQ(A,new THREE.Quaternion().setFromAxisAngle(to,ang).multiply(wq(A)))}}
   const SPINE={lombar:/^L\d$/,toracica:/^T\d+$/,cervical:/^C[2-7]$/,coluna:/^([LT]\d+|C[2-7])$/};
   /* pegada_d / pegada_e (0–1): closes the fingers round a bar (1 = full grip) */
-  const GRIP={mcf:70,ifp:85,ifd:50,cmc1:{abd:45,flex:10},mcf1:35,if1:40};
+  const GRIP={mcf:70,ifp:85,ifd:50,cmc1:{abd:50,flex:-10,rot:30},mcf1:35,if1:40};/* 1.38: cmc1.rot = thumb opposition (new in rig-4), so the thumb wraps the bar instead of hanging under it (squat) */
   function grip(P){const Q={...P};for(const sd of ["d","e"]){const k=P["pegada_"+sd];delete Q["pegada_"+sd];if(!k)continue;
       for(const f of [2,3,4,5])for(const j of ["mcf","ifp","ifd"])Q[j+f+"_"+sd]={flex:GRIP[j]*k,...(Q[j+f+"_"+sd]||{})};
-      Q["cmc1_"+sd]={abd:GRIP.cmc1.abd*k,flex:GRIP.cmc1.flex*k,...(Q["cmc1_"+sd]||{})};
+      Q["cmc1_"+sd]={abd:GRIP.cmc1.abd*k,flex:GRIP.cmc1.flex*k,rot:(GRIP.cmc1.rot||0)*k,...(Q["cmc1_"+sd]||{})};
       for(const j of ["mcf1","if1"])Q[j+"_"+sd]={flex:GRIP[j]*k,...(Q[j+"_"+sd]||{})}}return Q}
   function rigPose(P){if(!rig)return;const A={};P=P&&grip(P);
     for(const [id,v] of Object.entries(P||{})){const re=SPINE[id];
