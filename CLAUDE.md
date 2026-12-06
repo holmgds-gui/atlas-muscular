@@ -2,7 +2,7 @@
 
 App de academia (PWA) em pt/en/es, publicado pelo GitHub Pages: **https://holmgds-gui.github.io/atlas-muscular/**
 Repositório **holmgds-gui/atlas-muscular**. Use só a conta `holmgds-gui` (a conta `davigms-pve` **não** é do dono, não use).
-Versão atual no repositório: **`1.36`** (`sw.js`: `atlas-v1.36`, cache 3D `atlas-3d-13`).
+Versão atual no repositório: **`1.37`** (`sw.js`: `atlas-v1.37`, cache 3D `atlas-3d-13`).
 
 **Este arquivo é curto de propósito** (é relido a cada passo). Os detalhes de cada parte do app — nomes de funções, variáveis,
 chaves do `localStorage`, decisões e o porquê — ficam em **[docs/DETALHES.md](docs/DETALHES.md)**. Antes de mexer numa parte,
@@ -86,7 +86,7 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
    - **Android**: configurar segredos no GitHub (`KEYSTORE_B64`, `KEYSTORE_PASS`, `GOOGLE_SERVICES_B64`), testar em Android físico, rodar teste fechado no Play Console (12 pessoas / 14 dias) e vincular o SHA-1 da Play App Signing no Firebase.
    - **iOS**: rodar `npx cap add ios` em `app/` (pasta `app/ios/` ainda não existe), adicionar `GoogleService-Info.plist`, build macOS/Xcode, capturas da App Store e implementar **Entrar com Apple** (obrigatório junto ao login Google).
 3. **Ajustes e backlog técnico**:
-   - **Lembretes de treino** via `@capacitor/local-notifications` no app nativo (seção comentada em `index.html`, linha 6073).
+   - Lembretes de treino: feitos na 1.37 (Android e Windows); falta testar num Android físico.
    - Opcional: remover CSS/código legado do tema clássico sobrescrito pelo Arena; avaliar RIR na sugestão de carga e integrações nativas (Haptics, Apple Health / Health Connect, widgets).
    - Supino reto 3D a conferir no celular pelo dono.
 
