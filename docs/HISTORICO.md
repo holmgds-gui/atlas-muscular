@@ -337,6 +337,10 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
+- **1.30 (dez/2026)**: arrastar com o dedo mais natural nos seletores lado a lado (T20). Feito pela dupla (executor Antigravity, revisão do planejador).
+  - **Seletores `isto | aquilo`** (`.seg`): o marcador desliza em ~200 ms ao soltar e um peteleco rápido já vai para a opção do lado.
+  - **Sua semana**: arrastar de lado troca de semana (segue o dedo; para a frente volta com mola na semana atual); tocar num dia continua abrindo o dia.
+  - **Filtros** de equipamento e de músculo: rolagem lateral firme e o escolhido fica centralizado. Arrastar de lado em cima de grades de opções (intensidade, descanso, séries, cores…) não troca mais de página.
 - **1.29 (dez/2026)**: semana com check, barra de abas maior e troca de página sem falha. Feito pela dupla (executor Antigravity, revisão do planejador).
   - **Sua semana** (Hoje): os quadradinhos mostram só o dia; dia com treino feito ganha um check desenhado no lugar do nome (o nome fica no rótulo para leitor de tela).
   - **Barra de abas do celular** mais baixa e maior (opção 3 escolhida pelo dono: 81 px, ícone ~31 px, texto 13 px, colada na borda / acima da faixa do iPhone).
