@@ -1,7 +1,7 @@
 /* Muscle Atlas for Windows (owner, nov/2026: "me envie o link .exe para baixar no meu pc").
    It opens the published app in its own window, so it always has the newest version and works offline after the
    first visit (the site's service worker). Google sign-in opens in a small window, like in the browser. */
-const { app, BrowserWindow, shell, Menu, session } = require("electron");
+const { app, BrowserWindow, shell, Menu, session, Notification, ipcMain } = require("electron");
 const path = require("path");
 const fs = require("fs");
 
@@ -13,6 +13,16 @@ const AUTH = [/^https:\/\/holmgds-gui\.github\.io\/__\/auth\//, /^https:\/\/acco
 app.userAgentFallback = app.userAgentFallback.replace(/\s?Electron\/\S+/, "").replace(/\s?muscle-atlas-desktop\/\S+/, "");
 
 if (!app.requestSingleInstanceLock()) app.quit();
+app.setAppUserModelId("io.github.holmgds-gui.muscleatlas");
+
+ipcMain.on("atlas-notify", (e, msg) => {
+  if (!win || win.isDestroyed() || e.sender !== win.webContents) return;
+  if (!msg || typeof msg !== "object" || !Notification.isSupported()) return;
+  const title = String(msg.title || "").slice(0, 100);
+  const body = String(msg.body || "").slice(0, 160);
+  if (!title) return;
+  new Notification({ title, body, icon: path.join(__dirname, "icon.png") }).show();
+});
 
 const stateFile = () => path.join(app.getPath("userData"), "janela.json");
 const loadState = () => { try { return JSON.parse(fs.readFileSync(stateFile(), "utf8")); } catch (e) { return {}; } };
@@ -67,7 +77,6 @@ function create() {
 
 app.on("second-instance", () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
 app.whenReady().then(() => {
-  session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(["clipboard-sanitized-write", "notifications", "fullscreen"].includes(perm)));
   create();
 });
 app.on("window-all-closed", () => app.quit());
