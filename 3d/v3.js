@@ -171,7 +171,10 @@ varying float vx;varying float vy;void main(){
 #include <begin_vertex>
 #include <skinning_vertex>
 vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.0)).y;gl_Position=projectionMatrix*viewMatrix*w;}`;   /* vy: height at rest, so the nape clip follows the body when it bends */
-  const idFS=`uniform float id;uniform float sd;uniform float clipY;uniform float cl;varying float vx;varying float vy;void main(){if(cl>0.5&&vy>clipY)discard;gl_FragColor=gl_FrontFacing?vec4(id/255.0,sd>0.5?(vx>0.0?1.0:0.5):0.5,0.0,1.0):vec4(1.0,0.25,0.0,1.0);}`;
+  const idFS=`uniform float id;uniform float sd;uniform float clipY;uniform float cl;varying float vx;varying float vy;void main(){if(cl>0.5&&vy>clipY)discard;gl_FragColor=vec4(id/255.0,sd>0.5?(vx>0.0?1.0:0.5):0.5,0.0,1.0);}`;
+  /* 1.38 (pendência c, emendas atrás do ombro no agachamento): the inside of a mesh (back faces, seen where the skin folds)
+     gets the mesh's own id, not a separate one, and no line is drawn round islands of an id only a few pixels wide (fewer than
+     4 of 12 samples 3 px away share it) — the ragged dashes where two muscles cross each other go, the real seams stay */
   /* inflated muscles overlap a little; the outer layer always wins the depth test */
   const LAYER={trapezio_superior:-3,trapezio_medio:-3,trapezio_inferior:-3,ombro_frontal:-3,ombro_lateral:-3,ombro_posterior:-3,peito_superior:-3,peito_medial:-3,peito_inferior:-3,
     dorsal_superior:-2,dorsal_inferior:-2,gluteo_maximo:-3,obliquos:-1,abdomen_supra:-2,abdomen_infra:-2,biceps_longa:-2,biceps_curta:-2,triceps_longa:-2,triceps_lateral:-2,
@@ -185,7 +188,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       float df(vec2 c,vec2 o){return step(0.001,distance(c,texture2D(t,u+o).rg))*step(0.001,distance(c,texture2D(t,u+2.0*o).rg));}
       void main(){vec2 c=texture2D(t,u).rg;
         float L=df(c,vec2(-px.x,0.0)),R=df(c,vec2(px.x,0.0)),D=df(c,vec2(0.0,-px.y)),U=df(c,vec2(0.0,px.y));
-        float e=max(max(L,R),max(U,D))*(1.0-L*R)*(1.0-U*D);
+        float e=max(max(L,R),max(U,D))*(1.0-L*R)*(1.0-U*D);float s=0.0;for(int i=0;i<12;i++){float a=float(i)*0.5236;s+=step(distance(c,texture2D(t,u+3.0*px*vec2(cos(a),sin(a))).rg),0.001);}e*=step(3.5,s);
         gl_FragColor=vec4(col,a*e);}`});
   const sepScene=new THREE.Scene(),sepCam=new THREE.Camera();sepScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),sepMat));
   function draw(){
@@ -333,7 +336,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
      "esq" = bone (ivory, baked shadow), "cart" = costal cartilages and intervertebral discs (bluish). Downloaded only when
      Raio-X or Esqueleto is chosen. Raio-X: the muscles turn glassy (front faces only, no depth write) and the deep
      filler/skull/tendon nodes of the body hide (the skeleton replaces them). Esqueleto: only the bones, with an outline. */
-  const SKF={m:"./ossos-3.glb",f:"./ossos-f-4.glb"},RIGF={m:"./rig-3.json",f:"./rig-f-3.json"};
+  const SKF={m:"./ossos-3.glb",f:"./ossos-f-4.glb"},RIGF={m:"./rig-4.json",f:"./rig-f-4.json"};
   const xrOn=()=>XR!=="off"&&!!bones&&bonesSex===curSex&&bonesVis;
   /* 0.78: since 0.76 the bone meshes live on the joints (attachBones), not under "bones": they are shown/hidden one by one
      (the 0.76/0.77 bug — bones stayed visible through the muscles after leaving Esqueleto/Raio-X) */
@@ -468,10 +471,10 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       setWorldQ(A,new THREE.Quaternion().setFromAxisAngle(to,ang).multiply(wq(A)))}}
   const SPINE={lombar:/^L\d$/,toracica:/^T\d+$/,cervical:/^C[2-7]$/,coluna:/^([LT]\d+|C[2-7])$/};
   /* pegada_d / pegada_e (0–1): closes the fingers round a bar (1 = full grip) */
-  const GRIP={mcf:70,ifp:85,ifd:50,cmc1:{abd:45,flex:10},mcf1:35,if1:40};
+  const GRIP={mcf:70,ifp:85,ifd:50,cmc1:{abd:50,flex:-10,rot:30},mcf1:35,if1:40};/* 1.38: cmc1.rot = thumb opposition (new in rig-4), so the thumb wraps the bar instead of hanging under it (squat) */
   function grip(P){const Q={...P};for(const sd of ["d","e"]){const k=P["pegada_"+sd];delete Q["pegada_"+sd];if(!k)continue;
       for(const f of [2,3,4,5])for(const j of ["mcf","ifp","ifd"])Q[j+f+"_"+sd]={flex:GRIP[j]*k,...(Q[j+f+"_"+sd]||{})};
-      Q["cmc1_"+sd]={abd:GRIP.cmc1.abd*k,flex:GRIP.cmc1.flex*k,...(Q["cmc1_"+sd]||{})};
+      Q["cmc1_"+sd]={abd:GRIP.cmc1.abd*k,flex:GRIP.cmc1.flex*k,rot:(GRIP.cmc1.rot||0)*k,...(Q["cmc1_"+sd]||{})};
       for(const j of ["mcf1","if1"])Q[j+"_"+sd]={flex:GRIP[j]*k,...(Q[j+"_"+sd]||{})}}return Q}
   function rigPose(P){if(!rig)return;const A={};P=P&&grip(P);
     for(const [id,v] of Object.entries(P||{})){const re=SPINE[id];
