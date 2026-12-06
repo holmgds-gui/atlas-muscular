@@ -337,6 +337,7 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
+- **1.34 (dez/2026)**: em Hoje › Registro, o "Histórico" deixou de ser um cartão grande: virou um link pequeno no canto direito ("Histórico (N) ▾"), sem caixa; aberto, a lista aparece embaixo sem cartão em volta (T24, pedido do dono).
 - **1.33 (dez/2026)**: apresentação nova (T23). Feito pela dupla (executor Antigravity, revisão do planejador).
   - Carrossel "infinito" que parece uma imagem só: uma linha vermelha contínua com brilho de palco passa por todas as telas, com prints e selos atravessando as emendas; depois da última volta para a 1ª sem salto.
   - Abre com uma provocação ("Planilha cara que nunca muda? Vídeo solto sem base científica? Treinando no chute?" → "Pare de treinar no chute.") e mostra as funções em 4 telas curtas (Atlas 3D, treino pronto, Ao vivo + Progresso, força/conquistas/cardio); a tela Instale continua no navegador.
