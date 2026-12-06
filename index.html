@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}
-html.sa-ios{padding-bottom:max(14px,calc(env(safe-area-inset-bottom,0px) - 20px))}html.sa-ios.ios-short{padding-bottom:14px;overflow:hidden}
+html.sa-ios{padding-bottom:max(0px,calc(env(safe-area-inset-bottom,0px) - 34px))}html.sa-ios.ios-short{padding-bottom:0px;overflow:hidden}
 body{margin:0}
 [hidden]{display:none!important}
 /* motion (owner, 0.31: "mais suave e smooth, como os apps de iPhone/Samsung"): one set of curves for the whole app.
@@ -1057,6 +1057,7 @@ html.noanim .hp-ph i s{transition:none}
    chaves de modo com sublinhado vermelho redondo; a faixa de modos do Atlas sem nada em volta (dono gostou na 1.23).
    O corte inclinado da 1.23 está guardado no ramo design-inclinado. */
 html.d2:not(#rd) :is(.card,.rt-grp,.gl-g,.jl){border:0;border-radius:24px;background-color:var(--surface);box-shadow:none}
+html.d2:not(#rd) :is(.tcard,.donebox).isdone{border:1px solid color-mix(in srgb,var(--target) 45%,var(--line))}
 html.d2:not(#rd) .btn:not(.g-btn){border:0;border-radius:999px;background:var(--surface2)}
 html.d2:not(#rd) .btn.primary{background:var(--target);color:#fff}
 html.d2:not(#rd) .btn.danger{background:color-mix(in srgb,var(--danger) 14%,var(--surface));color:var(--danger)}
