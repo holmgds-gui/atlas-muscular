@@ -200,13 +200,13 @@ html.d2 .ex.sel{border-color:var(--syn);box-shadow:inset 0 0 0 1px var(--syn),0 
 
 /* ---------- Hoje: semana como placar ---------- */
 html.d2 .wkgrid{gap:2px}
-html.d2 .wk .wk-box{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:8px 2px}
+html.d2 .wk{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:8px 2px}
 html.d2 .wk b{font-weight:800;font-size:12px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
-html.d2 .wk.did .wk-box{background:linear-gradient(180deg,color-mix(in srgb,var(--target) 30%,var(--surface2)),color-mix(in srgb,var(--target) 12%,var(--surface2)));border-color:color-mix(in srgb,var(--target) 55%,transparent)}
-html.d2 .wk.today .wk-box{box-shadow:inset 0 0 0 1.5px var(--target),0 0 18px -6px var(--target)}
-html.d2 .wk.sel .wk-box{box-shadow:inset 0 0 0 2px var(--ink)}
-html.d2 .wk.today.sel .wk-box{box-shadow:inset 0 0 0 2px var(--target),0 0 20px -4px var(--target)}
-html.d2 .wk.fut .wk-box{opacity:1;background:var(--surface);border-style:dashed;border-color:var(--line2)}
+html.d2 .wk.did{background:linear-gradient(180deg,color-mix(in srgb,var(--target) 30%,var(--surface2)),color-mix(in srgb,var(--target) 12%,var(--surface2)));border-color:color-mix(in srgb,var(--target) 55%,transparent)}
+html.d2 .wk.today{box-shadow:inset 0 0 0 1.5px var(--target),0 0 18px -6px var(--target)}
+html.d2 .wk.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+html.d2 .wk.today.sel{box-shadow:inset 0 0 0 2px var(--target),0 0 20px -4px var(--target)}
+html.d2 .wk.fut{opacity:1;background:var(--surface);border-style:dashed;border-color:var(--line2)}
 html.d2 .wk.fut b,html.d2 .wk.fut span.rest,html.d2 .wk.fut small{color:var(--muted)}
 
 /* ---------- Ao vivo: cronômetro de transmissão ---------- */
@@ -279,7 +279,7 @@ html.d2 .tcard.isdone::after{content:"✓";position:absolute;right:-6px;bottom:-
 html.d2 .eyebrow{font-weight:800;letter-spacing:.18em;display:inline-flex;align-items:center;gap:7px}
 html.d2 .eyebrow::before{content:"";width:10px;height:3px;background:currentColor;transform:skewX(-20deg)}
 html.d2 .wk b{font-size:11.5px;letter-spacing:.02em;white-space:nowrap}
-html.d2 .wk span:not(.wk-box){font-size:10.5px;display:block}
+html.d2 .wk span{font-size:10.5px;display:block}
 html.d2 .pill.soft{transform:none}
 html.d2 .chev{color:var(--muted)}
 html.d2 .plan-h .wx-n{font-size:24px}
@@ -391,7 +391,7 @@ html.d2 .seg button[aria-pressed="true"],html.d2 .seg .seg-th{background:var(--s
 html.d2 .seg:has(.seg-th) button[aria-pressed="true"],html.d2 .seg.sdrag button.snear{background:none;color:var(--sel-ink);box-shadow:none}
 html.d2 .vopts button[aria-pressed="true"],html.d2 .lv-rsel button[aria-pressed="true"],html.d2 .cf-days button[aria-pressed="true"],
 html.d2 .dpick button[aria-pressed="true"],html.d2 .b3d[aria-pressed="true"],html.d2 .tgl[aria-pressed="true"]{background:var(--sel);border-color:var(--sel);color:var(--sel-ink);box-shadow:var(--sel-glow)}
-html.d2 .wk.sel .wk-box{box-shadow:inset 0 0 0 2px var(--sel)}
+html.d2 .wk.sel{box-shadow:inset 0 0 0 2px var(--sel)}
 
 /* ---------- 0.96: segunda fonte (dono: "a fonte atual não mude, porém adicione uma outra fonte onde a fonte atual não está";
    escolheu Big Shoulders Display em "números e etiquetas"). Títulos e botões continuam em Barlow Condensed (--f-display);

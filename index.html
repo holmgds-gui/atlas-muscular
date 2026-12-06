@@ -790,29 +790,28 @@ body{-webkit-touch-callout:none}.ex,.plan-h,.v3{-webkit-user-select:none;user-se
 .pfoot{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:0 6px 4px}
 .plist .pfam > button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px}
 /* ---- meus treinos / hoje ---- */
-.wkclip{min-width:0;overflow:hidden;padding:12px 8px;margin:-12px -8px}
+.wkclip{min-width:0;overflow:hidden;padding:12px 6px;margin:-12px -6px}
 .wkgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;touch-action:pan-y}
-.wk{box-sizing:border-box;width:calc(100% + 16px);min-width:44px;margin:0 -8px;padding:0 8px;justify-self:center;display:block;border:0;background:none;font:inherit;color:inherit;text-align:center;overflow:visible}
-.wk-box{box-sizing:border-box;width:100%;background:var(--bg);border-radius:8px;padding:7px 2px;display:grid;gap:3px;text-align:center;align-content:start;overflow:hidden}
+.wk{box-sizing:border-box;background:var(--bg);border-radius:8px;padding:7px 2px;display:grid;gap:3px;text-align:center;align-content:start;min-width:0;width:100%;overflow:hidden}
 .wk b{font-family:var(--f-display);font-size:14px;letter-spacing:.02em;white-space:nowrap}
-.wk span:not(.wk-box){font-size:11px;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%;padding-top:3px;border-top:1px solid var(--line)}
+.wk span{font-size:11px;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%;padding-top:3px;border-top:1px solid var(--line)}
 .wk span.rest{color:var(--muted);border-top:0}
 .wk span.wkchk{color:var(--target);border-top:0;height:12.5px}
 .wk span.wkchk svg{width:13px;height:13px;margin:0 auto;display:block;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .wk small{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-2px}
-.wk.did .wk-box{background:color-mix(in srgb,var(--target) 12%,var(--bg))}
-button.wk{cursor:pointer}
-.wk.sel .wk-box{box-shadow:inset 0 0 0 2px var(--ink)}
-.wk.today.sel .wk-box{box-shadow:inset 0 0 0 2px var(--target)}
-.wk.fut .wk-box{opacity:1;background:color-mix(in srgb,var(--bg) 55%,var(--surface))}.wk.fut b,.wk.fut span.rest,.wk.fut small{color:var(--muted)}
+.wk.did{background:color-mix(in srgb,var(--target) 12%,var(--bg))}
+button.wk{border:0;font:inherit;color:inherit;cursor:pointer;width:100%}
+.wk.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.wk.today.sel{box-shadow:inset 0 0 0 2px var(--target)}
+.wk.fut{opacity:1;background:color-mix(in srgb,var(--bg) 55%,var(--surface))}.wk.fut b,.wk.fut span.rest,.wk.fut small{color:var(--muted)}
 .wkrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px;align-items:center}
 .wkrow .ib{width:44px;height:44px;font-size:18px;position:relative;z-index:1}
 .wkrow .ib:disabled{opacity:.3}
 .pastbox{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;background:var(--surface)}
 .pastbox b{display:block;font-size:15px}
 .pastbox span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
-.wk.did span:not(.wk-box){border-top-color:color-mix(in srgb,var(--target) 35%,transparent)}
-.wk.today .wk-box{box-shadow:inset 0 0 0 1.5px var(--target)}
+.wk.did span{border-top-color:color-mix(in srgb,var(--target) 35%,transparent)}
+.wk.today{box-shadow:inset 0 0 0 1.5px var(--target)}
 .plan-h{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:0;color:inherit;cursor:pointer}
 .plan-h > span:first-child{min-width:0}
 .chev{flex:none;font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)}
@@ -1068,8 +1067,8 @@ html.d2:not(#rd) :is(.card) .btn:not(.primary):not(.danger):not(.g-btn):active{t
 html.d2:not(#rd) :is(.tgl,.p3btn){border:0;border-radius:999px;background:var(--surface2)}
 html.d2:not(#rd) .ib{border:0;border-radius:12px;background:none;box-shadow:none}
 html.d2:not(#rd) .sets.rg .set .ib.del{background:none}
-html.d2:not(#rd) .wk .wk-box{border:0;border-radius:14px;background-color:var(--surface2)}
-html.d2:not(#rd) .wk.fut .wk-box{background-color:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
+html.d2:not(#rd) .wk{border:0;border-radius:14px;background-color:var(--surface2)}
+html.d2:not(#rd) .wk.fut{background-color:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
 html.d2:not(#rd) .seg{background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:0 0 4px;box-shadow:none}
 html.d2:not(#rd) .seg button,html.d2:not(#rd) .seg button[aria-pressed="true"]{background:none;box-shadow:none;border-radius:10px}
 html.d2:not(#rd) .seg button[aria-pressed="true"],html.d2:not(#rd) .seg:has(.seg-th) button[aria-pressed="true"],html.d2:not(#rd) .seg.sdrag button.snear{color:var(--ink)}
@@ -4132,8 +4131,8 @@ function weekDone(){
     const inner=`<b>${DSH[i]}</b><small>${dt.getDate()}</small>${done.length?`<span class="wkchk" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span>`:`<span class="rest" aria-hidden="true">—</span>`}`;
     const cls=`wk${iso===today?" today":""}${done.length?" did":""}${iso===sel?" sel":""}${fut?" fut":""}`;
     const lab=`${DAYS[i]} ${dt.getDate()}: ${done.length?esc(done.map(x=>x.title||"Treino").join(", ")):fut?"ainda não chegou":"nada feito"}`;
-    return fut?`<div class="${cls}" title="${lab}" aria-disabled="true"><span class="wk-box">${inner}</span></div>`
-      :`<button class="${cls}" data-day="${iso}" aria-pressed="${iso===sel}" aria-label="${lab}${iso===sel?"":". Toque para registrar neste dia"}"><span class="wk-box">${inner}</span></button>`}).join("");
+    return fut?`<div class="${cls}" title="${lab}" aria-disabled="true">${inner}</div>`
+      :`<button class="${cls}" data-day="${iso}" aria-pressed="${iso===sel}" aria-label="${lab}${iso===sel?"":". Toque para registrar neste dia"}">${inner}</button>`}).join("");
   const sun=new Date(mon);sun.setDate(mon.getDate()+6);
   const u=wUnits(workouts),n=workouts.filter(x=>x.done!==false&&x.date>=isoDate(mon)&&x.date<=isoDate(sun)).reduce((a,x)=>a+u(x),0);
   return `<div class="card"><div class="row between"><h3 class="section-t" style="margin:0">${hWeek===0?"Sua semana":hWeek===-1?"Semana passada":`${dm(mon)} – ${dm(sun)}`}</h3><span class="muted-s" style="margin:0">${(()=>{const k=streakNow();return k?`<button class="streak" data-streak title="${tx("Semanas seguidas com 3 treinos ou mais. Toque para ver as conquistas.","Weeks in a row with 3+ workouts. Tap to see your achievements.","Semanas seguidas con 3 entrenos o más. Toca para ver tus logros.")}">🔥 ${k} ${k===1?tx("semana","week","semana"):tx("semanas","weeks","semanas")}</button> · `:""})()}${CONF.goal?`${nTr(n)} de ${CONF.goal} treinos${n>=CONF.goal?" · meta batida!":""}`:n?`${nTr(n)} treino${n===1?"":"s"} feito${n===1?"":"s"}`:"Nenhum treino feito"}</span></div>
