@@ -222,7 +222,7 @@ details.how b{font-size:13px;color:var(--muted)}
 .modesw{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;background:var(--chip);border-radius:12px;padding:2px 0 6px;width:320px;max-width:100%}
 .ms-track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x}
 .ms-track::-webkit-scrollbar{display:none}
-.ms-track button{flex:0 0 100%;scroll-snap-align:center;border:0;background:none;min-height:44px;padding:10px 0 6px;font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);opacity:.5;transition:opacity .2s,color .2s;white-space:nowrap;cursor:pointer}
+.ms-track button{flex:0 0 100%;scroll-snap-align:center;border:0;background:none;min-height:44px;padding:10px 0 6px;font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);opacity:.75;transition:opacity .2s,color .2s;white-space:nowrap;cursor:pointer}
 .ms-track button[aria-pressed="true"]{color:var(--ink);opacity:1}
 .ms-arr{border:0;background:none;color:var(--muted);font-size:24px;line-height:1;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;cursor:pointer}.ms-arr:disabled{opacity:.25;cursor:default}
 .ms-dots{grid-column:1/-1;display:flex;justify-content:center;gap:6px}.ms-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s}.ms-dots i.on{background:var(--target)}
@@ -1064,11 +1064,17 @@ html.d2:not(#rd) :is(.card) .btn:not(.primary):not(.danger):not(.g-btn){backgrou
 html.d2:not(#rd) :is(.card) .btn:not(.primary):not(.danger):not(.g-btn):not(:has(.b-acc))::before{content:"›";flex:none;display:inline-grid;place-items:center;margin-right:8px;
   font:800 20px/1 var(--f-body);color:var(--accent,var(--target))}
 html.d2:not(#rd) :is(.card) .btn:not(.primary):not(.danger):not(.g-btn):active{transform:none;opacity:.6}
-html.d2:not(#rd) :is(.tgl,.p3btn){border:0;border-radius:999px;background:var(--surface2)}
+html.d2:not(#rd) :is(.tgl,.p3btn,.clear:not(#clear)){border:0;border-radius:999px;background:var(--surface2)}
+html.d2:not(#rd) #tab-atlas #clear.xbtn::before,html.d2:not(#rd) .addx::before{border:0;border-radius:999px;background:var(--surface2)}
+html.d2:not(#rd) :is(.ex,.ach,.lv-pick){border:0;border-radius:20px}
+html.d2:not(#rd) .ex.sel{box-shadow:inset 0 0 0 1.5px var(--syn),0 16px 36px -20px color-mix(in srgb,var(--syn) 70%,transparent)}
+html.d2:not(#rd) .ach.ok,html.d2:not(#rd) .ach.on{box-shadow:inset 0 0 0 1.5px var(--target)}
+html.d2:not(#rd) .tag:not(.hyp){border:0;background:var(--surface)}
+html.d2:not(#rd) .tag.emg{background:color-mix(in srgb,var(--ink) 14%,var(--surface));color:var(--ink)}
 html.d2:not(#rd) .ib{border:0;border-radius:12px;background:none;box-shadow:none}
 html.d2:not(#rd) .sets.rg .set .ib.del{background:none}
 html.d2:not(#rd) .wk{border:0;border-radius:14px;background-color:var(--surface2)}
-html.d2:not(#rd) .wk.fut{background-color:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
+html.d2:not(#rd) .wk.fut{background-color:color-mix(in srgb,var(--surface2) 45%,transparent);box-shadow:none}
 html.d2:not(#rd) .seg{background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:0 0 4px;box-shadow:none}
 html.d2:not(#rd) .seg button,html.d2:not(#rd) .seg button[aria-pressed="true"]{background:none;box-shadow:none;border-radius:10px}
 html.d2:not(#rd) .seg button[aria-pressed="true"],html.d2:not(#rd) .seg:has(.seg-th) button[aria-pressed="true"],html.d2:not(#rd) .seg.sdrag button.snear{color:var(--ink)}
