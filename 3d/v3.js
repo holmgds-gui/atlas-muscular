@@ -715,7 +715,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       b:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-8},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:40,abd:40,rot:20}),...both("cotovelo",{flex:95}),...both("antebraco",{pron:30})},
       t:[[0.5,0],[1.6,1],[0.25,1],[1.0,0]],cam:[62,0.36,1.2,0.22],con:0,err:{b:{lombar:{flex:-16},cervical:{flex:-20},...both("quadril",{flex:-7,abd:4})},a:{lombar:{flex:-15},...both("quadril",{flex:-7,abd:4})}}},
     /* crunch on the floor — knees bent, hands by the head; the upper back curls up, the lower back stays down */
-    crunch:{setup:"chao",hands:"fk",pegada:0.2,
+    crunch:{vars:{"v.br":{a:{...both("ombro",{flex:172,abd:8,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:0})},b:{...both("ombro",{flex:160,abd:8,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:0})}},"v.pv":{soltos:true,a:{...both("quadril",{flex:88,abd:4}),...both("joelho",{flex:6})},b:{...both("quadril",{flex:88,abd:4}),...both("joelho",{flex:6})}},"v.ca":{a:{...both("quadril",{flex:45,abd:10}),...both("joelho",{flex:80}),...both("tornozelo",{flex:20})},b:{...both("quadril",{flex:45,abd:10}),...both("joelho",{flex:80}),...both("tornozelo",{flex:20})}}},setup:"chao",hands:"fk",pegada:0.2,
       a:{pelve:{pos:[0,0,0],flex:-90},lombar:{flex:0},toracica:{flex:0},cervical:{flex:6},...both("quadril",{flex:55,abd:10}),...both("joelho",{flex:95}),...both("ombro",{flex:60,abd:92,rot:40}),...both("cotovelo",{flex:148}),...both("antebraco",{pron:-20})},
       b:{pelve:{pos:[0,0,0],flex:-90},lombar:{flex:8},toracica:{flex:28},cervical:{flex:14},...both("quadril",{flex:55,abd:10}),...both("joelho",{flex:95}),...both("ombro",{flex:60,abd:92,rot:40}),...both("cotovelo",{flex:148}),...both("antebraco",{pron:-20})},
       t:[[0.5,0],[0.9,1],[0.5,1],[1.3,0]],cam:[70,0.3,1.0,0.0],con:1,err:{b:{cervical:{flex:42},lombar:{flex:4},toracica:{flex:14}}}},
@@ -931,7 +931,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       t:[[0.5,0],[0.8,1],[0.6,1],[1.0,0]],cam:[80,0.7,1.2,-0.2],con:1,err:{b:{cotovelo_d:{flex:45},ombro_d:{flex:70,abd:4,rot:0}}}},
     /* 1.15: hanging leg raise — straight legs from the hang up to hip height, the lower back curls a little at the top.
        Mistake: swinging the body */
-    elevpernas:{setup:"pendurado",hands:"bar",bar:"fixa",gx:[0.31,0.28],eq:["barra_fixa"],rise:0,
+    elevpernas:{vars:{"j.fl":{a:{...both("quadril",{flex:10,abd:3}),...both("joelho",{flex:30})},b:{...both("quadril",{flex:105,abd:3}),...both("joelho",{flex:100})}},"j.tb":{b:{pelve:{pos:[0,0,0],flex:-34},lombar:{flex:36},toracica:{flex:14},...both("quadril",{flex:150,abd:3}),...both("joelho",{flex:6}),...both("tornozelo",{flex:0})}}},setup:"pendurado",hands:"bar",bar:"fixa",gx:[0.31,0.28],eq:["barra_fixa"],rise:0,
       a:{pelve:{pos:[0,0,0],flex:-2},coluna:{flex:0},cervical:{flex:0},...both("tornozelo",{flex:-25}),...both("cla",{elev:0}),...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60}),...both("quadril",{flex:2,abd:3}),...both("joelho",{flex:2})},
       b:{pelve:{pos:[0,0,0],flex:-2},coluna:{flex:0},cervical:{flex:0},...both("tornozelo",{flex:-25}),...both("cla",{elev:0}),...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60}),lombar:{flex:16},...both("quadril",{flex:92,abd:3}),...both("joelho",{flex:2})},
       t:[[0.5,0],[1.0,1],[0.4,1],[1.6,0]],cam:[62,1.3,1.45,0],con:1,err:{a:{pelve:{pos:[0,0,0],flex:-18},...both("quadril",{flex:-10,abd:3})}}},
@@ -943,13 +943,13 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       t:[[3,0]],cam:[62,1.1,1.35,0],con:0,err:{a:{...both("cla",{elev:24}),...both("quadril",{flex:70,abd:3}),...both("joelho",{flex:60})},b:{...both("cla",{elev:24}),...both("quadril",{flex:70,abd:3}),...both("joelho",{flex:60})}}},
     /* 1.15: hollow hold — on the back, low back pressed down, shoulders and straight legs off the floor, arms overhead; a hold.
        Mistake: the low back arching off the floor */
-    hollow:{setup:"chao",hands:"fk",soltos:true,pegada:0.2,
+    hollow:{vars:{"v.jo":{a:{...both("quadril",{flex:80,abd:2}),...both("joelho",{flex:95})},b:{...both("quadril",{flex:80,abd:2}),...both("joelho",{flex:95})}},"v.ba":{a:{pelve:{pos:[0,0.01,0],flex:-102}},b:{pelve:{pos:[0,0.01,0],flex:-76}},t:[[0.55,0],[0.55,1]],con:1}},setup:"chao",hands:"fk",soltos:true,pegada:0.2,
       a:{pelve:{pos:[0,0,0],flex:-90},lombar:{flex:6},toracica:{flex:22},cervical:{flex:12},...both("quadril",{flex:28,abd:2}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-20}),...both("ombro",{flex:165,abd:8,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:0})},
       b:{pelve:{pos:[0,0,0],flex:-90},lombar:{flex:6},toracica:{flex:22},cervical:{flex:12},...both("quadril",{flex:28,abd:2}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-20}),...both("ombro",{flex:165,abd:8,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:0})},
       t:[[3,0]],cam:[75,0.3,1.2,0],con:0,err:{a:{lombar:{flex:-14}},b:{lombar:{flex:-14}}}},
     /* 1.15: dead bug — on the back, arms to the ceiling, hips and knees at 90°; the right leg and the left arm reach out
        (just above the floor) and come back. Mistake: the low back arching */
-    deadbug:{setup:"chao",hands:"fk",soltos:true,pegada:0.2,
+    deadbug:{vars:{"v.pe":{b:{ombro_e:{flex:90,abd:6,rot:0}}},"v.cg":{holds:"db",dbCen:true,b:{ombro_e:{flex:90,abd:6,rot:0}}}},setup:"chao",hands:"fk",soltos:true,pegada:0.2,
       a:{pelve:{pos:[0,0,0],flex:-90},lombar:{flex:4},toracica:{flex:4},cervical:{flex:6},...both("quadril",{flex:90,abd:6}),...both("joelho",{flex:90}),...both("ombro",{flex:90,abd:6,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:0})},
       b:{pelve:{pos:[0,0,0],flex:-90},lombar:{flex:4},toracica:{flex:4},cervical:{flex:6},quadril_d:{flex:12,abd:6},joelho_d:{flex:6},quadril_e:{flex:90,abd:6},joelho_e:{flex:90},ombro_d:{flex:90,abd:6,rot:0},ombro_e:{flex:172,abd:6,rot:0},...both("cotovelo",{flex:4}),...both("antebraco",{pron:0})},
       t:[[0.5,0],[1.4,1],[0.4,1],[1.2,0]],cam:[75,0.3,1.2,0],con:1,err:{b:{pelve:{pos:[0,0.02,0],flex:-76},lombar:{flex:-14},quadril_d:{flex:24,abd:6}}}},
@@ -961,7 +961,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       t:[[0.5,0],[0.9,1],[0.4,1],[1.5,0]],cam:[75,0.3,1.2,0],con:1,err:{a:{...both("quadril",{flex:35,abd:6}),...both("joelho",{flex:50})}}},
     /* 1.15: V-up — from lying flat with the arms overhead, the trunk and the straight legs rise together and the hands reach
        the shins; balance on the glutes. Mistake: bending the knees to swing up */
-    vup:{setup:"chao",hands:"fk",soltos:true,pegada:0.2,
+    vup:{vars:{"j.fl":{a:{...both("quadril",{flex:20,abd:2}),...both("joelho",{flex:25})},b:{...both("quadril",{flex:115,abd:2}),...both("joelho",{flex:105})}}},setup:"chao",hands:"fk",soltos:true,pegada:0.2,
       a:{pelve:{pos:[0,0,0],flex:-90},lombar:{flex:0},toracica:{flex:0},cervical:{flex:4},...both("quadril",{flex:2,abd:2}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-20}),...both("ombro",{flex:170,abd:8,rot:0}),...both("cotovelo",{flex:2}),...both("antebraco",{pron:0})},
       b:{pelve:{pos:[0,0.04,0],flex:-48},lombar:{flex:18},toracica:{flex:28},cervical:{flex:14},...both("quadril",{flex:70,abd:2}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-20}),...both("ombro",{flex:110,abd:8,rot:0}),...both("cotovelo",{flex:2}),...both("antebraco",{pron:0})},
       t:[[0.5,0],[1.0,1],[0.4,1],[1.4,0]],cam:[75,0.35,1.25,0],con:1,err:{b:{...both("quadril",{flex:95,abd:2}),...both("joelho",{flex:70})}}},
@@ -1000,7 +1000,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       t:[[0.5,0],[1.6,1],[0.4,1],[1.8,0]],cam:[20,1.2,1.3,0],con:1,err:{b:{...both("ombro",{flex:8,abd:62,rot:-70})}}},
     /* 1.16: mountain climber — push-up position on straight arms; the right knee comes to the chest and goes back. Mistake: the
        hips going up */
-    escalador:{setup:"flexao",hands:"chao",fixo:true,apoioPe:"e",gx:[0,0],
+    escalador:{vars:{"v.cr":{b:{quadril_d:{flex:108,abd:-22,rot:-12},lombar:{rot:-10},toracica:{rot:-6}}}},setup:"flexao",hands:"chao",fixo:true,apoioPe:"e",gx:[0,0],
       a:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:40})},
       b:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:2},cervical:{flex:-4},quadril_d:{flex:116,abd:4},joelho_d:{flex:140},quadril_e:{flex:0,abd:4},joelho_e:{flex:0},tornozelo_d:{flex:-40},tornozelo_e:{flex:-25},...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:40})},
       ease:{"joelho_d.flex":u=>Math.min(1,u*1.7)},t:[[0.2,0],[0.5,1],[0.15,1],[0.5,0]],cam:[62,0.35,1.25,0.1],con:1,err:{a:{quadril_e:{flex:30,abd:4},quadril_d:{flex:30,abd:4},lombar:{flex:10}},b:{quadril_e:{flex:30,abd:4},lombar:{flex:12}}}},
@@ -1065,7 +1065,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       b:{pelve:{pos:[0,0,0],incl:90},coluna:{flex:0},cervical:{incl:-10},ombro_e:{flex:165,abd:10,rot:0},cotovelo_e:{flex:120},ombro_d:{flex:60,abd:0,rot:30},cotovelo_d:{flex:70},quadril_d:{flex:0,abd:42,rot:0},quadril_e:{flex:0,abd:0,rot:0},joelho_e:{flex:15},joelho_d:{flex:2}},
       t:[[0.4,0],[0.9,1],[0.5,1],[1.1,0]],cam:[0,0.3,1.4,0],con:1,err:{b:{lombar:{rot:-14},toracica:{rot:-12},quadril_d:{flex:-10,abd:45,rot:0}}}},
     /* 1.17: side plank on the left forearm — a straight line from head to feet (a hold). Mistake: the hips dropping */
-    pranchalat:{setup:"lado",hands:"fk",pegada:0.2,
+    pranchalat:{vars:{"v.ab":{b:{quadril_d:{flex:0,abd:35}},t:[[0.5,0],[0.9,1],[0.4,1],[1.0,0]],con:1}},setup:"lado",hands:"fk",pegada:0.2,
       a:{pelve:{pos:[0,0,0],incl:77},coluna:{flex:0},cervical:{incl:-8},ombro_e:{flex:0,abd:77,rot:0},cotovelo_e:{flex:90},antebraco_e:{pron:0},ombro_d:{flex:0,abd:8,rot:0},cotovelo_d:{flex:90},...both("quadril",{flex:0,abd:0}),...both("joelho",{flex:0})},
       b:{pelve:{pos:[0,0,0],incl:77},coluna:{flex:0},cervical:{incl:-8},ombro_e:{flex:0,abd:77,rot:0},cotovelo_e:{flex:90},antebraco_e:{pron:0},ombro_d:{flex:0,abd:8,rot:0},cotovelo_d:{flex:90},...both("quadril",{flex:0,abd:0}),...both("joelho",{flex:0})},
       t:[[3,0]],cam:[0,0.3,1.4,0],con:0,err:{a:{lombar:{incl:-12},toracica:{incl:-6}},b:{lombar:{incl:-12},toracica:{incl:-6}}}},
@@ -1153,7 +1153,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       t:[[0.3,0],[0.7,1],[0.15,1],[0.7,0]],cam:[80,0.85,1.6,0.1],con:1,err:{a:{...STAND({pelve:{pos:[0,-0.32,-0.08],flex:30}}),coluna:{flex:6},cervical:{flex:-10},...both("quadril",{abd:14,rot:-12}),...both("ombro",{flex:40,abd:-2,rot:20}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:40})}}},
     /* 1.19: cable woodchop, high to low — side-on to a high pulley on the left; the hands go from above the left shoulder across to outside the right knee, trunk turning. Mistake: pulling only with the arms */
     lenhador:{setup:"pe",feet:{wide:0.12,giro:15},hands:"fk",holds:"corda",eq:["polia_lado"],lado:1,ph:1.95,pegada:1,
-      vars:{"e.el":{holds:null,eq:["elastico"],el:"poste",lado:1,ph:1.95,pegada:1},"e.ha":{holds:"db",dbCen:true,eq:[]}},
+      vars:{"e.el":{holds:null,eq:["elastico"],el:"poste",lado:1,ph:1.95,pegada:1},"e.ha":{holds:"db",dbCen:true,eq:[]},"v.bc":{ph:0.35,a:{...STAND({pelve:{pos:[0,-0.1,-0.03],flex:12}}),toracica:{rot:32,flex:12},lombar:{rot:10,flex:6},...both("ombro",{flex:35,abd:8,rot:0}),...both("cotovelo",{flex:10}),...both("antebraco",{pron:0})},b:{...STAND({pelve:{pos:[0,-0.03,0],flex:2}}),toracica:{rot:-32,incl:-6},lombar:{rot:-10},...both("ombro",{flex:150,abd:8,rot:0}),...both("cotovelo",{flex:10}),...both("antebraco",{pron:0})}}},
       a:{...STAND({pelve:{pos:[0,-0.03,0],flex:2}}),toracica:{rot:32,incl:6},lombar:{rot:10},...both("ombro",{flex:150,abd:8,rot:0}),...both("cotovelo",{flex:10}),...both("antebraco",{pron:0})},
       b:{...STAND({pelve:{pos:[0,-0.1,-0.03],flex:12}}),toracica:{rot:-32,flex:12},lombar:{rot:-10,flex:6},...both("ombro",{flex:35,abd:8,rot:0}),...both("cotovelo",{flex:10}),...both("antebraco",{pron:0})},
       t:[[0.5,0],[1.0,1],[0.4,1],[1.4,0]],cam:[0,1.1,1.6,0],con:1,err:{b:{...STAND({pelve:{pos:[0,-0.03,0],flex:2}}),toracica:{rot:20,incl:6},lombar:{rot:6},...both("ombro",{flex:40,abd:8,rot:0}),...both("cotovelo",{flex:90}),...both("antebraco",{pron:0})}}},
@@ -1296,7 +1296,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       via:[[0,"b",-0.04],[1,-0.11,-0.17],[1.2,0.03,-0.2],[1.4,0.15,-0.16],[2,"s",-0.15]],
       t:[[0.6,0],[0.9,1],[0.5,1.4],[0.6,2],[0.5,2],[2.2,0]],cam:[35,1.6,2.3,0],con:[1,1.4,2],err:{b:{pelve:{pos:[0,0,0],incl:10}}}},
     /* forearm plank: a straight line from the head to the heels, elbows under the shoulders — a hold */
-    prancha:{setup:"flexao",hands:"chao",antebraco:true,gx:[0,0],
+    prancha:{vars:{"v.ma":{antebraco:false,a:{...both("cotovelo",{flex:4}),...both("ombro",{flex:82,abd:10,rot:0})},b:{...both("cotovelo",{flex:4}),...both("ombro",{flex:82,abd:10,rot:0})}}},setup:"flexao",hands:"chao",antebraco:true,gx:[0,0],
       a:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:88}),...both("antebraco",{pron:40})},
       b:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:88}),...both("antebraco",{pron:40})},
       t:[[3,0]],cam:[62,0.3,1.15,0.2],con:0,err:{a:{lombar:{flex:-16},...both("quadril",{flex:-8,abd:4})},b:{lombar:{flex:-16},...both("quadril",{flex:-8,abd:4})}}},
