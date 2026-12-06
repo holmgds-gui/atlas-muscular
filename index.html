@@ -132,21 +132,20 @@ header{position:relative}
 
 .rt-fh{font-family:var(--f-display);font-size:18px;letter-spacing:.04em;text-transform:uppercase;margin:22px 2px 2px}.rt-fn{margin:0 2px 12px}.rt-est{margin:0;font-style:italic}
 .rt-q{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}.rt-qt{margin:0;font-size:20px}.rt-q>.muted-s{margin:-4px 0 2px}
-.rt-qd{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}.rt-qd>summary.rt-qs{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0;min-height:34px;min-width:0}
+.rt-qd{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}.rt-qd>summary.rt-qs{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0;min-height:44px;margin:-4px 0;min-width:0}
 .rt-qd>summary.rt-qs::-webkit-details-marker{display:none}
 .rt-qst{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px}
 .rt-qst b{font-size:18px;font-weight:700}.rt-qsum{font-size:13px;color:var(--muted)}
 .rt-qd:not([open]) .rt-qst{display:block;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rt-qd:not([open]) .rt-qst b{font-size:15px}
-.rt-qm{font-size:13px;color:var(--muted);flex:none;white-space:nowrap}
-.rt-qd[open] .rt-qsum{display:none}.rt-qd:not([open]) .rt-qm{display:none}
-.rt-qd .chev{color:var(--muted);flex:none;transition:transform .25s}.rt-qd[open] .chev{transform:rotate(180deg)}
+.rt-qd[open] .rt-qsum{display:none}
+.rt-qd .chev{border:0;background:none;border-radius:0;padding:0;min-width:44px;min-height:44px;margin:-10px -12px -10px 0;display:inline-grid;place-items:center;font-size:16px;color:var(--muted);flex:none;transition:transform .25s}.rt-qd[open] .chev{transform:rotate(180deg)}
 html.noanim .rt-qd .chev{transition:none}
 .rt-qb{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-top:2px;min-width:0}.rt-qb>.muted-s{margin:-4px 0 2px}
 .rt-qq{display:grid;gap:8px;min-width:0}.rt-qq>b{font-size:15px;line-height:1.35;display:flex;gap:8px;align-items:baseline}
 .rt-qn{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:11px;background:var(--target);color:#fff;font-size:13px;font-weight:700}
 .rt-qq .chips button{font-size:15px;padding:8px 14px}.rt-qhint{margin:2px 0 0;font-size:14px;color:var(--muted)}
-.rt-res{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}.rt-res h4{margin:0;font-size:20px;line-height:1.2}.rt-res>p{margin:0}
+.rt-res{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;border-top:1px solid var(--line);padding-top:12px;margin-top:4px;scroll-margin-top:12px}.rt-res h4{margin:0;font-size:20px;line-height:1.2}.rt-res>p{margin:0}
 .rt-note{font-size:13px;line-height:1.4;color:var(--ink);background:var(--surface2);border-radius:12px;padding:9px 12px;margin:0}
 .rt-tag{justify-self:start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--target);border-radius:6px;padding:3px 8px}
 .rt-wk{list-style:none;margin:0;padding:0;display:grid;gap:2px}.rt-wk li{display:flex;gap:10px}.rt-wk li b{min-width:34px;flex:none;white-space:nowrap;color:var(--muted)}
@@ -5286,7 +5285,7 @@ const RT_TIME=[30,45,60,90];
 const RT_QLV={b:[["Menos de 6 meses","Less than 6 months","Menos de 6 meses"],"<6m"],m:[["6 meses a 2 anos","6 months to 2 years","6 meses a 2 años"],"6m–2a"],a:[["Mais de 2 anos","More than 2 years","Más de 2 años"],"2a+"]};
 const RT_QGO={h:RT_GO.h,f:RT_GO.f,g:RT_GO.g,p:["Perder gordura","Lose fat","Perder grasa"],s:["Parte de cima","Upper body","Tren superior"],c:["Saúde e condicionamento","Health and fitness","Salud y condición física"],o:["Abdômen e core","Abs and core","Abdomen y core"]};
 let rtQ=LS.get("atlas-rtq",{}),rtQi=0,rtQc=LS.get("atlas-rtqc",0)?1:0;const rtDO=new Set(),rtMC={};
-const rtQL=()=>RT_QLV[rtQ.l]?rtQ.l:rtLv;
+const rtQL=()=>RT_QLV[rtQ.l]?rtQ.l:rtLv,rtAll=()=>!!(rtQ.w&&rtQ.t&&rtQ.d&&rtQ.l&&rtQ.g);
 function rtMeta(c){const key=c.lv+":"+c.t+":"+c.k;if(rtMC[key])return rtMC[key];
   const wIds=[...new Set(c.week.map(x=>x[0]))];
   if(!wIds.length&&c.t==="pg")RF_BY[c.k].w.forEach((_,i)=>wIds.push("f_"+c.k+"_"+i));
@@ -5343,7 +5342,7 @@ function rtQuiz(){const R=rtPick(),r=R[Math.min(rtQi,R.length-1)],lvQ=rtQL();
     ${q(1,tx("Onde você treina?","Where do you train?","¿Dónde entrenas?"),Object.keys(RT_WHERE).map(w=>`<button data-rtq="w:${w}" aria-pressed="${rtQ.w===w}">${esc(p3(RT_WHERE[w]))}</button>`).join(""))}
     ${q(2,tx("Quanto tempo por treino?","Time per workout?","¿Cuánto tiempo por entreno?"),RT_TIME.map(t=>`<button data-rtq="t:${t}" aria-pressed="${rtQ.t===t}">${t} min</button>`).join(""))}
     ${q(3,tx("Quantos dias por semana você pode treinar?","How many days a week can you train?","¿Cuántos días por semana puedes entrenar?"),[1,2,3,4,5,6,7].map(d=>`<button data-rtq="d:${d}" aria-pressed="${rtQ.d===d}">${d}</button>`).join(""))}
-    ${q(4,tx("Há quanto tempo você treina?","How long have you been training?","¿Cuánto tiempo llevas entrenando?"),Object.keys(RT_QLV).map(k=>`<button data-rtq="l:${k}" aria-pressed="${lvQ===k}">${esc(p3(RT_QLV[k][0]))}</button>`).join(""))}
+    ${q(4,tx("Há quanto tempo você treina?","How long have you been training?","¿Cuánto tiempo llevas entrenando?"),Object.keys(RT_QLV).map(k=>`<button data-rtq="l:${k}" aria-pressed="${rtQ.l===k}">${esc(p3(RT_QLV[k][0]))}</button>`).join(""))}
     ${q(5,tx("O que você mais quer?","What do you want most?","¿Qué es lo que más quieres?"),Object.keys(RT_QGO).map(g=>`<button data-rtq="g:${g}" aria-pressed="${rtQ.g===g}">${esc(p3(RT_QGO[g]))}</button>`).join(""))}`;
   let h=`<section class="card rt-q">`;
   if(!r)h+=`<h3 class="rt-qt">${tx("Qual treino é para mim?","Which plan is for me?","¿Qué entreno es para mí?")}</h3><div class="rt-qb">${qs}</div>
@@ -5351,7 +5350,7 @@ function rtQuiz(){const R=rtPick(),r=R[Math.min(rtQi,R.length-1)],lvQ=rtQL();
   else{const sumP=[];if(rtQ.w)sumP.push(p3(RT_WHERE_S[rtQ.w]));if(rtQ.t)sumP.push(rtQ.t+" min");sumP.push(nDias(rtQ.d));sumP.push(RT_QLV[lvQ][1]);
     sumP.push(p3(RT_QGO[rtQ.g]||RT_GO[rtQ.g]||RT_GO.h));
     const qSum=" · "+sumP.join(" · ");
-    h+=`<details class="rt-qd"${rtQc?"":" open"}><summary class="rt-qs"><span class="rt-qst"><b>${tx("Qual treino é para mim?","Which plan is for me?","¿Qué entreno es para mí?")}</b><span class="rt-qsum">${esc(qSum)}</span></span><span class="rt-qm">${tx("Recolher","Minimize","Minimizar")}</span><span class="chev" aria-hidden="true">▾</span></summary><div class="rt-qb">${qs}</div></details>`;
+    h+=`<details class="rt-qd"${rtQc?"":" open"}><summary class="rt-qs"><span class="rt-qst"><b>${tx("Qual treino é para mim?","Which plan is for me?","¿Qué entreno es para mí?")}</b><span class="rt-qsum">${esc(qSum)}</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="rt-qb">${qs}</div></details>`;
     const ids=[...new Set(r.week.map(x=>x[0]))].concat(r.t==="pg"?RF_BY[r.k].w.map((x,i)=>"f_"+r.k+"_"+i):[]);
     const notes=[];
     if(rtQ.g==="p")notes.push(tx("Na perda de gordura, o que mais pesa é a alimentação; some cardio na semana (Hoje › Registrar cardio).","For fat loss, diet matters most; add cardio during the week (Today › Log cardio).","Para perder grasa, lo que más pesa es la alimentación; suma cardio en la semana (Hoy › Registrar cardio)."));
@@ -5363,8 +5362,9 @@ function rtQuiz(){const R=rtPick(),r=R[Math.min(rtQi,R.length-1)],lvQ=rtQL();
       if(rtQ.d===7&&r.days<7)bits.push(tx("os treinos vão até 6 dias para manter descanso","plans go up to 6 days to keep a rest day","los entrenos van hasta 6 días para dejar descanso"));
       else if(r.missD)bits.push(tx(`${nDias(r.days)} por semana`,`${nDias(r.days)} a week`,`${nDias(r.days)} por semana`));
       notes.push(tx("Mostrando o treino mais próximo ("+bits.join("; ")+").","Showing the closest plan ("+bits.join("; ")+").","Mostrando el entreno más cercano ("+bits.join("; ")+")."))}
+    const lvTxt=lvQ==="m"?tx("Intermediário","Intermediate","Intermedio"):p3(RT_LV[r.lv]);
     h+=`<div class="rt-res"><span class="rt-tag">${tx("Indicado para você","Suggested for you","Indicado para ti")}</span><h4>${esc(r.n)}</h4>
-      <p class="muted-s">${nDias(r.days)} ${tx("por semana","a week","por semana")} · ~${r.estMin} min · ${p3(RT_LV[r.lv])}${r.where!=="acad"?" · "+esc(p3(RT_WHERE_S[r.where])):""} · ${r.go.split("").map(g=>esc(p3(RT_GO[g]))).join(" + ")}</p>
+      <p class="muted-s">${nDias(r.days)} ${tx("por semana","a week","por semana")} · ~${r.estMin} min · ${esc(lvTxt)}${r.where!=="acad"?" · "+esc(p3(RT_WHERE_S[r.where])):""} · ${r.go.split("").map(g=>esc(p3(RT_GO[g]))).join(" + ")}</p>
       <p class="rt-d">${esc(r.d)}</p>${r.est?`<p class="muted-s rt-est">${rtEst()}</p>`:""}
       ${notes.map(nt=>`<p class="rt-note">${esc(nt)}</p>`).join("")}
       ${r.week.length?`<div class="rt-week"><b>${tx("Sua semana","Your week","Tu semana")}</b><ul class="rt-wk">${r.week.map(([id,d])=>`<li><b>${DSH[d]}</b>${esc(p3(RT.find(w=>w.id===id).n))}</li>`).join("")}</ul></div>`:""}
@@ -5437,7 +5437,7 @@ $("fichaBody").addEventListener("toggle",e=>{const d=e.target;
 $("fichaBody").addEventListener("click",e=>{
   const v=e.target.closest("[data-fv]");if(v){fView=v.dataset.fv;LS.set("atlas-fview",fView);renderFicha();pageEnter();return}
   const l=e.target.closest("[data-rtlv]");if(l){rtLv=l.dataset.rtlv;LS.set("atlas-rtlv",rtLv);rtQ.l=rtLv;LS.set("atlas-rtq",rtQ);rtOpen=null;rtQi=0;renderFicha();return}
-  const q=e.target.closest("[data-rtq]");if(q){const [k,v]=q.dataset.rtq.split(":");rtQ[k]=(k==="d"||k==="t")?+v:v;if(k==="l"){rtLv=v==="b"?"b":"a";LS.set("atlas-rtlv",rtLv)}LS.set("atlas-rtq",rtQ);rtQi=0;rtOpen=null;renderFicha();return}
+  const q=e.target.closest("[data-rtq]");if(q){const [k,v]=q.dataset.rtq.split(":");const wasAll=rtAll();rtQ[k]=(k==="d"||k==="t")?+v:v;if(k==="l"){rtLv=v==="b"?"b":"a";LS.set("atlas-rtlv",rtLv)}LS.set("atlas-rtq",rtQ);rtQi=0;rtOpen=null;const autoCol=!wasAll&&rtAll();if(autoCol){rtQc=1;LS.set("atlas-rtqc",1)}renderFicha();if(autoCol){const res=document.querySelector(".rt-res");if(res)res.scrollIntoView({behavior:noAnim()?"auto":"smooth",block:"start"})}return}
   const qi=e.target.closest("[data-rtqi]");if(qi){rtQi=+qi.dataset.rtqi;rtOpen=null;renderFicha();return}
   const m=e.target.closest("[data-rtm]");if(m){rtMus=m.dataset.rtm||null;rtOpen=null;renderFicha();return}
   const tp=e.target.closest("[data-rttp]");if(tp){rtTp=tp.dataset.rttp;LS.set("atlas-rttp",rtTp);rtOpen=null;renderFicha();return}

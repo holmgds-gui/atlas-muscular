@@ -47,14 +47,14 @@ const { chromium } = require("playwright");
   }
   console.log("1 data & equipment check OK", dataCheck.metaCheck.length);
 
-  // 2) Test typical quiz UI interactions & combinations
+  // 2) Test auto-collapse on 5th tap + NO auto-collapse on later edits + typical combinations
   await page.click('.btabs button[data-tab="ficha"]');
   await page.click('button[data-fv="prontos"]');
   await page.waitForSelector('.rt-q');
 
   const clickQ = async (kv) => {
     await page.click(`.rt-q [data-rtq="${kv}"]`);
-    await page.waitForTimeout(60);
+    await page.waitForTimeout(80);
   };
   const topRes = async () => page.evaluate(() => ({
     title: document.querySelector('.rt-res h4')?.textContent?.trim(),
@@ -63,18 +63,55 @@ const { chromium } = require("playwright");
     weekCount: document.querySelectorAll('.rt-res .rt-wk li').length,
   }));
 
-  // 2a) Casa halteres + 45m + 2d + <6m (b) + Ganhar músculo (h) -> hfb
-  await clickQ("w:casa"); await clickQ("t:45"); await clickQ("d:2"); await clickQ("l:b"); await clickQ("g:h");
+  // 2a) Answering first 4 stays open; 5th tap auto-collapses & scrolls to .rt-res!
+  await clickQ("w:casa");
+  assert(await page.locator('.rt-qd').count() === 0, "2a pre-5 should not render collapsible summary yet");
+  await clickQ("t:45"); await clickQ("d:2"); await clickQ("l:b");
+  assert(await page.evaluate(() => document.querySelector('.rt-res') === null), "2a should stay unanswered until goal is tapped");
+  // 5th tap -> auto-collapse + scroll
+  await clickQ("g:h");
+  await page.waitForTimeout(250);
+  const autoCol = await page.evaluate(() => {
+    const det = document.querySelector('.rt-qd');
+    const sum = det.querySelector('.rt-qs');
+    const chev = det.querySelector('.chev');
+    const cs = getComputedStyle(chev);
+    const cr = chev.getBoundingClientRect();
+    const rr = document.querySelector('.rt-res').getBoundingClientRect();
+    return {
+      open: det.open,
+      ls: localStorage.getItem('atlas-rtqc'),
+      hasRecolherText: sum.textContent.includes('Recolher'),
+      chevBorder: cs.borderTopWidth,
+      chevBg: cs.backgroundColor,
+      chevW: Math.round(cr.width),
+      chevH: Math.round(cr.height),
+      sumH: Math.round(sum.getBoundingClientRect().height),
+      resInView: rr.top >= 0 && rr.top < 360,
+    };
+  });
+  assert(autoCol.open === false && autoCol.ls === "1", "2a 5th tap must auto-collapse + save atlas-rtqc=1: " + JSON.stringify(autoCol));
+  assert(!autoCol.hasRecolherText, "2a must not show 'Recolher' text: " + JSON.stringify(autoCol));
+  assert(autoCol.chevBorder === "0px" && autoCol.chevBg === "rgba(0, 0, 0, 0)", "2a arrow must have no border/box: " + JSON.stringify(autoCol));
+  assert(autoCol.chevW >= 44 && autoCol.chevH >= 44 && autoCol.sumH >= 44, "2a arrow/summary touch >= 44px: " + JSON.stringify(autoCol));
+  assert(autoCol.resInView, "2a must scroll to .rt-res: " + JSON.stringify(autoCol));
   let res = await topRes();
   assert(/casa.*corpo inteiro/i.test(res.title), "2a casa 2d -> " + res.title);
   assert(res.notes.length === 0, "2a expected 0 fallback notes, got " + JSON.stringify(res.notes));
-  console.log("2a casa 2d:", res.title);
+  console.log("2a auto-collapse + casa 2d OK:", res.title, autoCol);
 
-  // 2b) Casa halteres + 60m + 4d + 6m-2a (m) + h -> hul
+  // Reopen summary and verify changing answers with all 5 answered does NOT auto-collapse!
+  await page.click('.rt-qd > summary.rt-qs');
+  await page.waitForTimeout(250);
+  assert(await page.evaluate(() => document.querySelector('.rt-qd').open === true), "2b reopen before comparing");
+
+  // 2b) Casa halteres + 60m + 4d + 6m-2a (m) + h -> hul + label "Intermediário"
   await clickQ("t:60"); await clickQ("d:4"); await clickQ("l:m");
+  assert(await page.evaluate(() => document.querySelector('.rt-qd').open === true), "2b changing answer must NOT auto-collapse");
   res = await topRes();
   assert(/casa.*superior/i.test(res.title), "2b casa 4d m -> " + res.title);
-  console.log("2b casa 4d m:", res.title);
+  assert(/Intermediário/.test(res.sub), "2b expected 'Intermediário' in result sub: " + res.sub);
+  console.log("2b stay-open compare + Intermediário OK:", res.title, res.sub);
 
   // Verify clicking "Adicionar a semana toda" in quiz adds exact displayed week (4 workouts)
   await page.click('.rt-res [data-rt="week"]');
@@ -147,7 +184,7 @@ const { chromium } = require("playwright");
   assert(colState.open === false && colState.ls === "1", "3b expected collapsed + ls=1: " + JSON.stringify(colState));
   assert(!colState.overflowX, "3b collapsed card overflowed horizontally: " + JSON.stringify(colState));
   assert(colState.resVisible, "3b .rt-res must stay visible when collapsed");
-  assert(colState.sumHeight <= 44, "3b collapsed summary should be 1 line (height=" + colState.sumHeight + ")");
+  assert(colState.sumHeight <= 48, "3b collapsed summary should be 1 line (height=" + colState.sumHeight + ")");
   console.log("3b collapsed OK:", colState);
 
   // Reload remembers collapsed state
@@ -210,9 +247,10 @@ const { chromium } = require("playwright");
   await page3.waitForSelector('.rt-res .rt-note');
   const esRes = await page3.evaluate(() => ({
     q1: document.querySelectorAll('.rt-qq b')[0]?.textContent,
+    sub: document.querySelector('.rt-res > p.muted-s')?.textContent,
     note: document.querySelector('.rt-res .rt-note')?.textContent,
   }));
-  assert(/Dónde entrenas/i.test(esRes.q1) && /alimentación/i.test(esRes.note), "4b ES failed: " + JSON.stringify(esRes));
+  assert(/Dónde entrenas/i.test(esRes.q1) && /Intermedio/.test(esRes.sub) && /alimentación/i.test(esRes.note), "4b ES failed: " + JSON.stringify(esRes));
   console.log("4b ES OK:", esRes);
 
   assert(errs.length === 0, "pageerrors: " + JSON.stringify(errs));
