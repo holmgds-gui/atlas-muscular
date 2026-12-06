@@ -131,11 +131,23 @@ header{position:relative}
 .rt-fs{display:grid;gap:8px}.rt-fs h4{margin:8px 0 0}.chips.cwrap{flex-wrap:wrap;overflow:visible;padding:0;touch-action:auto;overscroll-behavior-x:auto}.rt-fs .chips button{font-size:14px;padding:7px 12px}
 
 .rt-fh{font-family:var(--f-display);font-size:18px;letter-spacing:.04em;text-transform:uppercase;margin:22px 2px 2px}.rt-fn{margin:0 2px 12px}.rt-est{margin:0;font-style:italic}
-.rt-q{display:grid;gap:10px}.rt-qt{margin:0;font-size:20px}.rt-q>.muted-s{margin:-4px 0 2px}
-.rt-qq{display:grid;gap:8px}.rt-qq>b{font-size:15px;line-height:1.35;display:flex;gap:8px;align-items:baseline}
+.rt-q{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}.rt-qt{margin:0;font-size:20px}.rt-q>.muted-s{margin:-4px 0 2px}
+.rt-qd{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}.rt-qd>summary.rt-qs{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0;min-height:34px;min-width:0}
+.rt-qd>summary.rt-qs::-webkit-details-marker{display:none}
+.rt-qst{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px}
+.rt-qst b{font-size:18px;font-weight:700}.rt-qsum{font-size:13px;color:var(--muted)}
+.rt-qd:not([open]) .rt-qst{display:block;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-qd:not([open]) .rt-qst b{font-size:15px}
+.rt-qm{font-size:13px;color:var(--muted);flex:none;white-space:nowrap}
+.rt-qd[open] .rt-qsum{display:none}.rt-qd:not([open]) .rt-qm{display:none}
+.rt-qd .chev{color:var(--muted);flex:none;transition:transform .25s}.rt-qd[open] .chev{transform:rotate(180deg)}
+html.noanim .rt-qd .chev{transition:none}
+.rt-qb{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-top:2px;min-width:0}.rt-qb>.muted-s{margin:-4px 0 2px}
+.rt-qq{display:grid;gap:8px;min-width:0}.rt-qq>b{font-size:15px;line-height:1.35;display:flex;gap:8px;align-items:baseline}
 .rt-qn{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:11px;background:var(--target);color:#fff;font-size:13px;font-weight:700}
 .rt-qq .chips button{font-size:15px;padding:8px 14px}.rt-qhint{margin:2px 0 0;font-size:14px;color:var(--muted)}
-.rt-res{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}.rt-res h4{margin:0;font-size:20px;line-height:1.2}.rt-res>p{margin:0}
+.rt-res{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}.rt-res h4{margin:0;font-size:20px;line-height:1.2}.rt-res>p{margin:0}
+.rt-note{font-size:13px;line-height:1.4;color:var(--ink);background:var(--surface2);border-radius:12px;padding:9px 12px;margin:0}
 .rt-tag{justify-self:start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--target);border-radius:6px;padding:3px 8px}
 .rt-wk{list-style:none;margin:0;padding:0;display:grid;gap:2px}.rt-wk li{display:flex;gap:10px}.rt-wk li b{min-width:34px;flex:none;white-space:nowrap;color:var(--muted)}
 .rt-alt{display:grid;gap:6px;margin-top:4px}.rt-alt .chips button{font-size:13px;padding:6px 11px;text-align:left}
@@ -4936,9 +4948,33 @@ const RT_SP=[
   x:[["Os estudos mostram que treinar 2× por semana costuma ser um pouco melhor, mas o que mais pesa é o total de séries da semana (10–20 por músculo).","Para não passar de ~11 séries no mesmo dia, cada treino tem de 6 a 12 séries do músculo principal.","Use um treino avulso (ex.: só glúteos) junto de outra divisão, ou a semana pronta de 5–6 dias.","Espere 48–72 h antes de treinar o mesmo músculo de novo e termine cada série com 0–3 repetições de sobra (perto da falha)."],
      ["Studies show training 2× a week tends to be slightly better, but what matters most is the total weekly sets (10–20 per muscle).","To stay around ~11 sets in one day, each workout has 6 to 12 sets for the main muscle.","Use a single workout (e.g. glutes only) alongside another split, or the ready-made 5–6 day week.","Wait 48–72 hours before training the same muscle again, and end each set with 0–3 reps in reserve (close to failure)."],
      ["Los estudios muestran que entrenar 2× por semana suele ser un poco mejor, pero lo que más pesa es el total de series de la semana (10–20 por músculo).","Para no pasar de ~11 series en el mismo día, cada entreno tiene de 6 a 12 series del músculo principal.","Usa un entreno suelto (p. ej., solo glúteos) junto con otra división, o la semana lista de 5–6 días.","Espera 48–72 h antes de entrenar el mismo músculo de nuevo y termina cada serie con 0–3 repeticiones de sobra (cerca del fallo)."]],
-  w:{b:[["iso_b_peito",0],["iso_b_costas",1],["iso_b_quad",2],["iso_b_ombbra",3],["iso_b_glupost",4]],a:[["iso_a_peito",0],["iso_a_costas",1],["iso_a_quad",2],["iso_a_ombros",3],["iso_a_bracos",4],["iso_a_post",5]]}}];
+  w:{b:[["iso_b_peito",0],["iso_b_costas",1],["iso_b_quad",2],["iso_b_ombbra",3],["iso_b_glupost",4]],a:[["iso_a_peito",0],["iso_a_costas",1],["iso_a_quad",2],["iso_a_ombros",3],["iso_a_bracos",4],["iso_a_post",5]]}},
+ {k:"hfb",n:["Em casa (halteres): corpo inteiro","At home (dumbbells): full body","En casa (mancuernas): cuerpo completo"],
+  d:["Todos os grupos só com halteres e peso do corpo, 2 ou 3 dias por semana. Fácil de encaixar em casa sem máquinas nem barra.","Every group with dumbbells and bodyweight only, 2 or 3 days a week. Easy to fit at home with no machines or barbell.","Todos los grupos solo con mancuernas y peso corporal, 2 o 3 días por semana. Fácil de hacer en casa sin máquinas ni barra."],
+  x:[["Só usa halteres e peso do corpo em todos os treinos.","Iniciante: 2 dias (A e B); avançado: 3 dias (A, B e C) alternando estímulos.","Espere 48–72 h antes de repetir o mesmo músculo e pare 0–3 repetições antes da falha."],
+     ["Uses dumbbells and bodyweight only across all workouts.","Beginner: 2 days (A and B); advanced: 3 days (A, B and C) rotating stimuli.","Wait 48–72 hours before repeating a muscle and stop 0–3 reps short of failure."],
+     ["Usa solo mancuernas y peso corporal en todos los entrenos.","Principiante: 2 días (A y B); avanzado: 3 días (A, B y C) alternando estímulos.","Espera 48–72 h antes de repetir el mismo músculo y para 0–3 repeticiones antes del fallo."]],
+  w:{b:[["hfb_b_a",0],["hfb_b_b",3]],a:[["hfb_a_a",0],["hfb_a_b",2],["hfb_a_c",4]]}},
+ {k:"hul",n:["Em casa (halteres): superior / inferior","At home (dumbbells): upper / lower","En casa (mancuernas): superior / inferior"],
+  d:["Divisão de 4 dias só com halteres e peso do corpo: dois dias para parte de cima e dois para pernas, cada músculo 2× na semana.","A 4-day split with dumbbells and bodyweight only: two upper-body days and two leg days, each muscle twice a week.","División de 4 días solo con mancuernas y peso corporal: dos días de tren superior y dos de piernas, cada músculo 2× por semana."],
+  x:[["Equilíbrio para treinar em casa 4 vezes por semana com halteres.","Alterna Superior A, Inferior A, descanso, Superior B e Inferior B.","Termine cada série com 0–3 repetições de sobra."],
+     ["Balanced 4-day home plan with dumbbells.","Alternates Upper A, Lower A, rest, Upper B and Lower B.","Finish each set with 0–3 reps in reserve."],
+     ["Equilibrio para entrenar en casa 4 veces por semana con mancuernas.","Alterna Superior A, Inferior A, descanso, Superior B e Inferior B.","Termina cada serie con 0–3 repeticiones de margen."]],
+  w:{b:[["hul_b_sa",0],["hul_b_ia",1],["hul_b_sb",3],["hul_b_ib",4]],a:[["hul_a_sa",0],["hul_a_ia",1],["hul_a_sb",3],["hul_a_ib",4]]}},
+ {k:"cfb",n:["Só peso do corpo: corpo inteiro","Bodyweight only: full body","Solo peso corporal: cuerpo completo"],
+  d:["Treino completo sem equipamentos, 2 ou 3 dias por semana: empurrar, puxar, pernas e abdômen usando só o peso do corpo.","Complete no-equipment plan, 2 or 3 days a week: push, pull, legs and abs using bodyweight only.","Entreno completo sin equipo, 2 o 3 días por semana: empuje, tirón, piernas y abdomen usando solo el peso corporal."],
+  x:[["Sem halteres nem máquinas: usa chão, banco/cadeira e barra fixa ou remada invertida.","Iniciante: 2 dias (A e B); avançado: 3 dias (A, B e C) com progressões mais exigentes.","Leve cada série perto da falha (0–3 repetições de sobra)."],
+     ["No dumbbells or machines: uses floor, bench/chair and pull-up bar or inverted row.","Beginner: 2 days (A and B); advanced: 3 days (A, B and C) with harder progressions.","Take each set close to failure (0–3 reps in reserve)."],
+     ["Sin mancuernas ni máquinas: usa suelo, banco/silla y barra fija o remo invertido.","Principiante: 2 días (A y B); avanzado: 3 días (A, B y C) con progresiones más exigentes.","Lleva cada serie cerca del fallo (0–3 repeticiones de margen)."]],
+  w:{b:[["cfb_b_a",0],["cfb_b_b",3]],a:[["cfb_a_a",0],["cfb_a_b",2],["cfb_a_c",4]]}},
+ {k:"cuc",n:["Só peso do corpo: parte de cima + core","Bodyweight only: upper body + core","Solo peso corporal: tren superior + core"],
+  d:["Foco em peito, costas, ombros, braços e abdômen usando só o peso do corpo, 3 vezes por semana.","Focus on chest, back, shoulders, arms and abs using bodyweight only, 3 times a week.","Foco en pecho, espalda, hombros, brazos y abdomen usando solo peso corporal, 3 veces por semana."],
+  x:[["Três treinos curtos só com o peso do corpo, priorizando parte de cima e core.","Cada dia mistura empurrar, puxar e exercícios diretos de abdômen/lombar.","Espere 48 h entre os treinos e termine perto da falha."],
+     ["Three short bodyweight-only sessions focused on upper body and core.","Each day pairs push, pull and direct abs/lower-back work.","Rest 48 h between sessions and stop close to failure."],
+     ["Tres entrenos cortos solo con peso corporal, priorizando tren superior y core.","Cada día combina empuje, tirón y trabajo directo de abdomen y lumbar.","Espera 48 h entre entrenos y termina cerca del fallo."]],
+  w:{b:[["cuc_b_a",0],["cuc_b_b",2],["cuc_b_c",4]],a:[["cuc_a_a",0],["cuc_a_b",2],["cuc_a_c",4]]}}];
 const RT_LV={b:["Iniciante","Beginner","Principiante"],a:["Avançado","Advanced","Avanzado"]};
-const T3=(pt,en,es)=>[pt,en,es];
+const T3=(pt,en,es)=>[pt,en,es],MX=tx("máx","max","máx");
 const RT=[
  /* full body */
  {id:"fb_b_a",sp:"fb",lv:"b",n:T3("Corpo inteiro A","Full body A","Cuerpo completo A"),it:[["legpress",{},3,"10-12"],["supino",{e:"ma"},3,"10-12"],["puxada",{},3,"10-12"],["desenv",{e:"ma"},2,"10-12"],["flexora",{},2,"10-15"],["pant",{},3,"12-15"],["prancha",{},2,"30-45 s"]]},
@@ -4998,13 +5034,38 @@ const RT=[
  {id:"iso_a_trap",sp:"iso",lv:"a",g:"trapezio",n:T3("Trapézio","Traps","Trapecio"),it:[["encolh",{},4,"8-12"],["rackpull",{},3,"5-8"],["remalta",{w:"tr"},3,"10-12"],["kelso",{},3,"10-12"],["farmer",{},2,"30-40 s"]]},
  {id:"iso_a_lomb",sp:"iso",lv:"a",g:"lombar",n:T3("Lombar","Lower back","Zona lumbar"),it:[["terra",{},3,"5"],["bomdia",{},3,"8-10"],["extlombar",{e:"an"},3,"10-12"],["swing",{},3,"15"]]},
  {id:"iso_a_adut",sp:"iso",lv:"a",g:"adutores",n:T3("Adutores (parte de dentro da coxa)","Adductors (inner thigh)","Aductores (parte interna del muslo)"),it:[["agach",{pe:"su"},4,"6-10"],["aflateral",{},3,"8-12"],["copenhagen",{},3,"20-30 s"],["aducao",{},3,"12-15"]]},
- {id:"iso_a_ante",sp:"iso",lv:"a",g:"antebraco",n:T3("Antebraço e pegada","Forearms and grip","Antebrazo y agarre"),it:[["farmer",{},3,"30-40 s"],["punho",{},3,"12-15"],["punho",{g:"pr"},3,"12-15"],["zottman",{},3,"10-12"],["hang",{},2,"30-60 s"]]}];
+ {id:"iso_a_ante",sp:"iso",lv:"a",g:"antebraco",n:T3("Antebraço e pegada","Forearms and grip","Antebrazo y agarre"),it:[["farmer",{},3,"30-40 s"],["punho",{},3,"12-15"],["punho",{g:"pr"},3,"12-15"],["zottman",{},3,"10-12"],["hang",{},2,"30-60 s"]]},
+ /* em casa com halteres */
+ {id:"hfb_b_a",sp:"hfb",lv:"b",n:T3("Casa corpo inteiro A","Home full body A","Casa cuerpo completo A"),it:[["agach",{e:"ha"},3,"10-12"],["supino",{e:"ha"},3,"10-12"],["serrote",{},3,"10-12"],["desenv",{},2,"10-12"],["stiff",{e:"ha"},2,"10-12"],["prancha",{},2,"30-45 s"]]},
+ {id:"hfb_b_b",sp:"hfb",lv:"b",n:T3("Casa corpo inteiro B","Home full body B","Casa cuerpo completo B"),it:[["afundo",{},3,"10-12"],["supino",{b:"in",e:"ha"},3,"10-12"],["remcurv",{e:"ha"},3,"10-12"],["hipthrust",{ap:"ch",e:"ha"},2,"12-15"],["elevlat",{},2,"12-15"],["crunch",{},2,"12-15"]]},
+ {id:"hfb_a_a",sp:"hfb",lv:"a",n:T3("Casa corpo inteiro A","Home full body A","Casa cuerpo completo A"),it:[["agach",{e:"ha"},3,"8-12"],["supino",{e:"ha"},3,"8-12"],["remcurv",{e:"ha"},3,"8-12"],["desenv",{},3,"8-12"],["stiff",{e:"ha"},3,"8-12"],["frances",{e:"ha"},2,"10-12"],["crunch",{},2,"12-15"]]},
+ {id:"hfb_a_b",sp:"hfb",lv:"a",n:T3("Casa corpo inteiro B","Home full body B","Casa cuerpo completo B"),it:[["stiff",{e:"ha"},3,"8-12"],["serrote",{},3,"8-12"],["supino",{b:"in",e:"ha"},3,"8-12"],["afundo",{dir:"bu"},3,"8-12"],["elevlat",{},3,"12-15"],["rosca",{e:"ha"},3,"10-12"]]},
+ {id:"hfb_a_c",sp:"hfb",lv:"a",n:T3("Casa corpo inteiro C","Home full body C","Casa cuerpo completo C"),it:[["afundo",{dir:"tr"},3,"10-12"],["remapoiada",{e:"ha"},3,"10-12"],["crucifixo",{e:"ha"},3,"12-15"],["hipthrust",{ap:"ch",e:"ha"},3,"10-12"],["crucinv",{e:"ha"},3,"12-15"],["rinclinada",{},2,"10-12"],["pant",{e:"ha"},3,"12-15"]]},
+ {id:"hul_b_sa",sp:"hul",lv:"b",n:T3("Casa superior A","Home upper A","Casa superior A"),it:[["supino",{e:"ha"},3,"10-12"],["serrote",{},3,"10-12"],["desenv",{},2,"10-12"],["rosca",{e:"ha"},2,"10-12"],["frances",{e:"ha"},2,"10-15"]]},
+ {id:"hul_b_ia",sp:"hul",lv:"b",n:T3("Casa inferior A","Home lower A","Casa inferior A"),it:[["agach",{e:"ha"},3,"10-12"],["stiff",{e:"ha"},3,"10-12"],["hipthrust",{ap:"ch",e:"ha"},2,"12-15"],["pant",{e:"ha"},3,"12-15"],["prancha",{},2,"30-45 s"]]},
+ {id:"hul_b_sb",sp:"hul",lv:"b",n:T3("Casa superior B","Home upper B","Casa superior B"),it:[["supino",{b:"in",e:"ha"},3,"10-12"],["remcurv",{e:"ha"},3,"10-12"],["elevlat",{},2,"12-15"],["concentrada",{},2,"10-12"],["testa",{e:"ha"},2,"10-15"]]},
+ {id:"hul_b_ib",sp:"hul",lv:"b",n:T3("Casa inferior B","Home lower B","Casa inferior B"),it:[["afundo",{},3,"10-12"],["stiff",{e:"ha",l:"un"},2,"10-12"],["stepup",{},2,"10-12"],["pant",{e:"ha"},3,"12-15"],["crunch",{},2,"12-15"]]},
+ {id:"hul_a_sa",sp:"hul",lv:"a",n:T3("Casa superior A","Home upper A","Casa superior A"),it:[["supino",{e:"ha"},4,"8-12"],["remcurv",{e:"ha"},4,"8-12"],["desenv",{},3,"8-12"],["crucifixo",{e:"ha"},3,"12-15"],["rosca",{e:"ha"},2,"10-12"],["testa",{e:"ha"},2,"10-12"]]},
+ {id:"hul_a_ia",sp:"hul",lv:"a",n:T3("Casa inferior A","Home lower A","Casa inferior A"),it:[["agach",{e:"ha"},4,"8-12"],["stiff",{e:"ha"},3,"8-12"],["afundo",{dir:"bu"},3,"8-12"],["pant",{e:"ha"},4,"12-15"],["elevpernas",{e:"ch"},3,"10-15"]]},
+ {id:"hul_a_sb",sp:"hul",lv:"a",n:T3("Casa superior B","Home upper B","Casa superior B"),it:[["supino",{b:"in",e:"ha"},4,"8-12"],["serrote",{},4,"8-12"],["elevlat",{},3,"12-15"],["crucinv",{e:"ha"},3,"12-15"],["rinclinada",{},2,"10-12"],["frances",{e:"ha"},2,"10-12"]]},
+ {id:"hul_a_ib",sp:"hul",lv:"a",n:T3("Casa inferior B","Home lower B","Casa inferior B"),it:[["hipthrust",{ap:"ch",e:"ha"},4,"8-12"],["stiff",{e:"ha",l:"un"},3,"10-12"],["stepup",{},3,"10-12"],["nordica",{},2,"4-8"],["pant",{e:"ha"},3,"12-15"],["prancha",{},2,"45-60 s"]]},
+ /* só peso do corpo */
+ {id:"cfb_b_a",sp:"cfb",lv:"b",n:T3("Peso corporal A","Bodyweight A","Peso corporal A"),it:[["flexao",{},3,"8-15"],["reminv",{},3,"8-12"],["afundo",{e:"co"},3,"10-12"],["hipthrust",{ap:"ch",e:"co"},2,"12-15"],["pike",{},2,"8-12"],["prancha",{},2,"30-45 s"]]},
+ {id:"cfb_b_b",sp:"cfb",lv:"b",n:T3("Peso corporal B","Bodyweight B","Peso corporal B"),it:[["stepup",{e:"co"},3,"10-12"],["flexao",{w:"ab"},3,"8-15"],["barrafixa",{g:"su"},2,MX],["nordica",{},2,"4-8"],["mergulho",{e:"bc"},2,"8-12"],["pant",{e:"co"},2,"12-15"],["crunch",{},2,"12-15"]]},
+ {id:"cfb_a_a",sp:"cfb",lv:"a",n:T3("Peso corporal A","Bodyweight A","Peso corporal A"),it:[["flexao",{w:"fe"},3,"10-20"],["barrafixa",{},4,"6-12"],["pistol",{},3,"6-10"],["hspu",{},3,"5-10"],["nordica",{},3,"6-10"],["elevpernas",{e:"ch"},3,"10-15"]]},
+ {id:"cfb_a_b",sp:"cfb",lv:"a",n:T3("Peso corporal B","Bodyweight B","Peso corporal B"),it:[["mergulho",{},4,"8-15"],["reminv",{g:"su"},3,"10-15"],["afundo",{dir:"bu",e:"co"},3,"10-15"],["hipthrust",{ap:"ch",e:"co",l:"un"},3,"10-15"],["pike",{b:"pe"},3,"8-12"],["hollow",{},2,"20-30 s"]]},
+ {id:"cfb_a_c",sp:"cfb",lv:"a",n:T3("Peso corporal C","Bodyweight C","Peso corporal C"),it:[["barrafixa",{g:"ne"},4,"6-12"],["flexao",{w:"ab"},3,"10-20"],["stepup",{e:"co"},3,"12-15"],["extlombar",{p:"ch"},2,"12-15"],["pant",{e:"co",l:"un"},3,"12-15"],["reverso",{},3,"12-15"]]},
+ {id:"cuc_b_a",sp:"cuc",lv:"b",n:T3("Cima + core A","Upper + core A","Superior + core A"),it:[["flexao",{},3,"8-15"],["reminv",{},3,"8-12"],["pike",{},2,"8-12"],["crunch",{},3,"12-15"],["prancha",{},2,"30-45 s"]]},
+ {id:"cuc_b_b",sp:"cuc",lv:"b",n:T3("Cima + core B","Upper + core B","Superior + core B"),it:[["barrafixa",{g:"su"},3,MX],["mergulho",{e:"bc"},3,"8-12"],["flexao",{w:"fe"},2,"8-12"],["elevpernas",{e:"ch"},3,"10-15"],["pranchalat",{},2,"20-30 s"]]},
+ {id:"cuc_b_c",sp:"cuc",lv:"b",n:T3("Cima + core C","Upper + core C","Superior + core C"),it:[["reminv",{g:"su"},3,"8-12"],["flexao",{w:"ab"},3,"8-15"],["pike",{},2,"8-12"],["deadbug",{},3,"10-12"],["birddog",{},2,"10-12"]]},
+ {id:"cuc_a_a",sp:"cuc",lv:"a",n:T3("Cima + core A","Upper + core A","Superior + core A"),it:[["barrafixa",{},4,"6-12"],["flexao",{w:"fe"},3,"10-20"],["hspu",{},3,"5-10"],["elevpernas",{},3,"8-12"],["hollow",{},3,"20-30 s"]]},
+ {id:"cuc_a_b",sp:"cuc",lv:"a",n:T3("Cima + core B","Upper + core B","Superior + core B"),it:[["mergulho",{},4,"8-15"],["reminv",{g:"su"},3,"10-15"],["pike",{b:"pe"},3,"8-12"],["reverso",{},3,"12-15"],["pranchalat",{},3,"30-45 s"]]},
+ {id:"cuc_a_c",sp:"cuc",lv:"a",n:T3("Cima + core C","Upper + core C","Superior + core C"),it:[["barrafixa",{g:"ne"},4,"6-12"],["flexao",{w:"ab"},3,"10-20"],["mergulho",{p:"fr"},3,"8-15"],["escalador",{v:"le"},3,"12-15"],["extlombar",{p:"ch"},3,"12-15"]]}];
 const p3=a=>LANG==="en"?a[1]:LANG==="es"?a[2]:a[0];
 /* ---- Programas conhecidos (owner: "bastante", de livros, YouTube, Mr. Olympia, atletas mulheres; 0.45: sem nomes de pessoas/marcas,
    origem de cada um em docs/FONTES 4e). Each program: k, go (goals: h músculo, f força, g glúteos/pernas, r rápido), n, d (short text), est (the source didn't give
    sets/reps, so the app suggests them), w: [[sp, lv, name, items]] with items = [family, variation, sets, reps].
    Sources and links: docs/FONTES.md 4e. Adapted to the app's exercises (e.g. power clean → deadlift). */
-const MX=tx("máx","max","máx");
 const TA=x=>T3("Treino "+x,"Workout "+x,"Entreno "+x),DY=x=>T3("Dia "+x,"Day "+x,"Día "+x);
 const RF_P=[
  {k:"sl",dy:[[0,4],[2]],go:"f",n:T3("Força 5×5 (A e B)","Strength 5×5 (A and B)","Fuerza 5×5 (A y B)"),
@@ -5214,34 +5275,102 @@ const fvSeg=()=>`<div class="seg pview fview" role="tablist" aria-label="${tx("T
 const RT_GORD=["peito","costas","ombro","biceps","triceps","quadriceps","posterior","gluteo","panturrilha","abdomen","trapezio","lombar","adutores","antebraco"];
 /* filters (owner: less clutter): one button with a summary; the choices open in the generic sheet */
 const RT_GO={h:["Ganhar músculo","Build muscle","Ganar músculo"],f:["Ficar mais forte","Get stronger","Ser más fuerte"],g:["Glúteos e pernas","Glutes and legs","Glúteos y piernas"],r:["Treino rápido","Quick workouts","Entreno rápido"]};
-const RT_WHO={fb:["2–3 dias por semana · o melhor para começar","2–3 days a week · the best way to start","2–3 días por semana · lo mejor para empezar"],ul:["4 dias por semana","4 days a week","4 días por semana"],ppl:["3 ou 6 dias por semana","3 or 6 days a week","3 o 6 días por semana"],iso:["Um músculo por treino · para reforçar um músculo","One muscle per workout · to bring up a muscle","Un músculo por entreno · para reforzar un músculo"]};
+const RT_WHO={fb:["2–3 dias por semana · o melhor para começar","2–3 days a week · the best way to start","2–3 días por semana · lo mejor para empezar"],ul:["4 dias por semana","4 days a week","4 días por semana"],ppl:["3 ou 6 dias por semana","3 or 6 days a week","3 o 6 días por semana"],iso:["Um músculo por treino · para reforçar um músculo","One muscle per workout · to bring up a muscle","Un músculo por entreno · para reforzar un músculo"],hfb:["2–3 dias em casa · só halteres e corpo","2–3 days at home · dumbbells and bodyweight","2–3 días en casa · mancuernas y cuerpo"],hul:["4 dias em casa · só halteres e corpo","4 days at home · dumbbells and bodyweight","4 días en casa · mancuernas y cuerpo"],cfb:["2–3 dias em qualquer lugar · sem equipamentos","2–3 days anywhere · no equipment","2–3 días en cualquier lugar · sin equipo"],cuc:["3 dias sem equipamentos · superiores e abdômen","3 days without equipment · upper body and abs","3 días sin equipo · tren superior y abdomen"]};
 const rfDays=p=>p.dy?new Set(p.dy.flat()).size:RF_DAYS[p.w.length].length,rfLv=p=>p.w[0][1];
 const rfWeek=p=>p.w.flatMap((x,i)=>(p.dy?p.dy[i]:[RF_DAYS[p.w.length][i]]).map(d=>["f_"+p.k+"_"+i,d])).sort((a,b)=>a[1]-b[1]);
 const nDias=n=>n===1?tx("1 dia","1 day","1 día"):tx(`${n} dias`,`${n} days`,`${n} días`);
-/* "Qual treino é para mim?" (owner, 0.45): 3 questions → the best split/program, with the week ready */
-let rtQ=LS.get("atlas-rtq",{}),rtQi=0;const rtDO=new Set();
-function rtCands(){const L=rtLv,c=[];
-  for(const sp of RT_SP){const wk=sp.w[L];if(wk.length)c.push({t:"sp",k:sp.k,n:p3(sp.n),d:p3(sp.d),days:wk.length,go:"h",week:wk})}
-  for(const p of RF_P)if(rfLv(p)===L&&(p.w.length>1||p.dy))c.push({t:"pg",k:p.k,n:p3(p.n),d:p3(p.d),days:rfDays(p),go:p.go,week:rfWeek(p),est:p.est});
-  return c}
+/* "Qual treino é para mim?" (0.45 → T22): 5 questions (where, time, days, experience, goal) + collapsible summary */
+const RT_WHERE={acad:["Academia completa","Full gym","Gimnasio completo"],casa:["Em casa com halteres","At home with dumbbells","En casa con mancuernas"],peso:["Só peso do corpo","Bodyweight only","Solo peso corporal"]};
+const RT_WHERE_S={acad:["Academia","Gym","Gimnasio"],casa:["Em casa","At home","En casa"],peso:["Peso do corpo","Bodyweight","Peso corporal"]};
+const RT_TIME=[30,45,60,90];
+const RT_QLV={b:[["Menos de 6 meses","Less than 6 months","Menos de 6 meses"],"<6m"],m:[["6 meses a 2 anos","6 months to 2 years","6 meses a 2 años"],"6m–2a"],a:[["Mais de 2 anos","More than 2 years","Más de 2 años"],"2a+"]};
+const RT_QGO={h:RT_GO.h,f:RT_GO.f,g:RT_GO.g,p:["Perder gordura","Lose fat","Perder grasa"],s:["Parte de cima","Upper body","Tren superior"],c:["Saúde e condicionamento","Health and fitness","Salud y condición física"],o:["Abdômen e core","Abs and core","Abdomen y core"]};
+let rtQ=LS.get("atlas-rtq",{}),rtQi=0,rtQc=LS.get("atlas-rtqc",0)?1:0;const rtDO=new Set(),rtMC={};
+const rtQL=()=>RT_QLV[rtQ.l]?rtQ.l:rtLv;
+function rtMeta(c){const key=c.lv+":"+c.t+":"+c.k;if(rtMC[key])return rtMC[key];
+  const wIds=[...new Set(c.week.map(x=>x[0]))];
+  if(!wIds.length&&c.t==="pg")RF_BY[c.k].w.forEach((_,i)=>wIds.push("f_"+c.k+"_"+i));
+  const eq=new Set(),groups={},spd=[];
+  for(const wid of wIds){const w=RT.find(x=>x.id===wid);if(!w)continue;let ds=0;
+    for(const [fid,ov,sets] of w.it){const f=FAMBY[fid],s={...f.d,...ov};eq.add(vEq(f,s));ds+=sets;
+      const inf=exInfo(vName(f,s),mkRef(f,s));if(inf)new Set(inf.p.map(m=>TOB[m])).forEach(g=>{if(g)groups[g]=(groups[g]||0)+sets})}
+    spd.push(ds)}
+  const avgSets=spd.length?spd.reduce((a,b)=>a+b,0)/spd.length:12;
+  const paired=/em pares|in pairs|en pares/i.test(c.d);
+  const estMin=Math.round(avgSets*(paired?1.8:2.5)+4);
+  const up=["peito","costas","ombro","biceps","triceps","trapezio","antebraco"].reduce((a,g)=>a+(groups[g]||0),0);
+  const lo=["quadriceps","posterior","gluteo","panturrilha","adutores"].reduce((a,g)=>a+(groups[g]||0),0);
+  const co=(groups.abdomen||0)+(groups.lombar||0),tot=up+lo+co||1;
+  const eqArr=[...eq],where=eqArr.every(x=>x==="C")?"peso":eqArr.every(x=>x==="H"||x==="C")?"casa":"acad";
+  return rtMC[key]={where,estMin,avgSets,groups,up,lo,co,upRatio:up/tot}}
+function rtCands(L){const list=[];
+  const add=(lv)=>{
+    for(const sp of RT_SP){const wk=sp.w[lv];if(wk.length)list.push({t:"sp",sp:sp.k,k:sp.k,lv,n:p3(sp.n),d:p3(sp.d),days:wk.length,go:"h",week:wk})}
+    for(const p of RF_P)if(rfLv(p)===lv)list.push({t:"pg",k:p.k,lv,n:p3(p.n),d:p3(p.d),days:p.w.length>1||p.dy?rfDays(p):1,go:p.go,week:p.w.length>1||p.dy?rfWeek(p):[["f_"+p.k+"_0",0]],est:p.est})};
+  if(L)add(L);else{add("b");add("a")}
+  return list}
 function rtPick(){if(!rtQ.d||!rtQ.g)return [];
-  return rtCands().map(x=>{const dd=x.days-rtQ.d;return {...x,s:(x.go.includes(rtQ.g)?10:0)-(dd>0?dd*4:-dd*2)+(x.t==="sp"?1:0)+(x.go[0]===rtQ.g?1:0)}}).sort((a,b)=>b.s-a.s).slice(0,4)}
-function rtQuiz(){const R=rtPick(),r=R[Math.min(rtQi,R.length-1)];
+  const wQ=rtQ.w||"acad",tQ=rtQ.t||0,lvQ=rtQL(),gQ=rtQ.g,dQ=rtQ.d;
+  const goalSc=(c,m)=>{
+    if(gQ==="h")return (c.go.includes("h")?12:(m.up>=16&&m.lo>=12?6:0))+(c.go[0]==="h"?2:0);
+    if(gQ==="f")return (c.go.includes("f")?12:0)+(c.go[0]==="f"?2:0);
+    if(gQ==="g")return (c.go.includes("g")?12:((m.groups.gluteo||0)+(m.groups.posterior||0)+(m.groups.quadriceps||0)>=20?5:0))+(c.go[0]==="g"?2:0);
+    if(gQ==="r")return (c.go.includes("r")||m.estMin<=35)?12:0;
+    if(gQ==="s")return (m.upRatio>=.65&&m.up>=12?12:m.upRatio>=.58&&m.up>=10?9:m.up>m.lo?4:0)+((m.groups.peito&&m.groups.costas)?2:0);
+    if(gQ==="o")return m.co>=8?12:m.co>=6?10:m.co>=4?6:0;
+    if(gQ==="p")return (m.up>=10&&m.lo>=6&&c.days>=2&&c.days<=4)?(10+(c.t==="sp"||c.go.includes("r")||c.sp==="fb"||c.sp==="hfb"||c.sp==="cfb"?2:0)):(m.up>=8&&m.lo>=4?6:0);
+    if(gQ==="c")return (m.up>=10&&m.lo>=6&&m.avgSets<=22&&c.days>=2&&c.days<=4)?12:(m.up>=8&&m.lo>=4?6:0);
+    return 0};
+  const scored=rtCands().map(x=>{const m=rtMeta(x),dd=x.days-dQ;
+    let wSc=0,missW=false;
+    if(wQ==="peso"){if(m.where==="peso")wSc=12;else{wSc=-35;missW=true}}
+    else if(wQ==="casa"){if(m.where==="casa")wSc=12;else if(m.where==="peso")wSc=10;else{wSc=-35;missW=true}}
+    else wSc=m.where==="acad"?3:0;
+    let tSc=0,missT=false;
+    if(tQ){if(m.estMin<=tQ+3)tSc=7+(m.estMin>=tQ-20?1:0);else{tSc=-Math.ceil((m.estMin-(tQ+3))/10)*4;if(m.estMin>tQ+5)missT=true}}
+    const lvSc=lvQ==="b"?(x.lv==="b"?8:0):lvQ==="a"?(x.lv==="a"?8:0):((m.avgSets<=22?7:3)+(x.lv==="a"?1:0));
+    const gSc=goalSc(x,m),dSc=-(dd>0?dd*4:-dd*2);
+    const s=wSc+tSc+lvSc+gSc+dSc+(x.t==="sp"?1:0);
+    return {...x,...m,s,missW,missT,missC:(gQ==="o"&&m.co<4),missD:(Math.abs(dd)>=2||(dQ===7&&x.days<7)||(dQ===1&&x.days>1))}});
+  scored.sort((a,b)=>b.s-a.s||(a.lv===lvQ?-1:1));
+  const out=[],seen=new Set();
+  for(const x of scored){const sk=x.t+":"+x.k+":"+x.days;if(seen.has(sk))continue;seen.add(sk);out.push(x);if(out.length===4)break}
+  return out}
+function rtQuiz(){const R=rtPick(),r=R[Math.min(rtQi,R.length-1)],lvQ=rtQL();
   const q=(n,t,b)=>`<div class="rt-qq"><b><span class="rt-qn">${n}</span>${t}</b><div class="chips cwrap">${b}</div></div>`;
-  let h=`<section class="card rt-q"><h3 class="rt-qt">${tx("Qual treino é para mim?","Which plan is for me?","¿Qué entreno es para mí?")}</h3>
-    <p class="muted-s">${tx("Responda 3 perguntas e o app escolhe o treino e monta a semana.","Answer 3 questions and the app picks the plan and builds your week.","Responde 3 preguntas y la app elige el entreno y arma la semana.")}</p>
-    ${q(1,tx("Quantos dias por semana você pode treinar?","How many days a week can you train?","¿Cuántos días por semana puedes entrenar?"),[2,3,4,5,6].map(d=>`<button data-rtq="d:${d}" aria-pressed="${rtQ.d===d}">${d}</button>`).join(""))}
-    ${q(2,tx("Há quanto tempo você treina?","How long have you been training?","¿Cuánto tiempo llevas entrenando?"),`<button data-rtlv="b" aria-pressed="${rtLv==="b"}">${tx("Menos de 6 meses","Less than 6 months","Menos de 6 meses")}</button><button data-rtlv="a" aria-pressed="${rtLv==="a"}">${tx("6 meses ou mais","6 months or more","6 meses o más")}</button>`)}
-    ${q(3,tx("O que você mais quer?","What do you want most?","¿Qué es lo que más quieres?"),Object.keys(RT_GO).map(g=>`<button data-rtq="g:${g}" aria-pressed="${rtQ.g===g}">${esc(p3(RT_GO[g]))}</button>`).join(""))}`;
-  if(!r)h+=`<p class="rt-qhint">${tx("Escolha os dias e o objetivo para ver o treino indicado.","Pick the days and the goal to see the suggested plan.","Elige los días y el objetivo para ver el entreno indicado.")}</p>`;
-  else{const ids=[...new Set(r.week.map(x=>x[0]))].concat(r.t==="pg"?RF_BY[r.k].w.map((x,i)=>"f_"+r.k+"_"+i):[]);
+  const qs=`
+    <p class="muted-s">${tx("Responda e o app escolhe o treino e monta a semana.","Answer and the app picks the plan and builds your week.","Responde y la app elige el entreno y arma la semana.")}</p>
+    ${q(1,tx("Onde você treina?","Where do you train?","¿Dónde entrenas?"),Object.keys(RT_WHERE).map(w=>`<button data-rtq="w:${w}" aria-pressed="${rtQ.w===w}">${esc(p3(RT_WHERE[w]))}</button>`).join(""))}
+    ${q(2,tx("Quanto tempo por treino?","Time per workout?","¿Cuánto tiempo por entreno?"),RT_TIME.map(t=>`<button data-rtq="t:${t}" aria-pressed="${rtQ.t===t}">${t} min</button>`).join(""))}
+    ${q(3,tx("Quantos dias por semana você pode treinar?","How many days a week can you train?","¿Cuántos días por semana puedes entrenar?"),[1,2,3,4,5,6,7].map(d=>`<button data-rtq="d:${d}" aria-pressed="${rtQ.d===d}">${d}</button>`).join(""))}
+    ${q(4,tx("Há quanto tempo você treina?","How long have you been training?","¿Cuánto tiempo llevas entrenando?"),Object.keys(RT_QLV).map(k=>`<button data-rtq="l:${k}" aria-pressed="${lvQ===k}">${esc(p3(RT_QLV[k][0]))}</button>`).join(""))}
+    ${q(5,tx("O que você mais quer?","What do you want most?","¿Qué es lo que más quieres?"),Object.keys(RT_QGO).map(g=>`<button data-rtq="g:${g}" aria-pressed="${rtQ.g===g}">${esc(p3(RT_QGO[g]))}</button>`).join(""))}`;
+  let h=`<section class="card rt-q">`;
+  if(!r)h+=`<h3 class="rt-qt">${tx("Qual treino é para mim?","Which plan is for me?","¿Qué entreno es para mí?")}</h3><div class="rt-qb">${qs}</div>
+    <p class="rt-qhint">${tx("Escolha os dias e o objetivo para ver o treino indicado.","Pick the days and the goal to see the suggested plan.","Elige los días y el objetivo para ver el entreno indicado.")}</p>`;
+  else{const sumP=[];if(rtQ.w)sumP.push(p3(RT_WHERE_S[rtQ.w]));if(rtQ.t)sumP.push(rtQ.t+" min");sumP.push(nDias(rtQ.d));sumP.push(RT_QLV[lvQ][1]);
+    sumP.push(p3(RT_QGO[rtQ.g]||RT_GO[rtQ.g]||RT_GO.h));
+    const qSum=" · "+sumP.join(" · ");
+    h+=`<details class="rt-qd"${rtQc?"":" open"}><summary class="rt-qs"><span class="rt-qst"><b>${tx("Qual treino é para mim?","Which plan is for me?","¿Qué entreno es para mí?")}</b><span class="rt-qsum">${esc(qSum)}</span></span><span class="rt-qm">${tx("Recolher","Minimize","Minimizar")}</span><span class="chev" aria-hidden="true">▾</span></summary><div class="rt-qb">${qs}</div></details>`;
+    const ids=[...new Set(r.week.map(x=>x[0]))].concat(r.t==="pg"?RF_BY[r.k].w.map((x,i)=>"f_"+r.k+"_"+i):[]);
+    const notes=[];
+    if(rtQ.g==="p")notes.push(tx("Na perda de gordura, o que mais pesa é a alimentação; some cardio na semana (Hoje › Registrar cardio).","For fat loss, diet matters most; add cardio during the week (Today › Log cardio).","Para perder grasa, lo que más pesa es la alimentación; suma cardio en la semana (Hoy › Registrar cardio)."));
+    else if(rtQ.g==="c")notes.push(tx("Para saúde e condicionamento, some a meta da OMS: 150 min por semana de cardio moderado (ou 75 forte; acompanhe em Progresso).","For health and fitness, add the WHO goal: 150 weekly minutes of moderate cardio (or 75 hard; track it in Progress).","Para salud y condición física, suma la meta de la OMS: 150 min semanales de cardio moderado (o 75 intensos; síguelo en Progreso)."));
+    if(r.missW||r.missT||r.missC||r.missD){const bits=[];
+      if(r.missW)bits.push(tx("equipamento","equipment","equipo"));
+      if(r.missT)bits.push(tx(`tempo (~${r.estMin} min; tire 1 série por exercício se precisar)`,`time (~${r.estMin} min; drop 1 set per exercise if needed)`,`tiempo (~${r.estMin} min; quita 1 serie por ejercicio si hace falta)`));
+      if(r.missC)bits.push(tx("pouco abdômen direto (some séries de abdômen no fim)","low direct abs (add ab sets at the end)","poco abdomen directo (suma series de abdomen al final)"));
+      if(rtQ.d===7&&r.days<7)bits.push(tx("os treinos vão até 6 dias para manter descanso","plans go up to 6 days to keep a rest day","los entrenos van hasta 6 días para dejar descanso"));
+      else if(r.missD)bits.push(tx(`${nDias(r.days)} por semana`,`${nDias(r.days)} a week`,`${nDias(r.days)} por semana`));
+      notes.push(tx("Mostrando o treino mais próximo ("+bits.join("; ")+").","Showing the closest plan ("+bits.join("; ")+").","Mostrando el entreno más cercano ("+bits.join("; ")+")."))}
     h+=`<div class="rt-res"><span class="rt-tag">${tx("Indicado para você","Suggested for you","Indicado para ti")}</span><h4>${esc(r.n)}</h4>
-      <p class="muted-s">${nDias(r.days)} ${tx("por semana","a week","por semana")} · ${p3(RT_LV[rtLv])} · ${r.go.split("").map(g=>esc(p3(RT_GO[g]))).join(" + ")}</p>
+      <p class="muted-s">${nDias(r.days)} ${tx("por semana","a week","por semana")} · ~${r.estMin} min · ${p3(RT_LV[r.lv])}${r.where!=="acad"?" · "+esc(p3(RT_WHERE_S[r.where])):""} · ${r.go.split("").map(g=>esc(p3(RT_GO[g]))).join(" + ")}</p>
       <p class="rt-d">${esc(r.d)}</p>${r.est?`<p class="muted-s rt-est">${rtEst()}</p>`:""}
+      ${notes.map(nt=>`<p class="rt-note">${esc(nt)}</p>`).join("")}
       ${r.week.length?`<div class="rt-week"><b>${tx("Sua semana","Your week","Tu semana")}</b><ul class="rt-wk">${r.week.map(([id,d])=>`<li><b>${DSH[d]}</b>${esc(p3(RT.find(w=>w.id===id).n))}</li>`).join("")}</ul></div>`:""}
       <p class="muted-s">${tx("Toque num treino para ver os exercícios:","Tap a workout to see the exercises:","Toca un entreno para ver los ejercicios:")}</p>
       ${[...new Set(ids)].map(id=>rtWHTML(RT.find(w=>w.id===id))).join("")}
-      <div class="row"><button class="btn primary" data-rt="${r.t==="sp"?"week":"prog"}" ${r.t==="sp"?`data-sp="${r.k}"`:`data-pg="${r.k}"`}>${tx("Adicionar a semana toda","Add the whole week","Agregar la semana entera")}</button></div>
+      <div class="row"><button class="btn primary" data-rt="${r.t==="sp"?"week":"prog"}" ${r.t==="sp"?`data-sp="${r.k}" data-lv="${r.lv}"`:`data-pg="${r.k}"`}>${tx("Adicionar a semana toda","Add the whole week","Agregar la semana entera")}</button></div>
       <p class="muted-s">${tx("Vai para Meus treinos com os dias marcados; lá você pode mudar tudo.","It goes to My workouts with the days set; you can change everything there.","Va a Mis entrenos con los días marcados; ahí puedes cambiarlo todo.")}</p>
       ${R.length>1?`<div class="rt-alt"><b>${tx("Outras opções","Other options","Otras opciones")}</b><div class="chips cwrap">${R.map((x,i)=>`<button data-rtqi="${i}" aria-pressed="${x===r}">${esc(x.n)}</button>`).join("")}</div></div>`:""}</div>`}
   return h+`</section>`}
@@ -5302,11 +5431,13 @@ function renderProntos(){
   if(!any)h+=`<div class="card"><p class="muted">${tx("Nenhum treino pronto com esses filtros neste nível.","No ready-made workout with these filters at this level.","No hay entrenos listos con esos filtros en este nivel.")}</p></div>`;
   $("fichaBody").innerHTML=h})}
 function openPrograms(){fView="prontos";LS.set("atlas-fview",fView);if(tab!=="ficha")setTab("ficha");else renderFicha();$("tab-ficha").scrollTop=0}
-$("fichaBody").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.rk){if(d.open)rtDO.add(d.dataset.rk);else rtDO.delete(d.dataset.rk)}},true);
+$("fichaBody").addEventListener("toggle",e=>{const d=e.target;
+  if(d.classList&&d.classList.contains("rt-qd")){rtQc=d.open?0:1;LS.set("atlas-rtqc",rtQc);return}
+  if(d.dataset&&d.dataset.rk){if(d.open)rtDO.add(d.dataset.rk);else rtDO.delete(d.dataset.rk)}},true);
 $("fichaBody").addEventListener("click",e=>{
   const v=e.target.closest("[data-fv]");if(v){fView=v.dataset.fv;LS.set("atlas-fview",fView);renderFicha();pageEnter();return}
-  const l=e.target.closest("[data-rtlv]");if(l){rtLv=l.dataset.rtlv;LS.set("atlas-rtlv",rtLv);rtOpen=null;rtQi=0;renderFicha();return}
-  const q=e.target.closest("[data-rtq]");if(q){const [k,v]=q.dataset.rtq.split(":");rtQ[k]=k==="d"?+v:v;LS.set("atlas-rtq",rtQ);rtQi=0;rtOpen=null;renderFicha();return}
+  const l=e.target.closest("[data-rtlv]");if(l){rtLv=l.dataset.rtlv;LS.set("atlas-rtlv",rtLv);rtQ.l=rtLv;LS.set("atlas-rtq",rtQ);rtOpen=null;rtQi=0;renderFicha();return}
+  const q=e.target.closest("[data-rtq]");if(q){const [k,v]=q.dataset.rtq.split(":");rtQ[k]=(k==="d"||k==="t")?+v:v;if(k==="l"){rtLv=v==="b"?"b":"a";LS.set("atlas-rtlv",rtLv)}LS.set("atlas-rtq",rtQ);rtQi=0;rtOpen=null;renderFicha();return}
   const qi=e.target.closest("[data-rtqi]");if(qi){rtQi=+qi.dataset.rtqi;rtOpen=null;renderFicha();return}
   const m=e.target.closest("[data-rtm]");if(m){rtMus=m.dataset.rtm||null;rtOpen=null;renderFicha();return}
   const tp=e.target.closest("[data-rttp]");if(tp){rtTp=tp.dataset.rttp;LS.set("atlas-rttp",rtTp);rtOpen=null;renderFicha();return}
@@ -5320,12 +5451,12 @@ $("fichaBody").addEventListener("click",e=>{
   if(b.dataset.rt==="prog"){const p=RF_BY[b.dataset.pg],n=p.w.length;
     p.w.forEach((x,i)=>{const w=RT.find(y=>y.id==="f_"+p.k+"_"+i);plans.push({id:uid(),name:rtTitle(w),days:p.dy?p.dy[i]:[RF_DAYS[n][i]],items:rtItems(w)})});savePlans();buzz("ok");
     toast(tx(`${n} treinos adicionados em Meus treinos`,`${n} workouts added to My workouts`,`${n} entrenos agregados a Mis entrenos`));return}
-  if(b.dataset.rt==="week"){const sp=RT_SP.find(x=>x.k===b.dataset.sp);const wk=sp.w[rtLv];
+  if(b.dataset.rt==="week"){const sp=RT_SP.find(x=>x.k===b.dataset.sp);const wk=sp.w[b.dataset.lv||rtLv];
     wk.forEach(([id,d])=>{const x=RT.find(y=>y.id===id);plans.push({id:uid(),name:rtTitle(x),days:[d],items:rtItems(x)})});savePlans();buzz("ok");
     toast(tx(`${wk.length} treinos adicionados em Meus treinos`,`${wk.length} workouts added to My workouts`,`${wk.length} entrenos agregados a Mis entrenos`))}});
 HELP.prontos=[tx("Treinos prontos","Ready-made workouts","Entrenos listos"),tx(
 `<p>Treinos montados pelo app com base nos estudos e programas conhecidos da musculação, adaptados aos exercícios do app, em 2 níveis.</p><ul>
-<li><b>Qual treino é para mim?</b> Responda quantos dias você pode treinar, há quanto tempo treina e o que mais quer. O app mostra o treino indicado com a semana montada; "Outras opções" mostra parecidos.</li>
+<li><b>Qual treino é para mim?</b> Responda onde treina, quanto tempo tem, quantos dias pode treinar, sua experiência e o objetivo. O app mostra o treino indicado com a semana montada; depois você pode recolher o questionário e abrir quando quiser. "Outras opções" mostra parecidos.</li>
 <li><b>Adicionar a semana toda</b> coloca todos os treinos em Meus treinos, já com os dias marcados. Lá você pode mudar tudo.</li>
 <li><b>Todos os treinos prontos:</b> grupos fechados (divisões do app e programas por objetivo). Toque para abrir. <b>Filtros</b> escolhe nível, tipo de divisão, de onde vem e músculo (ex.: Costas mostra só treinos que trabalham costas).</li>
 <li><b>Treinar agora</b> abre o treino em Hoje › Ao vivo. <b>Salvar</b> coloca só aquele treino em Meus treinos.</li></ul>
@@ -5333,7 +5464,7 @@ HELP.prontos=[tx("Treinos prontos","Ready-made workouts","Entrenos listos"),tx(
 <li>Exercícios compostos primeiro, isolados depois; pare 1–3 repetições antes da falha.</li><li>Iniciante: 2–3 séries de 10–15 repetições, mais máquinas; avançado: 3–4 séries, compostos com 6–10.</li>
 <li>"5+" quer dizer: na última série, o máximo de repetições que conseguir.</li></ul>`,
 `<p>Workouts built by the app from the research, plus well-known programs adapted to the app's exercises, in 2 levels.</p><ul>
-<li><b>Which plan is for me?</b> Answer how many days you can train, how long you've been training and what you want most. The app shows the suggested plan with the week ready; "Other options" shows similar ones.</li>
+<li><b>Which plan is for me?</b> Answer where you train, how much time you have, how many days you can train, your experience and your goal. The app shows the suggested plan with the week ready; you can collapse the quiz and reopen it anytime. "Other options" shows similar ones.</li>
 <li><b>Add the whole week</b> puts all the workouts in My workouts, with the days already set. You can change everything there.</li>
 <li><b>All ready-made workouts:</b> closed groups (app splits and programs by goal). Tap to open. <b>Filters</b> picks level, split type, where from and muscle (e.g. Back shows only workouts that train the back).</li>
 <li><b>Train now</b> opens the workout in Today › Live. <b>Save</b> puts just that workout in My workouts.</li></ul>
@@ -5341,7 +5472,7 @@ HELP.prontos=[tx("Treinos prontos","Ready-made workouts","Entrenos listos"),tx(
 <li>Compound lifts first, isolation after; stop 1–3 reps short of failure.</li><li>Beginner: 2–3 sets of 10–15 reps, more machines; advanced: 3–4 sets, compounds at 6–10.</li>
 <li>"5+" means: on the last set, as many reps as you can.</li></ul>`,
 `<p>Entrenos armados por la app según los estudios y programas conocidos del culturismo, adaptados a los ejercicios de la app, en 2 niveles.</p><ul>
-<li><b>¿Qué entreno es para mí?</b> Responde cuántos días puedes entrenar, cuánto tiempo llevas entrenando y qué es lo que más quieres. La app muestra el entreno indicado con la semana armada; "Otras opciones" muestra parecidos.</li>
+<li><b>¿Qué entreno es para mí?</b> Responde dónde entrenas, cuánto tiempo tienes, cuántos días puedes entrenar, tu experiencia y tu objetivo. La app muestra el entreno indicado con la semana armada; luego puedes minimizar el cuestionario y abrirlo cuando quieras. "Otras opciones" muestra parecidos.</li>
 <li><b>Agregar la semana entera</b> pone todos los entrenos en Mis entrenos, ya con los días marcados. Ahí puedes cambiarlo todo.</li>
 <li><b>Todos los entrenos listos:</b> grupos cerrados (divisiones de la app y programas por objetivo). Toca para abrir. <b>Filtros</b> elige nivel, tipo de división, de dónde viene y músculo (ej.: Espalda muestra solo entrenos que trabajan la espalda).</li>
 <li><b>Entrenar ahora</b> abre el entreno en Hoy › En vivo. <b>Guardar</b> pone solo ese entreno en Mis entrenos.</li></ul>
