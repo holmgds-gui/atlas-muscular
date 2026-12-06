@@ -337,6 +337,7 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
+- **1.36 (dez/2026)**: treinos "em casa" (8 treinos `hul_*`/`hfb_*`) trocaram o supino com banco pelo **supino no chão com halteres**, com movimento 3D novo (`supino_ch`: deitado no chão, joelhos dobrados, cotovelos param no chão; T27); nos treinos prontos as setinhas dos grupos e dos cartões de treino saíram, e também a de "Outros treinos" em Hoje (T28b); o nome do modo ativo do Atlas voltou ao branco, sem brilho (o vermelho suave da 1.35 parecia rosa; opção D, T29).
 - **1.35 (dez/2026)**: o nome do modo ativo do Atlas (MÚSCULOS…) ficou vermelho suave (62% da cor de destaque) com brilho fraco, em vez de quase branco com brilho forte; opção C escolhida pelo dono nos prints (T25).
 - **1.34 (dez/2026)**: em Hoje › Registro, o "Histórico" deixou de ser um cartão grande: virou um link pequeno no canto direito ("Histórico (N) ▾"), sem caixa; aberto, a lista aparece embaixo sem cartão em volta (T24, pedido do dono).
 - **1.33 (dez/2026)**: apresentação nova (T23). Feito pela dupla (executor Antigravity, revisão do planejador).
