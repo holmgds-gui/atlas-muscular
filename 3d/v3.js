@@ -679,7 +679,13 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       a:{pelve:{pos:[0,0,0],flex:-55},coluna:{flex:-4},cervical:{flex:8},...both("quadril",{flex:40,abd:16}),...both("joelho",{flex:85}),...both("ombro",{flex:88,abd:10}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60})},
       b:{pelve:{pos:[0,0,0],flex:-55},coluna:{flex:-4},cervical:{flex:8},...both("quadril",{flex:40,abd:16}),...both("joelho",{flex:85}),...both("ombro",{flex:12,abd:50,rot:12}),...both("cotovelo",{flex:95}),...both("antebraco",{pron:60})},
       t:[[0.6,0],[2.0,1],[0.3,1],[1.2,0]],cam:[55,0.85,1.3,-0.15],con:0,err:{b:{...both("ombro",{flex:0,abd:92,rot:15})},dbLat:0.1}},
-    /* 0.84: pull-up — hanging from a bar, pronated, hands a little wider than the shoulders; the body stays facing forward
+    /* 1.36: floor press with dumbbells — lying on the floor, knees up and feet flat (as the crunch); the elbows stop on the
+       floor at ~45° from the trunk, so the low point is higher than on the bench (dbB) */
+    supino_ch:{setup:"chao",hands:"db",db:"press",dbB:[0.21,-0.08,0.2],gx:[0.07,0.065],eq:[],
+      vars:{"g.ne":{a:{...both("antebraco",{pron:0})},b:{...both("antebraco",{pron:0})}},"g.su":{a:{...both("antebraco",{pron:-60})},b:{...both("antebraco",{pron:-60})}}},
+      a:{pelve:{pos:[0,0,0],flex:-90},lombar:{flex:0},toracica:{flex:0},cervical:{flex:6},...both("quadril",{flex:55,abd:10}),...both("joelho",{flex:95}),...both("ombro",{flex:86,abd:10}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60})},
+      b:{pelve:{pos:[0,0,0],flex:-90},lombar:{flex:0},toracica:{flex:0},cervical:{flex:6},...both("quadril",{flex:55,abd:10}),...both("joelho",{flex:95}),...both("ombro",{flex:2,abd:46,rot:20}),...both("cotovelo",{flex:92}),...both("antebraco",{pron:60})},
+      t:[[0.6,0],[1.8,1],[0.5,1],[1.1,0]],cam:[60,0.45,1.25,-0.1],con:0,err:{b:{...both("ombro",{flex:0,abd:86,rot:18})},dbLat:0.1}},    /* 0.84: pull-up — hanging from a bar, pronated, hands a little wider than the shoulders; the body stays facing forward
        until the chin passes over the bar (head stays upright behind the bar, without crossing it) */
     barrafixa:{setup:"pendurado",hands:"bar",bar:"fixa",gx:[0.31,0.28],eq:["barra_fixa"],
       vars:{"g.su":{gx:[0.22,0.2],a:{...both("ombro",{flex:14,abd:168,rot:0}),...both("antebraco",{pron:-75})},b:{...both("ombro",{flex:48,abd:22,rot:0}),...both("antebraco",{pron:-75})}},"g.ne":{gd:"Z",gx:[0.24,0.22],a:{...both("ombro",{flex:18,abd:164,rot:-30}),...both("antebraco",{pron:0})},b:{...both("ombro",{flex:42,abd:34,rot:-15}),...both("antebraco",{pron:0})}},"w.fe":{gx:[0.19,0.17],a:{...both("ombro",{flex:14,abd:170,rot:0})},b:{...both("ombro",{flex:38,abd:32,rot:0})}},"w.ab":{gx:[0.42,0.38],a:{...both("ombro",{flex:10,abd:148,rot:0})},b:{...both("ombro",{flex:14,abd:78,rot:0}),...both("cotovelo",{flex:124})}}},
@@ -1777,7 +1783,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       m.low=new THREE.Vector3(0,sy+0.02,Math.max(fr.d+0.03,sz+0.12));{const hb=boxOf(["cabeca"]),h=jp("cabeca");m.face={z:hb.max.z-h.z,lo:hb.min.y+0.06-h.y,hi:hb.max.y-h.y}}const dx=m.gx-Math.abs(sd.x),reach=la*0.97+0.075;m.top=new THREE.Vector3(0,sy+Math.sqrt(Math.max(0.01,reach*reach-dx*dx)),sz-0.01)}
     if(d.db==="press"||d.db==="ohp"){const reach=la*0.97+0.06;m.dbA=[];m.dbB=[];
       for(const [S,s] of [[sd,-1],[se,1]]){const lat=new THREE.Vector3(s,0,0);
-        if(d.db==="press"){m.dbA.push(S.clone().add(new THREE.Vector3(0,reach,0)).addScaledVector(lat,0.055));m.dbB.push(S.clone().addScaledVector(tf.front,0.11).addScaledVector(tf.up,-0.11).addScaledVector(lat,0.215+(m.err&&d.err.dbLat||0)))}
+        if(d.db==="press"){m.dbA.push(S.clone().add(new THREE.Vector3(0,reach,0)).addScaledVector(lat,0.055));m.dbB.push(S.clone().addScaledVector(tf.front,d.dbB?d.dbB[0]:0.11).addScaledVector(tf.up,d.dbB?d.dbB[1]:-0.11).addScaledVector(lat,(d.dbB?d.dbB[2]:0.215)+(m.err&&d.err.dbLat||0)))/* 1.36: d.dbB = [front, up, lat] of the low point (floor press: the elbows stop on the floor) */}
         else{m.dbA.push(S.clone().addScaledVector(lat,0.16).addScaledVector(tf.up,0.13).addScaledVector(tf.front,0.06));m.dbB.push(S.clone().addScaledVector(tf.up,reach).addScaledVector(lat,-0.02).addScaledVector(tf.front,0.03))}}}
     if(d.db==="hang")m.reach=la*0.97+0.06;
     if(d.bar==="puxada"){/* top: straight arms overhead (a little in front); bottom: the top of the chest at the end pose */
