@@ -171,7 +171,10 @@ varying float vx;varying float vy;void main(){
 #include <begin_vertex>
 #include <skinning_vertex>
 vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.0)).y;gl_Position=projectionMatrix*viewMatrix*w;}`;   /* vy: height at rest, so the nape clip follows the body when it bends */
-  const idFS=`uniform float id;uniform float sd;uniform float clipY;uniform float cl;varying float vx;varying float vy;void main(){if(cl>0.5&&vy>clipY)discard;gl_FragColor=gl_FrontFacing?vec4(id/255.0,sd>0.5?(vx>0.0?1.0:0.5):0.5,0.0,1.0):vec4(1.0,0.25,0.0,1.0);}`;
+  const idFS=`uniform float id;uniform float sd;uniform float clipY;uniform float cl;varying float vx;varying float vy;void main(){if(cl>0.5&&vy>clipY)discard;gl_FragColor=vec4(id/255.0,sd>0.5?(vx>0.0?1.0:0.5):0.5,0.0,1.0);}`;
+  /* 1.38 (pendência c, emendas atrás do ombro no agachamento): the inside of a mesh (back faces, seen where the skin folds)
+     gets the mesh's own id, not a separate one, and no line is drawn round islands of an id only a few pixels wide (fewer than
+     4 of 12 samples 3 px away share it) — the ragged dashes where two muscles cross each other go, the real seams stay */
   /* inflated muscles overlap a little; the outer layer always wins the depth test */
   const LAYER={trapezio_superior:-3,trapezio_medio:-3,trapezio_inferior:-3,ombro_frontal:-3,ombro_lateral:-3,ombro_posterior:-3,peito_superior:-3,peito_medial:-3,peito_inferior:-3,
     dorsal_superior:-2,dorsal_inferior:-2,gluteo_maximo:-3,obliquos:-1,abdomen_supra:-2,abdomen_infra:-2,biceps_longa:-2,biceps_curta:-2,triceps_longa:-2,triceps_lateral:-2,
@@ -185,7 +188,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       float df(vec2 c,vec2 o){return step(0.001,distance(c,texture2D(t,u+o).rg))*step(0.001,distance(c,texture2D(t,u+2.0*o).rg));}
       void main(){vec2 c=texture2D(t,u).rg;
         float L=df(c,vec2(-px.x,0.0)),R=df(c,vec2(px.x,0.0)),D=df(c,vec2(0.0,-px.y)),U=df(c,vec2(0.0,px.y));
-        float e=max(max(L,R),max(U,D))*(1.0-L*R)*(1.0-U*D);
+        float e=max(max(L,R),max(U,D))*(1.0-L*R)*(1.0-U*D);float s=0.0;for(int i=0;i<12;i++){float a=float(i)*0.5236;s+=step(distance(c,texture2D(t,u+3.0*px*vec2(cos(a),sin(a))).rg),0.001);}e*=step(3.5,s);
         gl_FragColor=vec4(col,a*e);}`});
   const sepScene=new THREE.Scene(),sepCam=new THREE.Camera();sepScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),sepMat));
   function draw(){
