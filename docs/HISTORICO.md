@@ -337,6 +337,10 @@ Depois, a pedido do dono ("estude mais e continue dando upgrade"):
   - Configurações no celular abre pela Conta e pelo Perfil; a parte de instalar no computador foi para o fim.
   - Contraste dos textos cinza e dos dias futuros da semana: pelo menos 4,5:1 nos temas claro e escuro.
   - Telas vazias (Treinos, Hoje, Ao vivo, Progresso) com o mesmo cartão: texto e botão principal juntos.
+- **1.31 (dez/2026)**: contraste, toques e menos bordas (T21). Feito pela dupla (executor Antigravity, revisão do planejador).
+  - Textos cinza claros (`--faint`) com contraste ≥ 4,5:1; conquistas bloqueadas sem texto apagado; ✕, +, Equipamento, cores de destaque e a marca com área de toque de 44 px (os dias da semana ficam como exceção: não cabem).
+  - Escolhas do dono pelos prints: nomes inativos da faixa de modos mais visíveis (`--muted` a 75%); bordas que sobraram da 1.25 removidas, com contorno só no item escolhido; vermelhos mantidos.
+  - Volta o **contorno vermelho fininho** do cartão de treino feito; **barra de abas 14 px mais baixa** no iPhone (encostada no fundo, nomes acima da linha do gesto).
 - **1.30 (dez/2026)**: arrastar com o dedo mais natural nos seletores lado a lado (T20). Feito pela dupla (executor Antigravity, revisão do planejador).
   - **Seletores `isto | aquilo`** (`.seg`): o marcador desliza em ~200 ms ao soltar e um peteleco rápido já vai para a opção do lado.
   - **Sua semana**: arrastar de lado troca de semana (segue o dedo; para a frente volta com mola na semana atual); tocar num dia continua abrindo o dia.
