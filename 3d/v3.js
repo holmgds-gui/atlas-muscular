@@ -776,6 +776,12 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     a:{pelve:{pos:[0,0,0],flex:4},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:88,abd:8}),...both("joelho",{flex:70}),...both("tornozelo",{flex:10}),...both("ombro",{flex:80,abd:12,rot:0}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:0}),...both("cla",{prot:12})},
     b:{pelve:{pos:[0,0,0],flex:4},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:88,abd:8}),...both("joelho",{flex:70}),...both("tornozelo",{flex:10}),...both("ombro",{flex:-8,abd:16,rot:0}),...both("cotovelo",{flex:100}),...both("antebraco",{pron:0}),...both("cla",{prot:-14})},
     t:[[0.5,0],[0.9,1],[0.4,1],[1.4,0]],cam:[60,1.0,1.7,0.1],con:1,err:{b:{pelve:{pos:[0,0,0],flex:-22}}}},
+
+  /* 1.39: pec deck — seated upright, upper arms out at shoulder height with the elbows bent; the arms close in front of the chest. Mistake: the shoulders rolling forward and up */
+  crucifixo_maq:{setup:"maquina",seat:0.5,hands:"fk",eq:["maq"],pegada:1,maq:{pv:[0.02,0.3,0.02],stack:-0.62,back:0.85},
+    a:{pelve:{pos:[0,0,0],flex:-8},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:84,abd:8}),...both("joelho",{flex:96}),...both("tornozelo",{flex:4}),...both("ombro",{flex:12,abd:84,rot:10}),...both("cotovelo",{flex:20}),...both("antebraco",{pron:0})},
+    b:{pelve:{pos:[0,0,0],flex:-8},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:84,abd:8}),...both("joelho",{flex:96}),...both("tornozelo",{flex:4}),...both("ombro",{flex:84,abd:0,rot:22}),...both("cotovelo",{flex:20}),...both("antebraco",{pron:0})},
+    t:[[0.5,0],[0.9,1],[0.5,1],[1.4,0]],cam:[35,1.1,1.7,0.1],con:1,err:{b:{...both("cla",{elev:22,prot:20}),...both("ombro",{flex:90,abd:-4,rot:22})}}},
   supino_maq:{setup:"maquina",seat:0.5,hands:"fk",eq:["maq"],pegada:1,maq:{pv:[0.08,0.5,0.12],stack:-0.62},
     a:{pelve:{pos:[0,0,0],flex:-8},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:84,abd:8}),...both("joelho",{flex:96}),...both("tornozelo",{flex:4}),...both("ombro",{flex:14,abd:62,rot:0}),...both("cotovelo",{flex:96}),...both("antebraco",{pron:10})},
     b:{pelve:{pos:[0,0,0],flex:-8},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:84,abd:8}),...both("joelho",{flex:96}),...both("tornozelo",{flex:4}),...both("ombro",{flex:82,abd:14,rot:0}),...both("cotovelo",{flex:8}),...both("antebraco",{pron:10})},
