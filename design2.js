@@ -41,7 +41,7 @@
         place(c,pos,spread,mid,o,land)});
       if(run)requestAnimationFrame(tick);else done&&done()};tick()};
   const COUNT=".ach-n,.pstat b,.lv-stats b";
-  const countUp=el=>{if(el.dataset.d2c||calm())return;const tb=el.closest("[id^='tab-']");if(!el.closest(".cin,.lv-sum")&&!(tb&&tb.querySelector(".card.cin")))return;   // só quando a página acabou de abrir / no resumo do treino
+  const countUp=el=>{if(el.dataset.d2c||calm())return;const tb=el.closest("[id^='tab-']");if(!el.closest(".cin,.lv-sum")&&!(tb&&tb.querySelector(".cin")))return;   // só quando a página acabou de abrir / no resumo do treino
     const t=el.textContent.trim(),m=t.match(/^(\d[\d.,:]*)(.*)$/);el.dataset.d2c="1";if(!m||!/[1-9]/.test(m[1]))return;
     const r=document.createElement("span");r.className="t-reel";r.setAttribute("data-notr","");r.setAttribute("aria-label",m[1]);
     el.replaceChildren(r,document.createTextNode(m[2]));roll(r,m[1],()=>{el.textContent=t})};   // ao terminar volta a ser texto simples
@@ -76,8 +76,8 @@
     set(v){clearTimeout(tm);if(v&&!HD.get.call(this)&&!calm()){this.classList.add("d2out");tm=setTimeout(()=>{this.classList.remove("d2out");HD.set.call(this,true)},260)}else{this.classList.remove("d2out");HD.set.call(this,v)}}})}
 
   /* Texts reveal (transitions.dev): título e a linha de baixo sobem com desfoque, um depois do outro — só quando a página abre */
-  const reveal=()=>document.querySelectorAll(".card.cin").forEach(c=>{const tb=c.closest("[id^='tab-']");const h=tb&&tb.querySelector(".page-h");if(!h||h.dataset.d2r)return;
-    h.dataset.d2r="1";if(calm())return;h.classList.add("d2rv");setTimeout(()=>h.classList.remove("d2rv"),900)});
+  const reveal=()=>{document.querySelectorAll(".cin").forEach(c=>{const tb=c.closest("[id^='tab-']");const h=tb&&tb.querySelector(".page-h");if(!h||h.dataset.d2r)return;
+    h.dataset.d2r="1";if(calm())return;h.classList.add("d2rv");clearTimeout(h._d2t);h._d2t=setTimeout(()=>{h.classList.remove("d2rv");delete h.dataset.d2r},900)})};
 
   /* ponto vermelho piscando em "Ao vivo" */
   const live=()=>{document.querySelectorAll('[data-hv="live"]').forEach(btn=>{if(btn.querySelector(".d2-live")||!/^\s*●/.test(btn.textContent))return;
@@ -162,6 +162,7 @@
     h.style.removeProperty("--d2-h");let f=44;while(h.scrollWidth>box&&f>26){f-=2;h.style.setProperty("--d2-h",f+"px")}if(f<44)h.style.setProperty("--d2-h",Math.max(26,f-2)+"px")});
   addEventListener("resize",()=>requestAnimationFrame(fit));
   let raf=0;const run=()=>{raf=0;live();icons();fit();reveal();checks();pill();document.querySelectorAll(COUNT).forEach(countUp);document.querySelectorAll(SUBTLE).forEach(subtle);document.querySelectorAll(SWAP).forEach(swap)};
+  window.d2Enter=()=>{live();fit();reveal();document.querySelectorAll(COUNT).forEach(countUp)};
   new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class"]});
   run();
 })();
