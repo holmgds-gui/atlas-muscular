@@ -718,37 +718,47 @@ body{-webkit-touch-callout:none}.ex,.plan-h,.v3{-webkit-user-select:none;user-se
 .intro{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(10,12,15,.55)}
 .in-box{position:relative;display:flex;flex-direction:column;width:100%;height:100%;background:var(--bg);padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);box-sizing:border-box;overflow:hidden}
 @media (min-width:600px){.in-box{width:440px;height:min(860px,94vh);border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}}
-.in-top{display:flex;align-items:center;gap:10px;padding:12px 14px 4px 18px}
+.in-top{position:relative;z-index:10;display:flex;align-items:center;gap:10px;padding:12px 14px 4px 18px}
 .in-bars{flex:1;display:flex;gap:4px}.in-bars i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .25s}.in-bars i.on{background:var(--target)}
-.in-skip{border:0;background:none;color:var(--muted);font-weight:600;font-size:15px;padding:8px 6px}
-.in-track{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.in-skip{border:0;background:none;color:var(--muted);font-weight:600;font-size:15px;padding:8px 10px;min-height:44px}
+.in-track{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth;touch-action:pan-x}
 .in-track::-webkit-scrollbar{display:none}
-.in-s{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:6px 24px 10px;box-sizing:border-box;overflow-y:auto;text-align:center}
-.in-s h2{margin:0;font-family:var(--f-display);font-weight:700;font-size:30px;line-height:1.05;letter-spacing:.01em}
-.in-s p{margin:0;max-width:36ch;font-size:15.5px;line-height:1.45;color:var(--muted)}
-.in-s p b{color:var(--ink);font-weight:600}
-.in-ph{flex:none;height:min(50vh,460px);aspect-ratio:390/600;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.in-s{flex:0 0 100%;width:100%;position:relative;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 0 8px;box-sizing:border-box;overflow:visible;text-align:center}
+.in-stage{position:relative;flex:1;min-height:190px;width:100%;overflow:visible;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.in-line{position:absolute;left:0;top:80px;width:100%;height:280px;overflow:visible;pointer-events:none;z-index:0}
+.in-seam{position:absolute;right:0;top:220px;transform:translate(50%,-50%);z-index:25;pointer-events:none;white-space:nowrap}
+.in-seam-pill{background:var(--target);color:#fff;font-family:var(--f-display);font-weight:800;font-style:italic;font-size:15px;letter-spacing:.04em;text-transform:uppercase;padding:7px 13px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.in-seam-card{background:var(--surface);border:1.5px solid var(--target);border-radius:14px;padding:7px 11px;box-shadow:0 12px 26px rgba(0,0,0,.26);display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);font-weight:600}
+.in-seam-card b{font-family:var(--f-display);font-weight:800;font-style:italic;font-size:17px;color:var(--ink)}
+.in-seam-ph{top:220px;width:118px;height:180px;border-radius:16px;overflow:hidden;border:2px solid var(--target);background:var(--surface);box-shadow:0 14px 32px rgba(0,0,0,.3);transform:translate(50%,-50%) rotate(-4deg)}
+.in-seam-ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.in-duo-st{position:relative;width:min(84vw,336px);height:min(36vh,284px);margin:0 auto}
+.in-ph{position:absolute;height:86%;aspect-ratio:390/600;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:0 14px 32px rgba(0,0,0,.22)}
 .in-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.in-duo{position:relative;flex:none;height:min(50vh,460px);width:min(86vw,360px)}
-.in-duo .in-ph{position:absolute;top:0;height:88%}
-.in-duo .in-ph:first-child{left:0;transform:rotate(-5deg);transform-origin:bottom left}
-.in-duo .in-ph:last-child{right:0;top:12%;transform:rotate(4deg);transform-origin:bottom right}
-.in-logo{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
-.in-word{font-family:var(--f-display);font-weight:700;font-size:40px;letter-spacing:.04em;line-height:1}.in-word b{color:var(--target)}
-.in-hint{font-size:13px!important}
-.in-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:100%;max-width:340px;text-align:left;counter-reset:st}
-.in-steps li{counter-increment:st;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.35}
-.in-steps li::before{content:counter(st);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--target);color:#fff;font-weight:700;font-size:14px}
-.in-steps svg{width:18px;height:18px;vertical-align:-3px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.in-note{background:var(--chip);border-radius:12px;padding:10px 12px;font-size:13.5px!important;text-align:left}
-.in-bot{display:flex;align-items:center;gap:10px;padding:8px 18px 16px}
-.in-bot .btn{min-height:48px;font-size:16px;border-radius:12px}
-.in-back{flex:none}.in-next{flex:1}
-.in-inst{width:100%;max-width:340px;min-height:46px}
-/* install demo (owner, 0.25: "ensine a colocar o app na tela de início"): a little drawn phone/computer that plays the
-   steps in a loop — tap Share, Add to Home Screen, the icon appears — in sync with the numbered list below it */
-.ins-demo{position:relative;flex:none;overflow:hidden;background:var(--bg);border:3px solid var(--ink);border-radius:26px;box-shadow:0 10px 26px rgba(0,0,0,.16);width:150px;height:236px;cursor:pointer}
-.ins-demo.pc{width:252px;height:164px;border-radius:12px;border-width:2px}
+.in-ph.a{left:4%;top:2%;transform:rotate(-5deg);z-index:2}.in-ph.b{right:4%;top:12%;transform:rotate(4deg);z-index:3}
+.in-brand{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:8px;position:relative;z-index:2}
+.in-logo{width:50px;height:50px;border-radius:13px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.in-word{font-family:var(--f-display);font-weight:900;font-style:italic;font-size:30px;letter-spacing:.03em;line-height:1}.in-word b{color:var(--target)}
+.in-hooks{position:relative;z-index:2;display:grid;gap:6px;justify-items:center;padding:0 28px}
+.in-hook{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;color:var(--muted);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.in-hook b{color:var(--target)}
+.in-open .in-stage{justify-content:flex-start;padding-top:10px}
+.in-txt{position:relative;z-index:2;width:100%;padding:2px 24px 0;box-sizing:border-box;display:grid;gap:6px;justify-items:center}
+.in-s h2{margin:0;font-family:var(--f-display);font-weight:900;font-style:italic;font-size:clamp(25px,6.8vw,31px);line-height:1.02;letter-spacing:.01em;text-transform:uppercase}
+.in-s p{margin:0;max-width:34ch;font-size:15px;line-height:1.4;color:var(--muted)}
+.in-s p b{color:var(--ink);font-weight:600}
+.in-steps{position:relative;z-index:2;list-style:none;margin:0;padding:0;display:grid;gap:6px;width:min(86vw,330px);text-align:left;counter-reset:st}
+.in-steps li{counter-increment:st;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:13.5px;line-height:1.3}
+.in-steps li::before{content:counter(st);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--target);color:#fff;font-weight:700;font-size:13px}
+.in-steps svg{width:16px;height:16px;vertical-align:-3px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.in-note{font-size:12.5px!important;line-height:1.35!important;max-width:36ch!important;margin-top:2px!important}
+.in-bot{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 18px 14px}
+.in-start{min-height:44px;padding:10px 18px;font-size:14.5px;border-radius:999px;flex:none}
+.in-nav{display:flex;align-items:center;gap:8px;margin-left:auto}
+.in-back,.in-next{min-height:44px;min-width:44px;font-size:15px;border-radius:999px;padding:10px 14px}
+.in-inst{width:min(86vw,330px);min-height:44px;position:relative;z-index:2;margin-top:6px}
+.ins-demo{position:relative;z-index:2;flex:none;overflow:hidden;background:var(--bg);border:3px solid var(--ink);border-radius:24px;box-shadow:0 10px 26px rgba(0,0,0,.16);width:128px;height:198px;cursor:pointer;margin-bottom:8px}
+.ins-demo.pc{width:236px;height:152px;border-radius:12px;border-width:2px}
 .ins-f{position:absolute;inset:0;opacity:0;transition:opacity .35s}
 .ins-demo[data-f="0"] .f0,.ins-demo[data-f="1"] .f1,.ins-demo[data-f="2"] .f2{opacity:1}
 .ins-pg{position:absolute;left:10px;right:10px;top:34px;display:grid;gap:7px;justify-items:center}
@@ -778,11 +788,13 @@ body{-webkit-touch-callout:none}.ex,.plan-h,.v3{-webkit-user-select:none;user-se
 .ins-win .tb{display:flex;align-items:center;gap:5px;height:16px;padding:0 6px;font-size:7.5px;font-weight:700;color:var(--ink);background:var(--chip)}.ins-win .tb img{width:10px;height:10px;border-radius:2px}
 .ins-task{position:absolute;left:0;right:0;bottom:0;height:22px;display:flex;justify-content:center;align-items:center;gap:7px;background:var(--surface);border-top:1px solid var(--line)}
 .ins-task i{width:14px;height:14px;border-radius:4px;background:var(--chip)}.ins-task img{width:16px;height:16px;border-radius:4px;box-shadow:0 0 0 2px var(--target)}
-.in-s:has(.ins-demo){gap:10px}.in-s:has(.ins-demo) h2{font-size:26px}.in-s:has(.ins-demo)>p:not(.in-note){display:none}
-.in-s:has(.ins-demo) .in-steps{gap:7px}.in-s:has(.ins-demo) .in-steps li{padding:7px 10px;font-size:14px}.in-s:has(.ins-demo) .in-note{padding:7px 10px;font-size:12.5px!important}
-@media (max-height:700px){.ins-demo{width:124px;height:194px;border-radius:22px}.ins-demo .ins-pg{top:26px}}
+.in-s.in-inst-s .in-line{opacity:.38}.in-s.in-inst-s .in-stage{flex:0 0 226px;min-height:0;padding-top:18px;justify-content:center}.in-s.in-inst-s{justify-content:flex-start;gap:6px;padding-inline:18px;padding-top:4px}
+@media (max-height:700px){.ins-demo{width:110px;height:172px;border-radius:20px}.ins-demo .ins-pg{top:24px}.in-ph{height:76%}}
 .in-steps li.on{border-color:var(--target);box-shadow:0 0 0 1px var(--target)}
 .in-steps li[data-f]{cursor:pointer}
+html.noanim .in-track{scroll-behavior:auto!important}
+html.noanim .in-bars i{transition:none}
+@media (prefers-reduced-motion:reduce){.in-track{scroll-behavior:auto!important}.ins-f,.ins-tap,.ins-demo[data-f="2"] .ins-app img{transition:none;animation:none}}
 .noanim .ins-f,.noanim .ins-tap{transition:none;animation:none}.noanim .ins-demo .ins-app img{animation:none}
 /* ---- exercise variations ---- */
 .vars{grid-column:2 / span 2;display:grid;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
@@ -1259,10 +1271,11 @@ html.d2:not(#rd) .ms-track button{font-size:30px;line-height:1;padding:12px 0 8p
 </div>
 <div class="intro login" id="login" hidden data-notr><div class="in-box" role="dialog" aria-modal="true" aria-labelledby="lgT"><div class="lg-s" id="lgBox"></div></div></div>
 <div class="intro" id="intro" hidden data-notr>
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs><radialGradient id="inSpot" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="var(--target)" stop-opacity=".22"/><stop offset="100%" stop-color="var(--target)" stop-opacity="0"/></radialGradient></defs></svg>
   <div class="in-box" role="dialog" aria-modal="true" aria-labelledby="inT0">
     <div class="in-top"><div class="in-bars" id="inBars" aria-hidden="true"></div><button class="in-skip" id="inSkip"></button></div>
     <div class="in-track" id="inTrack"></div>
-    <div class="in-bot"><button class="btn in-back" id="inBack"></button><button class="btn primary in-next" id="inNext"></button></div>
+    <div class="in-bot"><button class="btn primary in-start" id="inStart"></button><div class="in-nav"><button class="btn in-back" id="inBack"></button><button class="btn in-next" id="inNext"></button></div></div>
   </div>
 </div>
 <div class="ctx" id="ctx" role="menu" hidden data-notr></div>
@@ -7069,19 +7082,59 @@ function insShow(f){const d=$("insDemo");if(!d)return;d.dataset.f=f;const k=d.da
   if(el){const r=el.getBoundingClientRect(),o=d.getBoundingClientRect(),z=o.width/d.offsetWidth||1;xy=[(r.left-o.left+r.width/2)/z-3,(r.top-o.top+r.height/2)/z-3]}   // -3: the frame's border
   if(xy){tap.style.left=xy[0]+"px";tap.style.top=xy[1]+"px";tap.style.opacity=1}else tap.style.opacity=0;
   document.querySelectorAll(".in-steps li[data-f]").forEach(li=>li.classList.toggle("on",+li.dataset.f===f))}
-function insStart(){clearInterval(insT);if(!$("insDemo"))return;insShow(0);if(CONF.noanim)return;
+function insStart(){clearInterval(insT);if(!$("insDemo"))return;insShow(0);if(CONF.noanim||noAnim()||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   insT=setInterval(()=>{const d=$("insDemo");if(!d||$("intro").hidden){clearInterval(insT);return}insShow((+d.dataset.f+1)%3)},2400)}
 function introSlides(){
   const ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),
     and=/Android/i.test(ua),notSafari=ios&&/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Instagram|FBAN|FBAV|Line|WhatsApp|Snapchat|TikTok/i.test(ua);
   const dk=CONF.theme==="dark"||(CONF.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
-  const img=k=>`<div class="in-ph"><img src="intro/${LANG}-${dk?"dark":"light"}-${k}.webp" alt="" decoding="async"></div>`;
+  const src=k=>`intro/${LANG}-${dk?"dark":"light"}-${k}.webp`;
+  const duo=(k1,k2)=>`<div class="in-duo-st"><div class="in-ph a"><img src="${src(k1)}" alt="" decoding="async"></div><div class="in-ph b"><img src="${src(k2)}" alt="" decoding="async"></div></div>`;
+  const stageLine=i=>{
+    const pk=180+(i%2===0?-84:76);
+    const d=`M0 180 C 90 180, 120 ${pk}, 195 ${pk} C 270 ${pk}, 300 180, 390 180`;
+    return `<svg class="in-line" viewBox="0 0 390 360" preserveAspectRatio="none" aria-hidden="true">
+      <ellipse cx="195" cy="180" rx="200" ry="155" fill="url(#inSpot)"/>
+      <path d="${d}" fill="none" stroke="var(--target)" stroke-opacity=".16" stroke-width="22" stroke-linecap="round"/>
+      <path d="${d}" fill="none" stroke="var(--target)" stroke-opacity=".34" stroke-width="10" stroke-linecap="round"/>
+      <path d="${d}" fill="none" stroke="var(--target)" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>`;
+  };
+  const slide=(idx,stContent,seamHtml,title,body)=>`${stageLine(idx)}<div class="in-stage">${stContent}</div>${seamHtml}<div class="in-txt">${title}${body}</div>`;
   const share=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>`;
-  const S=[];
-  S.push(`<img class="in-logo" src="icon-512.png" alt=""><div class="in-word">MUSCLE <b>ATLAS</b></div>
-    <h2 id="inT0">${tx("Bem-vindo!","Welcome!","¡Bienvenido!")}</h2>
-    <p>${tx("Descubra os melhores exercícios para cada músculo, monte seus treinos e acompanhe sua evolução. Tudo com base em estudos.","Find the best exercises for each muscle, build your workouts and track your progress. All based on research.","Descubre los mejores ejercicios para cada músculo, arma tus entrenos y sigue tu progreso. Todo basado en estudios.")}</p>
-    <p class="in-hint">${tx("Leva 1 minuto. Passe para o lado →","Takes 1 minute. Swipe →","Toma 1 minuto. Desliza →")}</p>`);
+  const S=[],loopSeam=`<div class="in-seam in-seam-card" aria-hidden="true"><b style="color:var(--target)">⚡ ATLAS</b><span>${tx("3D + Treinos","3D + Plans","3D + Entrenos")}</span></div>`;
+  // Tela 1: Abertura provocadora
+  S.push({cls:" in-open",html:slide(0,
+    `<div class="in-brand"><img class="in-logo" src="icon-512.png" alt=""><div class="in-word">MUSCLE <b>ATLAS</b></div></div>
+     <div class="in-hooks">
+       <div class="in-hook">${tx("Planilha cara que nunca muda?","Expensive plan that never adapts?","¿Rutina cara que nunca cambia?")}</div>
+       <div class="in-hook">${tx("Vídeo solto sem base científica?","Random clips with no science behind them?","¿Videos sueltos sin base científica?")}</div>
+       <div class="in-hook">${tx("Treinando no <b>chute</b> sem saber evoluir?","Training by <b>guesswork</b> with no clue?","¿Entrenando al <b>tanteo</b> sin saber progresar?")}</div>
+     </div>`,
+    `<div class="in-seam in-seam-pill" aria-hidden="true">${tx("TUDO NUM APP SÓ →","ALL IN ONE APP →","TODO EN UNA APP →")}</div>`,
+    `<h2 id="inT0">${tx("Pare de treinar no chute.","Stop training by guesswork.","Deja de entrenar al tanteo.")}</h2>`,
+    `<p>${tx("Exercícios <b>ranqueados por estudos</b>, treinos prontos e evolução real — tudo num app só.","Exercises <b>ranked by research</b>, ready-made plans and real progress — all in one app.","Ejercicios <b>ordenados por estudios</b>, entrenos listos y progreso real — todo en una app.")}</p>`)});
+  // Tela 2: Atlas 3D + estudos + 3D do movimento
+  S.push({cls:"",html:slide(1,duo("atlas","ex"),
+    `<div class="in-seam in-seam-card" aria-hidden="true"><b>98%</b><span>${tx("do supino · EMG","of bench press · EMG","del press · EMG")}</span></div>`,
+    `<h2>${tx("Toque no músculo. Veja a ciência.","Tap a muscle. See the science.","Toca un músculo. Mira la ciencia.")}</h2>`,
+    `<p>${tx("Atlas em <b>3D</b> + <b>3D do movimento</b>: escolha pegada ou banco e veja alvo e sinergistas mudarem na hora.","<b>3D</b> Atlas + <b>movement 3D</b>: switch grip or bench and see targets and helpers change right away.","Atlas en <b>3D</b> + <b>3D del movimiento</b>: cambia agarre o banco y mira cómo cambian músculo y ayuda.")}</p>`)});
+  // Tela 3: Treinos prontos + quiz
+  S.push({cls:"",html:slide(2,duo("prontos","cardio"),
+    `<div class="in-seam in-seam-ph" aria-hidden="true"><img src="${src("live")}" alt=""></div>`,
+    `<h2>${tx("Seu treino pronto em segundos.","Your plan ready in seconds.","Tu entreno listo en segundos.")}</h2>`,
+    `<p>${tx("Responda <b>5 perguntas</b> (academia, casa ou peso do corpo, tempo e dias) e a semana sai montada.","Answer <b>5 questions</b> (gym, home or bodyweight, time and days) and your week comes built.","Responde <b>5 preguntas</b> (gimnasio, casa o peso corporal, tiempo y días) y tu semana sale armada.")}</p>`)});
+  // Tela 4: Ao vivo + Progresso
+  S.push({cls:"",html:slide(3,duo("prog","cprog"),
+    `<div class="in-seam in-seam-card" aria-hidden="true"><b>🔥 4 SEM</b><span>${tx("150 min OMS","150 min WHO","150 min OMS")}</span></div>`,
+    `<h2>${tx("Treine no ritmo. Veja evoluir.","Train on pace. Watch it grow.","Entrena al ritmo. Mira el avance.")}</h2>`,
+    `<p>${tx("Descanso cronometrado, <b>carga sugerida</b>, alerta de recorde e mapa semanal dos músculos na faixa ideal.","Timed rest, <b>suggested load</b>, PR alerts and a weekly muscle map in the ideal range.","Descanso cronometrado, <b>carga sugerida</b>, aviso de récord y mapa semanal en el rango ideal.")}</p>`)});
+  // Tela 5: Força + Conquistas + 🔥 + Cardio
+  const s5Seam=!STANDALONE?`<div class="in-seam in-seam-pill" aria-hidden="true">${tx("SEM INTERNET · 1 TOQUE →","OFFLINE · 1 TAP →","SIN INTERNET · 1 TOQUE →")}</div>`:loopSeam;
+  S.push({cls:"",html:slide(4,duo("rank","ach"),s5Seam,
+    `<h2>${tx("Do Ameba ao Bizarro.","From Amoeba to Freak.","De Ameba a Fenómeno.")}</h2>`,
+    `<p>${tx("Compare seu <b>nível de força</b>, desbloqueie conquistas 🏆, mantenha o <b>🔥</b> e feche a meta de 150 min.","Compare your <b>strength level</b>, unlock 🏆 badges, keep the <b>🔥</b> going and hit 150 cardio minutes.","Compara tu <b>nivel de fuerza</b>, logra medallas 🏆, mantén la <b>🔥</b> y cumple la meta de 150 min.")}</p>`)});
+  // Tela 6: Instale no aparelho (só no navegador)
   if(!STANDALONE){
     const steps=ios?[
       ...(notSafari?[tx("Abra este link no <b>Safari</b> (em outros navegadores a opção não aparece)","Open this link in <b>Safari</b> (other browsers don't have the option)","Abre este enlace en <b>Safari</b> (en otros navegadores no aparece la opción)")]:[]),
@@ -7093,56 +7146,76 @@ function introSlides(){
       tx("Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>","Choose <b>Install app</b> or <b>Add to Home screen</b>","Elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>"),
       tx("Abra o Muscle Atlas pelo ícone novo","Open Muscle Atlas from the new icon","Abre Muscle Atlas desde el ícono nuevo")
     ]:instInfo().st;
-    const I=!ios&&!and?instInfo():null,dk=ios?"ios":and?"and":(I&&!I.ff&&!(/Safari\//.test(ua)&&!/Chrome|Chromium|Edg|OPR/.test(ua))?"pc":"");
-    /* which frame each step shows: the last 3 steps of a phone are tap → choose → open; on the PC the first is install, the next the menu path */
-    const fr=i=>!dk?null:dk==="pc"?(i===0?0:i===steps.length-1?2:null):(i-(steps.length-3));
-    S.push(`<h2>${ios||and?tx("Instale no celular","Install it on your phone","Instálalo en tu celular"):tx("Instale no computador","Install it on your computer","Instálalo en tu computadora")}</h2>
-      <p>${ios||and?tx("Fica com ícone na tela de início, abre em tela cheia e funciona sem internet.","It gets a home-screen icon, opens full screen and works offline.","Tendrás un ícono en la pantalla de inicio, se abre en pantalla completa y funciona sin internet."):tx("Fica com ícone no computador, abre numa janela própria e funciona sem internet.","It gets an icon on your computer, opens in its own window and works offline.","Tendrás un ícono en la computadora, se abre en su propia ventana y funciona sin internet.")}</p>
-      ${dk?insDemo(dk):""}
+    const I=!ios&&!and?instInfo():null,dk2=ios?"ios":and?"and":(I&&!I.ff&&!(/Safari\//.test(ua)&&!/Chrome|Chromium|Edg|OPR/.test(ua))?"pc":"");
+    const fr=i=>!dk2?null:dk2==="pc"?(i===0?0:i===steps.length-1?2:null):(i-(steps.length-3));
+    S.push({cls:" in-inst-s",html:`${stageLine(5)}<div class="in-stage">${dk2?insDemo(dk2):""}</div>${loopSeam}
+      <h2>${ios||and?tx("Leve como app no celular","Install it on your phone","Llévalo como app en tu móvil"):tx("Leve como app no computador","Install it on your PC","Llévalo como app en tu PC")}</h2>
+      <p>${ios||and?tx("Abre em tela cheia e funciona sem internet.","Opens full screen and works offline.","Abre en pantalla completa y funciona sin internet."):tx("Abre numa janela própria e funciona sem internet.","Opens in its own window and works offline.","Abre en ventana propia y funciona sin internet.")}</p>
       <ol class="in-steps">${steps.map((s,i)=>{const f=fr(i);return `<li${f!=null&&f>=0&&f<=2?` data-f="${f}"`:""}><span>${s}</span></li>`}).join("")}</ol>
       <button class="btn primary in-inst" id="inInst"${inPrompt?"":" hidden"}>${tx("Instalar agora","Install now","Instalar ahora")}</button>
-      <p class="in-note">${ios?tx("No iPhone, o app instalado começa do zero: instale <b>antes</b> de anotar seus treinos (ou entre com o Google, que traz tudo). ","On iPhone the installed app starts fresh: install it <b>before</b> logging workouts (or sign in with Google, which brings everything). ","En iPhone la app instalada empieza de cero: instálala <b>antes</b> de anotar tus entrenos (o entra con Google, que lo trae todo). "):""}${tx("Para ter os mesmos treinos em outro aparelho, entre com o Google em Configurações.","To have the same workouts on another device, sign in with Google in Settings.","Para tener los mismos entrenos en otro dispositivo, entra con Google en Ajustes.")}</p>`);
+      <p class="in-note">${ios?tx("No iPhone, instale <b>antes</b> de anotar treinos (ou entre com o Google). ","On iPhone, install <b>before</b> logging workouts (or sign in with Google). ","En iPhone, instala <b>antes</b> de anotar entrenos (o entra con Google). "):""}${tx("Entre com o Google em Configurações para sincronizar.","Sign in with Google in Settings to sync.","Entra con Google en Ajustes para sincronizar.")}</p>`});
   }
-  S.push(`${img("atlas")}<h2>${tx("Toque num músculo","Tap a muscle","Toca un músculo")}</h2>
-    <p>${tx("O corpo é <b>3D</b>: gire com um dedo e aproxime com dois. Toque num músculo: ele fica vermelho e aparece a lista de exercícios, do que <b>mais estimula</b> para o que menos.","The body is <b>3D</b>: turn it with one finger, zoom with two. Tap a muscle: it turns red and you get the list of exercises, from the <b>most stimulating</b> down.","El cuerpo es <b>3D</b>: gíralo con un dedo y acércalo con dos. Toca un músculo: se pone rojo y aparece la lista de ejercicios, del que <b>más estimula</b> al que menos.")}</p>
-    <p class="in-hint">${tx("Corpo masculino ou feminino no botão ♂/♀. Prefere o desenho 2D? Escolha em Configurações › Boneco do Atlas.","Male or female body with the ♂/♀ button. Prefer the 2D drawing? Pick it in Settings › Atlas figure.","Cuerpo masculino o femenino con el botón ♂/♀. ¿Prefieres el dibujo 2D? Elígelo en Ajustes › Muñeco del Atlas.")}</p>`);
-  S.push(`${img("ex")}<h2>${tx("Escolha o exercício","Pick the exercise","Elige el ejercicio")}</h2>
-    <p>${tx("Os músculos que ajudam ficam <b>laranja</b>. Troque pegada, banco ou equipamento e veja o que muda. Em <b>Como fazer</b> tem o passo a passo.","Helper muscles turn <b>orange</b>. Change grip, bench or equipment and see what changes. <b>How to do it</b> has the step by step.","Los músculos que ayudan se ponen <b>naranjas</b>. Cambia agarre, banco o equipo y mira qué cambia. En <b>Cómo hacerlo</b> está el paso a paso.")}</p>`);
-  S.push(`${img("modos")}<h2>${tx("Quatro jeitos de ver","Four ways to look","Cuatro formas de ver")}</h2>
-    <p>${tx("Arraste a faixa no topo do Atlas: <b>Músculos</b>, <b>Grupos</b> (peito, costas, pernas… cada um de uma cor), <b>Articulações</b> (aquecimento, mobilidade e alongamento) e <b>Cardio</b>.","Swipe the strip at the top of the Atlas: <b>Muscles</b>, <b>Groups</b> (chest, back, legs… each in its own colour), <b>Joints</b> (warm-up, mobility and stretching) and <b>Cardio</b>.","Desliza la franja de arriba del Atlas: <b>Músculos</b>, <b>Grupos</b> (pecho, espalda, piernas… cada uno de un color), <b>Articulaciones</b> (calentamiento, movilidad y estiramiento) y <b>Cardio</b>.")}</p>`);
-  S.push(`${img("cardio")}<h2>${tx("Cardio também","Cardio too","Cardio también")}</h2>
-    <p>${tx("No modo <b>Cardio</b> do Atlas: corrida, bike, boxe, dança e mais, do que mais gasta para o que menos, com os músculos de cada um. Registre em <b>Hoje › + Registrar cardio</b> ou ponha no treino.","In the Atlas <b>Cardio</b> mode: running, cycling, boxing, dancing and more, from the biggest burner down, with the muscles each one works. Log it in <b>Today › + Log cardio</b> or add it to a workout.","En el modo <b>Cardio</b> del Atlas: carrera, bici, boxeo, baile y más, del que más gasta al que menos, con los músculos de cada uno. Regístralo en <b>Hoy › + Registrar cardio</b> o ponlo en el entreno.")}</p>`);
-  S.push(`${img("prontos")}<h2>${tx("Treinos prontos ou do seu jeito","Ready-made or your own","Entrenos listos o a tu manera")}</h2>
-    <p>${tx("Em <b>Treinos › Treinos prontos</b>, responda 3 perguntas e o app indica o treino e monta a semana. Também tem treinos do app e <b>programas conhecidos</b> para força, músculo, glúteos e quem tem pouco tempo. Em <b>Meus treinos</b>, monte o seu ou use <b>Montar pelo boneco</b>.","In <b>Workouts › Ready-made</b>, answer 3 questions and the app suggests a plan and builds your week. There are also the app's plans and <b>well-known programs</b> for strength, muscle, glutes and short on time. In <b>My workouts</b>, build your own or use <b>Build on the figure</b>.","En <b>Entrenos › Entrenos listos</b>, responde 3 preguntas y la app indica el entreno y arma la semana. También hay entrenos de la app y <b>programas conocidos</b> para fuerza, músculo, glúteos y poco tiempo. En <b>Mis entrenos</b>, arma el tuyo o usa <b>Armar en el muñeco</b>.")}</p>`);
-  S.push(`${img("live")}<h2>${tx("Treine ao vivo","Train live","Entrena en vivo")}</h2>
-    <p>${tx("Em <b>Hoje › Ao vivo</b>, siga série a série: o app conta o descanso, sugere a próxima carga e avisa quando você bate um recorde. Com pressa? Só <b>Marcar como feito</b>.","In <b>Today › Live</b>, go set by set: the app times your rest, suggests the next load and tells you when you hit a record. In a hurry? Just <b>Mark as done</b>.","En <b>Hoy › En vivo</b>, sigue serie a serie: la app cuenta el descanso, sugiere la próxima carga y avisa cuando logras un récord. ¿Con prisa? Solo <b>Marcar como hecho</b>.")}</p>`);
-  S.push(`<div class="in-duo">${img("prog")}${img("cprog")}</div><h2>${tx("Veja o que você treinou","See what you trained","Mira lo que entrenaste")}</h2>
-    <p>${tx("Em <b>Progresso</b>, o mapa mostra quanto cada músculo trabalhou na semana e se está na faixa ideal. Embaixo, os minutos de cardio e a meta da OMS.","In <b>Progress</b>, the map shows how much each muscle worked this week and whether it's in the ideal range. Below, your cardio minutes and the WHO goal.","En <b>Progreso</b>, el mapa muestra cuánto trabajó cada músculo en la semana y si está en el rango ideal. Abajo, los minutos de cardio y la meta de la OMS.")}</p>`);
-  S.push(`<div class="in-duo">${img("rank")}${img("ach")}</div><h2>${tx("Seu nível e suas conquistas","Your level and badges","Tu nivel y tus logros")}</h2>
-    <p>${tx("Do <b>Ameba</b> ao <b>Bizarro</b>: compare sua força em Progresso › Força. As <b>conquistas</b> ficam no troféu 🏆 ao lado do nome; faça 3 treinos por semana para manter o 🔥.","From <b>Amoeba</b> to <b>Freak</b>: compare your strength in Progress › Strength. <b>Badges</b> live in the 🏆 trophy next to the name; do 3 workouts a week to keep the 🔥 going.","De <b>Ameba</b> a <b>Fenómeno</b>: compara tu fuerza en Progreso › Fuerza. Los <b>logros</b> están en el trofeo 🏆 junto al nombre; haz 3 entrenos por semana para mantener el 🔥.")}</p>
-    <p class="in-hint">${tx("Arraste para o lado para passar de página. Dúvida em alguma tela? Toque no <b>+</b> ao lado do título.","Swipe sideways to change page. Unsure about a screen? Tap the <b>+</b> next to its title.","Desliza hacia el lado para cambiar de página. ¿Dudas en alguna pantalla? Toca el <b>+</b> junto al título.")}</p>`);
   return S;
+}
+let inLock=false,inWrapT=0,inGoT=0;
+function inJump(slot){
+  const t=$("inTrack"),w=Math.max(1,t.clientWidth);
+  inLock=true;t.style.scrollBehavior="auto";t.style.scrollSnapType="none";
+  t.scrollLeft=slot*w;void t.offsetWidth;
+  t.style.scrollSnapType="";t.style.scrollBehavior="";
+  requestAnimationFrame(()=>{inLock=false});
 }
 function openIntro(){
   closeModals();const S=introSlides();inN=S.length;inI=0;
-  $("inTrack").innerHTML=S.map((h,i)=>`<section class="in-s" aria-roledescription="slide" aria-label="${i+1}/${S.length}">${h}</section>`).join("");
+  const mkClone=x=>`<section class="in-s${x.cls}" data-clone="1" aria-hidden="true">${x.html.replace(/\sid="[^"]*"/g,"")}</section>`;
+  const mkReal=(x,i)=>`<section class="in-s${x.cls}" aria-roledescription="slide" aria-label="${i+1}/${S.length}">${x.html}</section>`;
+  $("inTrack").innerHTML=mkClone(S[S.length-1])+S.map(mkReal).join("")+mkClone(S[0]);
   $("inBars").innerHTML=S.map(()=>"<i></i>").join("");
-  $("inSkip").textContent=tx("Pular","Skip","Saltar");$("inBack").textContent=tx("Voltar","Back","Atrás");
-  $("intro").hidden=false;$("inTrack").scrollLeft=0;inUpd();if(!matchMedia("(pointer:coarse)").matches)setTimeout(()=>$("inNext").focus({preventScroll:true}),50);
+  $("inSkip").textContent=tx("Pular","Skip","Saltar");
+  $("inStart").textContent=tx("Começar","Get started","Empezar");
+  $("inBack").textContent="‹";$("inBack").setAttribute("aria-label",tx("Voltar","Back","Atrás"));
+  $("inNext").textContent=tx("Próximo","Next","Siguiente")+" ›";
+  $("intro").hidden=false;inJump(1);inUpd();
+  if(!matchMedia("(pointer:coarse)").matches)setTimeout(()=>$("inStart").focus({preventScroll:true}),50);
 }
 function inUpd(){
   [...$("inBars").children].forEach((b,i)=>b.classList.toggle("on",i<=inI));
-  const sl=$("inTrack").children[inI],dm=$("insDemo");if(dm&&sl&&sl.contains(dm)){if(!inUpd.dm)insStart();inUpd.dm=1}else{inUpd.dm=0;clearInterval(insT)}
-  $("inBack").hidden=inI===0;
-  $("inNext").textContent=inI===inN-1?tx("Começar","Get started","Empezar"):tx("Próximo","Next","Siguiente");
+  const sl=$("inTrack").children[inI+1],dm=$("insDemo");
+  if(dm&&sl&&sl.contains(dm)){if(!inUpd.dm)insStart();inUpd.dm=1}else{inUpd.dm=0;clearInterval(insT)}
 }
-function inGo(i){i=Math.max(0,Math.min(inN-1,i));const t=$("inTrack");t.scrollTo({left:i*t.clientWidth,behavior:CONF.noanim?"auto":"smooth"});inI=i;inUpd()}
-function closeIntro(){LS.set("atlas-intro",1);$("intro").hidden=true}
+function inGo(i){
+  const t=$("inTrack"),w=Math.max(1,t.clientWidth),instant=noAnim()||CONF.noanim||matchMedia("(prefers-reduced-motion: reduce)").matches;
+  clearTimeout(inGoT);clearTimeout(inWrapT);
+  if(i<0){
+    inI=inN-1;inUpd();
+    if(instant){inJump(inN);return}
+    inLock=true;t.scrollTo({left:0,behavior:"smooth"});
+    inGoT=setTimeout(()=>{inJump(inN)},430);return;
+  }
+  if(i>=inN){
+    inI=0;inUpd();
+    if(instant){inJump(1);return}
+    inLock=true;t.scrollTo({left:(inN+1)*w,behavior:"smooth"});
+    inGoT=setTimeout(()=>{inJump(1)},430);return;
+  }
+  inI=i;inUpd();
+  t.scrollTo({left:(i+1)*w,behavior:instant?"auto":"smooth"});
+}
+function closeIntro(){clearTimeout(inGoT);clearTimeout(inWrapT);clearInterval(insT);LS.set("atlas-intro",1);$("intro").hidden=true}
 /* install demo: tapping a step shows its picture (and stops the loop); tapping the picture goes to the next one */
+$("inTrack").addEventListener("pointerdown",()=>{inLock=false;clearTimeout(inWrapT);clearTimeout(inGoT)},{passive:true});
 $("inTrack").addEventListener("click",e=>{const li=e.target.closest(".in-steps li[data-f]");if(li){clearInterval(insT);insShow(+li.dataset.f);return}
   const d=e.target.closest("#insDemo");if(d){clearInterval(insT);insShow((+d.dataset.f+1)%3)}});
-$("inTrack").addEventListener("scroll",()=>{const t=$("inTrack"),i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));if(i!==inI){inI=i;inUpd()}},{passive:true});
-$("inNext").addEventListener("click",()=>inI>=inN-1?closeIntro():inGo(inI+1));
+$("inTrack").addEventListener("scroll",()=>{
+  if(inLock)return;
+  const t=$("inTrack"),w=Math.max(1,t.clientWidth),slot=Math.round(t.scrollLeft/w),idx=slot===0?inN-1:slot>=inN+1?0:slot-1;
+  if(idx!==inI){inI=idx;inUpd()}
+  clearTimeout(inWrapT);
+  inWrapT=setTimeout(()=>{const s2=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));if(s2===0)inJump(inN);else if(s2>=inN+1)inJump(1)},140);
+},{passive:true});
+$("inTrack").addEventListener("scrollend",()=>{if(inLock)return;clearTimeout(inWrapT);const t=$("inTrack"),w=Math.max(1,t.clientWidth),s2=Math.round(t.scrollLeft/w);if(s2===0)inJump(inN);else if(s2>=inN+1)inJump(1)});
+$("inStart").addEventListener("click",closeIntro);
+$("inNext").addEventListener("click",()=>inGo(inI+1));
 $("inBack").addEventListener("click",()=>inGo(inI-1));
 $("inSkip").addEventListener("click",closeIntro);
 $("intro").addEventListener("click",e=>{
@@ -7150,7 +7223,7 @@ $("intro").addEventListener("click",e=>{
   if(e.target.closest("#inInst")&&inPrompt)doInstall();
 });
 addEventListener("keydown",e=>{if($("intro").hidden)return;if(e.key==="ArrowRight")inGo(inI+1);else if(e.key==="ArrowLeft")inGo(inI-1);else if(e.key==="Escape")closeIntro()});
-addEventListener("resize",()=>{if(!$("intro").hidden)$("inTrack").scrollLeft=inI*$("inTrack").clientWidth});
+addEventListener("resize",()=>{if(!$("intro").hidden)inJump(inI+1)});
 
 chips();setView(view);setModel(model);setTab(tab);
 const bootDone=()=>{ldHide($("bootLoad"));try{const C=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.CapacitorUpdater;if(NATIVE&&C&&C.notifyAppReady)C.notifyAppReady().catch(()=>{})}catch(_){}};
