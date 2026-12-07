@@ -1,11 +1,12 @@
 /* Menu do botão direito / segurar o dedo (pedido do dono, 0.48): músculo, exercício e treino mostram as opções
    deles + o menu geral; campo de texto fica com o menu do navegador; segurar no celular abre o menu sem escolher o músculo. */
+const BASE=process.env.BASE||'http://localhost:8765/index.html';
 const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?' ok  ':' ERRO')+' '+m);if(!c)bad++};
 (async()=>{const b=await chromium.launch({args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});const errs=[];const o=require('path').join(__dirname,'out')+'/';require('fs').mkdirSync(o,{recursive:true});
 // PC
 let c=await b.newContext({viewport:{width:1280,height:800},colorScheme:'dark'});
 await c.addInitScript(()=>{localStorage.setItem('atlas-intro','1');localStorage.setItem('atlas-conf',JSON.stringify({fig:'2d'}));localStorage.setItem('atlas-plans',JSON.stringify([{id:'p1',name:'Peito e tríceps',days:[0],items:[{name:'Supino reto',sets:3,reps:'8-12'}]}]))});
-let p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:8765/');await p.waitForTimeout(1000);
+let p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(BASE);await p.waitForTimeout(1000);
 const m=await p.$('#fig [data-m="peito_medial"] path.m');const bb=await m.boundingBox();
 await p.mouse.click(bb.x+bb.width/2,bb.y+bb.height/2,{button:'right'});await p.waitForTimeout(300);
 const mm=await p.evaluate(()=>[...document.querySelectorAll('#ctx h6,#ctx button')].map(x=>x.textContent.trim()).join(' | '));ok(/See exercises/.test(mm)&&/Reload/.test(mm),'PC: botão direito no músculo');
@@ -26,7 +27,7 @@ await c.close();
 // phone long press
 c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2,colorScheme:'light'});
 await c.addInitScript(()=>{localStorage.setItem('atlas-intro','1');localStorage.setItem('atlas-conf',JSON.stringify({fig:'2d'}))});
-p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:8765/');await p.waitForTimeout(1000);
+p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(BASE);await p.waitForTimeout(1000);
 const m2=await p.$('#fig [data-m="peito_medial"] path.m');const b2=await m2.boundingBox();const X=b2.x+b2.width/2,Y=b2.y+b2.height/2;
 const cdp=await c.newCDPSession(p);
 await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:X,y:Y}]});await p.waitForTimeout(700);

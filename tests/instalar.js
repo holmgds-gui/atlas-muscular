@@ -33,8 +33,8 @@ for(const th of ['light','dark'])for(const br of Object.keys(UA)){if(th==='dark'
     await p.evaluate(fake);await p.waitForTimeout(100);await p.screenshot({path:`${OUT}/instalar-${th}-topo.png`,clip:{x:0,y:0,width:1280,height:90}});
     await p.click('#instBtn');await p.waitForTimeout(200);if(await p.evaluate(()=>window.__prompted)!==1)bad++;
     // the welcome tour on a computer
-    await p.evaluate(()=>openIntro());await p.waitForTimeout(300);await p.evaluate(()=>document.querySelectorAll("#intro h2")[1].scrollIntoView());
-    const t=await p.evaluate(()=>[...document.querySelectorAll("#intro h2")].map(h=>h.textContent).find(x=>/Instale/.test(x)));console.log(' apresentação',t);if(t!=="Instale no computador")bad++;
+    await p.evaluate(()=>{openIntro();inGo(inN-1)});await p.waitForTimeout(300);
+    const t=await p.evaluate(()=>[...document.querySelectorAll("#intro .in-s:not([data-clone]) h2")].map(h=>h.textContent).find(x=>/computador/i.test(x)));console.log(' apresentação',t);if(t!=="Leve como app no computador")bad++;
   }
   await ctx.close()}
 // phone with the offer: the header button stays hidden (no room; the option is in Configurações) and nothing overflows
