@@ -312,7 +312,7 @@ button:not(:disabled):not(.p-grab):not(.hpg-grab):not(.sh-grab):active,a.btn:act
 @keyframes swL{from{transform:translateX(var(--swf,100%))}to{transform:none}}@keyframes swR{from{transform:translateX(calc(-1 * var(--swf,100%)))}to{transform:none}}
 html.noanim *,html.noanim *::before,html.noanim *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 html.noanim button:active,html.noanim a:active,html.noanim [role="button"]:active,html.noanim summary:active{transform:none!important;filter:none!important}
-@media (prefers-reduced-motion:reduce){button:active,a:active,[role="button"]:active,summary:active{transform:none!important;transition:none!important}.view.tab-in{animation:none!important}.seg .seg-th,.wkgrid{transition:none!important}}
+@media (prefers-reduced-motion:reduce){button:active,a:active,[role="button"]:active,summary:active{transform:none!important;transition:none!important}.view.tab-in,.view.sw-l,.view.sw-r,.cin,.modal:not([hidden]),.modal:not([hidden]) .sheet,.toast,.hpg:not([hidden]){animation:none!important}.modal.closing,.modal.closing .sheet,.seg .seg-th,.wkgrid,.rt-qd .chev,.rt-grp>summary .chev,.hpg-sh{transition:none!important}}
 @media (max-width:400px){header{gap:4px}.gear{width:44px;height:44px;margin-right:-4px}.sbtn{margin-right:0}.sfield input{padding-right:6px}}
 .results{position:absolute;left:0;right:0;top:calc(100% - 2px);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);max-height:60vh;overflow:auto;z-index:20}
 .results button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -4280,7 +4280,7 @@ function renderTreino(){
         <label class="rg-f"><input class="inp" inputmode="numeric" data-i="${i}" data-s="${j}" data-sf="r" value="${esc(s.r)}" placeholder="${esc(it.target||"—")}" aria-label="Repetições, série ${j+1}"><span class="rg-u">reps</span></label><span class="rg-x" aria-hidden="true">×</span>
         <label class="rg-f"><input class="inp" inputmode="decimal" data-i="${i}" data-s="${j}" data-sf="kg" value="${esc(kIn(s.kg))}" placeholder="—" aria-label="${tx(`Carga, série ${j+1}`,`Load, set ${j+1}`,`Carga, serie ${j+1}`)}"><span class="rg-u">${UNIT}</span></label>
         <button class="ib del" data-act="rmSet" data-i="${i}" data-s="${j}" aria-label="Remover série ${j+1}">✕</button></div>`).join("")}</div>
-      <div class="row"><button class="btn" data-act="addSet" data-i="${i}"><span class="b-acc">+</span> Série</button></div>
+      <div class="row"><button class="btn" data-act="addSet" data-i="${i}"><span class="b-acc">+</span> ${tx("Série","Set","Serie")}</button></div>
       ${howHTML(it)}
       <textarea class="inp" data-i="${i}" data-if="notes" placeholder="Anotações deste exercício" aria-label="Anotações de ${esc(dName(it.name,it.ref))}">${esc(it.notes)}</textarea>
     </div>`}).join("");

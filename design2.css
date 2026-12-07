@@ -259,8 +259,8 @@ html.d2 .page-h.d2rv h2{animation:d2title .5s cubic-bezier(.22,1,.36,1) both}
 html.d2 .page-h.d2rv > :not(h2){animation:d2rise .5s cubic-bezier(.22,1,.36,1) 40ms both}
 @keyframes d2title{from{opacity:0;transform:translateX(-14px) skewX(-6deg);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 @keyframes d2rise{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
-html.noanim.d2 .cin,html.noanim.d2 .page-h h2,html.noanim.d2 .page-h > *,html.noanim.d2 .d2-live{animation:none}
-@media (prefers-reduced-motion:reduce){html.d2 .cin,html.d2 .page-h h2,html.d2 .page-h > *,html.d2 .d2-live{animation:none}}
+html.noanim.d2 .cin,html.noanim.d2 .page-h h2,html.noanim.d2 .page-h > *,html.noanim.d2 .d2-live,html.noanim.d2 .lv-top .eyebrow::before{animation:none}
+@media (prefers-reduced-motion:reduce){html.d2 .cin,html.d2 .page-h h2,html.d2 .page-h > *,html.d2 .d2-live,html.d2 .lv-top .eyebrow::before{animation:none}}
 
 /* aviso do design de teste (Configurações) */
 html.d2 .d2-test{display:flex;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,color-mix(in srgb,var(--target) 20%,var(--surface)),var(--surface) 70%);border:1px solid color-mix(in srgb,var(--target) 40%,var(--line));border-radius:var(--r-card);padding:14px 16px;margin:0 0 16px}
@@ -296,6 +296,8 @@ html.d2 .streak{font-family:var(--f-display);font-weight:800;letter-spacing:.04e
 /* ---------- Atlas: sem o círculo vermelho embaixo do boneco (o dono não quis, 0.35) ---------- */
 @media (max-width:900px){html.d2 #tab-atlas.covered .stage::after,html.d2 #tab-atlas.covered .stage::before{display:none}}
 html.d2 .lv-top .eyebrow::before{width:8px;height:8px;border-radius:50%;transform:none;background:var(--target);animation:d2pulse 1.6s infinite}
+html.noanim.d2 .lv-top .eyebrow::before{animation:none}
+@media (prefers-reduced-motion:reduce){html.d2 .lv-top .eyebrow::before{animation:none}}
 /* apresentação (1ª vez) */
 html.d2 #intro{background:radial-gradient(120% 50% at 50% -5%,var(--spot),transparent 60%),var(--bg)}
 html.d2 #intro h2{font-family:var(--f-display);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.01em}
