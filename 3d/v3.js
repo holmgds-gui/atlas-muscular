@@ -1167,7 +1167,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       t:[[3,0]],cam:[0,0.4,1.5,0],con:0,err:{a:{lombar:{incl:-12},toracica:{incl:-6}},b:{lombar:{incl:-12},toracica:{incl:-6}}}},
     /* 1.17b: ab wheel from the knees — the wheel rolls forward under straight arms while the body lengthens, then comes back. Mistake: the low back sagging */
     roda:{setup:"quatro",hands:"chao",maoY:0.09,pegar:true,roda:{hFim:0.32},gx:[0,0],
-      vars:{"e.ba":{roda:null,maoY:0.225,holds:"bar",gx:[0.24,0.22],a:{...both("ombro",{abd:12})},b:{...both("ombro",{abd:12})}}},
+      vars:{"p.pe":{emPe:true,kneeY:0.035,roda:{hFim:0.3},cam:[78,0.45,2.0,0.2],a:{...both("quadril",{flex:0,abd:2}),...both("joelho",{flex:4}),...both("tornozelo",{flex:0})},b:{...both("quadril",{flex:-58,abd:2}),...both("joelho",{flex:2}),...both("tornozelo",{flex:-25})}},"e.ba":{roda:null,maoY:0.225,holds:"bar",gx:[0.24,0.22],a:{...both("ombro",{abd:12})},b:{...both("ombro",{abd:12})}}},
       a:{pelve:{pos:[0,0,0],flex:70},coluna:{flex:4},cervical:{flex:-10},...both("quadril",{flex:0,abd:2}),...both("joelho",{flex:100}),...both("tornozelo",{flex:-50}),...both("ombro",{flex:0,abd:6,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:80})},
       b:{pelve:{pos:[0,0,0],flex:70},coluna:{flex:0},cervical:{flex:-14},...both("quadril",{flex:-45,abd:2}),...both("joelho",{flex:100}),...both("tornozelo",{flex:-50}),...both("ombro",{flex:0,abd:6,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:80})},
       t:[[0.5,0],[1.6,1],[0.3,1],[1.4,0]],cam:[75,0.4,1.5,0.3],con:1,err:{b:{lombar:{flex:-18},toracica:{flex:-6}}}},
@@ -1720,7 +1720,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       m.feet=null;const J=d.joelhos||["d","e"],la=rig.C0["ombro_e"].distanceTo(rig.C0["cotovelo_e"])+rig.C0["cotovelo_e"].distanceTo(rig.C0["punho_e"]),y0=d.maoY||0.046;m.hTop=y0+la*0.97;m.ph=null;m.rodaZ=null;
       m.solve=(m,u,P)=>{let ph=m.ph==null?P.pelve.flex:m.ph;const base={};for(const k of ["quadril_d","quadril_e","ombro_d","ombro_e"])base[k]={...(P[k]||{})};
         for(let it=0;it<5;it++){P.pelve.flex=ph;for(const k in base)P[k]={...base[k],flex:(base[k].flex||0)+ph};rigPose(P);
-          const ky=J.reduce((a,sd)=>a+jp("joelho_"+sd).y,0)/J.length;P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+(d.kneeY||0.08)-ky,P.pelve.pos[2]];rigPose(P);
+          const ky=J.reduce((a,sd)=>a+jp((d.emPe?"mtf1_":"joelho_")+sd).y,0)/J.length;/* 1.40: emPe = standing (ab wheel from the feet): the balls of the feet, not the knees, stay at kneeY */P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+(d.kneeY||0.08)-ky,P.pelve.pos[2]];rigPose(P);
           const sh=jp("ombro_d").add(jp("ombro_e")).multiplyScalar(0.5),hp=jp("quadril_d").add(jp("quadril_e")).multiplyScalar(0.5),L=Math.max(0.3,sh.distanceTo(hp));
           const hs=d.roda?m.hTop+(d.roda.hFim-m.hTop)*sm(u):m.hTop;ph+=THREE.MathUtils.radToDeg(Math.asin(Math.max(-1,Math.min(1,(sh.y-hs)/L))))*0.9}m.ph=ph;
           if(d.roda){const sh=jp("ombro_d").add(jp("ombro_e")).multiplyScalar(0.5);m.rodaZ=sh.z+Math.sqrt(Math.max(0,(la*0.97)**2-(sh.y-y0)**2))}};
