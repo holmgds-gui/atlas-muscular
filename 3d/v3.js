@@ -986,7 +986,8 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       t:[[0.5,0],[1.4,1],[0.4,1],[1.2,0]],cam:[75,0.3,1.2,0],con:1,err:{b:{pelve:{pos:[0,0.02,0],flex:-76},lombar:{flex:-14},quadril_d:{flex:24,abd:6}}}},
     /* 1.15: reverse crunch — on the back, arms by the sides, knees bent over the hips; the hips roll up off the floor
        (knees toward the chest). Mistake: swinging the legs down and up */
-    reverso:{setup:"chao",hands:"fk",soltos:true,pegada:0.2,
+    /* 1.40: e.dc = on the decline bench with the head up, hands on a handle behind the head */
+    reverso:{vars:{"e.dc":{setup:"declinado",dec:18,eq:["banco_dec"],alca:true,costasFixas:true,cam:[75,0.75,1.8,0],a:{pelve:{pos:[0,0,0],flex:-72},...both("ombro",{flex:158,abd:16,rot:0}),...both("cotovelo",{flex:118}),...both("antebraco",{pron:80})},b:{pelve:{pos:[0,0,0],flex:-102},lombar:{flex:14},toracica:{flex:8},...both("quadril",{flex:112,abd:6}),...both("joelho",{flex:100}),...both("ombro",{flex:158,abd:16,rot:0}),...both("cotovelo",{flex:118}),...both("antebraco",{pron:80})},err:{a:{pelve:{pos:[0,0,0],flex:-72},...both("quadril",{flex:35,abd:6}),...both("joelho",{flex:50}),...both("ombro",{flex:158,abd:16,rot:0}),...both("cotovelo",{flex:118}),...both("antebraco",{pron:80})}}}},setup:"chao",hands:"fk",soltos:true,pegada:0.2,
       a:{pelve:{pos:[0,0,0],flex:-90},lombar:{flex:0},toracica:{flex:0},cervical:{flex:6},...both("quadril",{flex:90,abd:6}),...both("joelho",{flex:95}),...both("ombro",{flex:0,abd:14,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:80})},
       b:{pelve:{pos:[0,0.085,0],flex:-72},lombar:{flex:20},toracica:{flex:0},cervical:{flex:6},...both("quadril",{flex:115,abd:6}),...both("joelho",{flex:100}),...both("ombro",{flex:0,abd:14,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:80})},
       t:[[0.5,0],[0.9,1],[0.4,1],[1.5,0]],cam:[75,0.3,1.2,0],con:1,err:{a:{...both("quadril",{flex:35,abd:6}),...both("joelho",{flex:50})}}},
@@ -1811,7 +1812,9 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       m.solve=(m,u,P)=>{const k=sm(u),j=m.err&&d.err.joelho?d.err.joelho*k:0;P.ik={};S.forEach((sd,i)=>{P.ik["pe_"+sd]={alvo:m.fa[i].clone().addScaledVector(m.rail,-m.travel*k).toArray(),plano:false,joelho:j}});
         m.sledK=k;rigPose(P);for(const sd of S)setWorldQ(rig.G["tornozelo_"+sd],m.footQ);P.ik=null};pose0()}
     else if(d.setup==="declinado"){/* 1.01: head-down bench: the back's lowest point 40 cm up, legs by their angles (knees over the roller) */
-      m.feet=null;pose0();m.dy=0.40-farthest(["dorsal_superior","trapezio_medio","infraespinhal"],new THREE.Vector3(0,-1,0)).p.y;pose0();m.supZ=jp("cabeca").z-0.1}
+      m.feet=null;pose0();m.dy=0.40-farthest(["dorsal_superior","trapezio_medio","infraespinhal"],new THREE.Vector3(0,-1,0)).p.y;pose0();m.supZ=jp("cabeca").z-0.1;
+      /* 1.40: costasFixas = the top of the back (T1) stays where it is, so the hips swing up around it (reverse crunch with the head up) */
+      if(d.costasFixas){m.t1=jp("T1");m.solve=(m,u,P)=>{for(let it=0;it<2;it++){rigPose(P);const t=jp("T1");P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+m.t1.y-t.y,P.pelve.pos[2]+m.t1.z-t.z]}}}}
     else if(d.setup==="inclinado"){/* seated on an adjustable bench: glutes on a 47 cm seat, feet flat on the floor where the shins point */
       m.feet=null;pose0();m.dy=(d.seat||0.47)-farthest(GLUTK,new THREE.Vector3(0,-1,0)).p.y;pose0();
       /* feet on the floor right under the knees (thighs level on the seat, shins upright), a little wider */
@@ -1873,7 +1876,9 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       const pad=eqMat(0x1e2125,0,.6),fr=eqMat(0x33373d,.45,.45),tf=trunkFrame(),bkN=tf.front.clone().negate(),bk=farthest([...BACKK,...GLUTK],bkN).p,mid=jp("L3");
       const bp=ebox(m.g,0.28,0.06,1.25,0,0,0,pad,"pad");bp.quaternion.setFromUnitVectors(Z,tf.up);bp.position.copy(mid).addScaledVector(bkN,bkN.dot(bk.clone().sub(mid))+0.03).addScaledVector(tf.up,0.1);bp.position.x=0;
       const sh=jp("tornozelo_d").sub(jp("joelho_d")).normalize(),fw=sh.clone().cross(X).normalize();const shin=skinAt(["pele"],jp("joelho_d").lerp(jp("tornozelo_d"),0.8),sh,fw,0.04,0.06);
-      const ro=eqMesh(new THREE.CylinderGeometry(0.045,0.045,0.4,24).rotateZ(Math.PI/2),pad,"pad",m.g);ro.position.copy(shin).addScaledVector(fw,0.045);ro.position.x=0;
+      const ro=eqMesh(d.alca?new THREE.CylinderGeometry(0.016,0.016,0.4,16).rotateZ(Math.PI/2):new THREE.CylinderGeometry(0.045,0.045,0.4,24).rotateZ(Math.PI/2),d.alca?eqMat(0xc9cdd3,.6,.3):pad,"pad",m.g);ro.position.copy(shin).addScaledVector(fw,0.045);ro.position.x=0;
+      /* 1.40: alca = no shin roller; a handle across the bench where the hands are (behind the head) */
+      if(d.alca){ro.position.copy(jp("punho_d").add(jp("punho_e")).multiplyScalar(0.5));ro.position.x=0}
       const lo=bp.position.clone().addScaledVector(tf.up,-0.6).addScaledVector(bkN,0.05),hi=bp.position.clone().addScaledVector(tf.up,0.55).addScaledVector(bkN,0.05);
       for(const q of [lo,hi])ebox(m.g,0.06,Math.max(0.05,q.y),0.06,0,Math.max(0.05,q.y)/2,q.z,fr,"frame");setCyl(ebox(m.g,0.05,1,0.05,0,0,0,fr,"frame"),new THREE.Vector3(0,ro.position.y,ro.position.z),new THREE.Vector3(0,lo.y,lo.z));
       ebox(m.g,0.46,0.04,Math.abs(hi.z-ro.position.z)+0.2,0,0.02,(hi.z+ro.position.z)/2,fr,"frame");ebox(m.g,0.05,Math.max(0.05,ro.position.y),0.05,0,Math.max(0.05,ro.position.y)/2,ro.position.z,fr,"frame")}
