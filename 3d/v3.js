@@ -967,7 +967,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     /* 1.15: L-sit on the parallel bars — straight arms, shoulders down, legs straight out at hip height; a hold.
        Mistake: the shoulders rise to the ears and the knees bend */
     /* 1.40: e.ba = hanging L-sit on the pull-up bar (the hanging leg raise's setup), legs held at hip height */
-    lsit:{vars:{"e.ba":{setup:"pendurado",bar:"fixa",gx:[0.31,0.28],eq:["barra_fixa"],rise:0,cam:[62,1.3,1.45,0],a:{cervical:{flex:0},...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60}),...both("cla",{elev:0})},b:{cervical:{flex:0},...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60}),...both("cla",{elev:0})},err:{a:{...both("cla",{elev:0}),...both("quadril",{flex:55,abd:3}),...both("joelho",{flex:70})},b:{...both("cla",{elev:0}),...both("quadril",{flex:55,abd:3}),...both("joelho",{flex:70})}}}},
+    lsit:{vars:{"e.ch":{parH:0.16,parado:true,eq:["paraletes"],cam:[62,0.45,1.5,0],err:{a:{...both("cla",{elev:24}),...both("quadril",{flex:81,abd:3}),...both("joelho",{flex:4})},b:{...both("cla",{elev:24}),...both("quadril",{flex:81,abd:3}),...both("joelho",{flex:4})}}},"e.ba":{setup:"pendurado",bar:"fixa",gx:[0.31,0.28],eq:["barra_fixa"],rise:0,cam:[62,1.3,1.45,0],a:{cervical:{flex:0},...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60}),...both("cla",{elev:0})},b:{cervical:{flex:0},...both("ombro",{flex:12,abd:162,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:60}),...both("cla",{elev:0})},err:{a:{...both("cla",{elev:0}),...both("quadril",{flex:55,abd:3}),...both("joelho",{flex:70})},b:{...both("cla",{elev:0}),...both("quadril",{flex:55,abd:3}),...both("joelho",{flex:70})}}}},
       setup:"paralelas",hands:"bar",bar:"paralela",gx:[0.25,0.23],eq:["paralelas"],
       a:{pelve:{pos:[0,0,0],flex:-4},coluna:{flex:4},cervical:{flex:-4},...both("tornozelo",{flex:-25}),...both("ombro",{flex:-6,abd:14,rot:10}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:0}),...both("cla",{elev:-8}),...both("quadril",{flex:90,abd:3}),...both("joelho",{flex:0})},
       b:{pelve:{pos:[0,0,0],flex:-4},coluna:{flex:4},cervical:{flex:-4},...both("tornozelo",{flex:-25}),...both("ombro",{flex:-6,abd:14,rot:10}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:0}),...both("cla",{elev:-8}),...both("quadril",{flex:90,abd:3}),...both("joelho",{flex:0})},
@@ -1691,9 +1691,9 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
         P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+ys-c.y,P.pelve.pos[2]+zs-c.z]}}}
     else if(d.setup==="paralelas"){/* dips: bars along z at x = ±gx, high enough for the bent legs; the shoulders go from straight arms down */
       m.feet=null;pose0();const R0=jp("ombro_e").distanceTo(hook("e").c),dx=m.gx-Math.abs(jp("ombro_e").x),vr=Math.sqrt(Math.max(0.01,(R0*0.985)**2-dx*dx));
-      const H=d.cap?d.cap:Math.max(1.25,rig.C0["ombro_e"].y-vr+0.12);m.H=H;m.yt=H+vr;m.yb=H+0.07;if(m.err&&d.err.half)m.yb=m.yt+(m.yb-m.yt)*d.err.half;
+      const H=d.cap?d.cap:d.parH?d.parH:Math.max(1.25,rig.C0["ombro_e"].y-vr+0.12);/* 1.40: parH = bars at that height (parallettes on the floor) */m.H=H;m.yt=H+vr;m.yb=H+0.07;if(m.err&&d.err.half)m.yb=m.yt+(m.yb-m.yt)*d.err.half;
       /* 1.40: cap = captain's chair (pads at that height): forearms level on the pads, so the shoulders sit an upper arm above them and a forearm behind the hands, and stay put */
-      if(d.cap){const ua=rig.C0["ombro_e"].distanceTo(rig.C0["cotovelo_e"]),fa=rig.C0["cotovelo_e"].distanceTo(rig.C0["punho_e"])+0.06;m.yt=m.yb=H+0.05+ua*0.97;m.capZ=-fa}
+      if(d.parado)m.yb=m.yt;if(d.cap){const ua=rig.C0["ombro_e"].distanceTo(rig.C0["cotovelo_e"]),fa=rig.C0["cotovelo_e"].distanceTo(rig.C0["punho_e"])+0.06;m.yt=m.yb=H+0.05+ua*0.97;m.capZ=-fa}
       m.solve=(m,u,P)=>{for(let it=0;it<3;it++){rigPose(P);const c=jp("ombro_d").add(jp("ombro_e")).multiplyScalar(0.5),ys=m.yt+(m.yb-m.yt)*sm(u),zs=d.cap?m.capZ:-0.02-0.07*sm(u);
         P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+ys-c.y,P.pelve.pos[2]+zs-c.z]}}}
     else if(d.setup==="brucos"){/* 1.17: prone on an incline bench — chest on the pad (eq banco_brucos), toes on the floor behind */
@@ -1933,6 +1933,9 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       for(const pl of m.pulleys){const sub=new THREE.Group();cableTower(sub,new THREE.Vector3(0,pl.y,0),-0.3,false);sub.rotation.y=pl.x<0?-Math.PI/2:Math.PI/2;sub.position.set(pl.x,0,pl.z);m.g.add(sub)}
       placeHeld(m)}
     if(E.includes("paralelas"))parBars(m.g,m.H,m.gx);
+    if(E.includes("paraletes")){/* 1.40: parallettes — a short bar on two little feet under each hand */
+      const fr=eqMat(0x33373d,.45,.45),st=eqMat(0xc9cdd3,.6,.3);for(const s of [-1,1]){const b=eqMesh(new THREE.CylinderGeometry(0.018,0.018,0.34,20).rotateX(Math.PI/2),st,"bar",m.g);b.position.set(s*m.gx,m.H,0);
+        for(const z of [-0.15,0.15]){ebox(m.g,0.03,m.H,0.03,s*m.gx,m.H/2,z,fr,"frame");ebox(m.g,0.12,0.02,0.03,s*m.gx,0.01,z,fr,"frame")}}}
     if(E.includes("capitao")){/* 1.40: captain's chair — a pad under each forearm with a handle at the front, a back pad, posts and a base */
       const fr=eqMat(0x33373d,.45,.45),pad=eqMat(0x1e2125,0,.6),H=m.H,z0=m.capZ-0.06,z1=0.06,bz=farthest(BACKK,new THREE.Vector3(0,0,-1)).p.z-0.035;
       for(const s of [-1,1]){const x=s*(m.gx+0.01);ebox(m.g,0.1,0.06,z1-z0,x,H-0.035,(z0+z1)/2,pad,"pad");
