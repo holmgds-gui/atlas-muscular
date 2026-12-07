@@ -199,8 +199,11 @@ Também valem para o "Como fazer" os estudos de descanso e progressão do Ao viv
 
 | Fonte | Usada para | Link |
 |---|---|---|
-| Schoenfeld, Ogborn & Krieger 2016, *Sports Med* | Treinar cada músculo 2× por semana costuma dar mais crescimento que 1× → corpo inteiro, superior/inferior e push/pull/legs avançado | [PubMed 27102172](https://pubmed.ncbi.nlm.nih.gov/27102172/) |
+| Ramos-Campo et al. 2024, *J Strength Cond Res* 38(7):1330–1340 | Revisão de 14 estudos: divisão vs corpo inteiro com o mesmo volume dá força e hipertrofia parecidas (base do resumo em "O que dizem os estudos") | [DOI 10.1519/JSC.0000000000004774](https://doi.org/10.1519/JSC.0000000000004774) |
+| Schoenfeld, Ogborn & Krieger 2016, *Sports Med* | Treinar cada músculo 2× por semana costuma dar mais crescimento que 1× → corpo inteiro, superior/inferior, superior/inferior + PPL (5 dias) e push/pull/legs avançado | [PubMed 27102172](https://pubmed.ncbi.nlm.nih.gov/27102172/) |
 | Schoenfeld, Grgic & Krieger 2019, *J Sports Sci* | Com o mesmo total de séries, a frequência pesa pouco → "um músculo por dia" também vale, se o total da semana for bom | [Resumo](https://lida.sport-iat.de/ta/Record/4052540?lng=en) |
+| Schoenfeld, Ogborn & Krieger 2017, *J Sports Sci* | Dose-resposta do volume semanal: ~10–20 séries por músculo perto da falha para maximizar hipertrofia (citado no cartão "O que dizem os estudos" e na seção 1) | [🔎 PubMed](https://pubmed.ncbi.nlm.nih.gov/?term=Schoenfeld+Ogborn+Krieger+2017+dose-response+weekly+resistance+training+volume) |
+| Remmert et al. 2025 (pré-publicação) | Volume por treino: até ~10–11 séries fracionadas por músculo por sessão (citado no cartão "O que dizem os estudos", em `spl` e na seção 1) | [Pré-publicação](https://sportrxiv.org/index.php/server/preprint/view/537) |
 | Simão et al. 2012, *Sports Med* | Ordem: exercícios compostos antes dos isolados | [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4327372) |
 | ACSM 2009, *Progression Models in Resistance Training* | Iniciante: 1–3 séries de 8–12 repetições, 2–3 dias de corpo inteiro; avançado: divisões de 4–6 dias | [PDF](https://www.sportgeneeskunde.com/wp-content/uploads/ACSM-Position-Stand-Progression-Models-in-Resistance-Training-for-Healthy-Adults.pdf) |
 

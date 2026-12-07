@@ -157,6 +157,14 @@ html.noanim .rt-qd .chev{transition:none}
 .rt-grp>summary .muted-s,.rt-sp>summary .muted-s{margin:0}.rt-grp>summary .chev{border:0;background:none;border-radius:0;padding:0;min-width:44px;min-height:44px;margin:-10px -10px -10px 0;display:inline-grid;place-items:center;font-size:16px;color:var(--muted);flex:none;transition:transform .25s}
 .rt-grp[open]>summary .chev{transform:rotate(180deg)}html.noanim .rt-grp>summary .chev{transition:none}.rt-sp>summary .chev{display:none}
 .rt-grp>.rt-in{padding:0 10px 10px;display:grid;gap:8px}
+.rt-st-l{margin:2px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14px;line-height:1.45;color:var(--ink)}
+.rt-st-h{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.rt-st-tb{display:grid;gap:6px}
+.rt-st-r{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.rt-st-r b{min-width:34px;color:var(--target);font-weight:700}
+.rt-st-r span:nth-child(2){flex:1;min-width:0}
+.rt-st-r .rt-st-ar{color:var(--muted);font-size:18px;line-height:1}
+html.d2:not(#rd) .rt-st-r{border:0;background:var(--surface2)}
 details.card.rt-sp{display:block;padding:0!important}details.rt-sp>.rt-in{padding:0 14px 14px;display:grid;gap:8px}.rt-grp .rt-sp{margin:0}
 .rt-fn0{margin:0 2px 6px}
 .rt-w{border:1px solid var(--line);border-radius:12px;background:var(--bg)}.rt-w.open{border-color:var(--ink)}
@@ -5126,9 +5134,18 @@ const RT_SP=[
      ["Muscles that work together are on the same day, so they help each other and rest together.","For advanced, workouts A and B rotate exercises: Push A, Pull A, Legs A, Push B, Pull B, Legs B.","Good if you like training many days and already have experience.","Wait 48–72 hours before training the same muscle again, and end each set with 0–3 reps in reserve (close to failure)."],
      ["Los músculos que trabajan juntos van el mismo día, así se ayudan y descansan juntos.","En avanzado, los entrenos A y B cambian los ejercicios: Empuje A, Tirón A, Piernas A, Empuje B, Tirón B, Piernas B.","Bueno para quien le gusta entrenar muchos días y ya tiene experiencia.","Espera 48–72 h antes de entrenar el mismo músculo de nuevo y termina cada serie con 0–3 repeticiones de sobra (cerca del fallo)."]],
   w:{b:[["ppl_b_push",0],["ppl_b_pull",2],["ppl_b_legs",4]],a:[["ppl_a_pusha",0],["ppl_a_pulla",1],["ppl_a_legsa",2],["ppl_a_pushb",3],["ppl_a_pullb",4],["ppl_a_legsb",5]]}},
+ {k:"ulppl",n:["Superior / inferior + PPL","Upper / lower + PPL","Superior / inferior + PPL"],
+  d:["Mistura as duas: Superior, Inferior, descanso, Push, Pull, Legs. 5 dias por semana, cada músculo 2 vezes.","Mixes both: Upper, Lower, rest, Push, Pull, Legs. 5 days a week, each muscle twice.","Mezcla las dos: Superior, Inferior, descanso, Empuje, Tirón, Piernas. 5 días por semana, cada músculo 2 veces."],
+  x:[["Para quem tem 5 dias: cada músculo 2× por semana sem treinar 6 dias.","A ordem da semana: Superior, Inferior, descanso, Push, Pull, Legs, descanso.","Iniciante usa os treinos mais curtos (máquinas, 2–3 séries); avançado, os livres.","Espere 48–72 h antes de treinar o mesmo músculo de novo e termine cada série com 0–3 repetições de sobra (perto da falha)."],
+     ["For those with 5 days: each muscle 2× a week without training 6 days.","The weekly order: Upper, Lower, rest, Push, Pull, Legs, rest.","Beginner uses the shorter workouts (machines, 2–3 sets); advanced uses free weights.","Wait 48–72 hours before training the same muscle again, and end each set with 0–3 reps in reserve (close to failure)."],
+     ["Para quien tiene 5 días: cada músculo 2× por semana sin entrenar 6 días.","El orden de la semana: Superior, Inferior, descanso, Empuje, Tirón, Piernas, descanso.","Principiante usa los entrenos más cortos (máquinas, 2–3 series); avanzado, pesos libres.","Espera 48–72 h antes de entrenar el mismo músculo de nuevo y termina cada serie con 0–3 repeticiones de sobra (cerca del fallo)."]],
+  w:{b:[["ul_b_sa",0],["ul_b_ia",1],["ppl_b_push",3],["ppl_b_pull",4],["ppl_b_legs",5]],a:[["ul_a_sa",0],["ul_a_ia",1],["ppl_a_pusha",3],["ppl_a_pulla",4],["ppl_a_legsa",5]]}},
  {k:"spl",n:["Divisão por grupos","Body-part split","División por grupos"],
   d:["A divisão clássica dos fisiculturistas: 2 ou 3 grupos por dia, cada grupo 1 ou 2 vezes por semana, com muito volume em cada treino.","The classic bodybuilder split: 2 or 3 groups per day, each group once or twice a week, with lots of volume per workout.","La división clásica de los culturistas: 2 o 3 grupos por día, cada grupo 1 o 2 veces por semana, con mucho volumen en cada entreno."],
-  x:[[],[],[]],w:{b:[],a:[]}},
+  x:[["Cada grupo 1–2 vezes por semana, com muitas séries no mesmo dia.","Os estudos dizem que funciona tão bem quanto as outras se o total de séries da semana for o mesmo. O cuidado é não passar de ~10–11 séries de um músculo num treino só.","Os treinos desse tipo estão em Programas conhecidos."],
+     ["Each group 1–2 times a week, with many sets on the same day.","Studies say it works as well as other splits if total weekly sets are the same. Just avoid going past ~10–11 sets for one muscle in a single workout.","Workouts of this type are under Well-known programs."],
+     ["Cada grupo 1–2 veces por semana, con muchas series el mismo día.","Los estudios dicen que funciona tan bien como las otras si el total de series semanales es el mismo. El cuidado es no pasar de ~10–11 series de un músculo en un solo entreno.","Los entrenos de este tipo están en Programas conocidos."]],
+  w:{b:[],a:[]}},
  {k:"iso",n:["Um músculo por dia","One muscle per day","Un músculo por día"],
   d:["Cada treino foca um músculo, com bastante volume nele. Cada músculo é treinado 1 vez por semana. Também serve para reforçar um músculo atrasado.","Each workout focuses on one muscle, with plenty of volume for it. Each muscle is trained once a week. Also useful to bring up a lagging muscle.","Cada entreno se centra en un músculo, con bastante volumen. Cada músculo se entrena 1 vez por semana. También sirve para reforzar un músculo atrasado."],
   x:[["Os estudos mostram que treinar 2× por semana costuma ser um pouco melhor, mas o que mais pesa é o total de séries da semana (10–20 por músculo).","Para não passar de ~11 séries no mesmo dia, cada treino tem de 6 a 12 séries do músculo principal.","Use um treino avulso (ex.: só glúteos) junto de outra divisão, ou a semana pronta de 5–6 dias.","Espere 48–72 h antes de treinar o mesmo músculo de novo e termine cada série com 0–3 repetições de sobra (perto da falha)."],
@@ -5461,7 +5478,7 @@ const fvSeg=()=>`<div class="seg pview fview" role="tablist" aria-label="${tx("T
 const RT_GORD=["peito","costas","ombro","biceps","triceps","quadriceps","posterior","gluteo","panturrilha","abdomen","trapezio","lombar","adutores","antebraco"];
 /* filters (owner: less clutter): one button with a summary; the choices open in the generic sheet */
 const RT_GO={h:["Ganhar músculo","Build muscle","Ganar músculo"],f:["Ficar mais forte","Get stronger","Ser más fuerte"],g:["Glúteos e pernas","Glutes and legs","Glúteos y piernas"],r:["Treino rápido","Quick workouts","Entreno rápido"]};
-const RT_WHO={fb:["2–3 dias por semana · o melhor para começar","2–3 days a week · the best way to start","2–3 días por semana · lo mejor para empezar"],ul:["4 dias por semana","4 days a week","4 días por semana"],ppl:["3 ou 6 dias por semana","3 or 6 days a week","3 o 6 días por semana"],iso:["Um músculo por treino · para reforçar um músculo","One muscle per workout · to bring up a muscle","Un músculo por entreno · para reforzar un músculo"],hfb:["2–3 dias em casa · só halteres e corpo","2–3 days at home · dumbbells and bodyweight","2–3 días en casa · mancuernas y cuerpo"],hul:["4 dias em casa · só halteres e corpo","4 days at home · dumbbells and bodyweight","4 días en casa · mancuernas y cuerpo"],cfb:["2–3 dias em qualquer lugar · sem equipamentos","2–3 days anywhere · no equipment","2–3 días en cualquier lugar · sin equipo"],cuc:["3 dias sem equipamentos · superiores e abdômen","3 days without equipment · upper body and abs","3 días sin equipo · tren superior y abdomen"]};
+const RT_WHO={fb:["2–3 dias por semana · o melhor para começar","2–3 days a week · the best way to start","2–3 días por semana · lo mejor para empezar"],ul:["4 dias por semana","4 days a week","4 días por semana"],ppl:["3 ou 6 dias por semana","3 or 6 days a week","3 o 6 días por semana"],ulppl:["5 dias por semana","5 days a week","5 días por semana"],iso:["Um músculo por treino · para reforçar um músculo","One muscle per workout · to bring up a muscle","Un músculo por entreno · para reforzar un músculo"],hfb:["2–3 dias em casa · só halteres e corpo","2–3 days at home · dumbbells and bodyweight","2–3 días en casa · mancuernas y cuerpo"],hul:["4 dias em casa · só halteres e corpo","4 days at home · dumbbells and bodyweight","4 días en casa · mancuernas y cuerpo"],cfb:["2–3 dias em qualquer lugar · sem equipamentos","2–3 days anywhere · no equipment","2–3 días en cualquier lugar · sin equipo"],cuc:["3 dias sem equipamentos · superiores e abdômen","3 days without equipment · upper body and abs","3 días sin equipo · tren superior y abdomen"]};
 const rfDays=p=>p.dy?new Set(p.dy.flat()).size:RF_DAYS[p.w.length].length,rfLv=p=>p.w[0][1];
 const rfWeek=p=>p.w.flatMap((x,i)=>(p.dy?p.dy[i]:[RF_DAYS[p.w.length][i]]).map(d=>["f_"+p.k+"_"+i,d])).sort((a,b)=>a[1]-b[1]);
 const nDias=n=>n===1?tx("1 dia","1 day","1 día"):tx(`${n} dias`,`${n} days`,`${n} días`);
@@ -5571,8 +5588,10 @@ function rtFn(){return (rtTp?1:0)+(rtSrc?1:0)+(rtMus?1:0)}
 function rtFsum(){const a=[p3(RT_LV[rtLv])];if(rtTp)a.push(p3(RT_SP.find(x=>x.k===rtTp).n));if(rtSrc)a.push(rtSrcN(rtSrc));if(rtMus)a.push(BASIC[rtMus].n);
   if(a.length===1)a.push(tx("todos","all","todos"));return a.join(" · ")}
 function rtFbar(){const n=rtFn();return `<div class="rt-fbar"><button class="btn" data-rt="filters">${tx("Filtros","Filters","Filtros")}${n?` <span class="rt-fn">${n}</span>`:""}</button><span class="muted-s">${esc(rtFsum())}</span>${n?`<button class="link" data-rt="fclear">${tx("Limpar","Clear","Limpiar")}</button>`:""}</div>`}
+const spHas=(sp,w)=>w.sp===sp.k||(!w.pg&&sp.w[w.lv]?.some(x=>x[0]===w.id));
 function rtFsheet(){const gs=RT_GORD.filter(g=>BASIC[g]&&RT.some(w=>w.lv===rtLv&&rtTrains(w,g)));
-  const n=RT.filter(w=>w.lv===rtLv&&(!rtTp||w.sp===rtTp)&&(!rtMus||rtTrains(w,rtMus))&&(rtSrc!=="app"||!w.pg)&&(rtSrc!=="fam"||w.pg)).length;
+  const tp=rtTp&&RT_SP.find(x=>x.k===rtTp);
+  const n=RT.filter(w=>w.lv===rtLv&&(!tp||spHas(tp,w))&&(!rtMus||rtTrains(w,rtMus))&&(rtSrc!=="app"||!w.pg)&&(rtSrc!=="fam"||w.pg)).length;
   return `<div class="rt-fs"><h4>${tx("Nível","Level","Nivel")}</h4><div class="chips cwrap">${["b","a"].map(k=>`<button data-g="lv:${k}" aria-pressed="${rtLv===k}">${p3(RT_LV[k])}</button>`).join("")}</div>
     <h4>${tx("Tipo de divisão","Split type","Tipo de división")}</h4><div class="chips cwrap"><button data-g="tp:" aria-pressed="${!rtTp}">${tx("Todos","All","Todos")}</button>${RT_SP.map(x=>`<button data-g="tp:${x.k}" aria-pressed="${rtTp===x.k}">${esc(p3(x.n))}</button>`).join("")}</div>
     <h4>${tx("De onde vem","Where from","De dónde viene")}</h4><div class="chips cwrap">${[["",tx("Todos","All","Todos")],["app",rtSrcN("app")],["fam",rtSrcN("fam")]].map(([k,t])=>`<button data-g="src:${k}" aria-pressed="${rtSrc===k}">${t}</button>`).join("")}</div>
@@ -5585,6 +5604,30 @@ function openRtFilters(){openG(tx("Filtros","Filters","Filtros"),rtFsheet());
     if(k==="lv"){rtLv=v;LS.set("atlas-rtlv",rtLv);rtQi=0}
     if(k==="tp")rtTp=v;if(k==="src")rtSrc=v;if(k==="mus")rtMus=v||null;
     LS.set("atlas-rttp",rtTp);LS.set("atlas-rtsrc",rtSrc);rtOpen=null;renderFicha();const y=$("gBody").scrollTop;$("gBody").innerHTML=rtFsheet();$("gBody").scrollTop=y}}
+/* T38: research summary card ("O que dizem os estudos") + day-to-split quick links */
+function rtStudiesHTML(){
+  const pts=[
+    tx("Com o mesmo total de séries, treinar o corpo inteiro ou dividir em grupos dá resultado parecido em força e em músculo (revisão de 14 estudos, 2024). Escolha a divisão que cabe na sua semana.",
+       "With the same total sets, full-body or split routines give similar strength and muscle gains (2024 review of 14 studies). Pick the split that fits your week.",
+       "Con el mismo total de series, entrenar cuerpo completo o dividir por grupos da resultados parecidos en fuerza y músculo (revisión de 14 estudios, 2024). Elige la división que quepa en tu semana."),
+    tx("O que mais pesa é o total de séries de cada músculo na semana: cerca de 10 a 20 séries perto da falha.",
+       "What matters most is total weekly sets per muscle: about 10 to 20 sets close to failure.",
+       "Lo que más pesa es el total de series por músculo en la semana: unas 10 a 20 series cerca del fallo."),
+    tx("Treinar cada músculo 2 vezes por semana costuma dar um pouco mais de resultado que 1 vez.",
+       "Training each muscle twice a week tends to give slightly better results than once.",
+       "Entrenar cada músculo 2 veces por semana suele dar un poco más de resultado que 1 vez."),
+    tx("Num mesmo treino, passar de umas 10–11 séries do mesmo músculo rende pouco a mais: se precisar de mais, divida em 2 dias.",
+       "In a single workout, going past about 10–11 sets for the same muscle adds little extra: if you need more, split it across 2 days.",
+       "En un mismo entreno, pasar de unas 10–11 series del mismo músculo aporta poco extra: si necesitas más, divídelo en 2 días.")
+  ];
+  const rows=[["2–3","fb"],["4","ul"],["5","ulppl"],["6","ppl"]];
+  return `<details class="rt-grp rt-st" data-rk="studies"${rtDO.has("studies")?" open":""}>
+    <summary><span><b>${tx("O que dizem os estudos","What the research says","Lo que dicen los estudios")}</b><span class="muted-s">${tx("Resumo prático para escolher sua divisão","Practical summary to choose your split","Resumen práctico para elegir tu división")}</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+    <div class="rt-in">
+      <ul class="rt-st-l">${pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+      <p class="rt-st-h"><b>${tx("Dias por semana → divisão","Days per week → split","Días por semana → división")}</b></p>
+      <div class="rt-st-tb">${rows.map(([d,k])=>`<button class="rt-st-r" data-rt="gosp" data-sp="${k}"><b>${d}</b><span>${esc(p3(RT_SP.find(x=>x.k===k).n))}</span><span class="rt-st-ar" aria-hidden="true">›</span></button>`).join("")}</div>
+    </div></details>`}
 /* the full list (owner: "lista longa demais"): groups and cards start closed; a filter opens them */
 function renderProntos(){
   keepScroll($("tab-ficha"),"f:prontos",()=>{
@@ -5593,12 +5636,13 @@ function renderProntos(){
   const sum=(t,s)=>`<summary><span><b>${t}</b><span class="muted-s">${s}</span></span><span class="chev" aria-hidden="true">▾</span></summary>`;
   let h=`<div class="page-h"><h2>${tx("Treinos","Workouts","Entrenos")}<button class="help" data-help="prontos" aria-label="${tx("Sobre esta página","About this page","Sobre esta página")}" title="${tx("Sobre esta página","About this page","Sobre esta página")}">?</button></h2>${fvSeg()}</div>
   ${rtQuiz()}
+  ${rtStudiesHTML()}
   <h3 class="rt-fh">${tx("Todos os treinos prontos","All ready-made workouts","Todos los entrenos listos")}</h3>
   <p class="muted-s rt-fn0">${tx("Abra um grupo para ver as opções. Os programas conhecidos foram adaptados aos exercícios do app (fontes em Configurações › Fontes).","Open a group to see the options. Well-known programs are adapted to the app's exercises (sources in Settings › Sources).","Abre un grupo para ver las opciones. Los programas conocidos están adaptados a los ejercicios de la app (fuentes en Ajustes › Fuentes).")}</p>
   ${rtFbar()}`;
   let any=false;
   if(rtSrc!=="fam"){let g="";
-    for(const sp of RT_SP){const W=RT.filter(w=>!w.pg&&w.sp===sp.k&&wOk(w));if(!W.length)continue;
+    for(const sp of RT_SP){const W=RT.filter(w=>!w.pg&&spHas(sp,w)&&w.lv===rtLv&&(!rtTp||sp.k===rtTp)&&(!rtMus||rtTrains(w,rtMus)));if(!W.length)continue;
       const wk=sp.w[rtLv];
       g+=`<details class="card rt-sp" data-rk="sp:${sp.k}"${op("sp:"+sp.k)}>${sum(esc(p3(sp.n)),`${esc(p3(RT_WHO[sp.k]||["","",""]))} · ${W.length} ${tx("treinos","workouts","entrenos")}`)}<div class="rt-in">
         <p class="rt-d">${esc(p3(sp.d))}</p>
@@ -5631,6 +5675,7 @@ $("fichaBody").addEventListener("click",e=>{
   const sr=e.target.closest("[data-rtsrc]");if(sr){rtSrc=sr.dataset.rtsrc;LS.set("atlas-rtsrc",rtSrc);rtOpen=null;renderFicha();return}
   const b=e.target.closest("[data-rt]");if(!b)return;const w=RT.find(x=>x.id===b.dataset.id);
   if(b.dataset.rt==="filters")return openRtFilters();
+  if(b.dataset.rt==="gosp"){const spk=b.dataset.sp;rtTp="";rtSrc="";rtMus=null;LS.set("atlas-rttp","");LS.set("atlas-rtsrc","");rtOpen=null;rtDO.add("g:app");rtDO.add("sp:"+spk);renderFicha();const el=document.querySelector(`.rt-sp[data-rk="sp:${spk}"]`);if(el)el.scrollIntoView({behavior:noAnim()?"auto":"smooth",block:"start"});return}
   if(b.dataset.rt==="fclear"){rtTp="";rtSrc="";rtMus=null;LS.set("atlas-rttp","");LS.set("atlas-rtsrc","");rtOpen=null;renderFicha();return}
   if(b.dataset.rt==="open"){rtOpen=rtOpen===w.id?null:w.id;renderFicha();const c=document.querySelector(`.rt-w.open`);if(c)c.scrollIntoView({block:"nearest",behavior:"smooth"});return}
   if(b.dataset.rt==="live"){const pl={name:rtTitle(w),items:rtItems(w)};const wk=startPlan(pl);wk.start=Date.now();live={wid:wk.id,i:0,j:0};saveW();saveLive();hView="live";LS.set("atlas-hview",hView);setTab("treino");return}
