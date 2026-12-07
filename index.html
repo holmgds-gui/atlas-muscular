@@ -4722,6 +4722,11 @@ function movOf(f,sel,noEq){if(!f)return null;const s={...f.d,...(sel||{})},r=MOV
   let best=null,bn=99;for(const [fid,t,k,vk,b0] of MOVK){if(fid!==f.id||!vk||!vk.length)continue;
     const b={...s},v={};for(const ax of vk){const v0=b0&&ax in b0?b0[ax]:f.d[ax];if(ax in s){b[ax]=v0;if(s[ax]!==v0)v[ax]=s[ax]}}
     const n=Object.keys(v).length;if(n&&n<bn&&t(b,s)){best={k,deep:k==="agach"&&s.am==="pr",var:v};bn=n}}
+  /* 1.43: a mix of options (2+ changed from the default) where each option alone gives the same movement: that movement
+     with all their adjustments together; not when the equipment changed too (it decides which grips/positions exist) */
+  if(!best){const C=Object.keys(s).filter(a=>s[a]!==f.d[a]);if(C.length>1&&!C.includes("e")){let k=null,v={},ok=true;
+    for(const a of C){const m=movOf(f,{...f.d,[a]:s[a]},true);if(!m||m.eq||(k&&m.k!==k)){ok=false;break}k=m.k;Object.assign(v,m.var||{})}
+    if(ok)best={k,deep:k==="agach"&&s.am==="pr",var:v}}}
   /* 1.43: an option that only exists with other equipment (neutral grip, one arm, incline…) shows the movement with the
      first free-weight/cable equipment that has it (eq = that equipment), instead of a still figure; never a machine, and
      never when the user picked the equipment (s.e is not the default) */
