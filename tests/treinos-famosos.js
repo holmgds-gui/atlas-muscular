@@ -22,7 +22,7 @@ await p.evaluate(()=>{rtSrc='fam';renderFicha()});await p.waitForTimeout(200);
 const c=await p.evaluate(()=>({sec:document.querySelectorAll('.rt-pg').length,app:document.querySelectorAll('.rt-sp:not(.rt-pg)').length,grp:[...document.querySelectorAll('.rt-grp>summary b')].map(x=>x.textContent)}));
 console.log(loc,'b fam',c);if(c.app||!c.sec)bad++;
 await p.screenshot({path:`${OUT}/${loc}-fam-0.png`});
-await p.tap('[data-rtlv="a"]');await p.waitForTimeout(200);
+await p.tap('[data-rt="filters"]');await p.waitForSelector('[data-g="lv:a"]');await p.tap('[data-g="lv:a"]');await p.tap('[data-g="done"]');await p.waitForTimeout(200);
 for(const tp of ["fb","ul","ppl","iso","spl"]){await p.evaluate(tp=>{rtTp=tp;renderFicha()},tp);await p.waitForTimeout(100);
   const r=await p.evaluate(tp=>({n:document.querySelectorAll('.rt-wh').length,ok:[...document.querySelectorAll('.rt-wh')].every(b=>RT.find(w=>w.id===b.dataset.id).sp===tp)}),tp);
   console.log(loc,'a',tp,r);if(!r.ok||!r.n)bad++}

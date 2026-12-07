@@ -15,8 +15,18 @@ await p.click('[data-rtq="w:acad"]');await p.click('[data-rtq="t:60"]');await p.
 const qz5=await p.evaluate(()=>({h4:(document.querySelector('.rt-res h4')||{}).textContent,alts:document.querySelectorAll('[data-rtqi]').length,open:document.querySelector('.rt-qd')?.open}));
 console.log(loc,'quiz5',qz5);if(!qz5.h4||qz5.alts<1)errs.push(loc+' quiz 5 perguntas');
 if(qz5.alts>1){await p.click('[data-rtqi="1"]');await p.waitForTimeout(100);const h4b=await p.evaluate(()=>(document.querySelector('.rt-res h4')||{}).textContent);if(!h4b||h4b===qz5.h4)errs.push(loc+' rtqi não trocou opção')}
-const qz=await p.evaluate(()=>{const o=[];for(const [d,g] of [[3,"h"],[2,"f"],[4,"g"],[3,"r"]]){rtQ={w:"acad",t:60,d,l:"b",g};rtQi=0;renderFicha();o.push(d+g+': '+(document.querySelector('.rt-res h4')||{}).textContent+' / '+document.querySelectorAll('.rt-wk li').length+' dias')}return o});
-console.log(loc,'quiz',qz);if(qz.some(x=>x.includes('undefined')))errs.push(loc+' quiz sem resultado');
+const qz=await p.evaluate(()=>{const o=[];for(const [d,g] of [[3,"h"],[2,"f"],[4,"g"],[3,"r"],[5,"h"]]){rtQ={w:"acad",t:60,d,l:"b",g};rtQi=0;renderFicha();o.push(d+g+': '+(document.querySelector('.rt-res h4')||{}).textContent+' / '+document.querySelectorAll('.rt-wk li').length+' dias')}return o});
+console.log(loc,'quiz',qz);if(qz.some(x=>x.includes('undefined'))||!qz[4].includes('5 dias'))errs.push(loc+' quiz sem resultado');
+// T38: cartão "O que dizem os estudos" (fechado por padrão, lembra estado, abre divisão)
+const st0=await p.evaluate(()=>{const d=document.querySelector('.rt-st[data-rk="studies"]');return d?{open:d.open,rows:d.querySelectorAll('[data-rt="gosp"]').length}:null});
+if(!st0||st0.open||st0.rows!==4)errs.push(loc+' studies fechado');
+await p.click('.rt-st[data-rk="studies"]>summary');await p.waitForTimeout(100);
+const st1=await p.evaluate(()=>{renderFicha();return document.querySelector('.rt-st[data-rk="studies"]')?.open});
+if(!st1)errs.push(loc+' studies não lembrou aberto');
+await p.click('[data-rt="gosp"][data-sp="ulppl"]');await p.waitForTimeout(150);
+const ulp=await p.evaluate(()=>({open:document.querySelector('.rt-sp[data-rk="sp:ulppl"]')?.open,ws:document.querySelectorAll('.rt-sp[data-rk="sp:ulppl"] .rt-wh').length}));
+if(!ulp.open||ulp.ws!==5)errs.push(loc+' gosp ulppl '+JSON.stringify(ulp));
+await p.evaluate(()=>{rtDO.clear();renderFicha()});
 const n0=await p.evaluate(()=>{rtQ={w:"acad",t:60,d:3,l:"b",g:"h"};renderFicha();const n=plans.length;document.querySelector('.rt-res [data-rt="week"],.rt-res [data-rt="prog"]').click();return plans.length-n});
 console.log(loc,'quiz semana +',n0);if(n0<2)errs.push(loc+' quiz semana');
 await p.evaluate(()=>{plans.length=0;savePlans();rtQ={};rtQc=0;renderFicha()});
