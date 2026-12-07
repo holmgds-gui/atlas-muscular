@@ -856,6 +856,7 @@ html.noanim .in-bars i{transition:none}
 .vopts{display:flex;flex-wrap:wrap;gap:5px}
 .vopts button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:13px;line-height:1.2;cursor:pointer}
 .vopts button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.vopts button:disabled,.vopts button[aria-disabled="true"]{opacity:.35;cursor:default;pointer-events:none}
 .vnotes{grid-column:2 / span 2;margin:6px 0 0;padding-left:18px;display:grid;gap:3px;font-size:13px;line-height:1.4;color:var(--ink)}
 .vpre{grid-column:2 / span 2;font-size:12px;color:var(--muted);margin-top:4px}
 .vpre.warn{color:var(--danger);font-weight:600}
@@ -3244,7 +3245,7 @@ function exCard(x,i){
   const changed=x.f.ax.some(a=>x.sel[a[0]]!==x.pre[a[0]]);
   const tgt=mNames(x.p),sy=model==="bas"?[...new Set(x.s.map(s=>TOB[s]))].filter(g=>!x.p.some(p=>TOB[p]===g)).map(g=>BASIC[g].n):x.s.map(s=>M[s].n);
   const axes=x.f.ax.filter(a=>a[3].length>1);
-  const vari=open&&axes.length?`<div class="vars">${axes.map(([k,lab,,opts])=>`<div class="vax"><span class="vlab">${lab}</span><div class="vopts" role="group" aria-label="${lab}">${opts.map(o=>`<button data-i="${i}" data-ax="${k}" data-o="${o.k}" aria-pressed="${x.sel[k]===o.k}">${esc(o.n)}</button>`).join("")}</div></div>`).join("")}</div>`:"";
+  const vari=open&&axes.length?`<div class="vars">${axes.map(([k,lab,,opts])=>`<div class="vax"><span class="vlab">${lab}</span><div class="vopts" role="group" aria-label="${lab}">${opts.map(o=>`<button data-i="${i}" data-ax="${k}" data-o="${o.k}" aria-pressed="${x.sel[k]===o.k}"${optOff(x.f,x.sel,k,o.k)?' disabled aria-disabled="true"':""}>${esc(o.n)}</button>`).join("")}</div></div>`).join("")}</div>`:"";
   const notes=open?vNotes(x.f,x.sel):[];
   return `<div class="ex${curEx===i?" sel":""}" role="button" tabindex="0" data-i="${i}" aria-pressed="${curEx===i}">
     <span class="rank">${i+1}</span>
@@ -3349,8 +3350,8 @@ function renderPanel(){
     c.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target===c){e.preventDefault();selectExercise(+c.dataset.i)}};
   });
   body.querySelectorAll(".addx").forEach(b=>b.onclick=e=>{e.stopPropagation();openAddSheet(b.dataset.add,b.dataset.ref)});
-  body.querySelectorAll("[data-ax]").forEach(b=>b.onclick=e=>{e.stopPropagation();const x=filtered()[+b.dataset.i];if(!x)return;
-    x.sel[b.dataset.ax]=b.dataset.o;fillEntry(x);const y=body.scrollTop;paint();render();$("body").scrollTop=y});
+  body.querySelectorAll("[data-ax]").forEach(b=>b.onclick=e=>{e.stopPropagation();const x=filtered()[+b.dataset.i];if(!x||b.disabled||optOff(x.f,x.sel,b.dataset.ax,b.dataset.o))return;
+    x.sel[b.dataset.ax]=b.dataset.o;if(b.dataset.ax==="e")fixOpts(x.f,x.sel);fillEntry(x);const y=body.scrollTop;paint();render();$("body").scrollTop=y});
 }
 function renderJoint(body){
   if(!curJ){
@@ -3669,7 +3670,7 @@ function renderPList(){
   if(!items.length)h+=custom;
   h+=items.slice(0,150).map(({f,sel})=>{const open=pickOpen===f.id,ss=open?pickSel:sel,v=resolveV(f,ss);
     return `<div class="pfam${open?" open":""}"><button data-pf="${f.id}" data-ref="${esc(mkRef(f,sel))}"><span class="pn">${esc(open?vName(f,ss):f.n)}</span><span class="ps">${[...new Set(v.p.map(m=>BASIC[TOB[m]].n))].join(", ")}${f.ax.some(a=>a[3].length>1)?" · tem variações":""}</span></button>
-    ${open?`<div class="vars">${f.ax.filter(a=>a[3].length>1).map(([k,lab,,opts])=>`<div class="vax"><span class="vlab">${lab}</span><div class="vopts">${opts.map(o=>`<button data-pax="${k}" data-o="${o.k}" aria-pressed="${ss[k]===o.k}">${esc(o.n)}</button>`).join("")}</div></div>`).join("")}</div>
+    ${open?`<div class="vars">${f.ax.filter(a=>a[3].length>1).map(([k,lab,,opts])=>`<div class="vax"><span class="vlab">${lab}</span><div class="vopts">${opts.map(o=>`<button data-pax="${k}" data-o="${o.k}" aria-pressed="${ss[k]===o.k}"${optOff(f,ss,k,o.k)?' disabled aria-disabled="true"':""}>${esc(o.n)}</button>`).join("")}</div></div>`).join("")}</div>
       <div class="pfoot"><span class="muted-s" style="margin:0">Alvo: ${v.p.map(m=>M[m].n).join(", ")}${v.s.length?" · Sinergistas: "+v.s.map(m=>M[m].n).join(", "):""}</span><button class="btn primary" data-padd="1">Adicionar</button></div>`:""}</div>`}).join("");
   if(!raw&&cks.length)h+=(pickG==="all"?`<h3 class="section-t">🏃 Cardio</h3>`:"")+cHTML;
   if(items.length)h+=custom;
@@ -3683,7 +3684,7 @@ $("plist").addEventListener("click",e=>{
   const c=e.target.closest("[data-pick]");if(c){const cb=pickCb;closeModals();if(cb)cb(c.dataset.pick,null);return}
   const pc=e.target.closest("[data-pc]");if(pc){const k=pc.dataset.pc,cb=pickCb;closeModals();if(cb)cb(CARDIO[k].n[0],"cardio:"+k);return}
   const pf=e.target.closest("[data-pf]");if(pf){if(pickOpen===pf.dataset.pf){pickOpen=null}else{const r=parseRef(pf.dataset.ref);pickOpen=r.f.id;pickSel={...r.sel}}const y=$("plist").scrollTop;renderPList();$("plist").scrollTop=y;return}
-  const ax=e.target.closest("[data-pax]");if(ax){pickSel[ax.dataset.pax]=ax.dataset.o;const y=$("plist").scrollTop;renderPList();$("plist").scrollTop=y;return}
+  const ax=e.target.closest("[data-pax]");if(ax){const f=FAMBY[pickOpen];if(!f||ax.disabled||optOff(f,pickSel,ax.dataset.pax,ax.dataset.o))return;pickSel[ax.dataset.pax]=ax.dataset.o;if(ax.dataset.pax==="e")fixOpts(f,pickSel);const y=$("plist").scrollTop;renderPList();$("plist").scrollTop=y;return}
   if(e.target.closest("[data-padd]")){const f=FAMBY[pickOpen];const cb=pickCb;closeModals();if(cb)cb(vName(f,pickSel),mkRef(f,pickSel))}
 });
 function closeModals(){document.querySelectorAll(".modal").forEach(m=>m.hidden=true);pickCb=null}
@@ -4732,6 +4733,44 @@ const MOVK=[["agach",(s,r)=>s.e==="ba"&&s.pe==="md"&&(!r||/^(ba|sm|ha|ze)$/.test
 const EQX=new Set("desenv|p.zp elevlat|p.la elevlat|p.ld elevlat|p.se extlombar|p.ch flexao|b.ma flexao|b.pe frances|l.al frances|l.un frances|p.se hipthrust|ap.ch hipthrust|ap.fp pant|p.lp pulldown|g.co pulldown|l.un pullover|g.ba puxada|g.ne puxada|l.un scott|g.ne flexao|w.fe mergulho|p.fr elevpernas|j.tb terra|st.su".split(" ")),
   /* one hand on a two-hand implement, or a neutral/Arnold grip on a straight bar: an option the equipment does not have */
   EQ2=(e,a,v)=>a==="l"&&/^(ba|sm|an|bw|hx|tb)$/.test(e)||a==="g"&&/^(ne|ar)$/.test(v)&&/^(ba|sm)$/.test(e);
+const NOPT=[
+  ["supino","e.ba,g.ne"],["supino","e.sm,g.ne"],
+  ["desenv","e.ba,g.ne"],["desenv","e.ba,g.ar"],["desenv","e.ba,l.al"],["desenv","e.ba,l.un"],
+  ["desenv","e.sm,g.ne"],["desenv","e.sm,g.ar"],["desenv","e.sm,l.al"],["desenv","e.sm,l.un"],
+  ["elevfront","e.ba,g.ne"],["elevfront","e.ba,l.al"],["elevfront","e.ba,l.un"],
+  ["elevfront","e.an,l.al"],["elevfront","e.an,l.un"],
+  ["rosca","e.ba,g.ne"],["rosca","e.ba,l.al"],["rosca","e.ba,l.un"],["rosca","e.bw,l.al"],["rosca","e.bw,l.un"],
+  ["scott","e.bw,l.al"],["scott","e.bw,l.un"],
+  ["frances","e.bw,l.al"],["frances","e.bw,l.un"],
+  ["farmer","e.hx,l.un"],
+  ["remcurv","e.ba,g.ne"],["remcurv","e.sm,g.ne"],
+  ["remapoiada","e.ba,g.ne"],["remapoiada","e.ba,l.al"],["remapoiada","e.ba,l.un"],
+  ["hipthrust","ap.ch,e.sm,l.un"],["pant","e.sm,p.se,l.un"],
+  ["desenv","e.ma,p.pe"],["desenv","e.ma,p.zp"],["desenv","e.ma,g.ar"],["desenv","e.sm,p.zp"],
+  ["pant","e.sm,p.lp"],["pant","e.ha,p.lp"],["pant","e.sm,p.bu"],["pant","e.ha,p.bu"],
+  ["flexao","b.pe,e.bo"],["flexao","b.pe,e.tr"],["flexao","b.ma,e.bo"],["flexao","b.ma,e.tr"],
+  ["scott","e.po,l.al"],["puxada","e.ma,g.ne,w.ab"],
+  ["crucinv","e.ha,p.cr"],["crucinv","e.ma,p.cr"],["crucinv","e.el,p.cr"],["crucinv","e.po,l.un,p.cr"],
+  ["hipthrust","ap.ch,e.ma"],["hipthrust","ap.fp,e.ma"],["hipthrust","ap.fp,e.sm"],
+  ["hipthrust","ap.fp,e.ha,l.un"],["hipthrust","ap.fp,e.co,l.un"],
+  ["remcurv","e.ha,w.ab"],["remcurv","e.ha,w.fe"],["remcurv","e.tb,w.ab"],["remcurv","e.tb,w.fe"],
+  ["crunch","e.po,v.br"],["crunch","e.po,v.pv"],["crunch","e.po,v.ca"],
+  ["mergulho","e.bc,p.fr"],
+  ["pullover","e.ha,g.ba"],["pullover","e.ma,g.ba"],
+  ["elevpernas","e.ca,j.tb"],["elevpernas","e.ch,j.tb"],
+  ["afundo","dir.an,e.sm"],["afundo","dir.cz,e.sm"],
+  ["terra","e.hx,st.su"],["extlombar","e.an,p.ch"],["abducao","e.co,p.fr"],
+  ["supino","e.ha,w.ab"],["supino","e.ha,w.fe"],["supino","b.ch,e.ma"],["supino","b.ch,e.ms"],
+  ["elevlat","e.ma,p.la"],["elevlat","e.ma,p.ld"],["elevlat","e.ma,p.ct"],
+  ["elevlat","e.ha,p.ct"],["elevlat","e.el,p.ct"],["elevlat","e.po,l.al,p.ct"],["elevlat","c.fl,e.po,p.ct"],
+  ["elevlat","e.po,p.ld"],["elevlat","e.el,p.ld"],["elevlat","e.po,l.al,p.la"],["elevlat","e.el,l.al,p.la"],
+  ["rosca","e.bw,p.cz"],["rosca","e.bw,g.ne"],
+  ["rosca","e.po,l.al"],["rosca","e.po,l.bi,p.cz"],["rosca","e.po,g.ne,w.ab"],["rosca","e.po,g.ne,w.fe"],
+  ["rosca","e.po,l.un,w.ab"],["rosca","e.po,l.un,w.fe"]
+];
+const NOPM=new Map();for(const [fid,sp] of NOPT){(NOPM.get(fid)||NOPM.set(fid,[]).get(fid)).push(sp.split(",").map(p=>p.split(".")))}
+function optOff(f,sel,eixo,valor){if(!f||eixo==="e")return false;const rs=NOPM.get(f.id);if(!rs)return false;const s={...f.d,...(sel||{}),[eixo]:valor};return rs.some(ps=>ps.some(([a])=>a===eixo)&&ps.every(([a,v])=>s[a]===v))}
+function fixOpts(f,sel){for(const [ax,,,opts] of f.ax)if(ax!=="e"&&optOff(f,sel,ax,sel[ax])){const d=f.d[ax],ok=!optOff(f,sel,ax,d)?d:(opts.find(o=>!optOff(f,sel,ax,o.k))||{}).k;if(ok!==undefined)sel[ax]=ok}}
 function movOf(f,sel,noEq){if(!f)return null;const s={...f.d,...(sel||{})},r=MOVK.find(([fid,t])=>fid===f.id&&t(s));if(r)return {k:r[2],deep:r[2]==="agach"&&s.am==="pr"};
   let best=null,bn=99;for(const [fid,t,k,vk,b0] of MOVK){if(fid!==f.id||!vk||!vk.length)continue;
     const b={...s},v={};for(const ax of vk){const v0=b0&&ax in b0?b0[ax]:f.d[ax];if(ax in s){b[ax]=v0;if(s[ax]!==v0)v[ax]=s[ax]}}
