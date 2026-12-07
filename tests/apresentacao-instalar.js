@@ -10,19 +10,19 @@ for(const th of ['light','dark'])for(const k of ['ios','and','pc']){
   const ctx=await b.newContext({...DEV[k],colorScheme:th,locale:'pt-BR'});const p=await ctx.newPage();
   p.on('pageerror',e=>errs.push(k+' '+e.message));
   await p.goto(BASE+"?intro");await p.waitForTimeout(600);
-  await p.evaluate(()=>inGo(1));await p.waitForTimeout(700);
-  const r=await p.evaluate(()=>({demo:$("insDemo")&&$("insDemo").dataset.k,h2:$("inTrack").children[1].querySelector("h2").textContent,
-    steps:[...document.querySelectorAll(".in-steps li")].map(li=>li.dataset.f??"-").join(""),on:document.querySelector(".in-steps li.on")?.dataset.f}));
+  await p.evaluate(()=>inGo(inN-1));await p.waitForTimeout(700);
+  const r=await p.evaluate(()=>{const sl=document.querySelector('#inTrack .in-inst-s:not([data-clone])');return {demo:$("insDemo")&&$("insDemo").dataset.k,h2:sl&&sl.querySelector("h2").textContent,
+    steps:sl?[...sl.querySelectorAll(".in-steps li")].map(li=>li.dataset.f??"-").join(""):"",on:sl?.querySelector(".in-steps li.on")?.dataset.f}});
   ok(r.demo===k&&r.on==="0",`${th} ${k}: ${r.h2} · desenho ${r.demo} · passos ${r.steps} · marcado ${r.on}`);
   for(const f of [0,1,2]){await p.evaluate(f=>{clearInterval(insT);insShow(f)},f);await p.waitForTimeout(500);
-    const t=await p.evaluate(()=>{const d=$("insDemo").getBoundingClientRect(),t=document.querySelector(".ins-tap").getBoundingClientRect();
-      return {inside:t.left+t.width/2>=d.left&&t.left+t.width/2<=d.right&&t.top+t.height/2>=d.top&&t.top+t.height/2<=d.bottom,op:getComputedStyle(document.querySelector(".ins-tap")).opacity}});
+    const t=await p.evaluate(()=>{const d=$("insDemo").getBoundingClientRect(),t=document.querySelector("#insDemo .ins-tap").getBoundingClientRect();
+      return {inside:t.left+t.width/2>=d.left&&t.left+t.width/2<=d.right&&t.top+t.height/2>=d.top&&t.top+t.height/2<=d.bottom,op:getComputedStyle(document.querySelector("#insDemo .ins-tap")).opacity}});
     ok(t.inside,`${th} ${k} quadro ${f}: o dedo fica dentro do desenho`);
     await p.screenshot({path:`${OUT}/instalar-carrossel-${th}-${k}-${f}.png`})}
   // the loop moves on by itself
   await p.evaluate(()=>insStart());await p.waitForTimeout(2700);ok(await p.evaluate(()=>$("insDemo").dataset.f)==="1",`${th} ${k}: passa sozinho para o 2º quadro`);
   // tapping step 3 shows the icon frame
-  await p.evaluate(()=>document.querySelector('.in-steps li[data-f="2"]').click());ok(await p.evaluate(()=>$("insDemo").dataset.f)==="2",`${th} ${k}: tocar no passo mostra o quadro dele`);
+  await p.evaluate(()=>document.querySelector('#inTrack .in-inst-s:not([data-clone]) .in-steps li[data-f="2"]').click());ok(await p.evaluate(()=>$("insDemo").dataset.f)==="2",`${th} ${k}: tocar no passo mostra o quadro dele`);
   await ctx.close()}
 // installed app: no install slide
 {const ctx=await b.newContext({...DEV.ios});const p=await ctx.newPage();await p.addInitScript(()=>{const mm=matchMedia.bind(window);window.matchMedia=q=>/standalone/.test(q)?{matches:true,media:q,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}}:mm(q)});

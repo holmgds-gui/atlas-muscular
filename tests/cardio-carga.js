@@ -33,7 +33,7 @@ for(const [loc,theme] of [["pt-BR","light"],["es-ES","dark"]]){
   const pl=await p.evaluate(()=>plans[0].items.map(i=>({kg:i.kg,min:i.min,int:i.int,ref:i.ref})));console.log(loc,"plano",JSON.stringify(pl));
   if(pl[0].kg||pl[1].min!=="25"||pl[1].int!=="f")bad.push(loc+": plano não salvou");
   // 3. Hoje › Anotar séries: carga já preenchida, cartão de cardio
-  await p.evaluate(()=>setTab("treino"));await p.click('[data-act="log"]');await p.waitForTimeout(200);
+  await p.evaluate(()=>setTab("treino"));if(await p.$('.hj-list:not([open]) > summary'))await p.click('.hj-list > summary');await p.click('[data-act="log"]');await p.waitForTimeout(200);
   const pre=await p.evaluate(()=>{const w=workouts.find(x=>x.id===openW);return {kg:w.items[0].sets.map(s=>s.kg),ct:w.items[1].target,cs:w.items[1].sets}});
   console.log(loc,"registro",JSON.stringify(pre));if(pre.kg.some(k=>k!==""))bad.push(loc+": carga veio preenchida");if(pre.ct!=="25")bad.push(loc+": meta do cardio");
   await p.evaluate(()=>document.querySelector(".cint").scrollIntoView({block:"center"}));await p.waitForTimeout(100);await shot("2-registro");
