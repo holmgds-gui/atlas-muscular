@@ -4726,6 +4726,9 @@ const MOVK=[["agach",(s,r)=>s.e==="ba"&&s.pe==="md"&&(!r||/^(ba|sm|ha|ze)$/.test
   ["supino",(s,r)=>s.b==="re"&&s.e==="ba"&&s.w==="fe"&&s.g==="pr"&&(!r||(r.g!=="ne"&&/^(ba|sm)$/.test(r.e))),"supino_fe",["e","g"]],
   ["agach",s=>s.e==="bf"&&s.pe==="md","agach_fr"],
   ["agach",s=>s.e==="ba"&&s.pe==="su","agach_su"]];
+const EQX=new Set("desenv|p.zp elevlat|p.la elevlat|p.ld elevlat|p.se extlombar|p.ch flexao|b.ma flexao|b.pe frances|l.al frances|l.un frances|p.se hipthrust|ap.ch hipthrust|ap.fp pant|p.lp pulldown|g.co pulldown|l.un pullover|g.ba puxada|g.ne puxada|l.un scott|g.ne flexao|w.fe mergulho|p.fr elevpernas|j.tb terra|st.su".split(" ")),
+  /* one hand on a two-hand implement, or a neutral/Arnold grip on a straight bar: an option the equipment does not have */
+  EQ2=(e,a,v)=>a==="l"&&/^(ba|sm|an|bw|hx|tb)$/.test(e)||a==="g"&&/^(ne|ar)$/.test(v)&&/^(ba|sm)$/.test(e);
 function movOf(f,sel,noEq){if(!f)return null;const s={...f.d,...(sel||{})},r=MOVK.find(([fid,t])=>fid===f.id&&t(s));if(r)return {k:r[2],deep:r[2]==="agach"&&s.am==="pr"};
   let best=null,bn=99;for(const [fid,t,k,vk,b0] of MOVK){if(fid!==f.id||!vk||!vk.length)continue;
     const b={...s},v={};for(const ax of vk){const v0=b0&&ax in b0?b0[ax]:f.d[ax];if(ax in s){b[ax]=v0;if(s[ax]!==v0)v[ax]=s[ax]}}
@@ -4735,6 +4738,11 @@ function movOf(f,sel,noEq){if(!f)return null;const s={...f.d,...(sel||{})},r=MOV
   if(!best){const C=Object.keys(s).filter(a=>s[a]!==f.d[a]);if(C.length>1&&!C.includes("e")){let k=null,v={},ok=true;
     for(const a of C){const m=movOf(f,{...f.d,[a]:s[a]},true);if(!m||m.eq||(k&&m.k!==k)){ok=false;break}k=m.k;Object.assign(v,m.var||{})}
     if(ok)best={k,deep:k==="agach"&&s.am==="pr",var:v}}}
+  /* 1.47: equipment changed + other options: the movement of that equipment when every other option alone (default
+     equipment) gives the same movement, all adjustments together (3d applies e first); not the options whose own
+     adjustment brings its equipment along (EQX: setup/holds/eq clash, list from atlas-shots\revisao\eqmix.js) */
+  if(!best&&!noEq&&s.e!==f.d.e){const C=Object.keys(s).filter(a=>a!=="e"&&s[a]!==f.d[a]),m0=C.length&&!C.some(a=>EQX.has(f.id+"|"+a+"."+s[a])||EQ2(s.e,a,s[a]))&&movOf(f,{...f.d,e:s.e},true);
+    if(m0&&!m0.eq){const v={...(m0.var||{})};if(C.every(a=>{const m=movOf(f,{...f.d,[a]:s[a]},true);return m&&!m.eq&&m.k===m0.k&&Object.assign(v,m.var||{})}))best={...m0,var:v}}}
   /* 1.43: an option that only exists with other equipment (neutral grip, one arm, incline…) shows the movement with the
      first free-weight/cable equipment that has it (eq = that equipment), instead of a still figure; never a machine, and
      never when the user picked the equipment (s.e is not the default) */
