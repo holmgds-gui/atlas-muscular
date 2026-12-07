@@ -1127,6 +1127,9 @@ details.how>summary{font:700 15px var(--f-display);letter-spacing:.06em;text-tra
 .hp-ang button{display:flex;align-items:center;gap:6px}.hp-ang button svg{width:14px;height:14px;flex:none}
 .hpg-ctl .hp-err{min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 90%,transparent);color:var(--ink);border-radius:999px;padding:8px 14px;font:700 12px var(--f-display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.12)}
 .hpg-ctl .hp-err[aria-pressed="true"]{background:var(--danger,#d33);border-color:var(--danger,#d33);color:#fff}
+.hp-eq{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3;max-width:calc(100% - 24px);padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--line);font:600 11.5px/1.3 var(--f-body);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.hp-eq[hidden]{display:none}
+.hpg-stage.has-eq .hpg-ctl{bottom:34px}
 html.noanim .hp-ph i s{transition:none}
 /* 1.25 "menos caixas" (dono escolheu entre 4 desenhos redondos, no app inteiro): cartões sem borda, separados pelo tom;
    ações secundárias dentro de cartões sem caixa (bolinha com › + texto); só o botão principal é uma pílula cheia;
@@ -1317,7 +1320,7 @@ html.d2:not(#rd) .ms-track button{font-size:30px;line-height:1;padding:12px 0 8p
     <div class="hpg-top"><button class="hpg-back" id="hpBack" type="button"></button><div class="hpg-tt"><small id="hpK"></small><h2 id="hpT"></h2></div></div>
     <div class="hpg-stage" id="hpStage" data-notr>
       <div class="v3 hpg-box" id="hpBox"><div class="v3load" hidden></div><a class="v3cred" href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D · CC BY-SA</a></div>
-      <div class="p3tip" id="hpTip" hidden></div><div class="hp-ph" id="hpPh" hidden><b></b><i><s></s></i></div><div class="hp-ang" id="hpAng" hidden></div><div class="hpg-ctl" id="hpCtl"></div>
+      <div class="p3tip" id="hpTip" hidden></div><div class="hp-ph" id="hpPh" hidden><b></b><i><s></s></i></div><div class="hp-ang" id="hpAng" hidden></div><div class="hp-eq" id="hpEq" hidden></div><div class="hpg-ctl" id="hpCtl"></div>
     </div>
     <div class="hpg-sh" id="hpSh"><div class="hpg-grab" id="hpGrab" role="button" tabindex="0"><i></i></div><div class="hpg-body" id="hpBody"></div></div>
   </div>
@@ -4992,7 +4995,9 @@ const HPANG=[["frente",20,["Frente","Front","Frente"]],["lado",65,["Lado","Side"
 const HPSV={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>'};
 function hpMus(){const c=HPcur;if(!c)return {p:[],s:[]};const v=resolveV(c.f,c.sel);return {p:v.p||[],s:(v.s||[]).filter(k=>!(v.p||[]).includes(k))}}
 function hpState(){const st={},m=hpMus();m.s.forEach(k=>st[k]={syn:true});m.p.forEach(k=>st[k]={on:true});return st}
-function hpCtl(){const c=HPcur,el=$("hpCtl");if(!c)return;
+function hpCtl(){const c=HPcur,el=$("hpCtl"),eqEl=$("hpEq"),st=$("hpStage");if(!c)return;
+  const eqNm=c.mv&&c.mv.eq?((c.f.ax.find(a=>a[0]==="e")?.[3]||[]).find(o=>o.k===c.mv.eq)?.n||""):"";
+  if(eqEl&&st){eqEl.hidden=!eqNm;st.classList.toggle("has-eq",!!eqNm);if(eqNm)eqEl.textContent=tx(`Animação com ${eqNm}`,`Animation with ${eqNm}`,`Animación con ${eqNm}`)}
   if(!c.mv){$("hpAng").hidden=true;$("hpPh").hidden=true;el.innerHTML=`<span class="hp-soon">${tx("Movimento em breve","Movement coming soon","Movimiento pronto")}</span>`;return}
   el.innerHTML=`<button type="button" class="hp-pl" data-hp="pl" aria-label="${HPplay?tx("Pausar","Pause","Pausar"):tx("Continuar","Play","Reproducir")}">${HPplay?HPSV.pause:HPSV.play}</button>
     <div class="seg" role="group" aria-label="${tx("Velocidade","Speed","Velocidad")}">${[[0.5,"0,5×"],[1,"1×"]].map(([v,t])=>`<button type="button" data-hpspd="${v}" aria-pressed="${HPspd===v}">${LANG==="en"?t.replace(",","."):t}</button>`).join("")}</div>
