@@ -107,7 +107,7 @@ header{position:relative}
 .lv-rest .row{gap:6px}.lv-big{font-family:var(--f-display);font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
 .lv-rest.on .lv-big{color:var(--target)}
 .lv-bar{height:6px;border-radius:3px;background:var(--chip);overflow:hidden;margin-top:10px}.lv-bar i{display:block;height:100%;background:var(--target);transition:width 1s linear}
-.lv-rsel{display:flex;gap:6px;margin-top:10px}.lv-rsel button{flex:1;border:1px solid var(--line);background:none;border-radius:8px;padding:5px 0;font-size:13px;color:var(--muted)}
+.lv-rsel{display:flex;gap:6px;margin-top:10px}.lv-rsel button{flex:1;min-height:44px;border:1px solid var(--line);background:none;border-radius:8px;padding:6px 0;font-size:13px;color:var(--muted)}
 .lv-rsel button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .lv-name{font-size:22px;margin-top:4px}
 .lv-mhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}.lv-mhead .muted-s{flex:1 1 140px;min-width:0}.lv-mhead .how-pg{flex:none;margin-left:auto}
@@ -201,17 +201,17 @@ details.card.rt-sp{display:block;padding:0!important}details.rt-sp>.rt-in{paddin
 .lv-sets button.ok{background:var(--chip)}.lv-sets button.cur{border-color:var(--target);box-shadow:0 0 0 1px var(--target)}
 .lv-tools{margin-top:8px}
 .lv-list{display:grid;gap:6px;margin:8px 0 10px}
-.lv-list button{display:flex;justify-content:space-between;gap:10px;text-align:left;border:1px solid var(--line);background:none;border-radius:10px;padding:9px 12px;color:var(--ink)}
+.lv-list button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;text-align:left;border:1px solid var(--line);background:none;border-radius:10px;padding:9px 12px;color:var(--ink)}
 .lv-list button.cur{border-color:var(--target)}.lv-list button.ok b{color:#2FA866}
 .lv-sum{text-align:center}.lv-sum h3{margin:6px 0 10px;font-family:var(--f-display);font-size:28px;letter-spacing:.03em;text-transform:uppercase}
 .lv-trophy{font-size:44px}
 .lv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.lv-stats b{display:block;font-family:var(--f-display);font-size:28px}.lv-stats span{font-size:12px;color:var(--muted)}
 .lv-prs{text-align:left;padding-left:0;list-style:none;display:grid;gap:6px;margin:0 0 8px}
 .pr-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--target);margin-right:8px;vertical-align:middle}
-.restpill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:55;display:flex;align-items:center;gap:6px;background:var(--target);color:#fff;border-radius:999px;padding:6px 6px 6px 14px;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
+.restpill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:55;display:flex;align-items:center;gap:6px;background:var(--target);color:#fff;border-radius:999px;padding:4px 4px 4px 14px;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
 .restpill[hidden]{display:none}
-.restpill button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:5px 10px;font-weight:600}
-@media (max-width:900px){.restpill{bottom:calc(132px + env(safe-area-inset-bottom,0px))}}
+.restpill button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;min-width:44px;min-height:44px;padding:0 12px;display:inline-grid;place-items:center;font-weight:600}
+@media (max-width:900px){.restpill{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
 /* como fazer, montar treino, programas */
 details.how{margin-top:10px;font-size:14px;border-top:1px solid var(--line);padding-top:8px}
 details.how summary{cursor:pointer;font-weight:600;color:var(--ink)}
@@ -382,7 +382,7 @@ html .tgl.tgl-xr[data-xr="raiox"],html .tgl.tgl-xr[data-xr="esq"]{background:var
 .xrpop button svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .xrpop button[aria-checked="true"]{background:var(--chip);color:var(--accent,var(--ink))}
 .xrpop button small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.v3cred{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:-6px;min-height:44px;display:inline-flex;align-items:center;font-size:10px;color:var(--muted);opacity:.8;text-decoration:none}
+.v3cred{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:-6px;z-index:3;min-height:44px;display:inline-flex;align-items:center;font-size:10px;color:var(--muted);opacity:.92;text-decoration:none}
 .v3hint{flex:none;text-align:center;padding:2px 12px 0;font-size:12px;line-height:1.3;color:var(--muted);pointer-events:none;white-space:nowrap;transition:opacity .22s}
 .v3hint.off{opacity:0;visibility:hidden}
 #tab-atlas:not(.is3d) .v3hint,#tab-atlas.covered .v3hint{display:none}
@@ -1037,7 +1037,7 @@ button.brand:hover{background:var(--chip)}
 html.noanim .hpg:not([hidden]){animation:none}
 .hpg-in{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);--sh:44%}
 .hpg-top{display:flex;align-items:center;gap:6px;padding:8px max(12px,env(safe-area-inset-right,0px)) 6px max(8px,env(safe-area-inset-left,0px));flex:none;min-height:54px}
-.hpg-back{display:inline-flex;align-items:center;gap:2px;flex:none;border:0;background:none;color:var(--accent,var(--ink));font:600 17px var(--f-body);padding:8px 8px 8px 4px;border-radius:10px;cursor:pointer}
+.hpg-back{display:inline-flex;align-items:center;gap:2px;flex:none;min-width:44px;min-height:44px;border:0;background:none;color:var(--accent,var(--ink));font:600 17px var(--f-body);padding:8px 10px 8px 4px;border-radius:10px;cursor:pointer}
 .hpg-back b{font-size:28px;line-height:0;margin-top:-3px;font-weight:400}
 .hpg-tt{min-width:0}.hpg-tt small{display:block;font:700 11px var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .hpg-tt h2{margin:0;font:800 italic 22px/1.05 var(--f-display);letter-spacing:.01em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -1075,9 +1075,9 @@ html.noanim .hpg-sh{transition:none}
   .hpg-top{grid-column:1/-1}.hpg-stage{grid-column:1;grid-row:2}.hpg-sh{grid-column:2;grid-row:2;border-radius:0;border-top:0;border-left:1px solid var(--line);box-shadow:none}
   .hpg-grab{display:none}.hpg-body{padding-top:14px}}
 /* the card's "Como fazer" box: a button that opens the page */
-details.how summary{display:flex;align-items:center;gap:8px;list-style:none}details.how summary::-webkit-details-marker{display:none}
+details.how summary{display:flex;align-items:center;gap:8px;min-height:44px;list-style:none}details.how summary::-webkit-details-marker{display:none}
 details.how summary::before{content:"▸";display:inline-block;transition:transform .2s;color:var(--muted)}details.how[open] summary::before{transform:rotate(90deg)}
-.how-pg{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font:700 13px var(--f-display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.how-pg{margin-left:auto;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:700 13px var(--f-display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
 .how-pg.mv{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 /* owner (1.22): "Ver no boneco" without the thin outline, in red; "Como fazer" in the same lettering as that button */
 .how-pg:not(.mv){border-color:transparent;background:none;color:var(--accent,var(--target));padding-inline:6px}
@@ -1123,9 +1123,9 @@ details.how>summary{font:700 15px var(--f-display);letter-spacing:.06em;text-tra
 .hp-ph.err{border-color:var(--danger,#d33);background:color-mix(in srgb,var(--danger,#d33) 14%,var(--surface))}.hp-ph.err b{color:var(--danger,#d33)}
 .hp-ang{position:absolute;right:max(10px,env(safe-area-inset-right,0px));top:34px;z-index:3}
 .hp-ang[hidden]{display:none}
-.hp-ang button{border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 90%,transparent);color:var(--ink);border-radius:10px;padding:6px 10px;font:700 12px var(--f-display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.hp-ang button{border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 90%,transparent);color:var(--ink);border-radius:10px;min-height:44px;padding:8px 12px;font:700 12px var(--f-display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .hp-ang button{display:flex;align-items:center;gap:6px}.hp-ang button svg{width:14px;height:14px;flex:none}
-.hpg-ctl .hp-err{border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 90%,transparent);color:var(--ink);border-radius:999px;padding:8px 12px;font:700 12px var(--f-display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.hpg-ctl .hp-err{min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 90%,transparent);color:var(--ink);border-radius:999px;padding:8px 14px;font:700 12px var(--f-display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.12)}
 .hpg-ctl .hp-err[aria-pressed="true"]{background:var(--danger,#d33);border-color:var(--danger,#d33);color:#fff}
 html.noanim .hp-ph i s{transition:none}
 /* 1.25 "menos caixas" (dono escolheu entre 4 desenhos redondos, no app inteiro): cartões sem borda, separados pelo tom;

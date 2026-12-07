@@ -259,8 +259,8 @@ html.d2 .page-h.d2rv h2{animation:d2title .5s cubic-bezier(.22,1,.36,1) both}
 html.d2 .page-h.d2rv > :not(h2){animation:d2rise .5s cubic-bezier(.22,1,.36,1) 40ms both}
 @keyframes d2title{from{opacity:0;transform:translateX(-14px) skewX(-6deg);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 @keyframes d2rise{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
-html.noanim.d2 .cin,html.noanim.d2 .page-h h2,html.noanim.d2 .page-h > *,html.noanim.d2 .d2-live,html.noanim.d2 .lv-top .eyebrow::before{animation:none}
-@media (prefers-reduced-motion:reduce){html.d2 .cin,html.d2 .page-h h2,html.d2 .page-h > *,html.d2 .d2-live,html.d2 .lv-top .eyebrow::before{animation:none}}
+html.noanim.d2 .cin,html.noanim.d2 .page-h h2,html.noanim.d2 .page-h > *,html.noanim.d2 .d2-live{animation:none}
+@media (prefers-reduced-motion:reduce){html.d2 .cin,html.d2 .page-h h2,html.d2 .page-h > *,html.d2 .d2-live{animation:none}}
 
 /* aviso do design de teste (Configurações) */
 html.d2 .d2-test{display:flex;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,color-mix(in srgb,var(--target) 20%,var(--surface)),var(--surface) 70%);border:1px solid color-mix(in srgb,var(--target) 40%,var(--line));border-radius:var(--r-card);padding:14px 16px;margin:0 0 16px}
