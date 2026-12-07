@@ -82,13 +82,36 @@ const vis = (p, id) => p.evaluate(id => !document.getElementById(id).hidden, id)
     }));
     ok(saved.hidden && saved.tab === "ficha" && saved.plansCount > 0 && saved.done && saved.exp === "ava" && saved.rtime === "07:30" && saved.lsPerfil, "Salvar plano e começar cria plano em Meus treinos e grava atlas-perfil");
 
-    // Configurações -> Refazer perfil
+    // Configurações -> Refazer perfil (verifica aviso no botão e substituição sem duplicar)
+    const manualId = await p.evaluate(() => {
+      plans.push({ id: "manual_t36", name: "Treino manual", days: [6], items: [{ name: "Supino reto", ref: "supino|", sets: 3, reps: "8-12" }] });
+      savePlans();
+      return "manual_t36";
+    });
+    const firstPerfCount = await p.evaluate(() => plans.filter(x => x.src === "perfil").length);
     await p.evaluate(() => setTab("conf"));
     await p.waitForTimeout(200);
     await p.click('[data-cact="perfil"]');
     await p.waitForTimeout(200);
     ok(await vis(p, "onboard"), "Configurações › Refazer perfil reabre onboarding");
-    await p.click('[data-onb="later"]');
+    await p.click('[data-onb="next"]');
+    await p.click('[data-onbgo="h"]');
+    await p.click('[data-onb="next"]');
+    await p.click('[data-onbd="2"]');
+    await p.click('[data-onb="next"]');
+    await p.click('[data-onb="next"]');
+    const replaceBtn = (await p.textContent('[data-onb="finish"]')).trim();
+    ok(replaceBtn.includes("troca o plano anterior"), `Botão final avisa que troca o plano anterior (${replaceBtn})`);
+    await p.click('[data-onb="finish"]');
+    await p.waitForTimeout(250);
+    const redoState = await p.evaluate(mid => ({
+      total: plans.length,
+      perfCount: plans.filter(x => x.src === "perfil").length,
+      hasManual: plans.some(x => x.id === mid),
+      lsCleanedPerf: cleanP(LS.get("atlas-plans", [])).filter(x => x.src === "perfil").length
+    }), manualId);
+    ok(redoState.perfCount === 2 && firstPerfCount > 0 && redoState.hasManual && redoState.total === 3 && redoState.lsCleanedPerf === 2,
+      `Refazer perfil troca só planos do perfil e mantém treino manual (${JSON.stringify(redoState)})`);
 
     await p.reload();
     await p.waitForTimeout(450);

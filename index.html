@@ -7228,7 +7228,7 @@ function goPage(i,dir,still){const p=PAGES[pageAt(i)];if(!p)return;
     return `<h6>${esc(p.name||tx("Treino sem nome","Untitled workout","Entreno sin nombre"))}</h6>`
       +I("▶",tx("Treinar agora","Train now","Entrenar ahora"),()=>{const w=startPlan(p);w.start=Date.now();live={wid:w.id,i:0,j:0};saveW();saveLive();hView="live";LS.set("atlas-hview",hView);setTab("treino")})
       +I("✓",tx("Marcar como feito hoje","Mark as done today","Marcar como hecho hoy"),()=>{const w=startPlan(p);w.done=true;saveW();buzz("ok");celebrate(w);toast(tx("Treino marcado como feito","Workout marked as done","Entreno marcado como hecho"))})
-      +I("⧉",tx("Duplicar","Duplicate","Duplicar"),()=>{const c=JSON.parse(JSON.stringify(p));c.id=uid();c.name=(p.name||tx("Treino","Workout","Entreno"))+tx(" (cópia)"," (copy)"," (copia)");plans.splice(plans.indexOf(p)+1,0,c);savePlans();openPlan=c.id;renderFicha();toast(tx("Treino duplicado","Workout duplicated","Entreno duplicado"))})
+      +I("⧉",tx("Duplicar","Duplicate","Duplicar"),()=>{const c=JSON.parse(JSON.stringify(p));c.id=uid();delete c.src;c.name=(p.name||tx("Treino","Workout","Entreno"))+tx(" (cópia)"," (copy)"," (copia)");plans.splice(plans.indexOf(p)+1,0,c);savePlans();openPlan=c.id;renderFicha();toast(tx("Treino duplicado","Workout duplicated","Entreno duplicado"))})
       +I("✎",tx("Renomear","Rename","Renombrar"),()=>{openPlan=p.id;askDelPlan=null;renderFicha();const t=document.querySelector(`.plan[data-pid="${p.id}"] [data-pf="name"]`);if(t){t.scrollIntoView({block:"center"});t.focus();t.select()}})
       +I("✕",tx("Apagar","Delete","Borrar"),()=>{openPlan=p.id;askDelPlan=p.id;renderFicha();const c=document.querySelector(`.plan[data-pid="${p.id}"] .confirm`);if(c)c.scrollIntoView({block:"center"})},"dg")}
   function general(){const nav=[["atlas",tx("Atlas","Atlas","Atlas")],["ficha",tx("Treinos","Workouts","Entrenos")],["treino",tx("Hoje","Today","Hoy")],["prog",tx("Progresso","Progress","Progreso")]];
@@ -7531,12 +7531,12 @@ function renderOnb(){
         <ul class="rt-wk">${wkList.slice(0,6).map(([id,d],idx)=>`<li><b>${DSH[rd[idx%rd.length]??d]}</b><span>${esc(p3((RT.find(w=>w.id===id)||{n:{pt:"Treino"}}).n))}</span></li>`).join("")}</ul>
         <p class="rt-note">${hasRemind()?tx(`Lembrete ativado às ${remTime(PERFIL.rtime)} nos dias escolhidos.`,`Reminders set for ${remTime(PERFIL.rtime)} on chosen days.`,`Recordatorio activado a las ${remTime(PERFIL.rtime)} en los días elegidos.`):tx(`Horário salvo (${remTime(PERFIL.rtime)}) — no app de celular/Windows você pode ativar notificações.`,`Time saved (${remTime(PERFIL.rtime)}) — enable notifications in the phone/Windows app.`,`Horario guardado (${remTime(PERFIL.rtime)}) — en la app móvil/Windows puedes activar notificaciones.`)}</p></div>`:"");
   }
-  const last=onbStep===4;
+  const last=onbStep===4,hasPerf=plans.some(p=>p.src==="perfil");
   box.innerHTML=`<div class="onb-top"><button type="button" class="onb-back" data-onb="back"${onbStep===0?" hidden":""} aria-label="${tx("Voltar","Back","Atrás")}">‹</button>
     <div class="in-bars">${[0,1,2,3,4].map(i=>`<i${i<=onbStep?' class="on"':""}></i>`).join("")}</div>
     <button type="button" class="in-skip" data-onb="later">${tx("Fazer depois","Do later","Luego")}</button></div>
     <div class="onb-body">${body}</div>
-    <div class="onb-bot">${last?"":`<button type="button" class="onb-skip1" data-onb="skip">${tx("Pular","Skip","Saltar")}</button>`}<button type="button" class="btn primary" data-onb="${last?"finish":"next"}">${last?tx("Salvar plano e começar","Save plan & start","Guardar plan y empezar"):tx("Continuar","Continue","Continuar")+" ›"}</button></div>`;
+    <div class="onb-bot">${last?"":`<button type="button" class="onb-skip1" data-onb="skip">${tx("Pular","Skip","Saltar")}</button>`}<button type="button" class="btn primary" data-onb="${last?"finish":"next"}">${last?(hasPerf?tx("Salvar plano (troca o plano anterior)","Save plan (replaces previous plan)","Guardar plan (reemplaza el plan anterior)"):tx("Salvar plano e começar","Save plan & start","Guardar plan y empezar")):tx("Continuar","Continue","Continuar")+" ›"}</button></div>`;
 }
 function onbCommit(withPlan){
   CONF.exp=PERFIL.exp||CONF.exp;
@@ -7549,8 +7549,8 @@ function onbCommit(withPlan){
     const rec=onbPickPlan(),rd=PERFIL.rdays&&PERFIL.rdays.length?PERFIL.rdays:ONB_DAYS[PERFIL.daysN||3]||[0,2,4];
     if(rec){
       const wk=rec.t==="sp"?rec.week:RF_BY[rec.k].w.map((x,i)=>["f_"+rec.k+"_"+i,rd[i%rd.length]]);
-      wk.forEach(([id,d],i)=>{const w=RT.find(y=>y.id===id);if(w)plans.push({id:uid(),name:rtTitle(w),days:[rd[i%rd.length]??d],items:rtItems(w)})});
-      savePlans();
+      const gen=wk.map(([id,d],i)=>{const w=RT.find(y=>y.id===id);return w?{id:uid(),src:"perfil",name:rtTitle(w),days:[rd[i%rd.length]??d],items:rtItems(w)}:null}).filter(Boolean);
+      if(gen.length){plans=plans.filter(p=>p.src!=="perfil").concat(gen);savePlans()}
     }
   }
   PERFIL.done=true;savePerfil();$("onboard").hidden=true;
