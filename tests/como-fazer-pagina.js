@@ -62,10 +62,10 @@ if(runResto)for(const [sx,theme] of [["m","light"],["f","dark"]]){const p=await 
     if(f==="terra")ok(g.gap>0.01,`${sx} terra: barra na frente das pernas (folga mínima ${(g.gap*100).toFixed(1)} cm)`);
     await p.waitForTimeout(700);await p.screenshot({path:`${OUT}/como-fazer-${sx}-${theme}-${f}.png`});
     await p.evaluate(()=>closeHowPage())}
-  /* sem movimento: boneco parado com o alvo (1.43: a panturrilha padrão passou a ter movimento; usar uma combinação que segue sem) */
-  await p.evaluate(()=>openHowPage(FAMBY.puxada,{w:"ab",e:"ma"}));await ready(p);await p.waitForTimeout(900);
+  /* sem movimento: boneco parado com o alvo (1.43: a panturrilha padrão passou a ter movimento; 1.47: a puxada aberta na máquina também; usar uma que o aparelho não permite: remada apoiada com barra, alternado) */
+  await p.evaluate(()=>openHowPage(FAMBY.remapoiada,{e:"ba",l:"al"}));await ready(p);await p.waitForTimeout(900);
   const s=await p.evaluate(()=>({mv:HP.motionInfo(),soon:!!document.querySelector("#hpCtl .hp-soon"),lab:$("hpCtl").textContent}));
-  ok(!s.mv&&s.soon,`${sx} puxada aberta na máquina: sem movimento, aviso "${s.lab.trim()}"`);
+  ok(!s.mv&&s.soon,`${sx} remada apoiada com barra alternada: sem movimento, aviso "${s.lab.trim()}"`);
   await p.screenshot({path:`${OUT}/como-fazer-${sx}-${theme}-sem-movimento.png`});
   await p.keyboard.press('Escape');await p.waitForTimeout(300);ok(await p.evaluate(()=>$("howPg").hidden),`${sx} Esc fecha`);
   await drop(p)}
