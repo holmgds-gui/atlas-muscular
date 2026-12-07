@@ -19,7 +19,7 @@ await p.evaluate(()=>{const el=document.getElementById('pGrab'),r=el.getBounding
 await p.waitForTimeout(80);const tf=await p.evaluate(()=>document.querySelector('#tab-atlas .panel').style.transform);console.log(th,'seguindo',tf);if(tf!=='translateY(-120px)')bad++;
 await p.screenshot({path:`${OUT}/arrastar-${th}-seguindo.png`});
 await p.evaluate(()=>{const el=document.getElementById('pGrab');el.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[new Touch({identifier:1,target:el,clientX:0,clientY:0})],bubbles:true}))});
-await p.waitForTimeout(500);if(!(await p.evaluate(()=>listOpen))){console.log('não abriu');bad++}
+await p.waitForTimeout(500);/* 1.27: o Atlas abre com o boneco sozinho (painel escondido); o 1º puxão mostra o painel, o 2º abre a lista */if(await p.evaluate(()=>document.getElementById('tab-atlas').classList.contains('hid'))){console.log('não mostrou o painel');bad++}
 await p.evaluate(()=>{listOpen=false;updateIdle()});await p.waitForTimeout(400);
 let s=await st();console.log(th,'início',JSON.stringify(s));if(!s.idle||!s.hint||s.ver!=='none')bad++;
 await p.screenshot({path:`${OUT}/arrastar-${th}-0.png`});
