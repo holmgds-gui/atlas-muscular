@@ -15,7 +15,7 @@ const { chromium } = require("playwright");
     const miss = [];
     p.on("response", r => { if (/intro\/|icon-512/.test(r.url()) && !r.ok()) miss.push(r.url()); });
 
-    await p.addInitScript(() => { localStorage.setItem("atlas-login", "1"); });
+    await p.addInitScript(() => { localStorage.setItem("atlas-login", "1"); localStorage.setItem("atlas-perfil", JSON.stringify({ done: true })); });
     await p.goto(BASE, { waitUntil: "domcontentloaded" });
     await p.waitForSelector("#intro:not([hidden]) .in-s");
     await p.waitForTimeout(400);
