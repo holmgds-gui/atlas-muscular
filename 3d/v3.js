@@ -2156,6 +2156,14 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       const m=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.014,L,16),new THREE.MeshStandardMaterial({color:0x555b63,roughness:0.4,metalness:0.6}));m.name="mk_"+id;
       m.position.copy(A).add(B).multiplyScalar(0.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize());scene.add(m);need=true},rigJoints(){return rig?Object.fromEntries(Object.entries(rig.J).map(([k,j])=>[k,{nome:j.nome,pai:j.pai,mov:j.mov.map(m=>[m.id,m.min,m.max,m.repouso])}])):null},
     rigDebug(on){rigDebug(on)},
+    /* 1.43, for checks only: skin triangles within R of a shoulder whose posed area is under 30% of the rest area (linear skin,
+       as the touch code), per part — the armpit fold (atlas-shots\squash.js) */
+    squash(sd,R){const G=new THREE.Vector3();rig.G["ombro_"+sd].getWorldPosition(G);const out={},a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),A=new THREE.Vector3(),B=new THREE.Vector3(),C=new THREE.Vector3(),w=new THREE.Vector3();
+      for(const [k,o] of Object.entries(parts)){if(!o.isSkinnedMesh||!o.visible||!o.geometry.index)continue;const g=o.geometry,pa=g.attributes.position,ix=g.index;let n=0,bad=0,sum=0;const pts=[];
+        for(let t=0;t<ix.count;t+=3){const i=ix.getX(t),j=ix.getX(t+1),l=ix.getX(t+2);o.getVertexPosition(i,A);w.copy(A).applyMatrix4(o.matrixWorld);if(w.distanceTo(G)>R)continue;
+          o.getVertexPosition(j,B);o.getVertexPosition(l,C);a.fromBufferAttribute(pa,i);b.fromBufferAttribute(pa,j);c.fromBufferAttribute(pa,l);
+          const r=B.sub(A).cross(C.sub(A)).length()/(b.sub(a).cross(c.sub(a)).length()||1e-9);n++;sum+=r;if(r<0.3){bad++;if(pts.length<400)pts.push(w.toArray().map(x=>+x.toFixed(3)))}}
+        if(n)out[k]={n,bad,flip:0,mean:+(sum/n).toFixed(2),pts}}return out},
     jointPos(id){if(!rig||!rig.G[id])return null;const v=new THREE.Vector3();rig.G[id].getWorldPosition(v);return v.toArray()},
     /* for tests: is this part drawn now; bounding boxes of the skeleton and of the body */
     visible(k){return !!(parts[k]&&parts[k].visible)},
