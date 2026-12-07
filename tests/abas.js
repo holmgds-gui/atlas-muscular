@@ -9,11 +9,11 @@ for(const th of ['dark','light']){const ctx=await b.newContext({viewport:{width:
 const p=await ctx.newPage();await p.addInitScript(()=>{try{localStorage.setItem("atlas-intro","1");{const c=JSON.parse(localStorage.getItem("atlas-conf")||"{}");if(!c.fig){c.fig="2d";localStorage.setItem("atlas-conf",JSON.stringify(c))}}}catch(e){}});p.on('pageerror',e=>errs.push(e.message));
 await p.goto(BASE);await p.waitForTimeout(600);
 /* drag from the middle of button `from` by dx; `hold` leaves the finger down (for a screenshot) */
-const drag=(seg,from,dx,dy=0,hold=false)=>p.evaluate(([seg,from,dx,dy,hold])=>{const g=[...document.querySelectorAll(seg)].find(e=>e.offsetWidth),el=g.querySelector(from),r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
-  const T=(xx,yy)=>new Touch({identifier:1,target:el,clientX:xx,clientY:yy});
+const drag=(seg,from,dx,dy=0,hold=false)=>p.evaluate(async([seg,from,dx,dy,hold])=>{const g=[...document.querySelectorAll(seg)].find(e=>e.offsetWidth),el=g.querySelector(from),r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  const T=(xx,yy)=>new Touch({identifier:1,target:el,clientX:xx,clientY:yy}),w=ms=>new Promise(z=>setTimeout(z,ms));
   el.dispatchEvent(new TouchEvent('touchstart',{touches:[T(x,y)],changedTouches:[T(x,y)],bubbles:true}));
-  for(let i=1;i<=6;i++)el.dispatchEvent(new TouchEvent('touchmove',{touches:[T(x+dx*i/6,y+dy*i/6)],changedTouches:[T(x+dx*i/6,y+dy*i/6)],bubbles:true}));
-  if(!hold)el.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[T(x+dx,y+dy)],bubbles:true}))},[seg,from,dx,dy,hold]);
+  for(let i=1;i<=6;i++){await w(28);el.dispatchEvent(new TouchEvent('touchmove',{touches:[T(x+dx*i/6,y+dy*i/6)],changedTouches:[T(x+dx*i/6,y+dy*i/6)],bubbles:true}))}
+  if(!hold){await w(28);el.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[T(x+dx,y+dy)],bubbles:true}))}},[seg,from,dx,dy,hold]);
 const under=seg=>p.evaluate(seg=>{const g=[...document.querySelectorAll(seg)].find(e=>e.offsetWidth),t=g.querySelector('.seg-th').getBoundingClientRect(),
   on=g.querySelector('button[aria-pressed="true"]').getBoundingClientRect();return {ok:Math.abs(t.left-on.left)<2&&Math.abs(t.width-on.width)<2,tab,has:g.classList.contains('has-th')}},seg);
 const st=()=>p.evaluate(()=>({tab,hView,fView,pView}));
