@@ -771,7 +771,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
   /* 1.39: seated chest press machine — upright seat, handles at chest height; the levers come down from a pivot above and behind the shoulders. Mistake: elbows flared up with the shoulders shrugging */
 
   /* 1.39: seated shoulder press machine — the levers pivot behind the shoulders and go up past the head. Mistake: arching the low back */
-  desenv_maq:{setup:"maquina",seat:0.5,hands:"fk",eq:["maq"],pegada:1,maq:{pv:[0.1,0.05,0.42],stack:-0.7,back:0.85},
+  desenv_maq:{setup:"maquina",seat:0.5,hands:"fk",eq:["maq"],pegada:1,maq:{kind:"desenv",pv:[0.1,0.05,0.42],stack:-0.7,back:0.85},
     vars:{"l.un":{lSide:"arm",um:"d",restE:REST_E_SEAT},"l.al":{lSide:"arm"}},
     a:{pelve:{pos:[0,0,0],flex:-8},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:84,abd:8}),...both("joelho",{flex:96}),...both("tornozelo",{flex:4}),...both("ombro",{flex:28,abd:70,rot:0}),...both("cotovelo",{flex:110}),...both("antebraco",{pron:40})},
     b:{pelve:{pos:[0,0,0],flex:-8},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:84,abd:8}),...both("joelho",{flex:96}),...both("tornozelo",{flex:4}),...both("ombro",{flex:150,abd:28,rot:0}),...both("cotovelo",{flex:10}),...both("antebraco",{pron:40})},
@@ -784,12 +784,12 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     t:[[0.5,0],[0.9,1],[0.4,1],[1.4,0]],cam:[60,1.0,1.7,0.1],con:1,err:{b:{pelve:{pos:[0,0,0],flex:-22}}}},
 
   /* 1.39: pec deck — seated upright, upper arms out at shoulder height with the elbows bent; the arms close in front of the chest. Mistake: the shoulders rolling forward and up */
-  crucifixo_maq:{setup:"maquina",seat:0.5,hands:"fk",eq:["maq"],pegada:1,maq:{pv:[0.02,0.3,0.02],stack:-0.62,back:0.85},
+  crucifixo_maq:{setup:"maquina",seat:0.5,hands:"fk",eq:["maq"],pegada:1,maq:{kind:"crucifixo",pv:[0.02,0.3,0.02],stack:-0.62,back:0.85},
     a:{pelve:{pos:[0,0,0],flex:-8},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:84,abd:8}),...both("joelho",{flex:96}),...both("tornozelo",{flex:4}),...both("ombro",{flex:12,abd:84,rot:10}),...both("cotovelo",{flex:20}),...both("antebraco",{pron:0})},
     b:{pelve:{pos:[0,0,0],flex:-8},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:84,abd:8}),...both("joelho",{flex:96}),...both("tornozelo",{flex:4}),...both("ombro",{flex:84,abd:0,rot:22}),...both("cotovelo",{flex:20}),...both("antebraco",{pron:0})},
     t:[[0.5,0],[0.9,1],[0.5,1],[1.4,0]],cam:[35,1.1,1.7,0.1],con:1,err:{b:{...both("cla",{elev:22,prot:20}),...both("ombro",{flex:90,abd:-4,rot:22})}}},
-  supino_maq:{setup:"maquina",seat:0.5,hands:"fk",eq:["maq"],pegada:1,maq:{pv:[0.08,0.5,0.12],stack:-0.62},
-    vars:{"b.in":{maq:{pv:[0.08,0.52,0.02],stack:-0.62},a:{pelve:{pos:[0,0,0],flex:-32},...both("quadril",{flex:60,abd:8}),...both("ombro",{flex:28,abd:60,rot:0}),...both("cotovelo",{flex:96})},b:{pelve:{pos:[0,0,0],flex:-32},...both("quadril",{flex:60,abd:8}),...both("ombro",{flex:98,abd:14,rot:0}),...both("cotovelo",{flex:8})}},"b.de":{a:{pelve:{pos:[0,0,0],flex:-2},...both("quadril",{flex:90,abd:8}),...both("ombro",{flex:-6,abd:62,rot:0}),...both("cotovelo",{flex:96})},b:{pelve:{pos:[0,0,0],flex:-2},...both("quadril",{flex:90,abd:8}),...both("ombro",{flex:56,abd:16,rot:0}),...both("cotovelo",{flex:8})}}},
+  supino_maq:{setup:"maquina",seat:0.5,hands:"fk",eq:["maq"],pegada:1,maq:{kind:"supino",pv:[0.08,0.5,0.12],stack:-0.62},
+    vars:{"b.in":{maq:{kind:"supino",pv:[0.08,0.52,0.02],stack:-0.62},a:{pelve:{pos:[0,0,0],flex:-32},...both("quadril",{flex:60,abd:8}),...both("ombro",{flex:28,abd:60,rot:0}),...both("cotovelo",{flex:96})},b:{pelve:{pos:[0,0,0],flex:-32},...both("quadril",{flex:60,abd:8}),...both("ombro",{flex:98,abd:14,rot:0}),...both("cotovelo",{flex:8})}},"b.de":{a:{pelve:{pos:[0,0,0],flex:-2},...both("quadril",{flex:90,abd:8}),...both("ombro",{flex:-6,abd:62,rot:0}),...both("cotovelo",{flex:96})},b:{pelve:{pos:[0,0,0],flex:-2},...both("quadril",{flex:90,abd:8}),...both("ombro",{flex:56,abd:16,rot:0}),...both("cotovelo",{flex:8})}}},
     a:{pelve:{pos:[0,0,0],flex:-8},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:84,abd:8}),...both("joelho",{flex:96}),...both("tornozelo",{flex:4}),...both("ombro",{flex:14,abd:62,rot:0}),...both("cotovelo",{flex:96}),...both("antebraco",{pron:10})},
     b:{pelve:{pos:[0,0,0],flex:-8},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:84,abd:8}),...both("joelho",{flex:96}),...both("tornozelo",{flex:4}),...both("ombro",{flex:82,abd:14,rot:0}),...both("cotovelo",{flex:8}),...both("antebraco",{pron:10})},
     t:[[0.5,0],[0.9,1],[0.4,1],[1.4,0]],cam:[55,1.0,1.6,0.1],con:1,err:{a:{...both("cla",{elev:22}),...both("ombro",{flex:10,abd:85,rot:0})},b:{...both("cla",{elev:22}),...both("ombro",{flex:80,abd:30,rot:0})}}},
@@ -1513,6 +1513,16 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     else ebox(g,0.06,0.06,Math.abs(colZ-pul.z)+0.04,0,pul.y,(colZ+pul.z)/2,fr,"frame");
     const w=eqMesh(new THREE.CylinderGeometry(0.045,0.045,0.025,24),st,"bar",g);w.rotation.z=Math.PI/2;w.position.copy(pul);
     for(const s of [-1,1])ebox(g,0.006,0.1,0.1,s*0.02,pul.y,pul.z,fr,"frame")}
+  /* 1.50: architectural weight-stack tower + H-tubular floor rails for dedicated machines */
+  function buildMaqTower(g,pz,zb,H,seatFrZ,zs,fr,st,wt,sh){
+    const zMin=Math.min(zb-0.08,seatFrZ),zMax=Math.max(zb+0.08,seatFrZ);
+    ebox(g,0.06,0.04,zMax-zMin,0,0.02,(zMin+zMax)/2,fr,"frame");
+    ebox(g,0.52,0.04,0.06,0,0.02,seatFrZ,fr,"frame");ebox(g,0.68,0.04,0.06,0,0.02,zb,fr,"frame");
+    for(const s of [-1,1]){ebox(g,0.06,0.04,0.42,s*0.31,0.02,zb,fr,"frame");ebox(g,0.055,H,0.065,s*0.22,H/2,zb,fr,"frame");ebox(g,0.012,H-0.12,0.012,s*0.095,H/2,zb,st,"frame")}
+    ebox(g,0.52,0.065,0.10,0,H,zb,fr,"frame");ebox(g,0.38,0.03,0.14,0,0.045,zb,fr,"frame");
+    for(let i=0;i<4;i++)ebox(g,0.3,0.036,0.11,0,0.08+i*0.048,zb,wt,"frame");
+    ebox(g,0.011,H-0.14,0.011,0,H/2,zb,st,"frame");
+    ebox(g,0.34,H*0.56,0.012,0,H*0.29+0.04,zb-zs*0.075,sh,"frame");ebox(g,0.34,0.09,0.012,0,H-0.11,zb-zs*0.075,sh,"frame")}
   /* points of the body's surface: the farthest along a direction (CPU skinning of a sample of the vertices) */
   /* 0.84: the skin point farthest along dir among the vertices within ±band of c along the axis ax (e.g. the front of the hips) */
   /* 0.85: the bones (rigRoot) hang from the scene, not from root — update both, or the skin is measured on an older pose */
@@ -1600,13 +1610,47 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       return ["d","e"].map((sd,i)=>{const S=jp("ombro_"+sd),sg=i?1:-1,x=sg*Math.max(Math.abs(S.x)+0.085,Math.abs(jp("quadril_"+sd).x)+0.175);const p=S.add(new THREE.Vector3(0,-m.reach,0.02));p.x=x;return p})}
     /* 0.99: overhead press — the dumbbells stay wide and only come in near the top (a straight line passed through the head) */
     const k=sm(u);return [0,1].map(i=>{const p=m.dbA[i].clone().lerp(m.dbB[i],k);if(m.d.db==="ohp")p.x=m.dbA[i].x+(m.dbB[i].x-m.dbA[i].x)*k*k*k;return p})}
+  function placeMaq(m){const mq=m.maq;
+    if(!mq.kind){for(const sd of mq.sides){const h=hook(sd),P=mq.P[sd];setCyl(mq.arms[sd],P,h.c);mq.hd[sd].position.copy(h.c);mq.hd[sd].quaternion.setFromUnitVectors(Y,h.ax);mq.cap[sd].position.copy(h.c).addScaledVector(h.ax,0.075);mq.cap[sd].quaternion.copy(mq.hd[sd].quaternion)}return}
+    mq.stackGrp.position.y=0.11*sm(m.u||0);
+    for(const sd of mq.sides){const P=mq.P[sd],s=sd==="d"?-1:1,h=(m.lr==="un"&&sd==="e")?mq.idle:hook(sd);
+      if(mq.kind==="supino"){
+        const up=h.ax.clone();if(up.y<0)up.negate();
+        const top=h.c.clone().addScaledVector(up,0.072),bot=h.c.clone().addScaledVector(up,-0.072);
+        mq.hd[sd].position.copy(h.c);mq.hd[sd].quaternion.setFromUnitVectors(Y,up);
+        mq.cap[sd].position.copy(top);mq.cap[sd].quaternion.copy(mq.hd[sd].quaternion);
+        mq.cap2[sd].position.copy(bot);mq.cap2[sd].quaternion.copy(mq.hd[sd].quaternion);
+        const K=new THREE.Vector3(top.x+s*0.06,Math.min(mq.H-0.08,top.y+0.25),top.z-0.02);
+        setCyl(mq.arms[sd],P,K);mq.kn[sd].position.copy(K);setCyl(mq.arm2[sd],K,top);
+        const tail=P.clone().addScaledVector(P.clone().sub(K).normalize(),0.18);
+        setCyl(mq.tail[sd],P,tail);setCyl(mq.cab[sd],mq.topPul,tail);
+      } else if(mq.kind==="crucifixo"){
+        const up=h.ax.clone();if(up.y<0)up.negate();
+        const top=h.c.clone().addScaledVector(up,0.078),bot=h.c.clone().addScaledVector(up,-0.078);
+        mq.hd[sd].position.copy(h.c);mq.hd[sd].quaternion.setFromUnitVectors(Y,up);
+        mq.cap[sd].position.copy(top);mq.cap[sd].quaternion.copy(mq.hd[sd].quaternion);
+        mq.cap2[sd].position.copy(bot);mq.cap2[sd].quaternion.copy(mq.hd[sd].quaternion);
+        const E=new THREE.Vector3(top.x,mq.hOh-0.015,top.z);
+        setCyl(mq.arms[sd],P,E);mq.kn[sd].position.copy(E);setCyl(mq.arm2[sd],E,top);
+        setCyl(mq.cab[sd],mq.topPul,P.clone().add(new THREE.Vector3(0,0.03,-0.09)));
+      } else if(mq.kind==="desenv"){
+        const out=h.ax.clone();if(out.x*s<0)out.negate();
+        const outE=h.c.clone().addScaledVector(out,0.072),inE=h.c.clone().addScaledVector(out,-0.072);
+        mq.hd[sd].position.copy(h.c);mq.hd[sd].quaternion.setFromUnitVectors(Y,out);
+        mq.cap[sd].position.copy(outE);mq.cap[sd].quaternion.copy(mq.hd[sd].quaternion);
+        mq.cap2[sd].position.copy(inE);mq.cap2[sd].quaternion.copy(mq.hd[sd].quaternion);
+        const K=outE.clone().add(new THREE.Vector3(s*0.065,0.09,-0.16));
+        setCyl(mq.arms[sd],P,K);mq.kn[sd].position.copy(K);setCyl(mq.arm2[sd],K,outE);
+        const tail=P.clone().addScaledVector(P.clone().sub(K).normalize(),0.22);
+        setCyl(mq.tail[sd],P,tail);setCyl(mq.cab[sd],mq.topPul,tail);
+      }}}
   function placeHeld(m){const d=m.d;
     if(m.lever){/* machine lever: pivot at the knee axis beside the seat, the roller against the shin (front) or behind the ankle */
       const sd="d",kn=jp("joelho_"+sd),an=jp("tornozelo_"+sd),sh=an.clone().sub(kn),L=sh.length();sh.normalize();
       const fr=sh.clone().cross(X).normalize();/* front of the shin */
       const r=kn.clone().addScaledVector(sh,L*0.86).addScaledVector(fr,m.lever.side*0.075);r.x=d.umPe?an.x:0;m.lever.roller.position.copy(r);
       const pv=new THREE.Vector3(0.27,kn.y,kn.z);for(const s of d.umPe?[-1]:[-1,1]){const a=new THREE.Vector3(s*0.27,pv.y,pv.z),b=new THREE.Vector3(s*0.27,r.y,r.z);setCyl(m.lever.arms[s<0?0:1],a,b)}}
-    if(m.maq)for(const sd of m.maq.sides){const h=hook(sd),P=m.maq.P[sd];setCyl(m.maq.arms[sd],P,h.c);m.maq.hd[sd].position.copy(h.c);m.maq.hd[sd].quaternion.setFromUnitVectors(Y,h.ax);m.maq.cap[sd].position.copy(h.c).addScaledVector(h.ax,0.075);m.maq.cap[sd].quaternion.copy(m.maq.hd[sd].quaternion)}
+    if(m.maq)placeMaq(m);
     if(m.car)m.car.position.copy(jp("pelve")).sub(m.pv0);
     if(m.sled){const k=m.sledK||0;m.sled.position.copy(m.sled0).addScaledVector(m.rail,-m.travel*k)}
     if(m.db){if(d.dbCen){const a=hook("d").c,b=hook("e").c,c=a.clone().add(b).multiplyScalar(0.5),ax=d.dbCen==="Y"?c.clone().sub(jp("cotovelo_d").add(jp("cotovelo_e")).multiplyScalar(0.5)).normalize():b.clone().sub(a).normalize();m.db[0].position.copy(c);m.db[0].quaternion.setFromUnitVectors(X,ax)}
@@ -2026,24 +2070,101 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       for(const s of d.umPe?[-1]:[-1,1]){const c=eqMesh(new THREE.CylinderGeometry(0.035,0.035,0.05,20).rotateZ(Math.PI/2),st,"frame",m.g);c.position.set(s*0.27,kn.y,kn.z);ebox(m.g,0.05,kn.y,0.05,s*0.27,kn.y/2,kn.z-0.02,fr,"frame")}
       if(E.includes("flexora")){const top=boxOf(["quad_reto_femoral","quad_vasto_lateral"]).max.y;const tp=eqMesh(new THREE.CylinderGeometry(0.05,0.05,0.42,24).rotateZ(Math.PI/2),pad,"pad",m.g);tp.position.set(0,top+0.05,kn.z-0.12);
         for(const s of [-1,1])ebox(m.g,0.04,0.22,0.04,s*0.24,top+0.0,kn.z-0.12,fr,"frame")}}
-    /* 1.39: generic plate/stack machine (e=ma): seat + back pad, a weight stack behind, and per side a lever from a fixed pivot
-       (d.maq.pv = [out, up, back] from the shoulder at the start pose) to a handle in the hand; d.maq.stack = z offset of the stack */
+    /* 1.39/1.50: dedicated 3D gym machines (pilot: supino_maq, crucifixo_maq, desenv_maq) + generic maq fallback */
     if(E.includes("maq")){const Q=d.maq||{},fr=eqMat(0x33373d,.45,.45),st=eqMat(0xc9cdd3,.6,.3),wt=eqMat(0x24272b,.3,.55),pad=eqMat(0x1e2125,0,.6),sh=eqMat(0x2a2d32,.2,.5);
       if(Q.seat!==false)backSeat(m.g,null,Q.back??0.75);
-      const pz=jp("pelve").z,zb=pz+(Q.stack??-0.6),H=Q.H??1.55,zs=Math.sign(zb-pz)||-1;
-      /* base plate from the stack to under the seat, two uprights with a top bar, guide rods, the plates and a cover in front */
-      const z0=Math.min(zb,pz+0.25*zs*-1),z1=Math.max(zb,pz+0.25*zs*-1);ebox(m.g,0.72,0.035,Math.abs(z1-z0)+0.4,0,0.018,(z0+z1)/2,fr,"frame");
-      for(const s of [-1,1]){ebox(m.g,0.07,H,0.07,s*0.21,H/2,zb,fr,"frame");ebox(m.g,0.014,H-0.12,0.014,s*0.09,H/2,zb,st,"frame")}
-      ebox(m.g,0.5,0.07,0.12,0,H,zb,fr,"frame");for(let i=0;i<10;i++)ebox(m.g,0.3,0.045,0.11,0,0.08+i*0.05,zb,wt,"frame");ebox(m.g,0.3,0.03,0.12,0,0.62,zb,st,"frame");ebox(m.g,0.012,0.8,0.012,0,0.48,zb,st,"frame");
-      ebox(m.g,0.36,H*0.62,0.012,0,H*0.31+0.04,zb-zs*0.075,sh,"frame");ebox(m.g,0.36,0.1,0.012,0,H-0.12,zb-zs*0.075,sh,"frame");
-      const top=new THREE.Vector3(0,H-0.04,zb);
-      const pv=Q.pv||[0.1,0.45,-0.15],sides=d.um?[d.um]:["d","e"];m.maq={sides,P:{},arms:{},hd:{},cap:{}};
-      for(const sd of sides){const o=jp("ombro_"+sd),s=Math.sign(o.x)||1,P=new THREE.Vector3(o.x+s*pv[0],o.y+pv[1],o.z-pv[2]);m.maq.P[sd]=P;
-        const c=eqMesh(new THREE.CylinderGeometry(0.075,0.075,0.05,28).rotateZ(Math.PI/2),fr,"frame",m.g);c.position.copy(P);const c2=eqMesh(new THREE.CylinderGeometry(0.03,0.03,0.09,20).rotateZ(Math.PI/2),st,"frame",m.g);c2.position.copy(P);
-        setCyl(eqMesh(new THREE.CylinderGeometry(0.04,0.045,1,20),fr,"frame",m.g),new THREE.Vector3(P.x,0,P.z),P);
-        setCyl(eqMesh(new THREE.CylinderGeometry(0.004,0.004,1,6),st,"frame",m.g),top,P);
-        m.maq.arms[sd]=eqMesh(new THREE.CylinderGeometry(0.03,0.03,1,20),fr,"frame",m.g);
-        m.maq.hd[sd]=eqMesh(new THREE.CylinderGeometry(0.021,0.021,0.13,18),pad,"pad",m.g);m.maq.cap[sd]=eqMesh(new THREE.CylinderGeometry(0.024,0.024,0.02,18),st,"frame",m.g)}}
+      const pz=jp("pelve").z,zb=pz+(Q.stack??-0.6),zs=Math.sign(zb-pz)||-1;
+      if(Q.kind){
+        const od=jp("ombro_d"),oe=jp("ombro_e"),cabY=farthest(["cabeca"],Y).p.y,shY=Math.max(od.y,oe.y);
+        const H=Q.kind==="crucifixo"?Math.max(cabY+0.28,shY+0.56,1.68):Math.max(cabY+0.24,shY+0.54,1.62);
+        const seatFrZ=pz+0.22;
+        buildMaqTower(m.g,pz,zb,H,seatFrZ,zs,fr,st,wt,sh);
+        const topPul=new THREE.Vector3(0,H+0.035,zb);
+        const plw=eqMesh(new THREE.CylinderGeometry(0.048,0.048,0.022,24).rotateZ(Math.PI/2),st,"bar",m.g);plw.position.copy(topPul);
+        for(const s of [-1,1])ebox(m.g,0.012,0.075,0.08,s*0.02,H+0.03,zb,fr,"frame");
+        const stackGrp=new THREE.Group();m.g.add(stackGrp);
+        for(let i=4;i<11;i++)ebox(stackGrp,0.3,0.036,0.11,0,0.08+i*0.048,zb,wt,"frame");
+        ebox(stackGrp,0.28,0.026,0.115,0,0.08+11*0.048,zb,st,"frame");
+        const pin=eqMesh(new THREE.CylinderGeometry(0.008,0.008,0.15,12).rotateX(Math.PI/2),st,"bar",stackGrp);pin.position.set(0.05,0.08+4*0.048,zb+0.05);
+        m.maq={kind:Q.kind,fr,st,pad,H,zb,topPul,stackGrp,sides:[],P:{},arms:{},arm2:{},kn:{},tail:{},cab:{},hd:{},cap:{},cap2:{},idle:{}};
+
+        if(Q.kind==="supino"){
+          const zBeam=(od.z+oe.z)/2-0.14,bxW=Math.abs(od.x-oe.x)+0.44;
+          setCyl(ebox(m.g,0.065,1,0.065,0,0,0,fr,"frame"),topPul.clone().setY(H),new THREE.Vector3(0,H,zBeam));
+          setCyl(ebox(m.g,0.05,1,0.05,0,0,0,fr,"frame"),new THREE.Vector3(0,H-0.38,zb),new THREE.Vector3(0,H,zBeam+0.05));
+          ebox(m.g,bxW,0.06,0.06,0,H,zBeam,fr,"frame");
+          const hPul=eqMesh(new THREE.CylinderGeometry(0.044,0.044,0.022,22).rotateZ(Math.PI/2),st,"bar",m.g);hPul.position.set(0,H+0.04,zBeam);
+          m.maq.sides=["d","e"];
+          for(const sd of ["d","e"]){
+            const o=jp("ombro_"+sd),s=Math.sign(o.x)||1,P=new THREE.Vector3(o.x+s*0.09,H,zBeam);m.maq.P[sd]=P;
+            eqMesh(new THREE.CylinderGeometry(0.072,0.072,0.055,28).rotateZ(Math.PI/2),fr,"frame",m.g).position.copy(P);
+            eqMesh(new THREE.CylinderGeometry(0.026,0.026,0.095,20).rotateZ(Math.PI/2),st,"frame",m.g).position.copy(P);
+            m.maq.arms[sd]=ebox(m.g,0.048,1,0.048,0,0,0,fr,"frame");
+            m.maq.kn[sd]=eqMesh(new THREE.SphereGeometry(0.033,18,14),st,"frame",m.g);
+            m.maq.arm2[sd]=eqMesh(new THREE.CylinderGeometry(0.022,0.028,1,18),fr,"frame",m.g);
+            m.maq.tail[sd]=ebox(m.g,0.036,1,0.036,0,0,0,fr,"frame");
+            m.maq.cab[sd]=cableMesh(m.g);
+            m.maq.hd[sd]=eqMesh(new THREE.CylinderGeometry(0.020,0.020,0.13,18),pad,"pad",m.g);
+            m.maq.cap[sd]=eqMesh(new THREE.CylinderGeometry(0.025,0.025,0.022,18),st,"frame",m.g);
+            m.maq.cap2[sd]=eqMesh(new THREE.CylinderGeometry(0.023,0.023,0.018,18),st,"frame",m.g);
+          }
+        } else if(Q.kind==="crucifixo"){
+          const hOh=H-0.10,zTur=(od.z+oe.z)/2-0.02;m.maq.hOh=hOh;
+          setCyl(ebox(m.g,0.068,1,0.068,0,0,0,fr,"frame"),new THREE.Vector3(0,H,zb),new THREE.Vector3(0,hOh+0.05,zTur));
+          setCyl(ebox(m.g,0.052,1,0.052,0,0,0,fr,"frame"),new THREE.Vector3(0,hOh-0.36,zb),new THREE.Vector3(0,hOh+0.05,zTur-0.10));
+          ebox(m.g,0.38,0.055,0.065,0,hOh+0.05,zTur,fr,"frame");
+          m.maq.sides=["d","e"];
+          for(const sd of ["d","e"]){
+            const s=sd==="d"?-1:1,P=new THREE.Vector3(s*0.125,hOh,zTur);m.maq.P[sd]=P;
+            eqMesh(new THREE.CylinderGeometry(0.11,0.11,0.044,32),fr,"frame",m.g).position.copy(P);
+            eqMesh(new THREE.CylinderGeometry(0.035,0.035,0.075,20),st,"frame",m.g).position.copy(P);
+            m.maq.arms[sd]=ebox(m.g,0.048,1,0.042,0,0,0,fr,"frame");
+            m.maq.kn[sd]=eqMesh(new THREE.SphereGeometry(0.032,18,14),st,"frame",m.g);
+            m.maq.arm2[sd]=eqMesh(new THREE.CylinderGeometry(0.022,0.026,1,18),st,"frame",m.g);
+            m.maq.cab[sd]=cableMesh(m.g);
+            m.maq.hd[sd]=eqMesh(new THREE.CylinderGeometry(0.020,0.020,0.14,18),pad,"pad",m.g);
+            m.maq.cap[sd]=eqMesh(new THREE.CylinderGeometry(0.026,0.026,0.022,18),st,"frame",m.g);
+            m.maq.cap2[sd]=eqMesh(new THREE.CylinderGeometry(0.023,0.023,0.018,18),st,"frame",m.g);
+          }
+        } else if(Q.kind==="desenv"){
+          const h0=hook("d");
+          m.maq.idle={c:new THREE.Vector3(-h0.c.x,h0.c.y,h0.c.z),ax:new THREE.Vector3(-h0.ax.x,h0.ax.y,h0.ax.z).normalize()};
+          m.maq.sides=["d","e"];
+          const P_d=new THREE.Vector3(od.x-0.19,od.y-0.02,od.z-0.38),P_e=new THREE.Vector3(oe.x+0.19,oe.y-0.02,oe.z-0.38);
+          setCyl(ebox(m.g,0.055,1,0.055,0,0,0,fr,"frame"),P_d,P_e);
+          setCyl(ebox(m.g,0.05,1,0.05,0,0,0,fr,"frame"),new THREE.Vector3(0,0.04,zb+0.10),new THREE.Vector3(0,P_d.y,P_d.z));
+          const midIdler=new THREE.Vector3(0,P_d.y+0.04,zb);eqMesh(new THREE.CylinderGeometry(0.04,0.04,0.02,20).rotateZ(Math.PI/2),st,"bar",m.g).position.copy(midIdler);
+          for(const sd of ["d","e"]){
+            const o=jp("ombro_"+sd),s=Math.sign(o.x)||1,P=sd==="d"?P_d:P_e;m.maq.P[sd]=P;
+            setCyl(ebox(m.g,0.055,1,0.055,0,0,0,fr,"frame"),new THREE.Vector3(s*0.24,0.03,zb+0.10),P);
+            eqMesh(new THREE.CylinderGeometry(0.075,0.075,0.058,28).rotateZ(Math.PI/2),fr,"frame",m.g).position.copy(P);
+            eqMesh(new THREE.CylinderGeometry(0.028,0.028,0.095,20).rotateZ(Math.PI/2),st,"frame",m.g).position.copy(P);
+            m.maq.arms[sd]=ebox(m.g,0.048,1,0.048,0,0,0,fr,"frame");
+            m.maq.kn[sd]=eqMesh(new THREE.SphereGeometry(0.032,18,14),st,"frame",m.g);
+            m.maq.arm2[sd]=eqMesh(new THREE.CylinderGeometry(0.022,0.027,1,18),fr,"frame",m.g);
+            m.maq.tail[sd]=ebox(m.g,0.04,1,0.04,0,0,0,fr,"frame");
+            m.maq.cab[sd]=cableMesh(m.g);
+            m.maq.hd[sd]=eqMesh(new THREE.CylinderGeometry(0.020,0.020,0.13,18),pad,"pad",m.g);
+            m.maq.cap[sd]=eqMesh(new THREE.CylinderGeometry(0.025,0.025,0.022,18),st,"frame",m.g);
+            m.maq.cap2[sd]=eqMesh(new THREE.CylinderGeometry(0.023,0.023,0.018,18),st,"frame",m.g);
+          }
+        }
+      } else {
+        const H=Q.H??1.55;
+        /* base plate from the stack to under the seat, two uprights with a top bar, guide rods, the plates and a cover in front */
+        const z0=Math.min(zb,pz+0.25*zs*-1),z1=Math.max(zb,pz+0.25*zs*-1);ebox(m.g,0.72,0.035,Math.abs(z1-z0)+0.4,0,0.018,(z0+z1)/2,fr,"frame");
+        for(const s of [-1,1]){ebox(m.g,0.07,H,0.07,s*0.21,H/2,zb,fr,"frame");ebox(m.g,0.014,H-0.12,0.014,s*0.09,H/2,zb,st,"frame")}
+        ebox(m.g,0.5,0.07,0.12,0,H,zb,fr,"frame");for(let i=0;i<10;i++)ebox(m.g,0.3,0.045,0.11,0,0.08+i*0.05,zb,wt,"frame");ebox(m.g,0.3,0.03,0.12,0,0.62,zb,st,"frame");ebox(m.g,0.012,0.8,0.012,0,0.48,zb,st,"frame");
+        ebox(m.g,0.36,H*0.62,0.012,0,H*0.31+0.04,zb-zs*0.075,sh,"frame");ebox(m.g,0.36,0.1,0.012,0,H-0.12,zb-zs*0.075,sh,"frame");
+        const top=new THREE.Vector3(0,H-0.04,zb);
+        const pv=Q.pv||[0.1,0.45,-0.15],sides=d.um?[d.um]:["d","e"];m.maq={sides,P:{},arms:{},hd:{},cap:{}};
+        for(const sd of sides){const o=jp("ombro_"+sd),s=Math.sign(o.x)||1,P=new THREE.Vector3(o.x+s*pv[0],o.y+pv[1],o.z-pv[2]);m.maq.P[sd]=P;
+          const c=eqMesh(new THREE.CylinderGeometry(0.075,0.075,0.05,28).rotateZ(Math.PI/2),fr,"frame",m.g);c.position.copy(P);const c2=eqMesh(new THREE.CylinderGeometry(0.03,0.03,0.09,20).rotateZ(Math.PI/2),st,"frame",m.g);c2.position.copy(P);
+          setCyl(eqMesh(new THREE.CylinderGeometry(0.04,0.045,1,20),fr,"frame",m.g),new THREE.Vector3(P.x,0,P.z),P);
+          setCyl(eqMesh(new THREE.CylinderGeometry(0.004,0.004,1,6),st,"frame",m.g),top,P);
+          m.maq.arms[sd]=eqMesh(new THREE.CylinderGeometry(0.03,0.03,1,20),fr,"frame",m.g);
+          m.maq.hd[sd]=eqMesh(new THREE.CylinderGeometry(0.021,0.021,0.13,18),pad,"pad",m.g);m.maq.cap[sd]=eqMesh(new THREE.CylinderGeometry(0.024,0.024,0.02,18),st,"frame",m.g)}
+      }}
     if(E.includes("legpress")){const pad=eqMat(0x1e2125,0,.6),fr=eqMat(0x33373d,.45,.45),st=eqMat(0xc9cdd3,.6,.3);backSeat(m.g,null,0.8);
       /* sled: a plate under the soles, square to the rails; two rails from the floor up past the start */
       const c=(m.fa.length===1?m.fa[0].clone():m.fa[0].clone().add(m.fa[1]).multiplyScalar(0.5)),n=m.rail,upS=new THREE.Vector3(0,n.z,-n.y),sole=c.clone().addScaledVector(n,0.085).addScaledVector(upS,-(d.peS||0));sole.x=0;m.sled=new THREE.Group();m.g.add(m.sled);
