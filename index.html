@@ -609,6 +609,11 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
 .ps{display:block;font-size:12px;color:var(--muted);margin-top:1px}
 .plist .custom{border-style:dashed}
 .alist .days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.rbody{overflow:auto;padding:4px 16px 20px;display:grid;gap:14px;align-content:start}
+.rem-sec{display:grid;gap:8px}
+.rem-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rem-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.rem-acts .btn{flex:1;min-width:140px;justify-content:center;min-height:44px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:10px;font-size:14px;z-index:60;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
 
 /* ---- exercise card add button ---- */
@@ -1299,6 +1304,14 @@ html.d2:not(#rd) .ms-track button{font-size:30px;line-height:1;padding:12px 0 8p
     <div class="sheet-h"><h3 id="aTitle">Adicionar</h3><button class="btn" data-close>Fechar</button></div>
     <div class="sheet-s"><p class="muted" id="aName"></p></div>
     <div class="alist" id="aList"></div>
+  </div>
+</div>
+
+<div class="modal" id="remSheet" hidden data-notr>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+    <div class="sheet-h"><h3 id="rTitle">Lembrete</h3><button class="btn" id="rClose" data-close>Fechar</button></div>
+    <div class="sheet-s"><p class="muted" id="rName"></p></div>
+    <div class="rbody" id="rBody"></div>
   </div>
 </div>
 
@@ -2851,8 +2864,10 @@ const XO={de:"al",re:"me",in:"ba"};
 const migRef=r=>{if(typeof r!=="string"||!r.startsWith("crucifixo|"))return r;const kv=Object.fromEntries(r.slice(10).split(",").map(x=>x.split("=")));
   return kv.e==="po"?`crossover|h=${XO[kv.b]||"al"},e=po,l=${kv.l||"bi"}`:r};
 const migIt=it=>isO(it)&&it.ref?{...it,ref:migRef(it.ref)}:it;
+const remTime=v=>{const m=String(v||"").match(/^([01]?\d|2[0-3]):([0-5]\d)$/);return m?m[1].padStart(2,"0")+":"+m[2]:"18:00"};
+const cleanRem=r=>{if(!isO(r)||!Array.isArray(r.d))return null;const d=[...new Set(r.d.filter(n=>Number.isInteger(n)&&n>=0&&n<=6))].sort((a,b)=>a-b);return d.length?{d,t:remTime(r.t)}:null};
 const cleanW=a=>(Array.isArray(a)?a:[]).filter(w=>isO(w)&&okD(w.date)).map(w=>({...w,items:(Array.isArray(w.items)?w.items:[]).filter(isO).map(migIt).map(it=>({...it,sets:(Array.isArray(it.sets)?it.sets:[]).filter(isO)}))}));
-const cleanP=a=>(Array.isArray(a)?a:[]).filter(isO).map(p=>({...p,days:(Array.isArray(p.days)?p.days:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<7),items:(Array.isArray(p.items)?p.items:[]).filter(isO).map(migIt)}));
+const cleanP=a=>(Array.isArray(a)?a:[]).filter(isO).map(p=>{const o={...p,days:(Array.isArray(p.days)?p.days:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<7),items:(Array.isArray(p.items)?p.items:[]).filter(isO).map(migIt)};const rem=cleanRem(p.rem);if(rem)o.rem=rem;else delete o.rem;return o});
 const LS={get(k,d){try{const v=localStorage.getItem(k);if(v===null)return d;const o=JSON.parse(v);return SAFEK.has(k)?clean(o):o}catch(e){return d}},
           set(k,v){try{localStorage.setItem(k,JSON.stringify(v));if(SYNCK.has(k)&&self.__sd)self.__sd();return true}catch(e){return false}}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -3911,6 +3926,62 @@ $("aList").addEventListener("click",e=>{
   if(to.startsWith("w:")){const w=workouts.find(x=>x.id===to.slice(2));if(w){w.items.push(mkItem(name,CONF.sets,CONF.reps,ref));saveW();toast("Adicionado ao treino de hoje");if(tab==="treino")renderTreino()}}
 });
 
+/* per-workout reminder sheet (T49) */
+let remPid=null,remDraft=null;
+function renderRemBody(){
+  if(!remDraft)return;
+  const days=LANG==="en"?["M","T","W","T","F","S","S"]:LANG==="es"?["L","M","X","J","V","S","D"]:["S","T","Q","Q","S","S","D"];
+  $("rBody").innerHTML=`<div class="rem-sec"><span class="vlab">${tx("Dias da semana","Days of the week","Días de la semana")}</span>
+    <div class="cf-days" role="group" aria-label="${tx("Dias do lembrete","Reminder days","Días del recordatorio")}">${days.map((d,i)=>`<button type="button" data-rday="${i}" aria-pressed="${remDraft.d.includes(i)}" aria-label="${DAYS[i]}">${d}</button>`).join("")}</div></div>
+    <div class="rem-row"><span class="vlab">${tx("Horário","Time","Horario")}</span>
+      <input type="time" class="inp cf-in" data-rin="time" aria-label="${tx("Horário do lembrete","Reminder time","Horario del recordatorio")}" value="${esc(remDraft.t)}"></div>
+    <div class="rem-acts">
+      ${remDraft.has?`<button type="button" class="btn danger" data-remact="off">${tx("Desligar lembrete","Turn off reminder","Desactivar recordatorio")}</button>`:""}
+      <button type="button" class="btn primary" data-remact="save">${tx("Salvar","Save","Guardar")}</button>
+    </div>`;
+}
+function openRemSheet(p){
+  if(!p)return;
+  remPid=p.id;
+  const has=!!(p.rem&&Array.isArray(p.rem.d)&&p.rem.d.length);
+  remDraft={d:has?[...p.rem.d]:[...new Set((Array.isArray(p.days)?p.days:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<=6))].sort((a,b)=>a-b),t:has?remTime(p.rem.t):remTime(CONF.rtime),has};
+  $("rTitle").textContent=tx("Lembrete deste treino","Workout reminder","Recordatorio de este entreno");
+  $("rClose").textContent=tx("Fechar","Close","Cerrar");
+  $("rName").textContent=p.name||tx("Treino sem nome","Untitled workout","Entreno sin nombre");
+  renderRemBody();
+  $("remSheet").hidden=false;
+}
+$("rBody").addEventListener("click",e=>{
+  const dayBtn=e.target.closest("[data-rday]");
+  if(dayBtn&&remDraft){
+    const i=+dayBtn.dataset.rday;
+    remDraft.d=remDraft.d.includes(i)?remDraft.d.filter(x=>x!==i):[...remDraft.d,i].sort((x,y)=>x-y);
+    const inp=$("rBody").querySelector('[data-rin="time"]');
+    if(inp)remDraft.t=remTime(inp.value);
+    return renderRemBody();
+  }
+  const actBtn=e.target.closest("[data-remact]");
+  if(!actBtn)return;
+  const p=plans.find(x=>x.id===remPid);
+  if(!p)return closeModals();
+  if(actBtn.dataset.remact==="off"){
+    delete p.rem;
+    try{localStorage.removeItem("atlas-rem-last-"+p.id)}catch(_){}
+    closeModals();savePlans();
+    toast(tx("Lembrete desligado","Reminder turned off","Recordatorio desactivado"));
+    return;
+  }
+  if(actBtn.dataset.remact==="save"){
+    const inp=$("rBody").querySelector('[data-rin="time"]');
+    const t=remTime(inp?inp.value:remDraft.t);
+    const d=[...new Set(remDraft.d.filter(n=>Number.isInteger(n)&&n>=0&&n<=6))].sort((a,b)=>a-b);
+    if(!d.length){toast(tx("Escolha pelo menos um dia","Pick at least one day","Elige al menos un día"));return}
+    p.rem={d,t};
+    closeModals();savePlans(true);
+    toast(tx("Lembrete salvo","Reminder saved","Recordatorio guardado"));
+  }
+});
+
 /* ---------------------------------------------------------- data
    plans: my workouts, independent of the calendar: {id,name,days:[0..6],items:[{name,sets,reps}]}
    workouts: what was done on a date. done:false = started, not counted; done:true = counted.
@@ -3926,7 +3997,7 @@ function planFromFicha(f){
 }
 let plans=LS.get("atlas-plans",null);
 if(!Array.isArray(plans)){plans=planFromFicha(LS.get("atlas-ficha",null));LS.set("atlas-plans",plans)}else plans=cleanP(plans);
-function savePlans(){if(!LS.set("atlas-plans",plans))toast("Não foi possível salvar neste aparelho");syncReminders(false)}
+function savePlans(askPerm){if(!LS.set("atlas-plans",plans))toast("Não foi possível salvar neste aparelho");syncReminders(!!askPerm)}
 function saveW(){if(!LS.set("atlas-workouts",workouts))toast("Não foi possível salvar neste aparelho")}
 function newPlan(){const pl={id:uid(),name:"",days:[],items:[]};plans.push(pl);return pl}
 function mkItem(name,sets,reps,ref,min,int){if(cRef(ref))return {name,ref,target:cNum(min)?String(cNum(min)):"",notes:"",sets:[{min:"",km:"",int:int||"m"}]};
@@ -4036,7 +4107,7 @@ $("fichaBody").addEventListener("click",e=>{
   else if(a==="up"&&j>0)[pl.items[j-1],pl.items[j]]=[pl.items[j],pl.items[j-1]];
   else if(a==="down"&&j<pl.items.length-1)[pl.items[j+1],pl.items[j]]=[pl.items[j],pl.items[j+1]];
   else if(a==="askDelPlan")askDelPlan=pl.id;
-  else if(a==="delPlan"){plans=plans.filter(x=>x.id!==pl.id);openPlan=null;askDelPlan=null;toast("Treino excluído")}
+  else if(a==="delPlan"){try{localStorage.removeItem("atlas-rem-last-"+pl.id)}catch(_){}plans=plans.filter(x=>x.id!==pl.id);openPlan=null;askDelPlan=null;toast("Treino excluído")}
   savePlans();renderFicha();
 });
 
@@ -6714,22 +6785,36 @@ const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNative
 const STANDALONE=NATIVE||!!window.muscleDesktop||matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: window-controls-overlay)").matches||navigator.standalone===true;
 const hasRemind=()=>NATIVE||!!window.muscleDesktop;
 const REM_IDS=[9100,9101,9102,9103,9104,9105,9106];
-const remTime=v=>{const m=String(v||"").match(/^([01]?\d|2[0-3]):([0-5]\d)$/);return m?m[1].padStart(2,"0")+":"+m[2]:"18:00"};
+const planRemId=(pid,d)=>{let h=0;const s=String(pid||"");for(let i=0;i<s.length;i++)h=(Math.imul(31,h)+s.charCodeAt(i))|0;return 9200+(Math.abs(h)%1000000)*7+d};
 const remDays=()=>[...new Set((Array.isArray(CONF.rdays)?CONF.rdays:[]).map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<=6))].sort((a,b)=>a-b);
 function remTitle(){return tx("Hora do treino","Workout time","Hora de entrenar")}
 function remBody(d){
   const ns=plans.filter(p=>Array.isArray(p.days)&&p.days.includes(d)&&(p.name||"").trim()).map(p=>p.name.trim());
   return ns.length?ns.join(" · "):tx("Seu treino de hoje está esperando.","Today's workout is waiting for you.","Tu entrenamiento de hoy te espera.");
 }
+const planRemBody=p=>(p.name||"").trim()||tx("Seu treino está esperando.","Your workout is waiting for you.","Tu entrenamiento te espera.");
 let remSeq=0,remDeskT=null;
 async function syncReminders(askPerm){
   const seq=++remSeq;
   const LN=NATIVE&&window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
+  const planRems=plans.filter(p=>p.rem&&Array.isArray(p.rem.d)&&p.rem.d.length);
   if(LN){
-    try{if(LN.cancel)await LN.cancel({notifications:REM_IDS.map(id=>({id}))})}catch(_){}
+    const oldIds=new Set(REM_IDS);
+    const prevIds=LS.get("atlas-rem-ids",[]);
+    if(Array.isArray(prevIds))prevIds.forEach(id=>{if(Number.isInteger(id)&&id>=9200)oldIds.add(id)});
+    plans.forEach(p=>{for(let d=0;d<7;d++)oldIds.add(planRemId(p.id,d))});
+    try{if(LN.cancel)await LN.cancel({notifications:[...oldIds].map(id=>({id}))})}catch(_){}
     if(seq!==remSeq)return;
-    const days=remDays();
-    if(!CONF.remind||!days.length)return;
+    const days=remDays(),title=remTitle(),notifs=[];
+    if(CONF.remind&&days.length){
+      const [h,m]=remTime(CONF.rtime).split(":").map(Number);
+      days.forEach(d=>notifs.push({id:9100+d,title,body:remBody(d),channelId:"workout-reminders",schedule:{on:{weekday:d===6?1:d+2,hour:h,minute:m},allowWhileIdle:true}}));
+    }
+    planRems.forEach(p=>{
+      const [ph,pm]=remTime(p.rem.t).split(":").map(Number),pb=planRemBody(p);
+      p.rem.d.forEach(d=>notifs.push({id:planRemId(p.id,d),title,body:pb,channelId:"workout-reminders",schedule:{on:{weekday:d===6?1:d+2,hour:ph,minute:pm},allowWhileIdle:true}}));
+    });
+    if(!notifs.length){try{localStorage.removeItem("atlas-rem-ids")}catch(_){}return}
     try{
       let perm=LN.checkPermissions?await LN.checkPermissions():{display:"granted"};
       if(seq!==remSeq)return;
@@ -6738,31 +6823,37 @@ async function syncReminders(askPerm){
         perm=await LN.requestPermissions();
         if(seq!==remSeq)return;
         if(!perm||perm.display!=="granted"){
-          CONF.remind=false;saveConf();if(tab==="conf")renderConf();
+          if(CONF.remind){CONF.remind=false;saveConf();if(tab==="conf")renderConf()}
+          try{localStorage.removeItem("atlas-rem-ids")}catch(_){}
           toast(tx("Ative as notificações do app nas configurações do aparelho.","Enable app notifications in your device settings.","Activa las notificaciones de la app en los ajustes del dispositivo."));
           return;
         }
       }
       if(LN.createChannel)await LN.createChannel({id:"workout-reminders",name:tx("Lembrete de treino","Workout reminder","Recordatorio de entrenamiento"),importance:4}).catch(()=>{});
       if(seq!==remSeq)return;
-      const [h,m]=remTime(CONF.rtime).split(":").map(Number);
-      const title=remTitle();
-      await LN.schedule({notifications:days.map(d=>({id:9100+d,title,body:remBody(d),channelId:"workout-reminders",schedule:{on:{weekday:d===6?1:d+2,hour:h,minute:m},allowWhileIdle:true}}))});
+      const pids=notifs.filter(x=>x.id>=9200).map(x=>x.id);
+      try{if(pids.length)localStorage.setItem("atlas-rem-ids",JSON.stringify(pids));else localStorage.removeItem("atlas-rem-ids")}catch(_){}
+      await LN.schedule({notifications:notifs});
     }catch(_){}
     return;
   }
   if(window.muscleDesktop){
     if(remDeskT){clearInterval(remDeskT);remDeskT=null}
-    if(!CONF.remind||!remDays().length)return;
+    if((!CONF.remind||!remDays().length)&&!planRems.length)return;
     const tick=()=>{
-      if(!CONF.remind||!window.muscleDesktop||typeof window.muscleDesktop.notify!=="function")return;
-      const now=new Date(),d=todayIdx();
-      if(!remDays().includes(d))return;
-      const hhmm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
-      if(hhmm!==remTime(CONF.rtime))return;
-      const key=isoDate(now)+"@"+hhmm;
-      try{if(localStorage.getItem("atlas-rem-last")===key)return;localStorage.setItem("atlas-rem-last",key)}catch(_){}
-      window.muscleDesktop.notify(remTitle(),remBody(d));
+      if(!window.muscleDesktop||typeof window.muscleDesktop.notify!=="function")return;
+      const now=new Date(),d=todayIdx(),hhmm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0"),today=isoDate(now);
+      if(CONF.remind&&remDays().includes(d)&&hhmm===remTime(CONF.rtime)){
+        const key=today+"@"+hhmm;
+        let dup=false;try{if(localStorage.getItem("atlas-rem-last")===key)dup=true;else localStorage.setItem("atlas-rem-last",key)}catch(_){}
+        if(!dup)window.muscleDesktop.notify(remTitle(),remBody(d));
+      }
+      for(const p of plans){
+        if(!p.rem||!Array.isArray(p.rem.d)||!p.rem.d.includes(d)||hhmm!==remTime(p.rem.t))continue;
+        const lk="atlas-rem-last-"+p.id,key=today+"@"+hhmm;
+        let dup=false;try{if(localStorage.getItem(lk)===key)dup=true;else localStorage.setItem(lk,key)}catch(_){}
+        if(!dup)window.muscleDesktop.notify(remTitle(),planRemBody(p));
+      }
     };
     tick();
     remDeskT=setInterval(tick,20000);
@@ -7315,7 +7406,8 @@ function goPage(i,dir,still){const p=PAGES[pageAt(i)];if(!p)return;
     "⌕":'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',"🏆":'<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4.5v1.5A3.5 3.5 0 0 0 8 11M16 6h3.5v1.5A3.5 3.5 0 0 1 16 11M12 13v4M8.5 20h7M10 17h4v3h-4z"/>',
     "⚙":'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>',
     "☀":'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-    "☾":'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',"↻":'<path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/>'};
+    "☾":'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',"↻":'<path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/>',
+    "🔔":'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>'};
   const svgI=k=>P[k]?`<svg viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`:k;
   const I=(ic,t,f,cls)=>{acts.push(f);return `<button role="menuitem" data-cx="${acts.length-1}"${cls?` class="${cls}"`:""}><span class="ci">${svgI(ic)}</span>${t}</button>`};
   const close=()=>{if(!C.hidden){C.hidden=true;C.innerHTML="";acts=[]}};
@@ -7335,10 +7427,12 @@ function goPage(i,dir,still){const p=PAGES[pageAt(i)];if(!p)return;
       +I("◉",movOf(x.f,x.sel)?tx("Ver movimento","See the movement","Ver movimiento"):tx("Ver no boneco","See on the body","Ver en el muñeco"),()=>openHowPage(x.f,x.sel))
       +I("⇄",tx("Trocar variação","Change variation","Cambiar variación"),()=>{curEx=null;selectExercise(i);setTimeout(()=>{const c=document.querySelector(`.ex[data-i="${i}"] .vars`);if(c)c.scrollIntoView({block:"nearest"})},60)})
       +I("↗",tx("Ver evolução da carga","See load progress","Ver evolución de la carga"),()=>goKg(nm))}
+  const remLbl=p=>{if(p.rem&&p.rem.d&&p.rem.d.length){const ds=[...p.rem.d].sort((a,b)=>a-b).map(i=>DSH[i].toLowerCase()).join(", ");return tx(`Lembrete: ${ds} · ${p.rem.t}`,`Reminder: ${ds} · ${p.rem.t}`,`Recordatorio: ${ds} · ${p.rem.t}`)}return tx("Lembrete deste treino","Reminder for this workout","Recordatorio de este entreno")};
   function planItems(p){
     return `<h6>${esc(p.name||tx("Treino sem nome","Untitled workout","Entreno sin nombre"))}</h6>`
       +I("▶",tx("Treinar agora","Train now","Entrenar ahora"),()=>{const w=startPlan(p);w.start=Date.now();live={wid:w.id,i:0,j:0};saveW();saveLive();hView="live";LS.set("atlas-hview",hView);setTab("treino")})
       +I("✓",tx("Marcar como feito hoje","Mark as done today","Marcar como hecho hoy"),()=>{const w=startPlan(p);w.done=true;saveW();buzz("ok");celebrate(w);toast(tx("Treino marcado como feito","Workout marked as done","Entreno marcado como hecho"))})
+      +(hasRemind()?I("🔔",esc(remLbl(p)),()=>openRemSheet(p)):"")
       +I("⧉",tx("Duplicar","Duplicate","Duplicar"),()=>{const c=JSON.parse(JSON.stringify(p));c.id=uid();delete c.src;c.name=(p.name||tx("Treino","Workout","Entreno"))+tx(" (cópia)"," (copy)"," (copia)");plans.splice(plans.indexOf(p)+1,0,c);savePlans();openPlan=c.id;renderFicha();toast(tx("Treino duplicado","Workout duplicated","Entreno duplicado"))})
       +I("✎",tx("Renomear","Rename","Renombrar"),()=>{openPlan=p.id;askDelPlan=null;renderFicha();const t=document.querySelector(`.plan[data-pid="${p.id}"] [data-pf="name"]`);if(t){t.scrollIntoView({block:"center"});t.focus();t.select()}})
       +I("✕",tx("Apagar","Delete","Borrar"),()=>{openPlan=p.id;askDelPlan=p.id;renderFicha();const c=document.querySelector(`.plan[data-pid="${p.id}"] .confirm`);if(c)c.scrollIntoView({block:"center"})},"dg")}
