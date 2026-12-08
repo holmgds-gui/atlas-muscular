@@ -3926,26 +3926,77 @@ $("aList").addEventListener("click",e=>{
   if(to.startsWith("w:")){const w=workouts.find(x=>x.id===to.slice(2));if(w){w.items.push(mkItem(name,CONF.sets,CONF.reps,ref));saveW();toast("Adicionado ao treino de hoje");if(tab==="treino")renderTreino()}}
 });
 
-/* per-workout reminder sheet (T49) */
+/* per-workout reminder sheet (T49) + calendar .ics mode (T51) */
 let remPid=null,remDraft=null;
+const ICS_DAY=["MO","TU","WE","TH","FR","SA","SU"];
+const icsEsc=s=>String(s||"").replace(/\\/g,"\\\\").replace(/\r\n|\r|\n/g,"\\n").replace(/;/g,"\\;").replace(/,/g,"\\,");
+function buildPlanIcs(p,days,hhmm){
+  const ds=[...new Set((days||[]).filter(n=>Number.isInteger(n)&&n>=0&&n<=6))].sort((a,b)=>a-b);
+  const [H,M]=remTime(hhmm).split(":").map(Number);
+  const now=new Date(),today=todayIdx();
+  let best=null;
+  for(const d of ds){
+    const c=new Date(now.getFullYear(),now.getMonth(),now.getDate(),H,M,0,0);
+    c.setDate(c.getDate()+((d-today+7)%7));
+    if(c.getTime()<=now.getTime())c.setDate(c.getDate()+7);
+    if(!best||c<best)best=c;
+  }
+  const p2=n=>String(n).padStart(2,"0");
+  const dtStart=best?`${best.getFullYear()}${p2(best.getMonth()+1)}${p2(best.getDate())}T${p2(best.getHours())}${p2(best.getMinutes())}00`:"";
+  const dtStamp=now.toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z");
+  const pname=(p&&p.name||"").trim()||tx("Treino","Workout","Entreno");
+  const sum=icsEsc(tx("Treino: ","Workout: ","Entreno: ")+pname);
+  const uidStr=`atlas-${String(p&&p.id||"plan").replace(/[^a-zA-Z0-9_-]/g,"")}-${Date.now()}@muscleatlas`;
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Muscle Atlas//PT",
+    "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT",
+    `UID:${uidStr}`,
+    `DTSTAMP:${dtStamp}`,
+    `DTSTART:${dtStart}`,
+    "DURATION:PT1H",
+    `RRULE:FREQ=WEEKLY;BYDAY=${ds.map(i=>ICS_DAY[i]).join(",")}`,
+    `SUMMARY:${sum}`,
+    "BEGIN:VALARM",
+    "ACTION:DISPLAY",
+    `DESCRIPTION:${sum}`,
+    "TRIGGER:PT0M",
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR",
+    ""
+  ].join("\r\n");
+}
+function openCalIcs(ics){
+  const url=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));
+  if(instInfo().k==="ios"){location.href=url;return}
+  const a=document.createElement("a");a.href=url;a.download="treino.ics";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
 function renderRemBody(){
   if(!remDraft)return;
   const days=LANG==="en"?["M","T","W","T","F","S","S"]:LANG==="es"?["L","M","X","J","V","S","D"]:["S","T","Q","Q","S","S","D"];
+  const note=remDraft.cal?`<p class="muted-s" style="margin:0">${tx("O aviso fica no app Calendário. Para mudar ou apagar depois, use o Calendário.","The alert lives in the Calendar app. To change or delete it later, use Calendar.","El aviso queda en la app Calendario. Para cambiarlo o borrarlo después, usa Calendario.")}</p>`:"";
+  const acts=remDraft.cal
+    ?`<button type="button" class="btn primary" data-remact="cal">${tx("Adicionar ao calendário","Add to calendar","Agregar al calendario")}</button>`
+    :`${remDraft.has?`<button type="button" class="btn danger" data-remact="off">${tx("Desligar lembrete","Turn off reminder","Desactivar recordatorio")}</button>`:""}<button type="button" class="btn primary" data-remact="save">${tx("Salvar","Save","Guardar")}</button>`;
   $("rBody").innerHTML=`<div class="rem-sec"><span class="vlab">${tx("Dias da semana","Days of the week","Días de la semana")}</span>
     <div class="cf-days" role="group" aria-label="${tx("Dias do lembrete","Reminder days","Días del recordatorio")}">${days.map((d,i)=>`<button type="button" data-rday="${i}" aria-pressed="${remDraft.d.includes(i)}" aria-label="${DAYS[i]}">${d}</button>`).join("")}</div></div>
     <div class="rem-row"><span class="vlab">${tx("Horário","Time","Horario")}</span>
       <input type="time" class="inp cf-in" data-rin="time" aria-label="${tx("Horário do lembrete","Reminder time","Horario del recordatorio")}" value="${esc(remDraft.t)}"></div>
-    <div class="rem-acts">
-      ${remDraft.has?`<button type="button" class="btn danger" data-remact="off">${tx("Desligar lembrete","Turn off reminder","Desactivar recordatorio")}</button>`:""}
-      <button type="button" class="btn primary" data-remact="save">${tx("Salvar","Save","Guardar")}</button>
-    </div>`;
+    ${note}
+    <div class="rem-acts">${acts}</div>`;
 }
-function openRemSheet(p){
+function openRemSheet(p,mode){
   if(!p)return;
   remPid=p.id;
-  const has=!!(p.rem&&Array.isArray(p.rem.d)&&p.rem.d.length);
-  remDraft={d:has?[...p.rem.d]:[...new Set((Array.isArray(p.days)?p.days:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<=6))].sort((a,b)=>a-b),t:has?remTime(p.rem.t):remTime(CONF.rtime),has};
-  $("rTitle").textContent=tx("Lembrete deste treino","Workout reminder","Recordatorio de este entreno");
+  const cal=mode==="cal";
+  const has=!cal&&!!(p.rem&&Array.isArray(p.rem.d)&&p.rem.d.length);
+  remDraft={cal,d:has?[...p.rem.d]:[...new Set((Array.isArray(p.days)?p.days:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<=6))].sort((a,b)=>a-b),t:has?remTime(p.rem.t):remTime(CONF.rtime),has};
+  $("rTitle").textContent=cal?tx("Lembrete no calendário","Calendar reminder","Recordatorio en el calendario"):tx("Lembrete deste treino","Workout reminder","Recordatorio de este entreno");
   $("rClose").textContent=tx("Fechar","Close","Cerrar");
   $("rName").textContent=p.name||tx("Treino sem nome","Untitled workout","Entreno sin nombre");
   renderRemBody();
@@ -3971,11 +4022,18 @@ $("rBody").addEventListener("click",e=>{
     toast(tx("Lembrete desligado","Reminder turned off","Recordatorio desactivado"));
     return;
   }
+  const inp=$("rBody").querySelector('[data-rin="time"]');
+  const t=remTime(inp?inp.value:remDraft.t);
+  const d=[...new Set(remDraft.d.filter(n=>Number.isInteger(n)&&n>=0&&n<=6))].sort((a,b)=>a-b);
+  if(!d.length){toast(tx("Escolha pelo menos um dia","Pick at least one day","Elige al menos un día"));return}
+  if(actBtn.dataset.remact==="cal"){
+    const ics=buildPlanIcs(p,d,t);
+    closeModals();
+    openCalIcs(ics);
+    toast(tx("Abra o arquivo para adicionar ao Calendário","Open the file to add to Calendar","Abre el archivo para agregar al Calendario"));
+    return;
+  }
   if(actBtn.dataset.remact==="save"){
-    const inp=$("rBody").querySelector('[data-rin="time"]');
-    const t=remTime(inp?inp.value:remDraft.t);
-    const d=[...new Set(remDraft.d.filter(n=>Number.isInteger(n)&&n>=0&&n<=6))].sort((a,b)=>a-b);
-    if(!d.length){toast(tx("Escolha pelo menos um dia","Pick at least one day","Elige al menos un día"));return}
     p.rem={d,t};
     closeModals();savePlans(true);
     toast(tx("Lembrete salvo","Reminder saved","Recordatorio guardado"));
@@ -7432,7 +7490,7 @@ function goPage(i,dir,still){const p=PAGES[pageAt(i)];if(!p)return;
     return `<h6>${esc(p.name||tx("Treino sem nome","Untitled workout","Entreno sin nombre"))}</h6>`
       +I("▶",tx("Treinar agora","Train now","Entrenar ahora"),()=>{const w=startPlan(p);w.start=Date.now();live={wid:w.id,i:0,j:0};saveW();saveLive();hView="live";LS.set("atlas-hview",hView);setTab("treino")})
       +I("✓",tx("Marcar como feito hoje","Mark as done today","Marcar como hecho hoy"),()=>{const w=startPlan(p);w.done=true;saveW();buzz("ok");celebrate(w);toast(tx("Treino marcado como feito","Workout marked as done","Entreno marcado como hecho"))})
-      +(hasRemind()?I("🔔",esc(remLbl(p)),()=>openRemSheet(p)):"")
+      +(hasRemind()?I("🔔",esc(remLbl(p)),()=>openRemSheet(p)):I("🔔",tx("Lembrete no calendário","Calendar reminder","Recordatorio en el calendario"),()=>openRemSheet(p,"cal")))
       +I("⧉",tx("Duplicar","Duplicate","Duplicar"),()=>{const c=JSON.parse(JSON.stringify(p));c.id=uid();delete c.src;delete c.rem;c.name=(p.name||tx("Treino","Workout","Entreno"))+tx(" (cópia)"," (copy)"," (copia)");plans.splice(plans.indexOf(p)+1,0,c);savePlans();openPlan=c.id;renderFicha();toast(tx("Treino duplicado","Workout duplicated","Entreno duplicado"))})
       +I("✎",tx("Renomear","Rename","Renombrar"),()=>{openPlan=p.id;askDelPlan=null;renderFicha();const t=document.querySelector(`.plan[data-pid="${p.id}"] [data-pf="name"]`);if(t){t.scrollIntoView({block:"center"});t.focus();t.select()}})
       +I("✕",tx("Apagar","Delete","Borrar"),()=>{openPlan=p.id;askDelPlan=p.id;renderFicha();const c=document.querySelector(`.plan[data-pid="${p.id}"] .confirm`);if(c)c.scrollIntoView({block:"center"})},"dg")}
