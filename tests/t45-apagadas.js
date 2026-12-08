@@ -1,4 +1,4 @@
-/* T45: opções impossíveis com o aparelho escolhido ficam apagadas (disabled/aria-disabled), resetam ao trocar o aparelho e não quebram treinos salvos */
+/* T45/T48: opções impossíveis com o aparelho escolhido ficam escondidas (fora do DOM), eixo com 1 opção continua visível, resetam ao trocar o aparelho e não quebram treinos salvos */
 const BASE=process.env.BASE||"http://localhost:8765/index.html";
 const {chromium}=require("playwright");
 (async()=>{
@@ -28,7 +28,7 @@ const {chromium}=require("playwright");
     await p.reload();
     await p.waitForTimeout(350);
 
-    // 1. Cartão exCard: rosca com barra reta
+    // 1. Cartão exCard: rosca com barra reta (impossíveis fora do DOM; eixo com 1 botão continua visível)
     await p.evaluate(()=>{
       selectMuscle("biceps_longa");
       const i=filtered().findIndex(x=>x.f.id==="rosca");
@@ -40,40 +40,41 @@ const {chromium}=require("playwright");
 
     const rb=await p.evaluate(()=>{
       const q=(ax,o)=>document.querySelector(`.ex.sel [data-ax="${ax}"][data-o="${o}"]`);
-      const st=el=>el?{dis:el.disabled,aria:el.getAttribute("aria-disabled"),op:parseFloat(getComputedStyle(el).opacity)}:null;
-      return {ne:st(q("g","ne")),al:st(q("l","al")),un:st(q("l","un")),su:st(q("g","su")),bi:st(q("l","bi"))};
+      const bi=q("l","bi");
+      return {
+        ne:!!q("g","ne"),al:!!q("l","al"),un:!!q("l","un"),
+        su:!!q("g","su"),pr:!!q("g","pr"),
+        bi:!!bi,biPressed:bi?.getAttribute("aria-pressed"),
+        lCount:document.querySelectorAll('.ex.sel [data-ax="l"]').length
+      };
     });
-    chk(rb.ne.dis&&rb.ne.aria==="true"&&rb.ne.op<=0.4&&rb.al.dis&&rb.un.dis&&!rb.su.dis&&!rb.bi.dis,`${th} exCard rosca barra reta apaga g=ne,l=al,l=un (${JSON.stringify(rb)})`);
+    chk(!rb.ne&&!rb.al&&!rb.un&&rb.su&&rb.pr&&rb.bi&&rb.biPressed==="true"&&rb.lCount===1,
+      `${th} exCard rosca barra reta esconde g=ne,l=al,l=un e mantém l=bi (${JSON.stringify(rb)})`);
 
-    // Clicar em botão apagado (force + click JS) não muda a seleção
-    await p.evaluate(()=>{
-      document.querySelector('.ex.sel [data-ax="l"][data-o="al"]').click();
-      document.querySelector('.ex.sel [data-ax="g"][data-o="ne"]').click();
-    });
-    await p.waitForTimeout(100);
-    const selAfterDisabled=await p.evaluate(()=>{const x=filtered()[curEx];return {...x.sel}});
-    chk(selAfterDisabled.l==="bi"&&selAfterDisabled.g==="su",`${th} exCard clique em apagado não altera sel (${JSON.stringify(selAfterDisabled)})`);
-
-    // Trocar barra reta -> halteres reativa tudo e alternado funciona
+    // Trocar barra reta -> halteres faz opções aparecerem e alternado funciona
     await p.click('.ex.sel [data-ax="e"][data-o="ha"]');
     await p.waitForTimeout(150);
     const rh=await p.evaluate(()=>{
       const q=(ax,o)=>document.querySelector(`.ex.sel [data-ax="${ax}"][data-o="${o}"]`);
-      return {neDis:q("g","ne").disabled,alDis:q("l","al").disabled,unDis:q("l","un").disabled};
+      return {ne:!!q("g","ne"),al:!!q("l","al"),un:!!q("l","un")};
     });
-    chk(!rh.neDis&&!rh.alDis&&!rh.unDis,`${th} exCard rosca halteres reativa opções (${JSON.stringify(rh)})`);
+    chk(rh.ne&&rh.al&&rh.un,`${th} exCard rosca halteres exibe opções (${JSON.stringify(rh)})`);
 
     await p.click('.ex.sel [data-ax="l"][data-o="al"]');
     await p.waitForTimeout(150);
     chk(await p.evaluate(()=>filtered()[curEx].sel.l==="al"),`${th} exCard rosca halteres seleciona l=al`);
 
-    // Estar em alternado e trocar para barra reta -> volta para dois braços ("bi")
+    // Estar em alternado e trocar para barra reta -> volta para dois braços ("bi") e esconde al/un
     await p.click('.ex.sel [data-ax="e"][data-o="ba"]');
     await p.waitForTimeout(150);
-    const backBar=await p.evaluate(()=>({e:filtered()[curEx].sel.e,l:filtered()[curEx].sel.l}));
-    chk(backBar.e==="ba"&&backBar.l==="bi",`${th} exCard alternado -> barra reta volta l para bi (${JSON.stringify(backBar)})`);
+    const backBar=await p.evaluate(()=>({
+      e:filtered()[curEx].sel.e,l:filtered()[curEx].sel.l,
+      al:!!document.querySelector('.ex.sel [data-ax="l"][data-o="al"]'),
+      bi:!!document.querySelector('.ex.sel [data-ax="l"][data-o="bi"]')
+    }));
+    chk(backBar.e==="ba"&&backBar.l==="bi"&&!backBar.al&&backBar.bi,`${th} exCard alternado -> barra reta volta l para bi e esconde al (${JSON.stringify(backBar)})`);
 
-    // Supino com halteres: larguras ab/fe apagadas e volta w->md ao trocar de ab c/ barra -> halteres
+    // Supino com halteres: larguras ab/fe somem (fica só md) e volta w->md ao trocar de ab c/ barra -> halteres
     await p.evaluate(()=>{selectMuscle("peito_medial");selectExercise(filtered().findIndex(x=>x.f.id==="supino"))});
     await p.waitForTimeout(150);
     await p.click('.ex.sel [data-ax="e"][data-o="ba"]');
@@ -82,27 +83,30 @@ const {chromium}=require("playwright");
     await p.waitForTimeout(150);
     const sup=await p.evaluate(()=>({
       w:filtered()[curEx].sel.w,
-      abDis:document.querySelector('.ex.sel [data-ax="w"][data-o="ab"]').disabled,
-      feDis:document.querySelector('.ex.sel [data-ax="w"][data-o="fe"]').disabled,
-      mdDis:document.querySelector('.ex.sel [data-ax="w"][data-o="md"]').disabled
+      ab:!!document.querySelector('.ex.sel [data-ax="w"][data-o="ab"]'),
+      fe:!!document.querySelector('.ex.sel [data-ax="w"][data-o="fe"]'),
+      md:!!document.querySelector('.ex.sel [data-ax="w"][data-o="md"]'),
+      wCount:document.querySelectorAll('.ex.sel [data-ax="w"]').length
     }));
-    chk(sup.w==="md"&&sup.abDis&&sup.feDis&&!sup.mdDis,`${th} exCard supino halteres apaga ab/fe e reseta w (${JSON.stringify(sup)})`);
+    chk(sup.w==="md"&&!sup.ab&&!sup.fe&&sup.md&&sup.wCount===1,`${th} exCard supino halteres esconde ab/fe e reseta w (${JSON.stringify(sup)})`);
 
     // 2. Montagem de treino (.pfam .vopts)
     await p.evaluate(()=>{openPicker("Teste",()=>{});pickOpen="rosca";pickSel={...FAMBY.rosca.d};renderPList()});
     await p.waitForTimeout(150);
     const pb=await p.evaluate(()=>({
-      neDis:document.querySelector('#plist [data-pax="g"][data-o="ne"]').disabled,
-      alDis:document.querySelector('#plist [data-pax="l"][data-o="al"]').disabled
+      ne:!!document.querySelector('#plist [data-pax="g"][data-o="ne"]'),
+      al:!!document.querySelector('#plist [data-pax="l"][data-o="al"]'),
+      un:!!document.querySelector('#plist [data-pax="l"][data-o="un"]'),
+      bi:!!document.querySelector('#plist [data-pax="l"][data-o="bi"]')
     }));
-    chk(pb.neDis&&pb.alDis,`${th} picker rosca barra reta apaga g=ne e l=al`);
-    await p.evaluate(()=>{document.querySelector('#plist [data-pax="l"][data-o="al"]').click()});
-    chk(await p.evaluate(()=>pickSel.l==="bi"),`${th} picker clique em apagado não muda pickSel`);
+    chk(!pb.ne&&!pb.al&&!pb.un&&pb.bi,`${th} picker rosca barra reta esconde g=ne,l=al,l=un e mantém l=bi`);
     await p.click('#plist [data-pax="e"][data-o="ha"]');
+    await p.waitForTimeout(150);
+    chk(await p.evaluate(()=>!!document.querySelector('#plist [data-pax="l"][data-o="al"]')),`${th} picker barra -> halteres exibe l=al`);
     await p.click('#plist [data-pax="l"][data-o="al"]');
     await p.click('#plist [data-pax="e"][data-o="ba"]');
     await p.waitForTimeout(150);
-    chk(await p.evaluate(()=>pickSel.e==="ba"&&pickSel.l==="bi"),`${th} picker alternado -> barra volta l para bi`);
+    chk(await p.evaluate(()=>pickSel.e==="ba"&&pickSel.l==="bi"&&!document.querySelector('#plist [data-pax="l"][data-o="al"]')),`${th} picker alternado -> barra volta l para bi e esconde l=al`);
     await p.evaluate(()=>closeModals());
     await p.waitForTimeout(150);
 
