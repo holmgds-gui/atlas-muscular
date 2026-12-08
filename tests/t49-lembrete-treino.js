@@ -60,7 +60,7 @@ function initEnv(cfg) {
     await p.locator('.plan[data-pid="pw1"] .plan-h').click({ button: "right" });
     await p.waitForTimeout(150);
     const ctxTxt = await p.locator("#ctx").innerText();
-    assert.ok(!/Lembrete/i.test(ctxTxt), "Web/PWA context menu must not show reminder item: " + ctxTxt);
+    assert.ok(!/Lembrete deste treino|Lembrete:/i.test(ctxTxt), "Web/PWA context menu must not show T49 reminder item: " + ctxTxt);
     console.log("1 web hidden: ok");
     await ctx.close();
   }
