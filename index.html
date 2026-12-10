@@ -2922,7 +2922,9 @@ const DAYS=LANG==="en"?["Monday","Tuesday","Wednesday","Thursday","Friday","Satu
 const todayIdx=()=>(new Date().getDay()+6)%7;
 const isoDate=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)};
 const fmtDate=iso=>{const [y,m,d]=iso.split("-");return (LANG==="en"?`${m}/${d}`:`${d}/${m}`)+(y!==String(new Date().getFullYear())?`/${y.slice(2)}`:"")};
-const fmtLong=d=>d.toLocaleDateString(LOC,{weekday:"long",day:"numeric",month:"long"});
+/* one Intl.DateTimeFormat per format, made again only when the language changes: toLocaleDateString builds a new one on every call (slow on phones, coord/TRAVADAS.md) */
+const DTF={};const dtf=(k,o)=>{const c=DTF[k];return c&&c.l===LOC?c.f:(DTF[k]={l:LOC,f:new Intl.DateTimeFormat(LOC,o)}).f};
+const fmtLong=d=>dtf("long",{weekday:"long",day:"numeric",month:"long"}).format(d);
 let toastT;
 function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2200)}
 
@@ -3169,7 +3171,7 @@ async function set3D(on,quiet){v3on=on;v3ui();if(!on)return;if(!quiet)buzz();
       joint:j=>{if(isCovered()){peek=true;render();return}const g=svg.querySelector(`.jt[data-j="${j}"]`);if(g)onFigTap(g);else selectJoint(j,true)},
       tap:k=>{if(isCovered()){peek=true;render();return}if(!k)return;const g=svg.querySelector(`[data-m="${k}"]`);if(g)onFigTap(g);else if(M[k])selectMuscle(k,true)},
       progress:x=>ldProg(L,Math.max(0.08,x)),
-      ready:()=>{ldHide($("v3load"));v3busy=false;if(V3){V3.view(view==="back"?"back":"front");v3sync();if(xrMode!=="off"&&V3.xrNow&&V3.xrNow()!==xrMode)V3.xray(xrMode)}},fail,
+      ready:()=>{ldHide($("v3load"));v3busy=false;warm3d();if(V3){V3.view(view==="back"?"back":"front");v3sync();if(xrMode!=="off"&&V3.xrNow&&V3.xrNow()!==xrMode)V3.xray(xrMode)}},fail,
       xrProg:x=>xrLoading(x),xrFail:()=>{toast(tx("Não deu para carregar o esqueleto. Confira a internet.","Couldn't load the skeleton. Check the internet.","No se pudo cargar el esqueleto. Revisa internet."));xrMode="off";xrUi();if(V3)V3.xray("off")}})}
   catch(e){fail()}}
 $("b3d").addEventListener("click",()=>set3D(!v3on));
@@ -3237,9 +3239,16 @@ const p3Prog=(mus,B)=>{const s={};for(const k in M){const v=mus[k];if(v)s[k]={c:
 const p3ProgInfo=mus=>k=>M[k]?`${M[k].n}: ${mus[k]?tx(`${nf(mus[k])} séries`,`${nf(mus[k])} sets`,`${nf(mus[k])} series`):tx("não treinado","not trained","no entrenado")}`:"";
 const p3Rank=gs=>{const by={};gs.forEach(x=>by[x.g]=x);const s={};for(const k in M){const x=by[TOB[k]];if(x)s[k]={c:p3color(`var(--lv${rLv(x.s)})`)}}return s};
 const p3RankInfo=gs=>{const by={};gs.forEach(x=>by[x.g]=x);return k=>{const g=TOB[k],x=by[g];return BASIC[g]?`${BASIC[g].n}: ${x?RLV[rLv(x.s)][0]:tx("sem dados","no data","sin datos")}`:""}};
+/* the first "Como fazer" and the first Progresso 3D froze the phone for ~1 s (new WebGL context + shaders, coord/TRAVADAS.md):
+   once the Atlas 3D is in, build both out of sight while the app is idle. Not on weak phones, with "Reduzir animações", data saver or the 2D figure */
+function p3host(){if(!P3EL.isConnected){const h=document.createElement("div");h.style.cssText="position:fixed;left:-10000px;top:0;width:360px;height:560px";document.body.appendChild(h);h.appendChild(P3EL)}}
+function warm3d(){if(warm3d.done)return;warm3d.done=1;const nc=navigator.connection;
+  if(CONF.fig==="2d"||noAnim()||(navigator.deviceMemory&&navigator.deviceMemory<4)||(nc&&nc.saveData))return;
+  const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:8000}):setTimeout(f,4000);
+  idle(()=>{hpMount();const next=()=>HPbusy?setTimeout(next,500):idle(()=>{if(p3use()&&!P3){p3host();p3mount()}});setTimeout(next,500)})}
 /* Stories: a picture of the 3D body with these colours (front and back), or null → the card uses the 2D drawing */
 async function p3shot(st){if(CONF.fig==="2d"||P3bad)return null;
-  try{if(!P3){if(!P3EL.isConnected){const h=document.createElement("div");h.style.cssText="position:fixed;left:-10000px;top:0;width:360px;height:560px";document.body.appendChild(h);h.appendChild(P3EL)}p3mount()}
+  try{if(!P3){p3host();p3mount()}
     const t=new Promise((_,no)=>setTimeout(()=>no(0),20000));
     await Promise.race([(async()=>{while(!P3){if(P3bad)throw 0;await new Promise(r=>setTimeout(r,100))}await P3.whenReady();if(P3.sexNow()!==sex)await P3.sex(sex)})(),t]);
     const c=P3.shot(st);P3.sync(P3st);return c}catch(e){return null}}
@@ -6187,7 +6196,7 @@ tab=["atlas","ficha","treino","prog","conf","ach"].includes(_ut)?_ut:"atlas";
    exercise (the lists it appears in) and 1/2 for each synergist. */
 let pMode=LS.get("atlas-pmode","week");if(!["week","day"].includes(pMode))pMode="week";
 let pOff=0;
-const dm=d=>d.toLocaleDateString(LOC,{day:"numeric",month:"short"}).replace(".","");
+const dm=d=>dtf("dm",{day:"numeric",month:"short"}).format(d).replace(".","");
 function pRange(){
   const t=new Date();t.setHours(12,0,0,0);
   if(pMode==="day"){t.setDate(t.getDate()+pOff);const s=isoDate(t);

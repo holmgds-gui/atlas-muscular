@@ -56,8 +56,8 @@ await p.screenshot({path:`${OUT}/tres-d-${th}-4-grupos.png`});
 // Cardio paints the muscles of the chosen cardio
 await p.evaluate(()=>{setMode('cd');cdSel=Object.keys(CD_MUS)[0];paint();render()});await p.waitForTimeout(400);
 const cdOn=await p.evaluate(()=>{const t=getComputedStyle(document.documentElement).getPropertyValue('--target').trim().toLowerCase();return V3.keys().filter(k=>V3.color(k)===t).length});console.log(' cardio vermelhos',cdOn);if(!cdOn)bad++;
-// with the list over the figure the 3D/2D button is still there, small
-const sb=await p.evaluate(()=>{const b=document.getElementById('b3d'),r=b.getBoundingClientRect();return {cov:document.getElementById('tab-atlas').classList.contains('covered'),w:Math.round(r.width),vis:getComputedStyle(b).display!=='none'}});console.log(' botão pequeno',JSON.stringify(sb));if(!sb.vis||sb.w>50)bad++;
+// with the list over the figure the 3D/2D button is gone (owner, 1.57: the switch is only on the big figure and in Configurações)
+const sb=await p.evaluate(()=>{const b=document.getElementById('b3d'),r=b.getBoundingClientRect();return {cov:document.getElementById('tab-atlas').classList.contains('covered'),w:Math.round(r.width),vis:getComputedStyle(b).display!=='none'}});console.log(' botão com a folha em cima',JSON.stringify(sb));if(sb.cov&&sb.vis)bad++;
 await p.screenshot({path:`${OUT}/tres-d-${th}-6-cardio.png`});
 // Articulações in 3D: joint marks; tapping one picks it (red) like in 2D
 await p.evaluate(()=>{document.getElementById('clear').click();setMode('art')});await p.waitForTimeout(1600);
