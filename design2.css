@@ -405,3 +405,8 @@ html.d2 .d2-num,html.d2 .pstat b,html.d2 .wk small{font-family:var(--f-score)}
 /* etiquetas */
 html.d2 .eyebrow,html.d2 .section-t,html.d2 .pstat span,html.d2 .rk-eyebrow,html.d2 .vlab,html.d2 .tag,html.d2 .lv-setn{font-family:var(--f-score)}
 
+
+/* T57 (dono): lista de exercícios — cada item com movimento numa caixa com borda discreta; nome na fonte Arena; músculo alvo em vermelho */
+html.d2:not(#rd) .ex.exf.has-img{border:1px solid var(--line);margin-bottom:8px}
+html.d2:not(#rd) .ex.exf .ex-n{font-family:var(--f-display);font-weight:700;font-size:19px;line-height:1.1;letter-spacing:.01em}
+html.d2:not(#rd) .ex.exf .ex-en{color:var(--target);font-weight:600}
