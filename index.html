@@ -285,7 +285,7 @@ details.how b{font-size:13px;color:var(--muted)}
 .cf-dots button::before{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line);pointer-events:none}
 .cf-dots button[aria-pressed="true"]::before{box-shadow:0 0 0 2px var(--ink)}
 .cf-sub{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 0 12px}
-.cf-days{display:flex;gap:4px}.cf-days button{width:36px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:600;color:var(--muted);padding:0}
+.cf-days{display:flex;gap:2px;width:100%}.rem-sec .cf-days{gap:4px}.cf-days button{flex:1;min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:600;color:var(--muted);padding:0}
 .cf-days button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .cf .confirm{padding:0 0 12px}
 .cf-row.st{flex-direction:column;align-items:stretch;gap:8px}.cf-row.st .cf-c{max-width:none;justify-content:flex-start}
@@ -892,6 +892,7 @@ button.wk{border:0;font:inherit;color:inherit;cursor:pointer;width:100%}
 .wkrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px;align-items:center}
 .wkrow .ib{width:44px;height:44px;font-size:18px;position:relative;z-index:1}
 .wkrow .ib:disabled{opacity:.3}
+@media (max-width:540px){.wkrow{gap:4px 2px}.wkrow .wkclip{grid-column:1/-1;grid-row:1}.wkrow [data-act="wkPrev"]{grid-column:1;grid-row:2;margin:-2px 0 -8px -8px}.wkrow [data-act="wkNext"]{grid-column:3;grid-row:2;margin:-2px -8px -8px 0}}
 .pastbox{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;background:var(--surface)}
 .pastbox b{display:block;font-size:15px}
 .pastbox span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
