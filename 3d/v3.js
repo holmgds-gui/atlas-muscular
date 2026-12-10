@@ -1600,10 +1600,17 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
         if(pm){const fa=jp("punho_"+sd).sub(jp(id)).normalize(),h=hook(sd),pr=v=>v.clone().sub(fa.clone().multiplyScalar(v.dot(fa))).normalize();
           const a=pr(h.ax),b=pr(dir);let ang=Math.atan2(fa.dot(a.clone().cross(b)),a.dot(b));if(ang>Math.PI/2)ang-=Math.PI;if(ang<-Math.PI/2)ang+=Math.PI;
           const ew=new THREE.Vector3().fromArray(pm.eixo).normalize().applyQuaternion(wq(rig.G[id].parent)),sg=Math.sign(ew.dot(fa))||1;
-          const cur=(P[id]&&P[id].pron!=null)?P[id].pron:pm.repouso;P[id]={...(P[id]||{}),pron:Math.min(pm.max,Math.max(pm.min,cur+sg*THREE.MathUtils.radToDeg(ang)))}}}
+          const cur=(P[id]&&P[id].pron!=null)?P[id].pron:pm.repouso,cl=v=>Math.min(pm.max,Math.max(pm.min,v)),R2D=THREE.MathUtils.radToDeg;let pv=cl(cur+sg*R2D(ang));
+          /* T63: the bar is a line, so the hand can wrap it from either side (ang or ang∓180°); picking the smaller turn every frame flipped
+             the hand round the bar mid-rep (pull-up at half way: the little finger jumped 7 cm). The side used in the last frame wins now */
+          const ref=MOT&&MOT.prs&&MOT.prs[sd];if(it===0){const r1=cur+sg*R2D(ang),r2=cur+sg*R2D(ang-Math.sign(ang||1)*Math.PI),p2=cl(r2);
+            /* first frame, hanging from a bar: the side the forearm can reach without passing its limit (the other one is the opposite grip: a pull-up started as a chin-up and flipped mid-rep). Elsewhere (bench…) the smaller turn, as before */
+            if(ref!=null){if(Math.abs(p2-ref)<Math.abs(pv-ref))pv=p2}else if(MOT&&MOT.d&&(MOT.d.setup==="pendurado"||MOT.d.bar==="puxada")){const in1=r1>=pm.min&&r1<=pm.max,in2=r2>=pm.min&&r2<=pm.max;if(in2&&!in1)pv=p2}}
+          P[id]={...(P[id]||{}),pron:pv}}}
       rigPose(P);
       let worst=0;for(const [sd,pt] of T){const dv=pt.clone().sub(hook(sd).c);worst=Math.max(worst,dv.length());P.ik["mao_"+sd]=new THREE.Vector3().fromArray(P.ik["mao_"+sd]).add(dv).toArray()}
       rigPose(P);if(worst<0.002)break}
+    MOT.prs=MOT.prs||{};for(const [sd] of T){const q=P["antebraco_"+sd];if(q&&q.pron!=null)MOT.prs[sd]=q.pron}
     MOT.grip=Math.max(...T.map(([sd,pt])=>hook(sd).c.distanceTo(pt)))}
   /* 0.81: the front of the legs, measured once on the body at rest (the most forward point of the shin and of the thigh
      at each tenth of their length), follows the pose; a hanging bar stays in front of it */
