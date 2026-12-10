@@ -82,7 +82,7 @@ header{position:relative}
 .sbtn svg{stroke:currentColor;fill:none;stroke-width:2}
 .sfield{display:none;position:absolute;z-index:25;top:0;bottom:0;right:max(16px,env(safe-area-inset-right,0px));width:min(440px,calc(100% - 32px));align-items:center;gap:6px;background:var(--surface)}
 .search.open .sfield{display:flex}
-.sfield input{flex:1;min-width:0;box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px 9px 34px;font-size:16px;color:var(--ink)}
+.sfield input{flex:1;min-width:0;min-height:44px;box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px 9px 34px;font-size:16px;color:var(--ink)}
 .sfield .smag{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted)}
 .sfield input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
 .sclose{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--muted);font-size:18px}
@@ -208,7 +208,7 @@ details.card.rt-sp{display:block;padding:0!important}details.rt-sp>.rt-in{paddin
 .lv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.lv-stats b{display:block;font-family:var(--f-display);font-size:28px}.lv-stats span{font-size:12px;color:var(--muted)}
 .lv-prs{text-align:left;padding-left:0;list-style:none;display:grid;gap:6px;margin:0 0 8px}
 .pr-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--target);margin-right:8px;vertical-align:middle}
-.restpill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:55;display:flex;align-items:center;gap:6px;background:var(--target);color:#fff;border-radius:999px;padding:4px 4px 4px 14px;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
+.restpill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;align-items:center;gap:6px;background:var(--target);color:#fff;border-radius:999px;padding:4px 4px 4px 14px;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
 .restpill[hidden]{display:none}
 .restpill button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;min-width:44px;min-height:44px;padding:0 12px;display:inline-grid;place-items:center;font-weight:600}
 @media (max-width:900px){.restpill{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
@@ -1063,7 +1063,7 @@ html.noanim .hpg:not([hidden]){animation:none}
 .hpg-in.drag.up .hpg-stage{flex:0 0 var(--sgh)}
 .hpg-sh::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;background:var(--surface);pointer-events:none}
 html.noanim .hpg-sh{transition:none}
-.hpg-grab{display:flex;justify-content:center;padding:9px 0 7px;cursor:grab;touch-action:none;flex:none}
+.hpg-grab{display:flex;justify-content:center;align-items:center;min-height:44px;box-sizing:border-box;padding:20px 0 19px;margin:-11px 0 -12px;cursor:grab;touch-action:none;flex:none}
 .hpg-grab i{width:42px;height:5px;border-radius:3px;background:var(--line2,var(--line))}
 .hpg-in.hp-hid:not(.drag) .hpg-body{visibility:hidden}.hpg-in.hp-hid .hpg-sh{box-shadow:0 -2px 12px rgba(0,0,0,.1)}
 .hpg-body{overflow:auto;-webkit-overflow-scrolling:touch;padding:2px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));font-size:15px;line-height:1.45;overscroll-behavior:contain}
@@ -1197,7 +1197,7 @@ html.d2:not(#rd) .ms-track button{font-size:30px;line-height:1;padding:12px 0 8p
     <button class="gear trophy-btn" id="achBtn" aria-label="Conquistas" title="Conquistas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4.5v1.5A3.5 3.5 0 0 0 8 11M16 6h3.5v1.5A3.5 3.5 0 0 1 16 11M12 13v4M8.5 20h7M10 17h4v3h-4z"/></svg></button>
     <nav class="htabs" aria-label="Seções">
       <button data-tab="atlas">Atlas</button>
-      <button data-tab="ficha">Meus treinos</button>
+      <button data-tab="ficha">Treinos</button>
       <button data-tab="treino">Hoje</button>
       <button data-tab="prog">Progresso</button>
     </nav>
@@ -4395,7 +4395,7 @@ function renderTreino(){
     h+=(free.length?`<h3 class="section-t">${isT?tx("Também hoje","Also today","También hoy"):tx("Também neste dia","Also on this day","También este día")}</h3>`+free.map(wCard).join(""):"")+
       `<button class="btn wide" data-act="addMenu"><span class="b-acc">+</span> ${tx("Adicionar","Add","Agregar")}</button>`;
     const past=workouts.filter(x=>x.date!==sel).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
-    if(past.length)h+=`<details class="hist-d"><summary>${tx(`Histórico (${past.length})`,`History (${past.length})`,`Historial (${past.length})`)}</summary><div class="hist">${past.slice(0,80).map(x=>`<button data-open="${x.id}"><b>${fmtDate(x.date)}</b><span>${esc(x.title||"Treino")} · ${x.done===false?"não feito":plural(x.items.length,"exercício")}</span></button>`).join("")}</div></details>`;
+    if(past.length)h+=`<details class="hist-d"><summary>${tx(`Histórico (${past.length})`,`History (${past.length})`,`Historial (${past.length})`)}</summary><div class="hist">${past.slice(0,80).map(x=>{let sub=x.done===false?"não feito":plural(x.items.length,"exercício");if(x.done!==false&&x.items&&x.items.length&&x.items.every(isC)){let m=0;for(const it of x.items)for(const s of it.sets||[])m+=cMin(it,s,x);sub=m?`${m} min`:tx("Cardio","Cardio","Cardio")}return `<button data-open="${x.id}"><b>${fmtDate(x.date)}</b><span>${esc(x.title||"Treino")} · ${sub}</span></button>`}).join("")}</div></details>`;
   }else{
     const isToday=w.date===today;
     h=`<div class="row"><button class="link" data-act="back">‹ ${isToday?"Hoje":"Voltar"}</button></div>
@@ -7387,7 +7387,7 @@ function goPage(i,dir,still){const p=PAGES[pageAt(i)];if(!p)return;
   else setTab(p[0],true);
   const el=$("tab-"+p[0]);if(p[0]==="atlas")return;el.scrollTop=0;if(still)return;   // still: the drag already showed it sliding in
   el.classList.remove("sw-l","sw-r");void el.offsetWidth;el.classList.add(dir>0?"sw-l":"sw-r");
-  setTimeout(()=>el.classList.remove("sw-l","sw-r"),300)}
+  setTimeout(()=>el.classList.remove("sw-l","sw-r"),480)}
 /* the page follows the finger (owner: "página segue o dedo"); lifting past ~30% of the width, or a quick flick,
    finishes the move; otherwise it springs back. The pages are a ring (owner: "ciclo infinito"): after Força comes Atlas.
    iPhone style (owner, 0.36: "a próxima página já aparece junto, como no iPhone"): going forward, the next page comes in
