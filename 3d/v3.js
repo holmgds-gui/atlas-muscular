@@ -1603,9 +1603,13 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
           const cur=(P[id]&&P[id].pron!=null)?P[id].pron:pm.repouso,cl=v=>Math.min(pm.max,Math.max(pm.min,v)),R2D=THREE.MathUtils.radToDeg;let pv=cl(cur+sg*R2D(ang));
           /* T63: the bar is a line, so the hand can wrap it from either side (ang or ang∓180°); picking the smaller turn every frame flipped
              the hand round the bar mid-rep (pull-up at half way: the little finger jumped 7 cm). The side used in the last frame wins now */
-          const ref=MOT&&MOT.prs&&MOT.prs[sd];if(it===0){const r1=cur+sg*R2D(ang),r2=cur+sg*R2D(ang-Math.sign(ang||1)*Math.PI),p2=cl(r2);
-            /* first frame, hanging from a bar: the side the forearm can reach without passing its limit (the other one is the opposite grip: a pull-up started as a chin-up and flipped mid-rep). Elsewhere (bench…) the smaller turn, as before */
-            if(ref!=null){if(Math.abs(p2-ref)<Math.abs(pv-ref))pv=p2}else if(MOT&&MOT.d&&(MOT.d.setup==="pendurado"||MOT.d.bar==="puxada")){const in1=r1>=pm.min&&r1<=pm.max,in2=r2>=pm.min&&r2<=pm.max;if(in2&&!in1)pv=p2}}
+          const ovh=MOT&&MOT.d&&(MOT.d.setup==="pendurado"||MOT.d.bar==="puxada"),ref=MOT&&MOT.prs&&!(ovh&&cur<=-20)?MOT.prs[sd]:null;/* shortcut: underhand on an overhead bar (chin-up) keeps the old per-frame choice: its pose needs reworking before the side can stay put */if(it===0){const r1=cur+sg*R2D(ang),r2=cur+sg*R2D(ang-Math.sign(ang||1)*Math.PI),p2=cl(r2);
+            /* first frame, hanging from / pulling an overhead bar: the side that gives the grip the pose asks for (the old smaller-turn choice started the pull-up as a chin-up and flipped mid-rep). Elsewhere (bench…) the smaller turn, as before */
+            if(ref!=null){if(Math.abs(p2-ref)<Math.abs(pv-ref))pv=p2}else if(ovh&&cur>=20){
+              /* overhead bar: the pose's own forearm turn says the grip (+ = overhand, palm forward; − = underhand, palm back);
+                 take the side whose palm faces that way */
+              const palmZ=v=>{P[id]={...(P[id]||{}),pron:v};rigPose(P);const w=jp("punho_"+sd),a2=jp("mcf2_"+sd).sub(w),c2=jp("mcf5_"+sd).sub(w);return a2.cross(c2).z*(sd==="d"?1:-1)};
+              const want=Math.sign(cur),z1=palmZ(pv),z2=palmZ(p2);if(Math.sign(z1)!==want&&Math.sign(z2)===want)pv=p2}}
           P[id]={...(P[id]||{}),pron:pv}}}
       rigPose(P);
       let worst=0;for(const [sd,pt] of T){const dv=pt.clone().sub(hook(sd).c);worst=Math.max(worst,dv.length());P.ik["mao_"+sd]=new THREE.Vector3().fromArray(P.ik["mao_"+sd]).add(dv).toArray()}
@@ -1866,7 +1870,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
         P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+ys-c.y,P.pelve.pos[2]+zs-c.z]}}}
     else if(d.setup==="paralelas"){/* dips: bars along z at x = ±gx, high enough for the bent legs; the shoulders go from straight arms down */
       m.feet=null;pose0();const R0=jp("ombro_e").distanceTo(hook("e").c),dx=m.gx-Math.abs(jp("ombro_e").x),vr=Math.sqrt(Math.max(0.01,(R0*0.985)**2-dx*dx));
-      const H=d.cap?d.cap:d.parH?d.parH:Math.max(1.25,rig.C0["ombro_e"].y-vr+0.12);/* 1.40: parH = bars at that height (parallettes on the floor) */m.H=H;m.yt=H+vr;m.yb=H+0.07;/* T63: the bottom of a dip is the upper arm level with the floor (shoulder about an elbow's height, a forearm above the hands), not the shoulders 7 cm over the bars: that folded the elbow ~150° and made the body jump */m.zb=-0.09;if(!d.cap&&!d.parH){const fa=rig.C0["cotovelo_e"].distanceTo(rig.C0["punho_e"]);m.yb=H+0.06+fa*0.9;m.zb=0.2}/* …and the chest goes forward of the hands (elbows back, ~90° at the bottom) */if(m.err&&d.err.half)m.yb=m.yt+(m.yb-m.yt)*d.err.half;
+      const H=d.cap?d.cap:d.parH?d.parH:Math.max(1.25,rig.C0["ombro_e"].y-vr+0.12);/* 1.40: parH = bars at that height (parallettes on the floor) */m.H=H;m.yt=H+vr;m.yb=H+0.07;/* T63: the bottom of a dip is the upper arm level with the floor (shoulder about an elbow's height, a forearm above the hands), not the shoulders 7 cm over the bars: that folded the elbow ~150° and made the body jump */m.zb=-0.09;if(!d.cap&&!d.parH&&!d.parado){const fa=rig.C0["cotovelo_e"].distanceTo(rig.C0["punho_e"]);m.yb=H+0.06+fa*0.9;m.zb=0.2}/* …and the chest goes forward of the hands (elbows back, ~90° at the bottom) */if(m.err&&d.err.half)m.yb=m.yt+(m.yb-m.yt)*d.err.half;
       /* 1.40: cap = captain's chair (pads at that height): forearms level on the pads, so the shoulders sit an upper arm above them and a forearm behind the hands, and stay put */
       if(d.parado)m.yb=m.yt;if(d.cap){const ua=rig.C0["ombro_e"].distanceTo(rig.C0["cotovelo_e"]),fa=rig.C0["cotovelo_e"].distanceTo(rig.C0["punho_e"])+0.06;m.yt=m.yb=H+0.05+ua*0.97;m.capZ=-fa}
       m.solve=(m,u,P)=>{for(let it=0;it<3;it++){rigPose(P);const c=jp("ombro_d").add(jp("ombro_e")).multiplyScalar(0.5),ys=m.yt+(m.yb-m.yt)*sm(u),zs=d.cap?m.capZ:-0.02+(m.zb+0.02)*sm(u);
