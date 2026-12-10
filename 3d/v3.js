@@ -463,7 +463,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     const inner=()=>{if(!fastChain){const b2=wpos(B),e2=wpos(E),a2=wpos(A);return a2.sub(b2).angleTo(e2.sub(b2))}
       _ikA.copy(a);_ikB.setFromMatrixPosition(B.matrixWorld);_ikE.setFromMatrixPosition(E.matrixWorld);
       return _ikA.sub(_ikB).angleTo(_ikE.sub(_ikB))};
-    const want=Math.acos(Math.min(1,Math.max(-1,(l1*l1+l2*l2-d*d)/(2*l1*l2))));
+    let want=Math.acos(Math.min(1,Math.max(-1,(l1*l1+l2*l2-d*d)/(2*l1*l2))));
     const fx=rig.J[midId]._m.flex,ax=new THREE.Vector3().fromArray(fx.eixo).normalize().applyQuaternion(wq(B.parent));
     /* 0.77: the bend is found by bisection on the joint's own flexion (0 … max): the inner angle only shrinks as it flexes,
        so it never bends backwards and it is exact even when the axis is not square to the limb */
@@ -482,6 +482,11 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       if(full)B.updateWorldMatrix(false,true);
       else{B.updateMatrix();if(B.parent)B.matrixWorld.multiplyMatrices(B.parent.matrixWorld,B.matrix);else B.matrixWorld.copy(B.matrix);
         if(fastChain)for(let i=0;i<chain.length;i++){const g=chain[i];g.updateMatrix();g.matrixWorld.multiplyMatrices(g.parent.matrixWorld,g.matrix)}}};
+    /* T62: arm reaching for a hand target at the edge of its reach (top of the bench press, pull-up, dip…): the elbow used to stay
+       locked while the target was out of reach and then snap to bent (3–6 cm in one frame) when it came back in. The reach now eases
+       into its real maximum (the elbow at its own limit, not l1+l2) over the last 8 mm, so the elbow bends smoothly; the hand stays ≤ 3 mm short. Knees too, only when walking (a real stride never locks the knee) */
+    if(/^cotovelo_/.test(midId)||(/^joelho_/.test(midId)&&MOT&&MOT.d&&MOT.d.setup==="andando")){setF(Math.max(0,fx.min),false);const ph=inner(),R0=Math.sqrt(l1*l1+l2*l2-2*l1*l2*Math.cos(ph)),K=0.008,dr=a.distanceTo(T);
+      if(dr>R0-K){const ds=R0-K*Math.exp(-(dr-(R0-K))/K);want=Math.acos(Math.min(1,Math.max(-1,(l1*l1+l2*l2-ds*ds)/(2*l1*l2))))}}
     let lo=Math.max(0,fx.min),hi=fx.max;for(let i=0;i<22;i++){const mid=(lo+hi)/2;setF(mid,false);if(inner()>want)lo=mid;else hi=mid}setF((lo+hi)/2,true);
     const e2=wpos(E),from=e2.sub(a).normalize(),to=T.clone().sub(a).normalize();
     setWorldQ(A,new THREE.Quaternion().setFromUnitVectors(from,to).multiply(wq(A)));
