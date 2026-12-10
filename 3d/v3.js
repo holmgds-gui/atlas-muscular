@@ -746,7 +746,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       t:[[0.5,0],[1.6,1],[0.25,1],[1.0,0]],cam:[62,0.36,1.2,0.22],con:0,err:{b:{lombar:{flex:-16},cervical:{flex:-20},...both("quadril",{flex:-7,abd:4})},a:{lombar:{flex:-15},...both("quadril",{flex:-7,abd:4})}}},
     /* crunch on the floor — knees bent, hands by the head; the upper back curls up, the lower back stays down */
   /* 1.39: kneeling cable crunch — kneeling in front of a high pulley, the rope held by the head; the trunk curls down (ribs to hips) with the hips still. Mistake: sitting back and pulling with the arms */
-  crunch_po:{setup:"joelhos",hands:"fk",holds:"corda",eq:["polia_alta"],pegada:1,pz:0.35,
+  crunch_po:{setup:"joelhos",kY:0.09/* T63: knees 9 cm up (the knee skin went 1,4–3,3 cm into the floor at 6,2) */,hands:"fk",holds:"corda",eq:["polia_alta"],pegada:1,pz:0.35,
     a:{pelve:{pos:[0,0,0],flex:22},lombar:{flex:4},toracica:{flex:8},cervical:{flex:6},...both("quadril",{flex:22,abd:6}),...both("joelho",{flex:96}),...both("tornozelo",{flex:-50}),...toes(40),...both("ombro",{flex:150,abd:18,rot:0}),...both("cotovelo",{flex:135}),...both("antebraco",{pron:0})},
     b:{pelve:{pos:[0,0,0],flex:34},lombar:{flex:26},toracica:{flex:40},cervical:{flex:18},...both("quadril",{flex:34,abd:6}),...both("joelho",{flex:96}),...both("tornozelo",{flex:-50}),...toes(40),...both("ombro",{flex:150,abd:18,rot:0}),...both("cotovelo",{flex:135}),...both("antebraco",{pron:0})},
     t:[[0.5,0],[0.9,1],[0.5,1],[1.3,0]],cam:[70,0.8,1.5,0.1],con:1,err:{b:{pelve:{pos:[0,-0.08,0],flex:60},lombar:{flex:6},toracica:{flex:10},...both("quadril",{flex:75,abd:6}),...both("joelho",{flex:110}),...both("ombro",{flex:100,abd:18,rot:0}),...both("cotovelo",{flex:90})}}},
@@ -1969,8 +1969,10 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
           if(sg%2===0){const a=sm(c01(f/0.55)),h=sm(c01((f-0.2)/0.8));o[ld]=[0,0,0];o[tr]=[cx*a,0.07*Math.sin(Math.PI*a),-S*a];o.h=h;o.pz=-S*0.42*h}
           else{const h=1-sm(c01(f/0.6)),a=1-sm(c01((f-0.35)/0.65));o[ld]=[0,0,0];o[tr]=[cx*a,0.07*Math.sin(Math.PI*a),-S*a];o.h=h;o.pz=-S*0.42*h}
           o["p"+tr.toUpperCase()]=pmax*o.h;o["p"+ld.toUpperCase()]=0;return o}
-        if(sg%2===0){const a=sm(c01(f/0.45)),h=sm(c01((f-0.25)/0.75));o[ld]=[S/2*a,0.07*Math.sin(Math.PI*a),0];o[tr]=[-S/2*sm(f),0,pmax*h];o.h=h}
-        else{const h=1-sm(c01(f/0.6)),a=sm(c01((f-0.35)/0.65));o[ld]=[S/2*(1-sm(f)),0,0];o[tr]=[-S/2*(1-a),0.07*Math.sin(Math.PI*a),pmax*(1-sm(c01(f/0.5)))];o.h=h}
+        /* T63: the hips start down and the back foot starts forward earlier (were 0.25 / 0.35 of the step): the swinging leg
+           no longer snaps straight and bends again mid-step */
+        if(sg%2===0){const a=sm(c01(f/0.45)),h=sm(c01((f-0.1)/0.9));o[ld]=[S/2*a,0.07*Math.sin(Math.PI*a),0];o[tr]=[-S/2*sm(f),0,pmax*h];o.h=h}
+        else{const h=1-sm(c01(f/0.6)),a=sm(c01((f-0.1)/0.9));o[ld]=[S/2*(1-sm(f)),0,0];o[tr]=[-S/2*(1-a),0.07*Math.sin(Math.PI*a),pmax*(1-sm(c01(f/0.5)))];o.h=h}
         return o};
       m.solve=(m,u,P)=>{const F=feet(u),y0=d.modo==="fr"?0.068:0.012;P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]-y0-m.D*F.h,P.pelve.pos[2]+(F.pz||0)];P.ik={};
         for(const sd of ["d","e"]){const st=Array.isArray(F[sd])?F[sd]:null,dx=st&&st.length===3&&d.modo?st[0]:0,dz=st&&st.length===3&&d.modo?st[2]:F[sd][0],l=st?st[1]:0,p=d.modo?F["p"+sd.toUpperCase()]:st[2],q=new THREE.Quaternion().setFromAxisAngle(X,p),b=R[sd].b.clone();b.x+=dx;b.z+=dz;b.y+=l;
