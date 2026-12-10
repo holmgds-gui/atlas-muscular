@@ -396,7 +396,9 @@ html.noanim .v3hint{transition:none}
 .v3tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;transform:translate(-50%,-140%);white-space:nowrap}
 #tab-atlas.is3d #hint,#tab-atlas.is3d .zoom{display:none}#tab-atlas.is3d #fig{visibility:hidden}
 @media (max-width:900px){#tab-atlas.covered .v3cred,#tab-atlas.covered .v3hint{display:none}
-  #tab-atlas.covered .b3d{top:-46px;left:50%;right:auto;bottom:auto;transform:translateX(-50%);min-width:44px;height:44px;padding:0 10px;font-size:15px;border-radius:12px}}
+  #tab-atlas.covered .b3d{right:4px;bottom:4px;min-width:44px;height:44px;padding:0 10px;font-size:15px;border-radius:12px}
+  #tab-atlas.covered .eqrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  #tab-atlas.covered .eqrow .b3d{position:static;margin-left:auto;box-shadow:none}}
 .hint{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:10px;font-size:12px;color:var(--muted);pointer-events:none}
 
 /* figure */
@@ -681,7 +683,7 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
   #tab-atlas.hid .p-head{padding:0;border-bottom:0}
   #tab-atlas.hid .p-grab{margin:0;padding:10px 0 11px}
   #tab-atlas.covered{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"fig head" "body body";background:var(--surface)}
-  #tab-atlas.covered .stage{grid-area:fig;height:218px;padding-top:50px;box-sizing:border-box;align-self:start;cursor:zoom-in}
+  #tab-atlas.covered .stage{grid-area:fig;height:196px;align-self:start;cursor:zoom-in}
   #tab-atlas.covered .bar,#tab-atlas.covered .hint{display:none}
   #tab-atlas.covered .panel{display:contents}
   #tab-atlas.covered .p-head{grid-area:head;padding-left:6px;border-bottom:0;min-width:0}
@@ -1269,7 +1271,7 @@ html.d2:not(#rd) .ms-track button{font-size:30px;line-height:1;padding:12px 0 8p
           <button class="clear listbtn buildbtn" id="buildBtn" data-notr>＋ Montar treino</button>
           <div class="buildbar" id="buildBar" hidden></div>
         </div>
-        <button class="clear eqbtn" id="eqBtn" hidden data-notr></button>
+        <div class="eqrow" id="eqRow"><button class="clear eqbtn" id="eqBtn" hidden data-notr></button></div>
         <div class="chips" id="chips" role="group" aria-label="Equipamento"></div>
       </div>
       <div class="p-body" id="body"></div>
@@ -3307,6 +3309,8 @@ function updateIdle(){
   const cov=(grp?grpUp:cdLow?false:(!!sel||listOpen))&&!peek&&!sheetHid;$("tab-atlas").classList.toggle("hid",sheetHid);
   if(cov&&!$("tab-atlas").classList.contains("covered")&&matchMedia("(max-width:900px)").matches){vb=[...BOX[view]];applyVB()}
   $("tab-atlas").classList.toggle("covered",cov);
+  const b3d=$("b3d"),cv=document.querySelector("#tab-atlas .canvas"),er=$("eqRow");
+  if(b3d&&cv&&er){const toEq=cov&&matchMedia("(max-width:900px)").matches;if(toEq&&b3d.parentNode!==er)er.appendChild(b3d);else if(!toEq&&b3d.parentNode!==cv)cv.appendChild(b3d)}
   const lb=$("listBtn");lb.hidden=!!sel;lb.textContent=listOpen?"Fechar lista":"Ver lista";
   $("tab-atlas").classList.toggle("grpm",grp);
   syncModes();
