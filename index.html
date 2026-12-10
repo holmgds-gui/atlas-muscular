@@ -725,12 +725,12 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
 .ctx{position:fixed;z-index:95;min-width:220px;max-width:min(300px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow-y:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.35);transform-origin:var(--ox,0) var(--oy,0);animation:ctxIn .16s var(--ios,ease-out)}
 @keyframes ctxIn{from{opacity:0;transform:scale(.92)}}
 .ctx h6{margin:4px 10px 2px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ctx button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:inherit;font:inherit;font-size:15px;text-align:left;padding:9px 10px;border-radius:9px;cursor:pointer}
+.ctx button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;box-sizing:border-box;border:0;background:none;color:inherit;font:inherit;font-size:15px;text-align:left;padding:9px 10px;border-radius:9px;cursor:pointer}
 .ctx button:hover,.ctx button:focus-visible{background:var(--chip);outline:0}.ctx button.dg{color:var(--danger,#d33)}
 .ctx button .ci{width:20px;height:20px;flex:none;display:grid;place-items:center}.ctx .ci svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ctx button.dg .ci{color:inherit}
 .ctx hr{border:0;border-top:1px solid var(--line);margin:5px 4px}
-.ctx .cnav{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}.ctx .cnav button{flex-direction:column;gap:2px;font-size:11.5px;padding:7px 2px;text-align:center}.ctx .cnav button[aria-current]{color:var(--target)}
+.ctx .cnav{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}.ctx .cnav button{flex-direction:column;gap:2px;font-size:11.5px;min-height:44px;padding:7px 2px;text-align:center}.ctx .cnav button[aria-current]{color:var(--target)}
 .ctx .cnav svg{width:22px;height:22px;fill:currentColor;stroke:none;color:var(--muted);transition:color .15s}
 .ctx .cnav svg .a{display:none}.ctx .cnav button[aria-current] svg .a{display:inline}.ctx .cnav button[aria-current] svg .o{display:none}
 .ctx .cnav button[aria-current] svg{color:var(--target)}.ctx .cnav button:hover svg{color:var(--ink)}.ctx .cnav button[aria-current]:hover svg{color:var(--target)}
@@ -7521,10 +7521,11 @@ function goPage(i,dir,still){const p=PAGES[pageAt(i)];if(!p)return;
     /* size without the opening animation (it starts scaled down, so getBoundingClientRect would be too small and the menu got cut
        at the bottom of the screen); it opens below the pointer when it fits, otherwise above it, otherwise as high as it can */
     const W=document.documentElement.clientWidth||innerWidth,H=(window.visualViewport&&visualViewport.height)||innerHeight,touch=lp!=null;
-    C.style.maxHeight=(H-16)+"px";const w=C.offsetWidth,h=C.offsetHeight;
+    const bt=document.querySelector(".btabs"),bot=(bt&&bt.offsetHeight?bt.getBoundingClientRect().top:H)-8;
+    C.style.maxHeight=Math.max(120,bot-8)+"px";const w=C.offsetWidth,h=C.offsetHeight;
     let L=x+w+8>W?Math.max(8,x-w):x,T;
-    if(touch)T=y-h-18>=8?y-h-18:(y+18+h<=H-8?y+18:Math.max(8,H-h-8));
-    else T=y+h<=H-8?y:(y-h>=8?y-h:Math.max(8,H-h-8));
+    if(touch)T=y-h-18>=8?y-h-18:(y+18+h<=bot?y+18:Math.max(8,bot-h));
+    else T=y+h<=bot?y:(y-h>=8?y-h:Math.max(8,bot-h));
     L=Math.max(8,Math.min(L,W-w-8));
     C.style.left=L+"px";C.style.top=T+"px";C.style.setProperty("--ox",(x-L)+"px");C.style.setProperty("--oy",(y-T)+"px");
     openedAt=Date.now();return true}
