@@ -3245,7 +3245,7 @@ function p3host(){if(!P3EL.isConnected){const h=document.createElement("div");h.
 function warm3d(){if(warm3d.done)return;warm3d.done=1;const nc=navigator.connection;
   if(CONF.fig==="2d"||noAnim()||(navigator.deviceMemory&&navigator.deviceMemory<4)||(nc&&nc.saveData))return;
   const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:8000}):setTimeout(f,4000);
-  idle(()=>{hpMount();const next=()=>HPbusy?setTimeout(next,500):idle(()=>{if(p3use()&&!P3){p3host();p3mount()}});setTimeout(next,500)})}
+  idle(()=>{hpMount();const next=()=>HPbusy?setTimeout(next,500):idle(()=>{const p3Go=()=>p3use()&&!P3&&$("howPg").hidden&&idle(()=>{if(!P3&&$("howPg").hidden){p3host();p3mount()}});if(HP&&HP.warm&&$("howPg").hidden)Promise.resolve(HP.warm()).then(p3Go);else p3Go()});setTimeout(next,500)})}
 /* Stories: a picture of the 3D body with these colours (front and back), or null → the card uses the 2D drawing */
 async function p3shot(st){if(CONF.fig==="2d"||P3bad)return null;
   try{if(!P3){p3host();p3mount()}
