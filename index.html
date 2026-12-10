@@ -7387,7 +7387,7 @@ function goPage(i,dir,still){const p=PAGES[pageAt(i)];if(!p)return;
   else setTab(p[0],true);
   const el=$("tab-"+p[0]);if(p[0]==="atlas")return;el.scrollTop=0;if(still)return;   // still: the drag already showed it sliding in
   el.classList.remove("sw-l","sw-r");void el.offsetWidth;el.classList.add(dir>0?"sw-l":"sw-r");
-  setTimeout(()=>el.classList.remove("sw-l","sw-r"),300)}
+  setTimeout(()=>el.classList.remove("sw-l","sw-r"),480)}
 /* the page follows the finger (owner: "página segue o dedo"); lifting past ~30% of the width, or a quick flick,
    finishes the move; otherwise it springs back. The pages are a ring (owner: "ciclo infinito"): after Força comes Atlas.
    iPhone style (owner, 0.36: "a próxima página já aparece junto, como no iPhone"): going forward, the next page comes in
