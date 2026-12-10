@@ -276,7 +276,7 @@ details.how b{font-size:13px;color:var(--muted)}
 .cf-l{min-width:0;display:grid;gap:2px}.cf-l b{font-weight:600;font-size:15px}.cf-l small{color:var(--muted);font-size:12px;line-height:1.35}
 .cf-l .pill{vertical-align:2px;margin-left:4px}
 .cf-c{flex:none;max-width:62%;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
-.cf-in{width:auto;max-width:180px}.cf-in[type="time"]{min-width:116px;min-height:44px;text-align:center}.cf-in.sm{width:74px;text-align:center}.cf-in.xs{width:48px;text-align:center}
+.cf-in{width:auto;max-width:180px;min-height:44px;box-sizing:border-box}.cf-in[type="time"]{min-width:116px;min-height:44px;text-align:center}.cf-in.sm{width:74px;text-align:center}.cf-in.xs{width:48px;text-align:center}
 .cf-unit{display:flex;align-items:center;gap:6px}.cf-unit small{color:var(--muted);font-size:13px}
 .cf-seg{flex-wrap:wrap;justify-content:flex-end}.cf-seg button{padding:6px 10px;font-size:13px}
 .cf-seg button:disabled{opacity:.4;cursor:default}
@@ -579,7 +579,7 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
 .dd-save{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:600}
 .btn .dd-sub{display:block;font-weight:400;font-size:12px;opacity:.75;text-transform:none;letter-spacing:0;margin-top:2px}
 .fsort{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;color:var(--muted)}
-.fsort select{flex:1;max-width:240px;height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px}
+.fsort select{flex:1;max-width:240px;min-height:44px;height:44px;box-sizing:border-box;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px}
 .last{font-size:13px;color:var(--muted);background:var(--bg);border-radius:8px;padding:7px 10px;line-height:1.4}
 .last b{color:var(--ink);font-weight:600}
 .sets{display:grid;gap:6px}
@@ -593,7 +593,7 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
 .hist-d>summary::after{content:"▾";font-size:12px;color:currentColor}
 .hist-d[open]>summary::after{content:"▴"}
 .hist-d>summary:hover,.hist-d[open]>summary{color:var(--ink)}
-.hist button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 12px}
+.hist button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 12px}
 .hist b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hist span{color:var(--muted);font-size:13px;text-align:right;min-width:0}
 .section-t{margin:12px 0 0;font-family:var(--f-display);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -1008,6 +1008,7 @@ button.brand:hover{background:var(--chip)}
 .rk-me{grid-template-columns:minmax(0,1fr) auto;align-items:end}
 .rk-bw,.rk-sexw{display:grid;gap:4px;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .rk-bwi{display:flex;align-items:center;gap:6px;max-width:150px}.rk-bwi small{font-size:14px;text-transform:none;letter-spacing:0;font-weight:500}
+#rkBw{min-height:44px;box-sizing:border-box}
 .rk-note{grid-column:1/-1;margin:0}
 .rk-hero{border-radius:16px;padding:18px 16px 16px;display:grid;gap:6px;color:#fff;background:linear-gradient(140deg,#14181E 0%,#222831 60%,#2C333D 100%);box-shadow:0 6px 20px rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.06)}
 .rk-eyebrow{font-family:var(--f-display);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
