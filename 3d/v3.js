@@ -1797,7 +1797,11 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     if((d.hands==="fk"||d.hands==="chao")&&m.bar){const a=hook("d").c,b=hook("e").c;m.bar.position.copy(a).add(b).multiplyScalar(0.5);m.bar.quaternion.setFromUnitVectors(X,b.clone().sub(a).normalize())}
     if(m.cab){const e=m.knot||(m.bar&&(d.barra==="vpega"?m.bar.position.clone().add(new THREE.Vector3(0,0.11,0)):!d.barra&&d.bar==="vpega"?m.bar.position.clone().add(new THREE.Vector3(0,0,0.11)):m.bar.position));if(e)setCyl(m.cab,m.pulley,e)}}
   /* 1.21: keys = [[u, pose], ...] in order — the pose goes key to key (muscle-up: hang, chest to the bar, over it, support) */
-  const keyAt=(K,u)=>{let i=0;while(i<K.length-2&&u>K[i+1][0])i++;const f=Math.min(1,Math.max(0,(u-K[i][0])/(K[i+1][0]-K[i][0])));return lerpP(K[i][1],K[i+1][1],sm(f))};
+  /* T63: smooth curve through the keys (Catmull-Rom, Barry-Goldman, knots = key u). Before, each key gap was eased on its own, so a
+     timeline step crossing several keys (the muscle-up's way down) stopped dead at every key and lurched off again */
+  const keyAt=(K,u)=>{let i=0;while(i<K.length-2&&u>K[i+1][0])i++;const n=K.length-1,t1=K[i][0],t2=K[i+1][0],t=Math.min(t2,Math.max(t1,u)),
+    t0=i>0?K[i-1][0]:2*t1-t2,t3=i+2<=n?K[i+2][0]:2*t2-t1,p0=K[Math.max(0,i-1)][1],p1=K[i][1],p2=K[i+1][1],p3=K[Math.min(n,i+2)][1],L=(a,b,x0,x1)=>lerpP(a,b,(t-x0)/(x1-x0)),
+    A1=L(p0,p1,t0,t1),A2=L(p1,p2,t1,t2),A3=L(p2,p3,t2,t3);return L(L(A1,A2,t0,t2),L(A2,A3,t1,t3),t1,t2)};
   function frame(u){const m=MOT,d=m.d,cyc=Math.floor((m.t||0)/tlen(d.t)),B=m.Bs?m.Bs[cyc%m.Bs.length]:m.B,P=m.Ks?keyAt(m.Ks,u):lerpP(m.A,B,u);easeP(P,{...d,a:m.A},B,u);
     const act=m.lr==="al"?(cyc%2?"e":"d"):"d",idl=m.lr?(act==="d"?"e":"d"):null;
     if(m.lr&&d.lSide&&!d.noFreeze){freezeSide(P,m.A,d.lSide==="leg"?SIDELEG:SIDEARM,idl);if(m.lr==="un"&&d.restE)for(const k in d.restE)P[k]={...(P[k]||{}),...d.restE[k]};m.curUm=d.umAlt?act:null}
@@ -1865,7 +1869,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       const rise=m.err&&d.err.rise!=null?d.err.rise:d.rise;if(rise!=null)m.yt=m.yb+rise;if(m.err&&d.err.half)m.yb=m.yb+(m.yt-m.yb)*d.err.half;
       const la=rig.C0["ombro_e"].distanceTo(rig.C0["cotovelo_e"])+rig.C0["cotovelo_e"].distanceTo(rig.C0["punho_e"]);
       /* 1.21: via = the shoulders' path [[u, y, z], ...] about the bar (y "b" = straight-arm hang, "s" = straight-arm support on top) */
-      const V=d.via&&d.via.map(([k,y,z])=>[k,y==="b"?m.yb:y==="s"?H+la*0.86:H+y,m.barPt.z+z]),viaAt=u=>{let i=0;while(i<V.length-2&&u>V[i+1][0])i++;const f=sm(Math.min(1,Math.max(0,(u-V[i][0])/(V[i+1][0]-V[i][0]))));return [V[i][1]+(V[i+1][1]-V[i][1])*f,V[i][2]+(V[i+1][2]-V[i][2])*f]};
+      const V=d.via&&d.via.map(([k,y,z])=>[k,y==="b"?m.yb:y==="s"?H+la*0.86:H+y,m.barPt.z+z]),viaAt=u=>keyAt(V.map(([k,y,z])=>[k,[y,z]]),u);/* T63: same smooth curve as the keys */
       m.solve=(m,u,P)=>{for(let it=0;it<3;it++){rigPose(P);const c=jp("ombro_d").add(jp("ombro_e")).multiplyScalar(0.5),vv=V&&viaAt(u),ys=V?vv[0]:m.yb+(m.yt-m.yb)*sm(u),zs=V?vv[1]:m.barPt.z-0.05-(rise!=null?rise:0.10)*sm(u);
         P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+ys-c.y,P.pelve.pos[2]+zs-c.z]}}}
     else if(d.setup==="paralelas"){/* dips: bars along z at x = ±gx, high enough for the bent legs; the shoulders go from straight arms down */
