@@ -365,8 +365,19 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     const mk=id=>{if(G[id])return G[id];const j=J[id];const g=new THREE.Group();g.name="j_"+id;C0[id]=new THREE.Vector3().fromArray(j.centro);
       const par=j.pai&&J[j.pai]?mk(j.pai):rigRoot;g.position.copy(C0[id]);if(j.pai&&J[j.pai])g.position.sub(C0[j.pai]);par.add(g);G[id]=g;return g};
     Object.keys(J).forEach(mk);rigRoot.updateMatrixWorld(true);
-    const P0={};for(const id in G)P0[id]=G[id].position.clone();
-    return {J,G,C0,P0,R,CP:R.acoplamentos||[],ang:{}}}
+    const P0={},M1={};for(const id in G)P0[id]=G[id].position.clone();
+    for(const [id,j] of Object.entries(J)){
+      j._ord=[...j.mov].sort((a,b)=>(a.id==="rot"||a.id==="pron"?0:a.id==="flex"||a.id==="elev"?2:1)-(b.id==="rot"||b.id==="pron"?0:b.id==="flex"||b.id==="elev"?2:1));
+      j._m=Object.create(null);const dq=new THREE.Quaternion(),tq=new THREE.Quaternion();
+      for(const d of j.mov){d._ax=new THREE.Vector3().fromArray(d.eixo).normalize();j._m[d.id]=d;
+        const v0=Math.min(d.max,Math.max(d.min,d.repouso)),dl=THREE.MathUtils.degToRad(v0-d.repouso);if(dl)dq.premultiply(tq.setFromAxisAngle(d._ax,dl))}
+      j._defQ=dq}
+    for(const [k,re] of Object.entries(SPINE))M1[k]=Object.keys(J).filter(id=>re.test(id));
+    const CP=R.acoplamentos||[];
+    for(const c of CP){const [sid,smv]=c.de.split(".");c._s=[sid,smv,J[sid]&&J[sid]._m[smv]];
+      c._p=c.para.map(([tg,k])=>{const [tid,tmv]=tg.split("."),td=J[tid]&&J[tid]._m[tmv];return td?[tid,tmv,td,k,td._ax]:null}).filter(Boolean)}
+    const MK={pescoco:["C4"],toracica:["T6"],lombar:["L3"]};for(const k of ["ombro","cotovelo","punho","quadril","joelho","tornozelo"])MK[k]=[k+"_d",k+"_e"];
+    return {J,G,C0,P0,R,CP,ang:{},SL:M1,JL:Object.entries(J),MK}}
   /* bone pieces ("o_<joint>", "c_<joint>") hang from the joint that moves them, keeping their place */
   function attachBones(root){const ms=[];root.traverse(o=>{if(o.isMesh&&o.userData.k)ms.push(o)});root.updateMatrixWorld(true);rigRoot.updateMatrixWorld(true);
     for(const o of ms){const seg=o.userData.k.replace(/^[oc]_/,"");const g=rig.G[seg]||rig.G.pelve;
@@ -441,25 +452,37 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
   function setWorldQ(g,q){const pq=wq(g.parent);g.quaternion.copy(pq.invert().multiply(q));g.updateWorldMatrix(false,true)}
   /* two-bone IK (hip–knee–ankle, shoulder–elbow–wrist): law of cosines for the middle joint (bent about its own
      anatomical axis), then the shortest turn of the first joint that puts the end on the target */
+  const _ikA=new THREE.Vector3(),_ikB=new THREE.Vector3(),_ikE=new THREE.Vector3(),_ikQ=new THREE.Quaternion(),_ikTq=new THREE.Quaternion();
+  const _rpQ=new THREE.Quaternion(),_rpT=new THREE.Quaternion(),_rpR=new THREE.Quaternion(),_rpV=new THREE.Vector3(),_rpEu=new THREE.Euler(0,0,0,"YXZ"),_rpM=new THREE.Vector3();
+  const _D2R=THREE.MathUtils.degToRad;
   function ik2(A,B,E,T,midId,axWant){if(!A||!B||!E)return;
     const a=wpos(A),b=wpos(B),e=wpos(E),l1=a.distanceTo(b),l2=b.distanceTo(e);
     const d=Math.min(l1+l2-1e-4,Math.max(Math.abs(l1-l2)+1e-4,a.distanceTo(T)));
-    const inner=()=>{const b2=wpos(B),e2=wpos(E),a2=wpos(A);return a2.sub(b2).angleTo(e2.sub(b2))};
+    const chain=[];let cur=E;while(cur&&cur!==B){chain.push(cur);cur=cur.parent}chain.reverse();
+    const fastChain=cur===B;
+    const inner=()=>{if(!fastChain){const b2=wpos(B),e2=wpos(E),a2=wpos(A);return a2.sub(b2).angleTo(e2.sub(b2))}
+      _ikA.copy(a);_ikB.setFromMatrixPosition(B.matrixWorld);_ikE.setFromMatrixPosition(E.matrixWorld);
+      return _ikA.sub(_ikB).angleTo(_ikE.sub(_ikB))};
     const want=Math.acos(Math.min(1,Math.max(-1,(l1*l1+l2*l2-d*d)/(2*l1*l2))));
-    const fx=rig.J[midId].mov.find(m=>m.id==="flex"),ax=new THREE.Vector3().fromArray(fx.eixo).normalize().applyQuaternion(wq(B.parent));
+    const fx=rig.J[midId]._m.flex,ax=new THREE.Vector3().fromArray(fx.eixo).normalize().applyQuaternion(wq(B.parent));
     /* 0.77: the bend is found by bisection on the joint's own flexion (0 … max): the inner angle only shrinks as it flexes,
        so it never bends backwards and it is exact even when the axis is not square to the limb */
-    const axL=new THREE.Vector3().fromArray(fx.eixo).normalize(),rep=fx.repouso;
+    const axL=fx._ax,rep=fx.repouso;
     /* 0.80: the couplings of this flexion go along (knee → patella 70 %, "screw-home" twist), else the kneecap stayed behind
        when the IK bent the knee and made a beak in the squat */
-    const r=THREE.MathUtils.degToRad,CPs=rig.CP.filter(c=>c.de===midId+".flex"),f=(c,x)=>c.apos!=null?Math.max(0,x-c.apos):Math.max(0,c.ate-x);
-    const setF=deg=>{const q=new THREE.Quaternion(),own={};
-      for(const c of CPs)for(const [tg,k] of c.para){const [tid,tmv]=tg.split("."),td=rig.J[tid]&&rig.J[tid].mov.find(m=>m.id===tmv);if(!td)continue;
+    const CPs=rig.CP.filter(c=>c.de===midId+".flex"),f=(c,x)=>c.apos!=null?Math.max(0,x-c.apos):Math.max(0,c.ate-x);
+    const cpInfo=CPs.map(c=>[c,c._p]);
+    const ownMeta=rig.J[midId]._m;
+    const setF=(deg,full)=>{const q=_ikQ.identity(),own=[];
+      for(const [c,ps] of cpInfo)for(const [tid,tmv,td,k,tax] of ps){
         const val=Math.min(td.max,Math.max(td.min,td.repouso+k*(f(c,deg)-f(c,rep))));
-        if(tid===midId)own[tmv]=val;else{rig.G[tid].quaternion.setFromAxisAngle(new THREE.Vector3().fromArray(td.eixo).normalize(),r(val-td.repouso));rig.G[tid].updateWorldMatrix(false,true)}}
-      for(const [mv,val] of Object.entries(own)){const md=rig.J[midId].mov.find(m=>m.id===mv);q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3().fromArray(md.eixo).normalize(),r(val-md.repouso)))}
-      q.premultiply(new THREE.Quaternion().setFromAxisAngle(axL,r(deg-rep)));B.quaternion.copy(q);B.updateWorldMatrix(false,true)};
-    let lo=Math.max(0,fx.min),hi=fx.max;for(let i=0;i<22;i++){const mid=(lo+hi)/2;setF(mid);if(inner()>want)lo=mid;else hi=mid}setF((lo+hi)/2);
+        if(tid===midId)own.push(ownMeta[tmv]._ax,_D2R(val-td.repouso));else{rig.G[tid].quaternion.setFromAxisAngle(tax,_D2R(val-td.repouso));if(full)rig.G[tid].updateWorldMatrix(false,true);else rig.G[tid].updateMatrix()}}
+      for(let i=0;i<own.length;i+=2)q.premultiply(_ikTq.setFromAxisAngle(own[i],own[i+1]));
+      q.premultiply(_ikTq.setFromAxisAngle(axL,_D2R(deg-rep)));B.quaternion.copy(q);
+      if(full)B.updateWorldMatrix(false,true);
+      else{B.updateMatrix();if(B.parent)B.matrixWorld.multiplyMatrices(B.parent.matrixWorld,B.matrix);else B.matrixWorld.copy(B.matrix);
+        if(fastChain)for(let i=0;i<chain.length;i++){const g=chain[i];g.updateMatrix();g.matrixWorld.multiplyMatrices(g.parent.matrixWorld,g.matrix)}}};
+    let lo=Math.max(0,fx.min),hi=fx.max;for(let i=0;i<22;i++){const mid=(lo+hi)/2;setF(mid,false);if(inner()>want)lo=mid;else hi=mid}setF((lo+hi)/2,true);
     const e2=wpos(E),from=e2.sub(a).normalize(),to=T.clone().sub(a).normalize();
     setWorldQ(A,new THREE.Quaternion().setFromUnitVectors(from,to).multiply(wq(A)));
     /* pole: the shortest turn can twist the limb (knees crossing or bending backwards); spin it about hip/shoulder→target
@@ -477,48 +500,47 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       Q["cmc1_"+sd]={abd:GRIP.cmc1.abd*k,flex:GRIP.cmc1.flex*k,rot:(GRIP.cmc1.rot||0)*k,...(Q["cmc1_"+sd]||{})};
       for(const j of ["mcf1","if1"])Q[j+"_"+sd]={flex:GRIP[j]*k,...(Q[j+"_"+sd]||{})}}return Q}
   function rigPose(P){if(!rig)return;const A={};P=P&&grip(P);
-    for(const [id,v] of Object.entries(P||{})){const re=SPINE[id];
-      if(re){for(const [mv,deg] of Object.entries(v)){const lv=Object.keys(rig.J).filter(k=>re.test(k));
-          const w=lv.map(k=>{const d=rig.J[k].mov.find(m=>m.id===mv);return d?(deg>=0?d.max:-d.min):0}),sw=w.reduce((a,b)=>a+b,0)||1;
-          lv.forEach((k,i)=>{(A[k]||(A[k]={}))[mv]=((A[k]||{})[mv]||0)+deg*w[i]/sw})}}
+    for(const [id,v] of Object.entries(P||{})){if(SPINE[id]){const lv=rig.SL[id];
+      for(const [mv,deg] of Object.entries(v)){
+          let sw=0;const w=lv.map(k=>{const d=rig.J[k]._m[mv],x=d?(deg>=0?d.max:-d.min):0;sw+=x;return x});sw=sw||1;
+          for(let i=0;i<lv.length;i++){const k=lv[i],ak=A[k]||(A[k]={});ak[mv]=(ak[mv]||0)+deg*w[i]/sw}}}
       else A[id]={...(A[id]||{}),...v}}
-    const get=(id,mv)=>{const d=rig.J[id]&&rig.J[id].mov.find(m=>m.id===mv);return d?(A[id]&&A[id][mv]!=null?A[id][mv]:d.repouso):0};
-    for(const c of rig.CP){const [sid,smv]=c.de.split("."),sd=rig.J[sid]&&rig.J[sid].mov.find(m=>m.id===smv);if(!sd)continue;
+    const J=rig.J;
+    const get=(id,mv)=>{const d=J[id]&&J[id]._m[mv];return d?(A[id]&&A[id][mv]!=null?A[id][mv]:d.repouso):0};
+    for(const c of rig.CP){const [sid,smv,sd]=c._s;if(!sd)continue;
       const f=x=>c.apos!=null?Math.max(0,x-c.apos):Math.max(0,c.ate-x),dv=f(get(sid,smv))-f(sd.repouso);if(!dv)continue;
-      for(const [tg,k] of c.para){const [tid,tmv]=tg.split(".");const td=rig.J[tid]&&rig.J[tid].mov.find(m=>m.id===tmv);if(!td)continue;
-        (A[tid]||(A[tid]={}))[tmv]=get(tid,tmv)+k*dv}}
+      for(const [tid,tmv,,k] of c._p){(A[tid]||(A[tid]={}))[tmv]=get(tid,tmv)+k*dv}}
     rig.ang=A;
-    const q=new THREE.Quaternion(),t=new THREE.Quaternion(),ax=new THREE.Vector3();
-    for(const [id,j] of Object.entries(rig.J)){const g=rig.G[id];q.identity();
-      const ord=[...j.mov].sort((a,b)=>(a.id==="rot"||a.id==="pron"?0:a.id==="flex"||a.id==="elev"?2:1)-(b.id==="rot"||b.id==="pron"?0:b.id==="flex"||b.id==="elev"?2:1));
-      for(const d of ord){const val=Math.min(d.max,Math.max(d.min,get(id,d.id)));const dl=THREE.MathUtils.degToRad(val-d.repouso);if(!dl)continue;
-        t.setFromAxisAngle(ax.fromArray(d.eixo).normalize(),dl);q.premultiply(t)}
+    const q=_rpQ,t=_rpT;
+    for(const [id,j] of rig.JL){const g=rig.G[id],ai=A[id];if(!ai){g.quaternion.copy(j._defQ);continue}
+      const ord=j._ord;q.identity();
+      for(let i=0;i<ord.length;i++){const d=ord[i],val0=ai[d.id]!=null?ai[d.id]:d.repouso,val=Math.min(d.max,Math.max(d.min,val0)),dl=_D2R(val-d.repouso);
+        if(dl){t.setFromAxisAngle(d._ax,dl);q.premultiply(t)}}
       g.quaternion.copy(q)}
     /* the arm angles asked for are against the trunk (as in an exam): the shoulder blade and collarbone move with the
        scapulohumeral rhythm, and the glenohumeral takes only what is left, so the arm ends exactly where it was asked */
     for(const s of ["d","e"]){const gh=rig.G["ombro_"+s],tr=rig.G.T4,sc=rig.G["esc_"+s];if(!gh||!tr||!sc)continue;
-      tr.updateWorldMatrix(true,false);sc.updateWorldMatrix(true,false);
-      const qt=new THREE.Quaternion(),qs=new THREE.Quaternion();tr.getWorldQuaternion(qt);sc.getWorldQuaternion(qs);
-      const rel=qt.clone().invert().multiply(qs);gh.quaternion.premultiply(rel.invert())}
+      _rpR.identity();let p=sc,ok=false;while(p&&p!==tr){_rpR.premultiply(p.quaternion);p=p.parent;if(p===tr){ok=true;break}}
+      if(!ok){tr.updateWorldMatrix(true,false);sc.updateWorldMatrix(true,false);tr.getWorldQuaternion(_rpT);sc.getWorldQuaternion(_rpR);_rpR.premultiply(_rpT.invert())}
+      gh.quaternion.premultiply(_rpR.invert())}
     /* root (0.76): pelve:{pos:[x,y,z] metres added to its place, flex (tips forward, + ) / incl (to the left, +) / rot (turns
        left, +) in degrees} — moves and turns the whole body, e.g. lying on the bench (flex −90) */
     const G0=rig.G.pelve,pv=P&&P.pelve;G0.position.copy(rig.P0.pelve);G0.quaternion.identity();
-    if(pv){if(pv.pos)G0.position.add(new THREE.Vector3().fromArray(pv.pos));
-      const r=THREE.MathUtils.degToRad;G0.quaternion.setFromEuler(new THREE.Euler(r(pv.flex||0),r(pv.rot||0),-r(pv.incl||0),"YXZ"))}
+    if(pv){if(pv.pos)G0.position.add(_rpV.fromArray(pv.pos));
+      G0.quaternion.setFromEuler(_rpEu.set(_D2R(pv.flex||0),_D2R(pv.rot||0),-_D2R(pv.incl||0),"YXZ"))}
     /* IK (0.76): ik:{pe_d:[x,y,z], mao_e:[x,y,z]…} — the ankle / wrist goes to that point (world metres), the knee / elbow
        bends just enough and the hip / shoulder turns toward it, keeping the bend's direction from the angles above; the
        foot stays flat on the floor (its rest orientation; {alvo:[…],giro:20} turns the toes out 20°) unless {alvo:[…],plano:false} */
     if(P&&P.ik)for(const [k,t] of Object.entries(P.ik)){const m=/^(pe|mao)_([de])$/.exec(k);if(!m||!t)continue;const sd=m[2],leg=m[1]==="pe";
       const T=new THREE.Vector3().fromArray(Array.isArray(t)?t:t.alvo);
-      const flat=leg&&!(t&&t.plano===false),qf=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),THREE.MathUtils.degToRad((t&&t.giro||0)*(sd==="d"?-1:1)));
-      const qk=flat?new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),THREE.MathUtils.degToRad(((t&&t.giro||0)-(t&&t.joelho||0))*(sd==="d"?-1:1)))
-        :(leg&&t&&t.joelho?wq(rig.G.pelve).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),THREE.MathUtils.degToRad(-t.joelho*(sd==="d"?-1:1)))):null);
-      const kw=qk?new THREE.Vector3().fromArray(rig.J["joelho_"+sd].mov.find(m=>m.id==="flex").eixo).normalize().applyQuaternion(qk):null;
+      const flat=leg&&!(t&&t.plano===false),qf=new THREE.Quaternion().setFromAxisAngle(Y,_D2R((t&&t.giro||0)*(sd==="d"?-1:1)));
+      const qk=flat?new THREE.Quaternion().setFromAxisAngle(Y,_D2R(((t&&t.giro||0)-(t&&t.joelho||0))*(sd==="d"?-1:1)))
+        :(leg&&t&&t.joelho?wq(rig.G.pelve).multiply(new THREE.Quaternion().setFromAxisAngle(Y,_D2R(-t.joelho*(sd==="d"?-1:1)))):null);
+      const kw=qk?rig.J["joelho_"+sd]._m.flex._ax.clone().applyQuaternion(qk):null;
       ik2(rig.G[(leg?"quadril_":"ombro_")+sd],rig.G[(leg?"joelho_":"cotovelo_")+sd],rig.G[(leg?"tornozelo_":"punho_")+sd],T,(leg?"joelho_":"cotovelo_")+sd,kw);
       if(flat)setWorldQ(rig.G["tornozelo_"+sd],qf);else if(leg&&t.q)setWorldQ(rig.G["tornozelo_"+sd],t.q)}  /* 1.00: q = the foot's world turn */
     /* the Articulações marks follow their joint */
-    const MK={pescoco:["C4"],toracica:["T6"],lombar:["L3"]};for(const k of ["ombro","cotovelo","punho","quadril","joelho","tornozelo"])MK[k]=[k+"_d",k+"_e"];
-    for(const g of jMarks){const id=(MK[g.userData.j]||[])[g.userData.i],G=id&&rig.G[id];if(!G)continue;G.updateWorldMatrix(true,false);G.getWorldPosition(g.position)}
+    for(const g of jMarks){const id=(rig.MK[g.userData.j]||[])[g.userData.i],G=id&&rig.G[id];if(!G)continue;G.updateWorldMatrix(true,false);G.getWorldPosition(g.position)}
     mamaSag();need=true}
   /* 1.02 (m): the ♀ breasts (rigid on the trunk) hung like cones with the chest facing the floor (push-up, plank). The part in
      front of the chest wall is pressed toward it, more the more the chest faces down (up to 30%) */
@@ -1557,7 +1579,11 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
      is where the bar must be, and the circle's axis is the bar's direction. Each pass: turn the forearm (pronation, the
      nearer of the two ways) so that axis lies along the bar/handle, then move the wrist target by what is still missing.
      0.83: any target point and handle direction per hand (barbell, dumbbells). */
-  function hook(sd){const a=jp("mcf3_"+sd),b=jp("ifp3_"+sd),c=jp("ifd3_"+sd),ab=b.clone().sub(a),ac=c.clone().sub(a),n=ab.clone().cross(ac),n2=n.lengthSq();
+  function hook(sd){const a0=rig.G["mcf3_"+sd],b0=rig.G["ifp3_"+sd],c0=rig.G["ifd3_"+sd];
+    if(c0&&b0&&a0&&c0.parent===b0&&b0.parent===a0){c0.updateWorldMatrix(true,false);
+      var a=new THREE.Vector3().setFromMatrixPosition(a0.matrixWorld),b=new THREE.Vector3().setFromMatrixPosition(b0.matrixWorld),c=new THREE.Vector3().setFromMatrixPosition(c0.matrixWorld)}
+    else{var a=jp("mcf3_"+sd),b=jp("ifp3_"+sd),c=jp("ifd3_"+sd)}
+    const ab=b.clone().sub(a),ac=c.clone().sub(a),n=ab.clone().cross(ac),n2=n.lengthSq();
     const ctr=a.clone().add(n.clone().cross(ab).multiplyScalar(ac.lengthSq()).add(ac.clone().cross(n).multiplyScalar(ab.lengthSq())).multiplyScalar(1/(2*n2)));
     return {c:ctr,ax:n.normalize()}}
   const X=new THREE.Vector3(1,0,0),Y=new THREE.Vector3(0,1,0),Z=new THREE.Vector3(0,0,1);
@@ -2327,8 +2353,38 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       for(let i=0;i<CLOUD.length;i+=3){const dx=CLOUD[i]-p.x,dy=CLOUD[i+1]-p.y,dz=CLOUD[i+2]-p.z,d=dx*dx+dy*dy+dz*dz;if(d<m)m=d}
       if(m>=R2)return;awayV.copy(p).sub(controls.target);const L=awayV.length()||1;awayV.multiplyScalar((R-Math.sqrt(m)+0.01)/L);p.add(awayV)}}
 
+  let warmed=null,warmBusy=false;
+  const swapIdm=on=>{
+    for(const o of meshes){if(on){o.userData.mat=o.material;o.material=o.userData.idm}else if(o.userData.mat)o.material=o.userData.mat}
+    for(const o of eqMeshes){if(on){o.userData.mat=o.material;o.material=o.userData.idm}else if(o.userData.mat)o.material=o.userData.mat}
+    for(const o of ghosts){if(on){o.userData.vis=o.visible;o.visible=false}else o.visible=o.userData.vis!==false}};
+  function warmAbort(){if(!warmBusy)return;warmBusy=false;swapIdm(false);motionStop(true);lastSz=null;need=false}
+  async function warm(){
+    await readyP;
+    if(!alive||!ready||MOT||box.offsetParent||warmed===curSex)return;
+    warmed=curSex;warmBusy=true;
+    const idleTick=()=>new Promise(r=>window.requestIdleCallback?requestIdleCallback(()=>r(),{timeout:1500}):setTimeout(r,50));
+    try{
+      const r=box.getBoundingClientRect();
+      if(!r.width||!r.height){renderer.setSize(4,4,false);camera.aspect=360/400;camera.updateProjectionMatrix()}
+      motionStart("supino",{play:false});frame(0);
+      await idleTick();
+      if(!alive||!warmBusy||box.offsetParent)return;
+      renderer.compile(scene,camera);
+      await idleTick();
+      if(!alive||!warmBusy||box.offsetParent)return;
+      swapIdm(true);
+      try{renderer.compile(scene,camera)}finally{swapIdm(false)}
+      renderer.compile(sepScene,sepCam);
+      await idleTick();
+      if(!alive||!warmBusy||box.offsetParent)return;
+      draw();
+      renderer.clear();
+    }finally{if(warmBusy){warmBusy=false;motionStop(true);lastSz=null;need=false}}}
+
   return {
     sync(s){state=s||{};paint()},
+    warm(){return warm()},
     /* which muscle is under this screen point (menu do botão direito / segurar) */
     pickAt(x,y){const k=ready?pick(x,y):null;return k&&!/^(osso|fundo|base|deco|tend|pele|pele_n|cabeca)$/.test(k)?k:null},
     view(v){view(v==="back"?"back":"front")},
@@ -2351,7 +2407,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     pose(P){rigPose(P)},rigReady(){return !!rig},
     /* 0.77: the exercise movement — motion("agach"|"terra"|"supino", {deep, play, speed}) → false if the body is not
        ready; motion(null) stops (back to the A pose and the usual framing); play(on), speed(0.5|1); still(u) = still frame */
-    motion(k,o){if(!k){motionStop();return true}return motionStart(k,o)},
+    motion(k,o){warmAbort();if(!k){motionStop();return true}return motionStart(k,o)},
     play(on){if(MOT){MOT.play=!!on;MOT.last=performance.now()}},speed(x){if(MOT)MOT.speed=x},orbit(deg){orbit(deg)},glow(){return MOT?MOT.glow:null},erro(){return MOT?MOT.err:false},
     camPos(){return camera.position.toArray()},
     still(u){if(MOT){MOT.play=false;MOT.t=timeAt(u,MOT.d.t);frame(u);glowStep()}},atTime(t){if(!MOT)return null;MOT.play=false;MOT.t=t;frame(phaseAt(t,MOT.d.t));glowStep();return {u:MOT.u,grip:MOT.grip,len:tlen(MOT.d.t)}},/* 1.21: a still frame at a time of the loop (volta/bs depend on it) */motionInfo(){return MOT?{key:MOT.key,var:MOT.var,play:MOT.play,speed:MOT.speed,u:MOT.u,t:MOT.t,bar:MOT.bar?MOT.bar.position.toArray():null,grip:MOT.grip,legGap:MOT.legs&&MOT.bar?MOT.bar.position.z-barClear(MOT,MOT.bar.position.y):null,step:stepAt(MOT.t,MOT.d.t),steps:MOT.d.t.length,T:MOT.d.t,err:MOT.err}:null},
