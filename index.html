@@ -470,6 +470,7 @@ html.noanim .v3hint{transition:none}
 .status{font-size:13px;color:var(--muted);line-height:1.4}
 .status b{color:var(--syn)}
 .link{border:0;background:none;padding:0;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#swap.link{display:inline-flex;align-items:center;min-height:44px;padding:6px 0;text-align:left}
 
 .ex{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;text-align:left;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .ex:hover{border-color:var(--muted)}
@@ -861,8 +862,8 @@ html.noanim .in-bars i{transition:none}
 .vars{grid-column:2 / span 2;display:grid;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 .vax{display:grid;gap:4px}
 .vlab{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--muted)}
-.vopts{display:flex;flex-wrap:wrap;gap:5px}
-.vopts button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:13px;line-height:1.2;cursor:pointer}
+.vopts{display:flex;flex-wrap:wrap;gap:6px}
+.vopts button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;min-height:40px;padding:8px 14px;display:inline-flex;align-items:center;font-size:13px;line-height:1.2;cursor:pointer}
 .vopts button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .vnotes{grid-column:2 / span 2;margin:6px 0 0;padding-left:18px;display:grid;gap:3px;font-size:13px;line-height:1.4;color:var(--ink)}
 .vpre{grid-column:2 / span 2;font-size:12px;color:var(--muted);margin-top:4px}
