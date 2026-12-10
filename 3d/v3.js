@@ -1649,7 +1649,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       const h=m.err?hangBar(m,(jp("ombro_d").z+jp("ombro_e").z)/2+0.02,!!d.floor):m.hang;return h.clone().lerp(m.belly,k)}
     if(d.bar==="press"){const y=m.low.y+(m.top.y-m.low.y)*sm(u),t=Math.min(1,Math.max(0,(u-0.45)/0.55));let z=m.low.z+(m.top.z-m.low.z)*sm(t);
       /* 0.99: the bar goes around the face (it touched the nose on the way up): in front of the face + 3,5 cm while it passes it */
-      if(m.face){const h=jp("cabeca"),fz=h.z+m.face.z+0.035,lo=h.y+m.face.lo,hi=h.y+m.face.hi,w=y<lo?Math.max(0,1-(lo-y)/0.04):y>hi?Math.max(0,1-(y-hi)/0.04):1;z=Math.max(z,z+(fz-z)*w)}
+      if(m.face){const h=jp("cabeca"),fz=h.z+m.face.z+0.035,lo=h.y+m.face.lo,hi=h.y+m.face.hi,w=sm(y<lo?Math.max(0,1-(lo-y)/0.08):y>hi?Math.max(0,1-(y-hi)/0.08):1);z=Math.max(z,z+(fz-z)*w)}/* T63: eased over 8 cm (was a straight 4 cm ramp: the bar jerked back past the forehead) */
       return new THREE.Vector3(0,y,z)}
     const k=sm(u),b=m.top.clone().lerp(m.low,k);b.z=m.top.z+(m.low.z-m.top.z)*Math.pow(u,0.7);return b}
   function dbAt(m,u){if(m.d.db==="hang"){/* hanging at the sides from the shoulders, a little out to clear the thighs */
