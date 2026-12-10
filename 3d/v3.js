@@ -1859,10 +1859,10 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
         P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+ys-c.y,P.pelve.pos[2]+zs-c.z]}}}
     else if(d.setup==="paralelas"){/* dips: bars along z at x = ±gx, high enough for the bent legs; the shoulders go from straight arms down */
       m.feet=null;pose0();const R0=jp("ombro_e").distanceTo(hook("e").c),dx=m.gx-Math.abs(jp("ombro_e").x),vr=Math.sqrt(Math.max(0.01,(R0*0.985)**2-dx*dx));
-      const H=d.cap?d.cap:d.parH?d.parH:Math.max(1.25,rig.C0["ombro_e"].y-vr+0.12);/* 1.40: parH = bars at that height (parallettes on the floor) */m.H=H;m.yt=H+vr;m.yb=H+0.07;if(m.err&&d.err.half)m.yb=m.yt+(m.yb-m.yt)*d.err.half;
+      const H=d.cap?d.cap:d.parH?d.parH:Math.max(1.25,rig.C0["ombro_e"].y-vr+0.12);/* 1.40: parH = bars at that height (parallettes on the floor) */m.H=H;m.yt=H+vr;m.yb=H+0.07;/* T63: the bottom of a dip is the upper arm level with the floor (shoulder about an elbow's height, a forearm above the hands), not the shoulders 7 cm over the bars: that folded the elbow ~150° and made the body jump */m.zb=-0.09;if(!d.cap&&!d.parH){const fa=rig.C0["cotovelo_e"].distanceTo(rig.C0["punho_e"]);m.yb=H+0.06+fa*0.9;m.zb=0.2}/* …and the chest goes forward of the hands (elbows back, ~90° at the bottom) */if(m.err&&d.err.half)m.yb=m.yt+(m.yb-m.yt)*d.err.half;
       /* 1.40: cap = captain's chair (pads at that height): forearms level on the pads, so the shoulders sit an upper arm above them and a forearm behind the hands, and stay put */
       if(d.parado)m.yb=m.yt;if(d.cap){const ua=rig.C0["ombro_e"].distanceTo(rig.C0["cotovelo_e"]),fa=rig.C0["cotovelo_e"].distanceTo(rig.C0["punho_e"])+0.06;m.yt=m.yb=H+0.05+ua*0.97;m.capZ=-fa}
-      m.solve=(m,u,P)=>{for(let it=0;it<3;it++){rigPose(P);const c=jp("ombro_d").add(jp("ombro_e")).multiplyScalar(0.5),ys=m.yt+(m.yb-m.yt)*sm(u),zs=d.cap?m.capZ:-0.02-0.07*sm(u);
+      m.solve=(m,u,P)=>{for(let it=0;it<3;it++){rigPose(P);const c=jp("ombro_d").add(jp("ombro_e")).multiplyScalar(0.5),ys=m.yt+(m.yb-m.yt)*sm(u),zs=d.cap?m.capZ:-0.02+(m.zb+0.02)*sm(u);
         P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]+ys-c.y,P.pelve.pos[2]+zs-c.z]}}}
     else if(d.setup==="brucos"){/* 1.17: prone on an incline bench — chest on the pad (eq banco_brucos), toes on the floor behind */
       m.feet=null;pose0();m.dy=(d.chaoY||0.02)-Math.min(toeTip("d").y,toeTip("e").y);pose0()}/* 1.20: chaoY = toes higher (reverse hyper swings them lower) */
