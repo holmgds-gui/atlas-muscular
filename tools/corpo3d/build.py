@@ -2,8 +2,10 @@
 # grouped by the Atlas keys, A-pose, Classic Physique (male) or female (SEX=f: wide hips, small waist, round glutes,
 # moderate thighs, narrower shoulders; breasts as a see-through aura, BREASTS=0 turns them off), solid skull with teeth (baked shadow), skin only on hands,
 # feet and the front of the neck (owner, nov/2026).
-# Needs: pip install trimesh fast_simplification scipy scikit-image (embree/pyembree speeds up the skull shadow) ; the BodyParts3D
+# Needs: pip install trimesh fast_simplification scipy scikit-image rtree embreex (embreex keeps the skull shadow in memory) ; the BodyParts3D
 #        STL folder in BP3D_STL (muscles, bones, skin FMA7163, the 28 teeth, and the eyeballs FMA12513) ; sel.tsv next to this file.
+#        The STL (FMA*/BP* names) come from github.com/Kevin-Mattheus-Moerman/BodyParts3D, assets/BodyParts3D_data/stl. On Windows
+#        run with PYTHONUTF8=1 (the rig json has non-ASCII signs). ~5 min per body; a rebuild matches the shipped body (2026-12-11).
 #        The glb has two heads: "osso" (skull, with "pele_n" = front of the neck) and "cabeca" (mannequin, 0.54); the app shows one.
 # Run:  BP3D_STL=/path/to/stl python3 build.py        ->  corpo.glb   + juntas.json
 #       BP3D_STL=/path/to/stl SEX=f python3 build.py  ->  corpo-f.glb + juntas-f.json
