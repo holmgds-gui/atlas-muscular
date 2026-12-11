@@ -16,6 +16,7 @@
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import {MeshoptDecoder} from "three/addons/libs/meshopt_decoder.module.js";/* T65: models stored with lossless EXT_meshopt_compression (tools/corpo3d/meshopt.mjs) */
 /* 0.80 (owner: "no supino o braço fica muito fino … está esticando muito"): dual-quaternion skinning. With the usual
    linear blend a part that twists (the forearm turning ~140° to hold the bar) or bends a lot (elbow, knee) shrinks — the
    "candy wrapper". Here each bone's matrix is turned into a dual quaternion (skinBody(): skeleton.update writes them
@@ -72,7 +73,7 @@ function getScene(file,onProg){
     if(r.body&&r.body.getReader){const rd=r.body.getReader(),ch=[];let got=0;
       for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;onProg&&onProg(Math.min(1,got/tot))}
       buf=await new Blob(ch).arrayBuffer()}else buf=await r.arrayBuffer();
-    return new Promise((ok,no)=>new GLTFLoader().parse(buf,"",g=>ok(g.scene),no))})().catch(e=>{delete SCN[file];throw e});
+    return new Promise((ok,no)=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(buf,"",g=>ok(g.scene),no))})().catch(e=>{delete SCN[file];throw e});
   return SCN[file]}
 export function mount(box, api){
   const canvas=document.createElement("canvas");canvas.className="v3c";box.prepend(canvas);
@@ -274,7 +275,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
   const mo=new MutationObserver(()=>{readColors();paint()});mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class","style"]});
   const mq=matchMedia("(prefers-color-scheme: dark)"),onMq=()=>{readColors();paint()};mq.addEventListener("change",onMq);
 
-  const FILES={m:["./corpo-14.glb","./juntas-4.json"],f:["./corpo-f-12.glb","./juntas-f-5.json"]};let loadN=0;
+  const FILES={m:["./corpo-15.glb","./juntas-4.json"],f:["./corpo-f-13.glb","./juntas-f-5.json"]};let loadN=0;
   async function load(sx){sx=sx==="f"?"f":"m";if(sx===curSex)return;curSex=sx;const my=++loadN,live=()=>alive&&my===loadN;
     fetch(new URL(FILES[sx][1],import.meta.url)).then(r=>r.json()).then(j=>{if(live()){clearJoints();addJoints(j)}}).catch(()=>{});
     const rp=fetch(new URL(RIGF[sx],import.meta.url)).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -336,7 +337,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
      "esq" = bone (ivory, baked shadow), "cart" = costal cartilages and intervertebral discs (bluish). Downloaded only when
      Raio-X or Esqueleto is chosen. Raio-X: the muscles turn glassy (front faces only, no depth write) and the deep
      filler/skull/tendon nodes of the body hide (the skeleton replaces them). Esqueleto: only the bones, with an outline. */
-  const SKF={m:"./ossos-3.glb",f:"./ossos-f-4.glb"},RIGF={m:"./rig-4.json",f:"./rig-f-4.json"};
+  const SKF={m:"./ossos-4.glb",f:"./ossos-f-5.glb"},RIGF={m:"./rig-4.json",f:"./rig-f-4.json"};
   const xrOn=()=>XR!=="off"&&!!bones&&bonesSex===curSex&&bonesVis;
   /* 0.78: since 0.76 the bone meshes live on the joints (attachBones), not under "bones": they are shown/hidden one by one
      (the 0.76/0.77 bug — bones stayed visible through the muscles after leaving Esqueleto/Raio-X) */
