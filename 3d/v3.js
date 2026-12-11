@@ -1068,7 +1068,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     escalador:{vars:{"v.cr":{b:{quadril_d:{flex:108,abd:-22,rot:-12},lombar:{rot:-10},toracica:{rot:-6}}}},setup:"flexao",hands:"chao",fixo:true,apoioPe:"e",gx:[0,0],
       a:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:0},cervical:{flex:-4},...both("quadril",{flex:0,abd:4}),...both("joelho",{flex:0}),...both("tornozelo",{flex:-25}),...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:40})},
       b:{pelve:{pos:[0,0,0],flex:80},coluna:{flex:2},cervical:{flex:-4},quadril_d:{flex:116,abd:4},joelho_d:{flex:140},quadril_e:{flex:0,abd:4},joelho_e:{flex:0},tornozelo_d:{flex:-40},tornozelo_e:{flex:-25},...both("ombro",{flex:85,abd:10,rot:0}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:40})},
-      ease:{"joelho_d.flex":u=>1-Math.pow(1-u,2.5)}/* T63: was min(1,u*1.7), a corner at u=0.59 that flicked the foot */,t:[[0.2,0],[0.5,1],[0.15,1],[0.5,0]],cam:[62,0.35,1.25,0.1],con:1,err:{a:{quadril_e:{flex:30,abd:4},quadril_d:{flex:30,abd:4},lombar:{flex:10}},b:{quadril_e:{flex:30,abd:4},lombar:{flex:12}}}},
+      ease:{"joelho_d.flex":u=>1-Math.pow(1-u,3.5)}/* T63: was min(1,u*1.7), a corner at u=0.59 that flicked the foot */,t:[[0.2,0],[0.5,1],[0.15,1],[0.5,0]],cam:[62,0.35,1.25,0.1],con:1,err:{a:{quadril_e:{flex:30,abd:4},quadril_d:{flex:30,abd:4},lombar:{flex:10}},b:{quadril_e:{flex:30,abd:4},lombar:{flex:12}}}},
     /* 1.16: bird dog — on hands and knees, the left arm reaches forward and the right leg back, both in line with the trunk.
        (quatro: quadril/ombro flex from the vertical.) Mistake: the leg going above the line and the back arching */
     birddog:{setup:"quatro",hands:"chao",gx:[0,0],
