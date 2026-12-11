@@ -2364,13 +2364,16 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     const sh=new THREE.Mesh(new THREE.PlaneGeometry(w,l),new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.set((b.min.x+b.max.x)/2,0.002,(b.min.z+b.max.z)/2);sh.renderOrder=-1;sh.name="sombra";m.g.add(sh);m.shadow=sh}
   function motionStop(keepCam){if(!MOT)return;clearEq();MOT=null;if(rig)rigPose({});if(!keepCam&&ready){lims();view(curV,false)}need=true}
 
+  let stillT=0,hiPR=false;
   renderer.setAnimationLoop(()=>{if(!box.offsetParent)return;   /* hidden (2D or another tab): no drawing */
     controls.enabled=!api.covered();
     if(MOT&&MOT.play){const now=performance.now(),dt=Math.min(0.1,(now-MOT.last)/1000);MOT.last=now;MOT.t+=dt*MOT.speed;frame(phaseAt(MOT.t,MOT.d.t));glowStep()}else if(MOT)MOT.last=performance.now();
     if(controls.update())need=true;
     /* the point it turns around stays near the middle of the body (owner 0.19: "mais centralizado") */
     const t=controls.target,c=MOT?t.clone().clamp(MOT.tgt.clone().subScalar(0.5),MOT.tgt.clone().addScalar(0.5)):t.clone().clamp(BB.min,BB.max);if(!MOT){c.x=Math.max(-BW*0.2,Math.min(BW*0.2,c.x));c.z=Math.max(-0.08,Math.min(0.08,c.z))}if(!c.equals(t)){camera.position.add(c.clone().sub(t));t.copy(c);need=true}
-    if(need){keepOut();need=false;draw()}});
+    /* T66: sharper when still — 3× screens (iPhone) draw at 3× once nothing has moved for 250 ms; any movement goes back to 2× (smooth) */
+    if(need){stillT=performance.now();if(hiPR){hiPR=false;renderer.setPixelRatio(Math.min(devicePixelRatio,2))}keepOut();need=false;draw()}
+    else if(!hiPR&&devicePixelRatio>2&&!(MOT&&MOT.play)&&performance.now()-stillT>250&&renderer.getPixelRatio()===Math.min(devicePixelRatio,2)){hiPR=true;renderer.setPixelRatio(Math.min(devicePixelRatio,3));keepOut();draw()}});
   /* owner: zoom must not go inside the body — if the camera gets closer than ~13 cm to the surface, it backs off */
   const camP=new THREE.Vector3(),awayV=new THREE.Vector3();
   function keepOut(){if(!CLOUD||MOT)return;const R=0.13,R2=R*R;
