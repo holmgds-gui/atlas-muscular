@@ -2,7 +2,7 @@
 
 App de academia (PWA) em pt/en/es, publicado pelo GitHub Pages: **https://holmgds-gui.github.io/atlas-muscular/**
 Repositório **holmgds-gui/atlas-muscular**. Use só a conta `holmgds-gui` (a conta `davigms-pve` **não** é do dono, não use).
-Versão atual no repositório: **`1.64`** (`sw.js`: `atlas-v1.64`, cache 3D `atlas-3d-13`).
+Versão atual no repositório: **`1.65`** (`sw.js`: `atlas-v1.65`, cache 3D `atlas-3d-14`).
 
 **Este arquivo é curto de propósito** (é relido a cada passo). Os detalhes de cada parte do app — nomes de funções, variáveis,
 chaves do `localStorage`, decisões e o porquê — ficam em **[docs/DETALHES.md](docs/DETALHES.md)**. Antes de mexer numa parte,
@@ -13,7 +13,7 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 
 - **Objetivo**: atlas anatômico interativo (2D/3D) com exercícios ranqueados por evidência científica, montagem/execução de treinos (Ao vivo), acompanhamento de volume/força/cardio e publicação multiplataforma (Web/PWA, Android, iOS e Windows).
 - **Frontend/PWA (sem bundler/build no root)**: HTML, CSS e JS vanilla concentrados em `index.html` (6.553 linhas) + visual padrão **Arena** (`design2.css`, `design2.js` via `html.d2`), offline via `sw.js` + `manifest.webmanifest`, fontes locais em `fonts/`: `Barlow`/`Barlow Condensed` (texto, títulos e botões) e `Big Shoulders Display` (números e etiquetas, desde a 0.96).
-- **Motor 3D**: `3d/v3.js` (ES module, Three.js `0.160.0` local em `vendor/three/` via `importmap`), modelos `.glb` e rig/juntas `.json` (`corpo-14.glb`, `corpo-f-12.glb`, `ossos-3.glb`, `ossos-f-4.glb`, `rig-4.json`, `rig-f-4.json`, `juntas-4.json`, `juntas-f-5.json`) gerados pelo pipeline Python em `tools/corpo3d/` sobre BodyParts3D.
+- **Motor 3D**: `3d/v3.js` (ES module, Three.js `0.160.0` local em `vendor/three/` via `importmap`), modelos `.glb` e rig/juntas `.json` (`corpo-15.glb`, `corpo-f-13.glb`, `ossos-4.glb`, `ossos-f-5.glb`, `rig-4.json`, `rig-f-4.json`, `juntas-4.json`, `juntas-f-5.json`) gerados pelo pipeline Python em `tools/corpo3d/` sobre BodyParts3D e comprimidos sem perda com meshopt (`tools/corpo3d/meshopt.mjs`, desde a 1.65).
 - **Conta e sync (opcional)**: `sync.js` (Firebase Auth Google + e-mail/senha e Firestore SDK `13.1.0`, offline via IndexedDB, leitura incremental por timestamp `t`; regras em `firestore.rules`).
 - **Empacotamento nativo**: **Android** via Capacitor `8.6.2` em `app/` (`com.muscleatlas.app`, workflow `.github/workflows/android.yml`); **Windows** via Electron `33.2.1` em `tools/desktop/` (`MuscleAtlas-Setup.exe`, workflow `.github/workflows/desktop.yml`).
 - **Conteúdo, geração e testes**: guias offline em `how/{pt,en,es}.json`; gerador Node de famílias em `tools/build.js` (`fam1.js`–`fam3.js`, `map.js`); testes E2E/segurança Playwright + Chromium em `tests/`.
@@ -43,7 +43,7 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 | `design2.css`, `design2.js` | Design "Arena" (padrão desde a 0.42) |
 | `sync.js` | Conta e sincronização (Firebase: login Google/e-mail + Firestore), carregado só por quem usa |
 | `sw.js` | Service worker (offline) e número da versão |
-| `3d/` | Boneco 3D (`v3.js` + modelos `corpo-14.glb`/`corpo-f-12.glb`, esqueletos `ossos-3.glb`/`ossos-f-4.glb`, articulações `rig-4.json`/`rig-f-4.json` gerados por `tools/corpo3d/build.py`; cabeça de manequim ou caveira; aparelhos e movimento dos exercícios em `MOV`) |
+| `3d/` | Boneco 3D (`v3.js` + modelos `corpo-15.glb`/`corpo-f-13.glb`, esqueletos `ossos-4.glb`/`ossos-f-5.glb`, articulações `rig-4.json`/`rig-f-4.json` gerados por `tools/corpo3d/build.py`; cabeça de manequim ou caveira; aparelhos e movimento dos exercícios em `MOV`) |
 | `how/` | "Como fazer" de cada exercício em pt/en/es (113 chaves em cada) |
 | `img/mov/` | Imagem parada de cada movimento (♂ `-m`, ♀ `-f`) da lista "Com movimento"; gerar com `node tools/miniaturas.js` |
 | `vendor/three/`, `fonts/` | Three.js `0.160.0` e fontes (Barlow, Barlow Condensed, Big Shoulders Display) servidos pelo próprio app |
