@@ -8,6 +8,7 @@
 # Run:  BP3D_STL=/path/to/stl python3 build.py        ->  corpo.glb   + juntas.json
 #       BP3D_STL=/path/to/stl SEX=f python3 build.py  ->  corpo-f.glb + juntas-f.json
 #       then  npx @gltf-transform/cli quantize corpo.glb ../../3d/corpo-N.glb  (and the same for the female body), and copy the
+#       (1.65) then  node tools/corpo3d/meshopt.mjs <quantized.glb> <final.glb>  (lossless meshopt; checks itself byte for byte) — the app needs it
 #       joints to ../../3d/juntas-N.json / juntas-f-N.json (new names = phones fetch them again)
 import trimesh, numpy as np, fast_simplification as fs, re, sys, os
 D=os.environ.get('BP3D_STL','').rstrip('/')+'/'
