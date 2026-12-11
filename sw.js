@@ -1,4 +1,4 @@
-const CACHE="atlas-v1.65";
+const CACHE="atlas-v1.66";
 /* the 3D body and Three.js are big and rarely change: they live in their own cache that survives app updates
    (a new model gets a new file name, corpo-14.glb / corpo-f-12.glb, and a new cache name, which drops the old model) */
 const C3D="atlas-3d-14";   // 1.65: corpo-15 / corpo-f-13 / ossos-4 / ossos-f-5 = the same models with lossless meshopt compression
