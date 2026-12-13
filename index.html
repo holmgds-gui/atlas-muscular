@@ -319,7 +319,7 @@ button:not(:disabled):not(.p-grab):not(.hpg-grab):not(.sh-grab):active,a.btn:act
 @keyframes swL{from{transform:translateX(var(--swf,100%))}to{transform:none}}@keyframes swR{from{transform:translateX(calc(-1 * var(--swf,100%)))}to{transform:none}}
 html.noanim *,html.noanim *::before,html.noanim *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 html.noanim button:active,html.noanim a:active,html.noanim [role="button"]:active,html.noanim summary:active{transform:none!important;filter:none!important}
-@media (prefers-reduced-motion:reduce){button:active,a:active,[role="button"]:active,summary:active{transform:none!important;transition:none!important}.view.tab-in,.view.sw-l,.view.sw-r,.cin,.modal:not([hidden]),.modal:not([hidden]) .sheet,.toast,.hpg:not([hidden]){animation:none!important}.modal.closing,.modal.closing .sheet,.seg .seg-th,.wkgrid,.rt-qd .chev,.rt-grp>summary .chev,.hpg-sh{transition:none!important}}
+@media (prefers-reduced-motion:reduce){button:active,a:active,[role="button"]:active,summary:active{transform:none!important;transition:none!important}.view.tab-in,.view.sw-l,.view.sw-r,.cin,.modal:not([hidden]),.modal:not([hidden]) .sheet,.toast,.hpg:not([hidden]){animation:none!important}.modal.closing,.modal.closing .sheet,.seg .seg-th,.btabs-th,.btabs button,.p-grab .pg-chev,.wkgrid,.rt-qd .chev,.rt-grp>summary .chev,.hpg-sh{transition:none!important}}
 @media (max-width:400px){header{gap:4px}.gear{width:44px;height:44px;margin-right:-4px}.sbtn{margin-right:0}.sfield input{padding-right:6px}}
 .results{position:absolute;left:0;right:0;top:calc(100% - 2px);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);max-height:60vh;overflow:auto;z-index:20}
 .results button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -674,7 +674,7 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
 /* phone: figure fills the screen until something is picked */
 @media (max-width:900px){
   #tab-atlas{display:flex;flex-direction:column;align-self:stretch;height:100%;overscroll-behavior-y:contain}
-  #tab-atlas .stage{flex:0 0 56%;min-height:0;transition:flex-basis .35s ease}
+  #tab-atlas .stage{flex:0 0 56%;min-height:0}
   #tab-atlas .panel{flex:1 1 0;min-height:0}
   #tab-atlas.idle .stage{flex-basis:calc(100% - 156px)}
   /* idle: title on its own line, then "Ver lista" with "🏃 Cardio" under it (owner) and "Montar treino" beside */
@@ -3583,69 +3583,86 @@ function sheetMove(d,far){const sel=(model==="art"?curJ:cur)||(cdOn?cdSel:null);
   if(grp&&grpUp){grpUp=false;return updateIdle()}
   if(sel&&!peek){peek=true;return render()}
   if(!sheetHid){sheetHid=true;render()}}
-$("pGrab").addEventListener("click",()=>{const up=$("tab-atlas").classList.contains("covered");sheetMove(up?"down":"up")});
-/* owner: the sheet follows the finger up and down (same feel as the side swipe). Past 45 px the move happens and
-   the header glides to its new place (FLIP); shorter, it springs back; with nothing to open/close it only stretches. */
-(()=>{const P=document.querySelector("#tab-atlas .panel"),B=$("body"),A=$("tab-atlas");let g=null;
+/* owner: the sheet follows the finger via GPU transform only (zero per-frame relayout); spring snap + flick + seamless FLIP on release or tap. */
+(()=>{const P=document.querySelector("#tab-atlas .panel"),B=$("body"),A=$("tab-atlas");let g=null,ft=0;
   const can=d=>{const item=(model==="art"?curJ:cur)||(cdOn?cdSel:null);if(build)return false;
     if(d==="up")return sheetHid||peek||(grp&&!grpUp)||(cdOn&&!cdUp&&!cdSel)||(!grp&&!cdOn&&!item&&!listOpen);
     return !sheetHid};
-  const noanim=()=>document.documentElement.classList.contains("noanim");
+  const noanim=()=>document.documentElement.classList.contains("noanim")||matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const clearFt=()=>{if(ft){clearTimeout(ft);ft=0}};
+  const flip=(run,rF0)=>{clearFt();
+    const head=P.querySelector(".p-head"),ST=A.querySelector(".stage"),wasCov=A.classList.contains("covered");
+    const rP=P.getBoundingClientRect(),rH=head.getBoundingClientRect(),rB=B.offsetParent?B.getBoundingClientRect():null,rS=ST.getBoundingClientRect();
+    run();
+    if(noanim())return;
+    const isCov=A.classList.contains("covered"),t=[];
+    if(!wasCov&&!isCov){const nP=P.getBoundingClientRect(),oP=rP.top-nP.top;if(Math.abs(oP)>=2)t.push([P,`translateY(${oP}px)`])}
+    else{
+      const nH=head.getBoundingClientRect(),oH=rH.top-nH.top;if(Math.abs(oH)>=2)t.push([head,`translateY(${oH}px)`]);
+      if(rB&&B.offsetParent){const nb=B.getBoundingClientRect(),oB=rB.top-nb.top;if(Math.abs(oB)>=2)t.push([B,`translateY(${oB}px)`])}
+    }
+    const nS=ST.getBoundingClientRect();
+    if(rF0&&g&&g.grow){const nF=g.grow.F.getBoundingClientRect();if(nF.height>20){const k=rF0.height/nF.height,cx=nF.left+nF.width/2-nS.left,cy=nF.top+nF.height/2-nS.top;
+      t.push([ST,`translate(${rF0.left+rF0.width/2-nS.left-k*cx}px,${rF0.top+rF0.height/2-nS.top-k*cy}px) scale(${k})`]);ST.style.transformOrigin="0 0"}}
+    else if(nS.width>20&&rS.width>20&&(Math.abs(nS.width-rS.width)>6||Math.abs(nS.top-rS.top)>6)){
+      const k=rS.height/nS.height,tx=rS.left+rS.width/2-nS.left-nS.width*k/2;t.push([ST,`translate(${tx}px,${rS.top-nS.top}px) scale(${k})`]);ST.style.transformOrigin="0 0"}
+    if(!t.length)return;
+    t.forEach(([x,tr])=>{x.style.transition="none";x.style.transform=tr});void head.offsetWidth;
+    t.forEach(([x])=>{x.style.transition="transform .38s var(--spring)";x.style.transform=""});
+    ft=setTimeout(()=>{ft=0;t.forEach(([x])=>{x.style.transition="";x.style.transformOrigin=""})},400)};
+  $("pGrab").addEventListener("click",()=>{const up=A.classList.contains("covered");buzz();flip(()=>sheetMove(up?"down":"up"))});
   P.addEventListener("touchstart",e=>{g=null;if(e.touches.length>1||!matchMedia("(max-width:900px)").matches)return;
     if(e.target.closest("input,select,textarea,.chips,.vopts,.ms-track,.seg")||(B.contains(e.target)&&B.scrollTop>0))return;
-    g={y0:e.touches[0].clientY,x0:e.touches[0].clientX,lock:null,dy:0,t:e.target,ly:e.touches[0].clientY,lt:Date.now(),v:0}},{passive:true});
+    clearFt();[P,P.querySelector(".p-head"),B,A.querySelector(".stage")].forEach(x=>{x.style.transition="";x.style.transform="";x.style.transformOrigin="";x.classList.remove("pdrag","ptall")});
+    P.style.removeProperty("--pt");P.style.removeProperty("--pd");
+    g={y0:e.touches[0].clientY,x0:e.touches[0].clientX,lock:null,dy:0,t:e.target,ly:e.touches[0].clientY,lt:Date.now(),v:0,winH:innerHeight}},{passive:true});
   P.addEventListener("touchmove",e=>{if(!g||e.touches.length>1)return;const dy=e.touches[0].clientY-g.y0,dx=e.touches[0].clientX-g.x0;
     if(!g.lock){if(Math.hypot(dx,dy)<10)return;
-      /* inside the list, only a pull down from the very top moves the sheet; pushing up just scrolls the list */
       if(Math.abs(dx)>Math.abs(dy)||(B.contains(g.t)&&dy<0&&A.classList.contains("covered"))){g.lock="no";return}
-      g.lock="v";g.els=A.classList.contains("covered")?[P.querySelector(".p-head"),B]:[P];g.els.forEach(x=>{x.style.transition="none";x.classList.add("pdrag")});
-      /* owner (0.38): pulling the sheet up over the big figure already shows the list, and the figure darkens behind */
-      /* any pull up over the big figure: the sheet grows with the finger (never a blank strip under it); from the hidden
-         sheet it comes back as it will be after (title), from the idle sheet the list is already there */
-      if(!A.classList.contains("covered")&&!build&&dy<0&&can("up")){g.pre=true;
+      g.lock="v";g.canUp=can("up");g.canDown=can("down");g.dimDenom=Math.max(200,A.clientHeight*.45);
+      g.els=A.classList.contains("covered")?[P.querySelector(".p-head"),B]:[P];g.els.forEach(x=>{x.style.transition="none";x.classList.add("pdrag")});
+      P.style.setProperty("--pd","100vh");
+      if(!A.classList.contains("covered")&&!build&&dy<0&&g.canUp){g.pre=true;
         const rP=P.getBoundingClientRect(),rA=A.getBoundingClientRect();
         P.style.setProperty("--pt",(rP.top-rA.top)+"px");P.classList.add("ptall");
         if(sheetHid){g.unhid=true;A.classList.remove("hid")}else if(A.classList.contains("idle"))A.classList.add("pre")}
-      /* owner (0.52): pulling the list down, the small figure in the corner grows with the finger toward its big size.
-         Its big place is measured by trying the next layout for a moment (no paint happens in between). */
-      if(A.classList.contains("covered")&&dy>0&&can("down")){const ST=A.querySelector(".stage"),F=figBoxEl(),a=ST.getBoundingClientRect(),aF=F.getBoundingClientRect(),sel=(model==="art"?curJ:cur)||(cdOn?"cardio":null)||(grp?"grp":null),idle=A.classList.contains("idle");
-        /* 0.82 (owner: "quando eu abaixar não fique tudo cortado, feio, e o boneco sem acompanhar"): Cardio/Exercícios go back
-           to the idle layout (big figure, low sheet), so that is the layout measured; the title also slides from its place
-           beside the small figure to its place on the low sheet, and the figure grows over the same distance the title travels */
+      if(A.classList.contains("covered")&&dy>0&&g.canDown){const ST=A.querySelector(".stage"),F=figBoxEl(),a=ST.getBoundingClientRect(),aF=F.getBoundingClientRect(),sel=(model==="art"?curJ:cur)||(cdOn?"cardio":null)||(grp?"grp":null),idle=A.classList.contains("idle");
         const HD=P.querySelector(".p-head"),aH=HD.getBoundingClientRect();
         A.classList.remove("covered");A.classList.toggle("idle",!sel||(cdOn&&!cdSel)||(grp&&!grpOpen&&!grpHi));const bF=F.getBoundingClientRect(),bH=HD.getBoundingClientRect();A.classList.add("covered");A.classList.toggle("idle",idle);
         if(bH.top-aH.top>40)g.head={el:HD,dx:bH.left-aH.left,D:bH.top-aH.top};
-        /* the figure itself (not the box around it, which also holds the buttons) goes from its small size to its big one */
         if(aF.height>20&&bF.height>aF.height+20){const K=bF.height/aF.height,rx=aF.left+aF.width/2-a.left,ry=aF.top+aF.height/2-a.top;
           g.grow={ST,F,K,D:g.head?Math.max(120,g.head.D*0.6):Math.max(120,bF.bottom-aF.bottom),tx:bF.left+bF.width/2-a.left-K*rx,ty:bF.top+bF.height/2-a.top-K*ry};
           ST.style.transition="none";ST.style.transformOrigin="0 0";ST.style.willChange="transform"}}}
-    if(g.lock!=="v")return;e.preventDefault();g.dy=dy;{const y=e.touches[0].clientY,now=Date.now();g.v=(y-g.ly)/Math.max(1,now-g.lt);g.ly=y;g.lt=now}
-    const m=can(dy<0?"up":"down")?dy:rubber(dy,90),th=g.head?Math.max(0,Math.min(1,m/g.head.D)):0;g.els.forEach(x=>{x.style.transform=g.head&&x===g.head.el?`translate(${g.head.dx*th}px,${m}px)`:`translateY(${m}px)`;x.style.setProperty("--pd",g.pre?"100vh":Math.max(0,-m)+"px")});
-    if(g.pre)stDim(Math.min(.6,.6*Math.max(0,-m)/(A.clientHeight*.45)),false,true);
+    if(g.lock!=="v")return;e.preventDefault();g.dy=dy;{const y=e.touches[0].clientY,now=Date.now(),dt=now-g.lt;if(dt>0){const iv=(y-g.ly)/dt;g.v=g.v?g.v*.45+iv*.55:iv;g.ly=y;g.lt=now}}
+    const allowed=dy<0?g.canUp:g.canDown,m=allowed?dy:rubber(dy,90),th=g.head?Math.max(0,Math.min(1,m/g.head.D)):0;
+    g.els.forEach(x=>{x.style.transform=g.head&&x===g.head.el?`translate(${g.head.dx*th}px,${m}px)`:`translateY(${m}px)`});
+    if(g.pre)stDim(Math.min(.6,.6*Math.max(0,-m)/g.dimDenom),false,true);
     if(g.grow){const G=g.grow,t=Math.max(0,Math.min(1,m/G.D)),k=1+(G.K-1)*t;G.ST.style.transform=`translate(${G.tx*t}px,${G.ty*t}px) scale(${k})`}},{passive:false});
   const unpre=back=>{A.classList.remove("pre");if(back&&g0unhid)A.classList.add("hid")};let g0unhid=false;
   const end=()=>{if(!g)return;const G=g;g=null;if(G.lock!=="v")return;const dy=G.dy,d=dy<0?"up":"down",v=Date.now()-G.lt>100?0:G.v;
-    const flick=Math.abs(dy)>14&&Math.abs(v)>.45&&Math.sign(v)===Math.sign(dy);
+    const flick=Math.abs(dy)>=12&&Math.abs(v)>.35&&Math.sign(v)===Math.sign(dy),allowed=d==="up"?G.canUp:G.canDown;
     const gr=G.grow&&G.grow.ST;
-    if((Math.abs(dy)<45&&!flick)||!can(d)){if(gr){gr.style.transition="transform .45s var(--ios)";gr.style.transform="";setTimeout(()=>{gr.style.transition="";gr.style.transformOrigin="";gr.style.willChange=""},460)}
-      G.els.forEach(x=>{x.style.transition="transform .45s var(--ios)";x.style.transform="";
-      setTimeout(()=>{x.style.transition="";x.classList.remove("pdrag","ptall");x.style.removeProperty("--pt");if(G.pre){g0unhid=!!G.unhid;unpre(true)}},460)});if(G.pre)stDim(0,true,true);return}
-    /* FLIP (owner 0.41: no jump on letting go): the title, the list and the figure glide from where they were to their new place */
-    const head=P.querySelector(".p-head"),ST=A.querySelector(".stage"),rH=head.getBoundingClientRect(),rB=B.offsetParent?B.getBoundingClientRect():null,rS=ST.getBoundingClientRect();
-    G.els.forEach(x=>{x.style.transition="none";x.style.transform="";x.classList.remove("pdrag","ptall");x.style.removeProperty("--pt")});if(G.pre){unpre();stDim(0,true,true)}
+    if((Math.abs(dy)<44&&!flick)||!allowed){
+      const finishCancel=()=>{G.els.forEach(x=>{x.style.transition="none";x.style.transform="";x.classList.remove("pdrag","ptall");x.style.removeProperty("--pt");x.style.removeProperty("--pd")});
+        if(gr){gr.style.transition="none";gr.style.transform="";gr.style.transformOrigin="";gr.style.willChange=""}
+        if(G.pre){g0unhid=!!G.unhid;unpre(true)}
+        void P.offsetWidth;
+        G.els.forEach(x=>x.style.transition="");if(gr)gr.style.transition=""};
+      if(noanim()){finishCancel();if(G.pre)stDim(0,false,true);return}
+      if(gr){gr.style.transition="transform .38s var(--spring)";gr.style.transform=""}
+      G.els.forEach(x=>{x.style.transition="transform .38s var(--spring)";x.style.transform=""});
+      if(G.pre)stDim(0,true,true);
+      ft=setTimeout(()=>{ft=0;finishCancel()},400);return}
     const rF=gr?G.grow.F.getBoundingClientRect():null;
-    if(gr){gr.style.transform="";gr.style.transformOrigin="";gr.style.willChange=""}
-    buzz();sheetMove(d,dy>innerHeight*.4);if(noanim())return;
-    const t=[];const oH=rH.top-head.getBoundingClientRect().top;if(Math.abs(oH)>=3)t.push([head,`translateY(${oH}px)`]);
-    if(rB&&B.offsetParent){const nb=B.getBoundingClientRect(),oB=rB.top-nb.top;if(Math.abs(oB)>=3)t.push([B,`translateY(${oB}px)`])}
-    const nS=ST.getBoundingClientRect();
-    if(gr){const nF=G.grow.F.getBoundingClientRect();if(nF.height>20){const k=rF.height/nF.height,cx=nF.left+nF.width/2-nS.left,cy=nF.top+nF.height/2-nS.top;
-      t.push([ST,`translate(${rF.left+rF.width/2-nS.left-k*cx}px,${rF.top+rF.height/2-nS.top-k*cy}px) scale(${k})`]);ST.style.transformOrigin="0 0"}}
-    else if(nS.width>20&&rS.width>20&&(Math.abs(nS.width-rS.width)>8||Math.abs(nS.top-rS.top)>8)){
-      const k=rS.height/nS.height,tx=rS.left+rS.width/2-nS.left-nS.width*k/2;t.push([ST,`translate(${tx}px,${rS.top-nS.top}px) scale(${k})`]);ST.style.transformOrigin="0 0"}   // same scale both ways: the figure never looks stretched
-    if(!t.length)return;
-    t.forEach(([x,tr])=>{x.style.transition="none";x.style.transform=tr});void head.offsetWidth;
-    t.forEach(([x])=>{x.style.transition="transform .5s var(--ios)";x.style.transform=""});setTimeout(()=>t.forEach(([x])=>{x.style.transition="";x.style.transformOrigin=""}),520)};
+    const oldG=g;g=G;
+    const runMove=()=>{
+      G.els.forEach(x=>{x.style.transition="none";x.style.transform="";x.classList.remove("pdrag","ptall");x.style.removeProperty("--pt");x.style.removeProperty("--pd")});
+      if(G.pre){unpre();stDim(0,true,true)}
+      if(gr){gr.style.transform="";gr.style.transformOrigin="";gr.style.willChange=""}
+      buzz();sheetMove(d,dy>G.winH*.4);
+    };
+    flip(runMove,rF);
+    g=oldG};
   P.addEventListener("touchend",end,{passive:true});P.addEventListener("touchcancel",end,{passive:true})})();
 
 /* ---------------------------------------------------------- search */
