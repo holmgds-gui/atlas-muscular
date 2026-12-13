@@ -149,7 +149,7 @@ html.d2 .inp:focus,html.d2 select:focus{outline:none;border-color:var(--target);
   html.d2 .btabs{position:fixed;left:6px;right:6px;bottom:calc(4px + env(safe-area-inset-bottom,0px));z-index:31;margin:0;padding:4px 6px 6px;border-radius:24px;border:0;background:none;box-shadow:none;transform-origin:50% 50%;will-change:transform}
   html.sa-ios.d2 .btabs{bottom:max(4px,calc(env(safe-area-inset-bottom,0px) - 20px))}
   html.d2 .btabs::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;border:1px solid color-mix(in srgb,var(--line2) 80%,transparent);background:var(--nav);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 10px 30px -12px rgba(0,0,0,.62);opacity:var(--bt-bg,1);transition:opacity .24s var(--out)}
-  html.d2 .btabs .p-grab{opacity:var(--bt-grab,1);transition:opacity .16s var(--out)}
+  html.d2 .btabs .p-grab{padding:32px 0 6px;gap:0;opacity:var(--bt-grab,1);transition:opacity .16s var(--out)}
   html.d2 .btabs button{position:relative;z-index:2;padding:6px 0 8px;gap:4px;border-radius:19px;font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--muted);transition:transform .38s var(--spring),color .22s}
   html.d2 .btabs button .bt-t{opacity:var(--bt-lbl,1);transition:opacity .18s var(--out)}
   html.d2 .btabs .btabs-th{position:absolute;top:18px;left:0;height:calc(100% - 24px);border-radius:19px;background:var(--chip);z-index:1;pointer-events:none;will-change:transform;transition:transform .4s var(--spring),opacity .18s var(--out)}
