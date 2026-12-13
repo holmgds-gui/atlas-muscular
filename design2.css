@@ -140,12 +140,19 @@ html.d2 .pill{font-family:var(--f-display);font-weight:800;letter-spacing:.1em;t
 html.d2 .inp,html.d2 select.inp,html.d2 select{background:var(--surface2);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
 html.d2 .inp:focus,html.d2 select:focus{outline:none;border-color:var(--target);box-shadow:0 0 0 3px color-mix(in srgb,var(--target) 22%,transparent)}
 
-/* ---------- barra de baixo: ilha flutuante de vidro ---------- */
+/* ---------- barra de baixo -> cabeçalho D2 + sinal S1 ---------- */
 @media (max-width:900px){
-  html.d2 .btabs{margin:0 6px 4px;border:1px solid color-mix(in srgb,var(--line2) 80%,transparent);border-radius:24px;background:var(--nav);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 10px 30px -12px rgba(0,0,0,.62);padding:5px 6px;position:relative;z-index:20}
-  html.sa-ios.d2 .btabs{margin-bottom:max(4px,calc(env(safe-area-inset-bottom,0px) - 20px))}
-  html.d2 .btabs button{position:relative;z-index:1;padding:10px 0 10px;gap:4px;border-radius:19px;font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--muted);transition:transform .38s var(--spring),color .22s}
-  html.d2 .btabs .btabs-th{position:absolute;top:5px;left:0;height:calc(100% - 10px);border-radius:19px;background:var(--chip);z-index:0;pointer-events:none;will-change:transform;transition:transform .4s var(--spring),opacity .18s var(--out)}
+  html.d2 header .brand{opacity:var(--bt-brand,1);transition:opacity .24s var(--out)}
+  html.nav-up.d2 header .brand{opacity:var(--bt-brand,0);pointer-events:none}
+  html.nav-up.d2:has(.search.open) header{z-index:35}
+  html.nav-up.d2:has(.search.open) .btabs{opacity:0;pointer-events:none}
+  html.d2 .btabs{position:fixed;left:6px;right:6px;bottom:calc(4px + env(safe-area-inset-bottom,0px));z-index:31;margin:0;padding:4px 6px 6px;border-radius:24px;border:0;background:none;box-shadow:none;transform-origin:50% 50%;will-change:transform}
+  html.sa-ios.d2 .btabs{bottom:max(4px,calc(env(safe-area-inset-bottom,0px) - 20px))}
+  html.d2 .btabs::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;border:1px solid color-mix(in srgb,var(--line2) 80%,transparent);background:var(--nav);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 10px 30px -12px rgba(0,0,0,.62);opacity:var(--bt-bg,1);transition:opacity .24s var(--out)}
+  html.d2 .btabs .p-grab{opacity:var(--bt-grab,1);transition:opacity .16s var(--out)}
+  html.d2 .btabs button{position:relative;z-index:2;padding:6px 0 8px;gap:4px;border-radius:19px;font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--muted);transition:transform .38s var(--spring),color .22s}
+  html.d2 .btabs button .bt-t{opacity:var(--bt-lbl,1);transition:opacity .18s var(--out)}
+  html.d2 .btabs .btabs-th{position:absolute;top:18px;left:0;height:calc(100% - 24px);border-radius:19px;background:var(--chip);z-index:1;pointer-events:none;will-change:transform;transition:transform .4s var(--spring),opacity .18s var(--out)}
   html.d2 .btabs.bdrag .btabs-th{transition:none}
   html.d2 .btabs button svg{transition:transform .45s var(--spring)}
   html.d2 .btabs button[aria-current="page"]{color:var(--ink);background:var(--chip)}
@@ -164,7 +171,15 @@ html.d2 .inp:focus,html.d2 select:focus{outline:none;border-color:var(--target);
   html.d2 .btabs button[aria-current="page"] svg.d2i .a{opacity:1}
   html.d2 .btabs button[aria-current="page"] svg.d2i .o{opacity:0}
   html.d2 .btabs button[aria-current="page"] svg.d2i{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--target) 55%,transparent))}
-  html.d2 .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  html.d2 .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+  /* estado nav-up: só os 4 ícones no lugar do logo à esquerda */
+  html.nav-up.d2 .btabs{left:8px;right:auto;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 9px);width:min(196px,calc(100vw - 148px));height:44px;padding:0;border-radius:14px;--bt-bg:0}
+  html.nav-up.d2 .btabs-th{top:0;height:100%;border-radius:14px}
+  html.nav-up.d2 .btabs button{padding:0;gap:0;border-radius:14px;justify-content:center;align-content:center;min-height:44px}
+  html.nav-up.d2 .btabs button .bt-t{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+  html.nav-up.d2 .btabs svg.d2i{width:25px;height:25px}
+  html.nav-up.d2 .btabs button[aria-current="page"] svg{transform:scale(1.06)}
+  html.nav-up.d2 .toast,html.nav-up.d2 .restpill{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 }
 html.d2 .toast{background:var(--ink);color:var(--bg);border-radius:14px;font-weight:600;box-shadow:0 18px 40px -14px rgba(0,0,0,.7)}
 
@@ -192,7 +207,6 @@ html.d2 #tab-atlas .p-top > div:first-child{border-left:3px solid var(--accent,v
 html.d2 #tab-atlas .p-top .eyebrow::before{display:none}
 @media (max-width:900px){
   html.d2 #tab-atlas .panel{background:var(--surface);border-top:1px solid var(--line);border-radius:26px 26px 0 0;box-shadow:0 -18px 40px -22px rgba(0,0,0,.8)}
-  html.d2 #tab-atlas.hid .panel{margin:0 6px 4px;border:1px solid var(--line2);border-radius:18px;box-shadow:0 6px 20px -10px rgba(0,0,0,.4)}
 }
 html.d2 .ms-track button{font-weight:900;font-style:italic;font-size:22px;letter-spacing:.06em}
 html.d2 .ms-track button[aria-pressed="true"]{color:var(--ink);text-shadow:none}
