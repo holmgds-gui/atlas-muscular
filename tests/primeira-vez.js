@@ -24,7 +24,7 @@ const vis = (p, id) => p.evaluate(id => !document.getElementById(id).hidden, id)
 
     ok(!(await vis(p, "intro")) && await vis(p, "login"), "Pular carrossel abre tela de login");
     const lgText = await p.textContent('[data-lg="skip"]');
-    ok(lgText.trim() === "Pular" && await p.locator('[data-lg="google"]').count() === 1 && await p.locator(".em-form").count() === 1, "Login mantém Google, e-mail e botão Pular");
+    ok(lgText.trim() === "Continuar sem conta" && await p.locator('[data-lg="google"]').count() === 1 && await p.locator(".em-form").count() === 1, "Login mantém Google, e-mail e botão Continuar sem conta");
     await p.click('[data-lg="skip"]');
     await p.waitForTimeout(250);
 
@@ -139,8 +139,8 @@ const vis = (p, id) => p.evaluate(id => !document.getElementById(id).hidden, id)
 
   // 3) Textos em EN e ES
   for (const [lang, skipTxt, laterTxt, saveTxt, goalTxt] of [
-    ["en", "Skip", "Do later", "Save plan & start", "Get stronger"],
-    ["es", "Saltar", "Luego", "Guardar plan y empezar", "Ganar fuerza"]
+    ["en", "Continue without an account", "Do later", "Save plan & start", "Get stronger"],
+    ["es", "Continuar sin cuenta", "Luego", "Guardar plan y empezar", "Ganar fuerza"]
   ]) {
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, locale: lang === "en" ? "en-US" : "es-ES" });
     const p = await ctx.newPage();
