@@ -227,12 +227,19 @@ details.how b{font-size:13px;color:var(--muted)}
 #tab-atlas #clear.xbtn::before{content:"";position:absolute;inset:9px 5px;border:1px solid var(--line);background:var(--bg);border-radius:8px;z-index:-1}
 .p-grab,.p-swipe{display:none}
 @media (max-width:900px){
-  /* owner: drag the panel instead of a "Ver lista" button */
-  .p-grab{display:flex;justify-content:center;align-items:center;width:100%;min-height:44px;border:0;background:none;padding:14px 0 25px;margin:-18px 0 -21px;cursor:grab;touch-action:none}
-  .p-grab i{width:42px;height:5px;border-radius:3px;background:var(--line)}
+  /* owner: full-width A3 handle replaces #pGrab */
+  .p-grab{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;height:44px;box-sizing:border-box;border:0;background:none;padding:0 4px;margin:0;cursor:grab;touch-action:none;color:var(--ink);font:600 14px/1.2 var(--f-body);text-align:left}
+  .p-grab .pg-lbl{display:inline-flex;align-items:center;gap:8px;min-width:0;flex:1;color:var(--muted);font-weight:500}
+  .p-grab.has-sel .pg-lbl{color:var(--ink);font-weight:600}
+  .p-grab .pg-lbl>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .p-grab .pg-dot{display:none;width:8px;height:8px;border-radius:50%;background:var(--target);flex:none}
+  .p-grab.has-sel .pg-dot{display:block}
+  .p-grab .pg-chev{width:15px;height:15px;flex:none;stroke:var(--muted);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--spring),stroke .2s}
+  .p-grab.has-sel .pg-chev{stroke:var(--ink)}
+  #tab-atlas:not(.hid) .p-grab .pg-chev{transform:rotate(180deg)}
   #listBtn{display:none!important}
   .p-swipe:not([hidden]){display:block;margin:4px 0 0;font-size:13px;color:var(--muted)}
-  #tab-atlas.covered .p-grab{justify-content:flex-start;padding-left:4px}
+  #tab-atlas.covered .p-grab{justify-content:space-between;padding:0 6px 0 2px}
   #tab-atlas .pdrag{position:relative;z-index:4;will-change:transform}#tab-atlas .panel.pdrag{overflow:visible;box-shadow:0 -8px 24px rgba(0,0,0,.18)}#tab-atlas .panel.pdrag.ptall{position:absolute;left:0;right:0;top:var(--pt);bottom:auto;height:100%}#tab-atlas .panel.pdrag::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--pd,100vh);background:var(--surface);z-index:-1}
 }
 .sh-grab{display:none}
@@ -246,7 +253,7 @@ details.how b{font-size:13px;color:var(--muted)}
 .ms-arr{border:0;background:none;color:var(--muted);font-size:24px;line-height:1;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;cursor:pointer}.ms-arr:disabled{opacity:.25;cursor:default}
 .ms-dots{grid-column:1/-1;display:flex;justify-content:center;gap:6px}.ms-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s}.ms-dots i.on{background:var(--target)}
 @media (max-width:900px){.modesw{width:100%}}
-@media (max-width:900px){#tab-atlas .p-head{position:relative}#tab-atlas #clear.xbtn{position:absolute;top:1px;right:max(7px,calc(env(safe-area-inset-right,0px) - 5px))}#tab-atlas .p-top:has(#clear:not([hidden])) > div:first-child{padding-right:40px}}
+@media (max-width:900px){#tab-atlas .p-head{position:relative}#tab-atlas #clear.xbtn{position:absolute;top:52px;right:max(7px,calc(env(safe-area-inset-right,0px) - 5px))}#tab-atlas .p-top:has(#clear:not([hidden])) > div:first-child{padding-right:40px}}
 .eqbtn{justify-self:start;min-height:44px;display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted);padding:5px 10px}.eqbtn b{color:var(--ink);font-weight:600}
 .tgl-det{font-size:13px;min-width:44px;min-height:44px;padding:9px 12px}
 .buildbar{display:flex;flex-direction:column;gap:6px;flex:none}
@@ -669,18 +676,20 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
   #tab-atlas{display:flex;flex-direction:column;align-self:stretch;height:100%;overscroll-behavior-y:contain}
   #tab-atlas .stage{flex:0 0 56%;min-height:0;transition:flex-basis .35s ease}
   #tab-atlas .panel{flex:1 1 0;min-height:0}
-  #tab-atlas.idle .stage{flex-basis:calc(100% - 140px)}
+  #tab-atlas.idle .stage{flex-basis:calc(100% - 156px)}
   /* idle: title on its own line, then "Ver lista" with "🏃 Cardio" under it (owner) and "Montar treino" beside */
   #tab-atlas.idle .p-top{flex-wrap:wrap;gap:6px 8px}#tab-atlas.idle .p-top > div:first-child{flex-basis:100%}
   #tab-atlas.idle .p-latin,#tab-atlas.idle .chips,#tab-atlas.idle .p-body{display:none}
-  #tab-atlas.idle .p-head{border-bottom:0;padding-block:10px}
+  #tab-atlas.idle .p-head{border-bottom:0;padding-block:4px 10px}
   #tab-atlas.idle .p-title{font-size:20px}
   /* owner: drag the sheet all the way down (or down once more) and it goes away; the figure takes the whole screen.
-     Only the handle stays at the bottom to pull it back up. */
-  #tab-atlas.hid .stage{flex-basis:calc(100% - 26px)}
+     Only the 44px A3 handle bar stays at the bottom above the menu. */
+  #tab-atlas.hid .stage{flex-basis:calc(100% - 48px)}
   #tab-atlas.hid .p-head > :not(.p-grab),#tab-atlas.hid .p-body{display:none!important}
   #tab-atlas.hid .p-head{padding:0;border-bottom:0}
-  #tab-atlas.hid .p-grab{margin:0;padding:10px 0 11px}
+  #tab-atlas.hid .p-grab{margin:0;padding:0 16px}
+  #tab-atlas:not(.hid) .p-head{padding-top:4px;gap:6px}
+  #tab-atlas:not(.hid) .p-grab{border-bottom:1px solid var(--line)}
   #tab-atlas.covered{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"fig head" "body body";background:var(--surface)}
   #tab-atlas.covered .stage{grid-area:fig;height:196px;align-self:start;cursor:zoom-in}
   #tab-atlas.covered .bar,#tab-atlas.covered .hint{display:none}
@@ -1263,7 +1272,7 @@ html.d2:not(#rd) .ms-track button{font-size:30px;line-height:1;padding:12px 0 8p
     </section>
     <aside class="panel">
       <div class="p-head">
-        <button class="p-grab" id="pGrab" aria-label="Arrastar painel" title="Arrastar painel"><i></i></button>
+        <button class="p-grab" id="pGrab" aria-label="Arrastar painel" title="Arrastar painel"><span class="pg-lbl"><i class="pg-dot" aria-hidden="true"></i><span id="pGrabTxt" data-notr>Detalhes</span></span><svg class="pg-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10L8 5.5L12.5 10"/></svg></button>
         <div class="p-top">
           <div>
             <div class="eyebrow-row"><div class="eyebrow" id="cat">Escolha um músculo</div><button class="help" data-help="atlas" aria-label="Sobre esta página" title="Sobre esta página">?</button></div>
@@ -3330,6 +3339,7 @@ function updateIdle(){
   /* the small figure enlarges on tap; the button only appears to shrink it back */
   const pb=$("peekBtn");pb.hidden=true;
   const sw=$("pSwipe");sw.hidden=(!!sel&&!cdLow&&!grpLow)||listOpen||!!build;sw.textContent=tx("↑ Arraste para cima para ver a lista","↑ Drag up to see the list","↑ Arrastra hacia arriba para ver la lista");pb.textContent=peek?"Diminuir boneco":"Ampliar boneco";
+  const pg=$("pGrab"),pgt=$("pGrabTxt");if(pg&&pgt){const raw=item&&$("title")?$("title").textContent.trim():tx("Detalhes","Details","Detalles"),lbl=typeof trStr==="function"?trStr(raw):raw;pg.classList.toggle("has-sel",!!item);if(pgt.textContent!==lbl)pgt.textContent=lbl}
 }
 function render(){renderPanel();updateIdle();buildBar()}
 function renderPanel(){

@@ -141,7 +141,8 @@ html.d2 .inp:focus,html.d2 select:focus{outline:none;border-color:var(--target);
 
 /* ---------- barra de baixo: ilha flutuante de vidro ---------- */
 @media (max-width:900px){
-  html.d2 .btabs{margin:0 8px 0;border:1px solid color-mix(in srgb,var(--line2) 80%,transparent);border-radius:24px;background:var(--nav);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 14px 40px -14px rgba(0,0,0,.65);padding:5px 6px;position:relative;z-index:20}
+  html.d2 .btabs{margin:0 6px 4px;border:1px solid color-mix(in srgb,var(--line2) 80%,transparent);border-radius:24px;background:var(--nav);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 10px 30px -12px rgba(0,0,0,.62);padding:5px 6px;position:relative;z-index:20}
+  html.sa-ios.d2 .btabs{margin-bottom:max(4px,calc(env(safe-area-inset-bottom,0px) - 20px))}
   html.d2 .btabs button{position:relative;padding:10px 0 10px;gap:4px;border-radius:19px;font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--muted);transition:color .25s,background-color .22s}
   html.d2 .btabs button svg{transition:transform .45s var(--spring)}
   html.d2 .btabs button[aria-current="page"]{color:var(--ink);background:var(--chip)}
@@ -164,7 +165,7 @@ html.d2 .toast{background:var(--ink);color:var(--bg);border-radius:14px;font-wei
 html.d2 .modal{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 html.d2 .sheet{background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;box-shadow:0 -20px 60px -20px rgba(0,0,0,.7)}
 @media (min-width:901px){html.d2 .sheet{border-radius:24px;border-bottom:1px solid var(--line)}}
-html.d2 .sh-grab i,html.d2 .p-grab i{background:var(--line2)!important;width:40px!important;height:5px!important;border-radius:3px!important}
+html.d2 .sh-grab i{background:var(--line2)!important;width:40px!important;height:5px!important;border-radius:3px!important}
 html.d2 .sheet-h h3,html.d2 .sheet-h b{font-family:var(--f-display);font-weight:800;font-style:italic;text-transform:uppercase;font-size:24px;letter-spacing:.01em}
 
 /* ---------- Atlas: holofote e piso de laboratório ---------- */
@@ -184,6 +185,7 @@ html.d2 #tab-atlas .p-top > div:first-child{border-left:3px solid var(--accent,v
 html.d2 #tab-atlas .p-top .eyebrow::before{display:none}
 @media (max-width:900px){
   html.d2 #tab-atlas .panel{background:var(--surface);border-top:1px solid var(--line);border-radius:26px 26px 0 0;box-shadow:0 -18px 40px -22px rgba(0,0,0,.8)}
+  html.d2 #tab-atlas.hid .panel{margin:0 6px 4px;border:1px solid var(--line2);border-radius:18px;box-shadow:0 6px 20px -10px rgba(0,0,0,.4)}
 }
 html.d2 .ms-track button{font-weight:900;font-style:italic;font-size:22px;letter-spacing:.06em}
 html.d2 .ms-track button[aria-pressed="true"]{color:var(--ink);text-shadow:none}
