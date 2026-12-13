@@ -711,6 +711,8 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
 .lg-s .in-logo{width:92px;height:92px}.lg-s .in-word{font-size:34px}
 .lg-g{width:100%;min-height:50px;justify-content:center;font-size:16px;border-radius:12px;background:#fff;color:#1F1F1F;border:1px solid #DADCE0}
 html.d2:not(#rd) #login .btn.lg-b,#login .btn.lg-b{width:100%;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:16px;border-radius:12px;background:var(--surface2);color:var(--ink);border:1px solid var(--line2);box-sizing:border-box}
+html.d2:not(#rd) #login .btn.lg-ap,#login .btn.lg-ap{background:#000;color:#fff;border:1px solid rgba(255,255,255,.22);opacity:.78;cursor:default}
+.lg-soon{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
 .lg-em-wrap{width:100%}.lg-em-wrap[hidden]{display:none}
 .em-form{display:grid;gap:10px;width:100%;text-align:left}
 .em-form input{width:100%;box-sizing:border-box;min-height:48px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
@@ -7058,12 +7060,15 @@ function askPw(){return new Promise(res=>{let done=false;const fin=v=>{if(!done)
   const t=setInterval(()=>{if($("gSheet").hidden){clearInterval(t);fin(null)}},400)})}
 let lgOn=false,lgT=0;
 const MICON=`<svg class="g-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>`;
+const AICON=`<svg class="g-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 1.63c0 1.14-.47 2.27-1.18 3.04-.75.83-1.97 1.47-3.17 1.38-.15-1.12.42-2.29 1.13-3.03.78-.82 2.09-1.42 3.22-1.39zm3.67 15.69c-.51 1.13-.75 1.63-1.41 2.63-.91 1.39-2.2 3.12-3.79 3.14-1.42.02-1.78-.91-3.7-.9-1.92.01-2.32.92-3.74.9-1.59-.02-2.81-1.57-3.72-2.96-2.55-3.88-2.81-8.43-1.24-10.84 1.12-1.72 2.89-2.73 4.55-2.73 1.7 0 2.77.93 4.17.93 1.36 0 2.19-.93 4.15-.93 1.48 0 3.05.81 4.16 2.2-3.65 2-3.06 7.21.57 8.56z"/></svg>`;
 function openLogin(wait){lgOn=true;syncLoad();
+  const isApple=/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent);
   $("lgBox").innerHTML=`<img class="in-logo" src="icon-512.png" alt=""><div class="in-word">MUSCLE <b>ATLAS</b></div>
     <h2 id="lgT">${tx("Entre na sua conta","Sign in to your account","Entra en tu cuenta")}</h2>
     <p>${tx("Seus treinos ficam salvos e aparecem no celular e no computador. É opcional.","Your workouts are saved and show up on your phone and computer. It's optional.","Tus entrenos quedan guardados y aparecen en el celular y en la computadora. Es opcional.")}</p>
     <div class="lg-wait" id="lgWait" hidden><span class="lg-spin"></span>${tx("Entrando e trazendo seus treinos…","Signing in and bringing your workouts…","Entrando y trayendo tus entrenos…")}</div>
     <div class="lg-f" id="lgF" style="display:contents">
+      ${isApple?`<button type="button" class="btn lg-b lg-ap" data-lg="apple" disabled aria-disabled="true">${AICON}<span>${tx("Entrar com Apple","Sign in with Apple","Iniciar sesión con Apple")}</span><small class="lg-soon">${tx("em breve","coming soon","próximamente")}</small></button>`:""}
       <button class="btn g-btn lg-b lg-g" data-lg="google">${GICON}${tx("Entrar com Google","Sign in with Google","Entrar con Google")}</button>
       <button type="button" class="btn lg-b lg-em" data-lg="email" aria-expanded="false">${MICON}${tx("Entrar com e-mail","Sign in with email","Entrar con correo")}</button>
       <div class="lg-em-wrap" id="lgEm" hidden>${emForm()}</div>
