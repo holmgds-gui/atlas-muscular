@@ -7311,20 +7311,42 @@ function setTab(t,skipAnim){
 function renderAch(){$("achBody").innerHTML=`<div class="page-h"><h2>${tx("Conquistas","Achievements","Logros")}<button class="help" data-help="ach" aria-label="Sobre esta página" title="Sobre esta página">?</button></h2></div>`+achHTML()}
 $("achBtn").addEventListener("click",()=>{if(tab!=="ach")buzz();setTab("ach");pageEnter()});
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{if(tab!==b.dataset.tab)buzz();setTab(b.dataset.tab);pageEnter()}));
-/* bottom bar: slide the finger along it to pick a page (owner, 0.39). The tab under the finger lights up as it passes
-   (same look as the chosen one, with a light buzz); lifting the finger opens that page. A plain tap works as before. */
-(()=>{const bar=document.querySelector(".btabs");if(!bar)return;let d=null;
-  const bs=()=>[...bar.querySelectorAll("[data-tab]")],at=x=>bs().find(b=>{const r=b.getBoundingClientRect();return x>=r.left&&x<r.right});
+/* bottom bar: single sliding pill (.btabs-th) with spring transition, follows finger smoothly on horizontal drag */
+(()=>{const bar=document.querySelector(".btabs");if(!bar)return;
+  const th=document.createElement("i");th.className="btabs-th";th.setAttribute("aria-hidden","true");th.hidden=true;bar.prepend(th);
+  const bs=()=>[...bar.querySelectorAll("[data-tab]")],curBtn=()=>bs().find(b=>b.getAttribute("aria-current")==="page");
   const show=b=>bs().forEach(x=>x.setAttribute("aria-current",x===b?"page":"false"));
-  bar.addEventListener("touchstart",e=>{d=e.touches.length===1?{x0:e.touches[0].clientX,y0:e.touches[0].clientY,on:false,cur:null}:null},{passive:true});
+  const reduced=()=>document.documentElement.classList.contains("noanim")||matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const place=(b,instant)=>{if(!b||!b.offsetWidth){bar.classList.remove("has-th");th.hidden=true;return}
+    const wasHid=th.hidden||!th._set;th._set=1;bar.classList.add("has-th");th.hidden=false;
+    const w=b.offsetWidth,x=b.offsetLeft;if(th._w!==w){th.style.width=w+"px";th._w=w}
+    if(wasHid||instant||reduced()){th.style.transition="none";th.style.transform=`translate3d(${x}px,0,0)`;void th.offsetWidth;th.style.transition="";return}
+    th.style.transform=`translate3d(${x}px,0,0)`};
+  place(curBtn(),true);
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(!bar.classList.contains("bdrag"))place(curBtn(),true)}).observe(bar);
+  new MutationObserver(()=>{if(!bar.classList.contains("bdrag"))place(curBtn())})
+    .observe(bar,{attributes:true,subtree:true,attributeFilter:["aria-current"]});
+  let d=null;
+  bar.addEventListener("touchstart",e=>{d=e.touches.length===1?{x0:e.touches[0].clientX,y0:e.touches[0].clientY,on:false,cur:curBtn()}:null},{passive:true});
   bar.addEventListener("touchmove",e=>{if(!d)return;const x=e.touches[0].clientX,dx=x-d.x0,dy=e.touches[0].clientY-d.y0;
-    if(!d.on){if(Math.abs(dx)<10)return;if(Math.abs(dy)>Math.abs(dx)){d=null;return}d.on=true;bar.classList.add("bdrag")}
-    e.preventDefault();const b=at(Math.max(bar.getBoundingClientRect().left+1,Math.min(bar.getBoundingClientRect().right-1,x)));
-    if(b&&b!==d.cur){d.cur=b;show(b);buzz()}},{passive:false});
+    if(!d.on){if(Math.abs(dx)<10)return;if(Math.abs(dy)>Math.abs(dx)){d=null;return}
+      const list=bs();if(!list.length){d=null;return}
+      const first=list[0],last=list[list.length-1],br=bar.getBoundingClientRect(),b0=d.cur||first;
+      place(b0,true);
+      d.on=true;d.minX=first.offsetLeft;d.maxX=last.offsetLeft;d.sx=b0.offsetLeft;d.pillW=th.offsetWidth||b0.offsetWidth;
+      d.barLeft=br.left;d.rects=list.map(b=>{const r=b.getBoundingClientRect();return{b,l:r.left,r:r.right}});
+      bar.classList.add("bdrag")}
+    e.preventDefault();
+    const raw=d.sx+dx,over=raw>d.maxX?raw-d.maxX:raw<d.minX?raw-d.minX:0;
+    const px=Math.max(d.minX,Math.min(d.maxX,raw))+Math.sign(over)*Math.min(18,Math.abs(over)*.3);
+    th.style.transform=`translate3d(${px}px,0,0)`;
+    const cx=d.barLeft+px+d.pillW/2,hit=d.rects.find(u=>cx>=u.l&&cx<u.r);
+    if(hit&&hit.b!==d.cur){d.cur=hit.b;show(hit.b);buzz()}},{passive:false});
   const end=()=>{if(!d)return;const D=d;d=null;bar.classList.remove("bdrag");if(!D.on)return;
-    if(D.cur){if(D.cur.dataset.tab!==tab){setTab(D.cur.dataset.tab);pageEnter()}else show(bs().find(b=>b.dataset.tab===tab))}};
+    if(D.cur&&D.cur.dataset.tab!==tab){setTab(D.cur.dataset.tab);pageEnter()}
+    else{const act=bs().find(b=>b.dataset.tab===tab);show(act);place(act)}};
   bar.addEventListener("touchend",e=>{const on=d&&d.on;end();if(on)e.preventDefault()},{passive:false});
-  bar.addEventListener("touchcancel",()=>{if(d&&d.on){d=null;bar.classList.remove("bdrag");show(bs().find(b=>b.dataset.tab===tab))}else d=null},{passive:true})})();
+  bar.addEventListener("touchcancel",()=>{if(d&&d.on){d=null;bar.classList.remove("bdrag");const act=bs().find(b=>b.dataset.tab===tab);show(act);place(act)}else d=null},{passive:true})})();
 /* light animation: when a page or sub-page opens, its cards rise in one after the other (not on every redraw) */
 function pageEnter(){if(document.documentElement.classList.contains("noanim"))return;const el=$("tab-"+tab);if(!el||tab==="atlas")return;
   const wrap=el.querySelector(".wrap");
