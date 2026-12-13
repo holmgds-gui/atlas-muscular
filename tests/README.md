@@ -67,12 +67,12 @@ Desde a 0.17 o app abre no 3D: os testes começam em 2D porque o `addInitScript`
 
 ## Conta e login com emulador do Firebase (Windows)
 
-`tests/conta.js` e `tests/login.js` usam o **Auth Emulator** (`127.0.0.1:9099`, projeto fictício `demo-atlas`) e a cópia local de `firebase@13.1.0` (`FIREBASE_DIR`). O emulador exige **JDK 11+** (no Windows com JRE 8 no `PATH`, aponte para `D:\dev\jdk-17` ou JDK 21).
+`tests/conta.js` e `tests/login.js` usam o **Auth Emulator** (`127.0.0.1:9099`, projeto fictício `demo-atlas`) e a cópia local de `firebase@13.1.0` (`FIREBASE_DIR`). O emulador exige **JDK 11+** (se o `java` do `PATH` for o 8, aponte o `JAVA_HOME` para um JDK 17 ou 21).
 
-Preparo único fora do repositório (ex.: `C:\Users\guigu\atlas-shots\t66`):
+Preparo único fora do repositório (ex.: `C:\firebase-teste`):
 
 ```powershell
-mkdir C:\Users\guigu\atlas-shots\t66; cd C:\Users\guigu\atlas-shots\t66
+mkdir C:\firebase-teste; cd C:\firebase-teste
 npm init -y
 npm i firebase@13.1.0 firebase-tools
 '{"emulators":{"auth":{"port":9099}}}' | Set-Content firebase.json
@@ -81,10 +81,10 @@ npm i firebase@13.1.0 firebase-tools
 Como rodar no Windows (PowerShell):
 
 ```powershell
-$env:JAVA_HOME = "D:\dev\jdk-17"
+$env:JAVA_HOME = "C:\caminho\do\jdk-17"
 $env:Path = "$env:JAVA_HOME\bin;" + $env:Path
 $env:NODE_PATH = "$env:APPDATA\npm\node_modules"
-$env:FIREBASE_DIR = "C:\Users\guigu\atlas-shots\t66\node_modules\firebase"
+$env:FIREBASE_DIR = "C:\firebase-teste\node_modules\firebase"
 # Se o ambiente restringir ~/.config/configstore/firebase-tools.json:
 # $env:XDG_CONFIG_HOME = "$env:TEMP\xdg-firebase"
 
@@ -92,7 +92,7 @@ $env:FIREBASE_DIR = "C:\Users\guigu\atlas-shots\t66\node_modules\firebase"
 py -m http.server 8765 --bind 127.0.0.1
 
 # Terminal 2 (ou em 1 comando via emulators:exec):
-cd C:\Users\guigu\atlas-shots\t66
+cd C:\firebase-teste
 npx firebase emulators:start --only auth --project demo-atlas
 
 # Terminal 3 (raiz do repo):
