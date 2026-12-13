@@ -7331,7 +7331,6 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
   const reduced=()=>de.classList.contains("noanim")||matchMedia("(prefers-reduced-motion:reduce)").matches;
   const isMob=()=>matchMedia("(max-width:900px)").matches;
   const isNavUp=()=>de.classList.contains("nav-up");
-  const canScroll=el=>!!el&&el.scrollHeight>el.clientHeight+24;
   const place=(b,instant)=>{if(!b||!b.offsetWidth){bar.classList.remove("has-th");th.hidden=true;return}
     const wasHid=th.hidden||!th._set;th._set=1;bar.classList.add("has-th");th.hidden=false;
     const w=b.offsetWidth,x=b.offsetLeft;if(th._w!==w){th.style.width=w+"px";th._w=w}
@@ -7408,22 +7407,7 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
 
   const pg=$("pGrab");
   if(pg)pg.addEventListener("click",()=>{
-    if(tab==="atlas"){if(window._t73AtlasDrag)window._t73AtlasDrag.tap();return}
-    const v=$("tab-"+tab);if(canScroll(v)){buzz();setNavUp(!isNavUp())}
-  });
-
-  // Scroll up/down detection on scrollable pages (.page tabs)
-  ["ficha","treino","prog","conf","ach"].forEach(k=>{
-    const el=$("tab-"+k);if(!el)return;
-    el._sy=0;el._sa=0;el._sd=0;
-    el.addEventListener("scroll",()=>{
-      if(tab!==k||!isMob())return;
-      const y=el.scrollTop,prev=el._sy||0,dir=y>prev?1:y<prev?-1:0;el._sy=y;
-      if(!dir)return;
-      if(dir!==el._sd){el._sd=dir;el._sa=prev}
-      if(dir===1&&y-el._sa>=24&&canScroll(el)){if(!isNavUp())setNavUp(true);el._sa=y}
-      else if(dir===-1&&(el._sa-y>=24||y<=2)){if(isNavUp())setNavUp(false);el._sa=y}
-    },{passive:true});
+    if(tab==="atlas"&&window._t73AtlasDrag)window._t73AtlasDrag.tap();
   });
 
   let d=null;
@@ -7438,8 +7422,7 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
       if(Math.hypot(dx,dy)<10)return;
       if(Math.abs(dy)>Math.abs(dx)){
         if(tab==="atlas"&&window._t73AtlasDrag){d.mode="vA";window._t73AtlasDrag.start(d.x0,d.y0,d.t,dy,x,y,e);return}
-        if(!isNavUp()&&dy<0&&canScroll($("tab-"+tab))){d.mode="vP";prepScrub(0)}
-        else{d=null;return}
+        d=null;return
       }else{
         const list=bs();if(!list.length){d=null;return}
         const first=list[0],last=list[list.length-1],br=bar.getBoundingClientRect(),b0=d.cur||first;
@@ -7450,10 +7433,6 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
       }
     }
     e.preventDefault();
-    if(d.mode==="vP"){
-      d.dy=dy;const now=Date.now(),dt=now-d.lt;if(dt>0){const iv=(y-d.ly)/dt;d.v=d.v?d.v*.45+iv*.55:iv;d.ly=y;d.lt=now}
-      scrub(Math.max(0,Math.min(1,-dy/160)));return;
-    }
     const raw=d.sx+dx,over=raw>d.maxX?raw-d.maxX:raw<d.minX?raw-d.minX:0;
     const px=Math.max(d.minX,Math.min(d.maxX,raw))+Math.sign(over)*Math.min(18,Math.abs(over)*.3);
     th.style.transform=`translate3d(${px}px,0,0)`;
@@ -7463,25 +7442,20 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
   const end=()=>{
     if(!d)return;const D=d;d=null;
     if(D.mode==="vA"){if(window._t73AtlasDrag)window._t73AtlasDrag.end();return}
-    if(D.mode==="vP"){
-      const v=Date.now()-D.lt>100?0:D.v,flick=D.dy<=-12&&v<-0.35;
-      if(D.dy<=-44||flick){buzz();setNavUp(true)}else cancelScrub();
-      return;
-    }
     bar.classList.remove("bdrag");if(D.mode!=="h")return;
     if(D.cur&&D.cur.dataset.tab!==tab){setTab(D.cur.dataset.tab);pageEnter()}
     else{const act=bs().find(b=>b.dataset.tab===tab);show(act);place(act)}
   };
   bar.addEventListener("touchend",e=>{const act=d&&d.mode;end();if(act==="h"&&e.cancelable)e.preventDefault()},{passive:false});
   bar.addEventListener("touchcancel",()=>{if(d&&d.mode==="vA"){d=null;if(window._t73AtlasDrag)window._t73AtlasDrag.end();return}
-    if(d&&d.mode==="vP"){d=null;cancelScrub();return}
     if(d&&d.mode==="h"){d=null;bar.classList.remove("bdrag");const act=bs().find(b=>b.dataset.tab===tab);show(act);place(act)}else d=null},{passive:true});
 
   // Expose tab sync for setTab
-  window._t73OnTab=(t,skip)=>{
+  /* owner: the menu only moves up on the Atlas (where the drag bar was); elsewhere it stays down and the grip hides */
+  const grip=t=>{if(pg)pg.style.visibility=t==="atlas"?"":"hidden"};grip(tab);
+  window._t73OnTab=(t,skip)=>{grip(t);
     if(t==="atlas"){syncAtlas(skip);return}
-    const v=$("tab-"+t);if(v){v._sy=v.scrollTop||0;v._sa=v._sy;v._sd=0}
-    if(isNavUp()&&!canScroll(v))setNavUp(false,skip);
+    setNavUp(false,skip);
   };
 })();
 /* light animation: when a page or sub-page opens, its cards rise in one after the other (not on every redraw) */
