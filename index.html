@@ -227,12 +227,19 @@ details.how b{font-size:13px;color:var(--muted)}
 #tab-atlas #clear.xbtn::before{content:"";position:absolute;inset:9px 5px;border:1px solid var(--line);background:var(--bg);border-radius:8px;z-index:-1}
 .p-grab,.p-swipe{display:none}
 @media (max-width:900px){
-  /* owner: drag the panel instead of a "Ver lista" button */
-  .p-grab{display:flex;justify-content:center;align-items:center;width:100%;min-height:44px;border:0;background:none;padding:14px 0 25px;margin:-18px 0 -21px;cursor:grab;touch-action:none}
-  .p-grab i{width:42px;height:5px;border-radius:3px;background:var(--line)}
+  /* owner: full-width A3 handle replaces #pGrab */
+  .p-grab{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;height:44px;box-sizing:border-box;border:0;background:none;padding:0 4px;margin:0;cursor:grab;touch-action:none;color:var(--ink);font:600 14px/1.2 var(--f-body);text-align:left}
+  .p-grab .pg-lbl{display:inline-flex;align-items:center;gap:8px;min-width:0;flex:1;color:var(--muted);font-weight:500}
+  .p-grab.has-sel .pg-lbl{color:var(--ink);font-weight:600}
+  .p-grab .pg-lbl>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .p-grab .pg-dot{display:none;width:8px;height:8px;border-radius:50%;background:var(--target);flex:none}
+  .p-grab.has-sel .pg-dot{display:block}
+  .p-grab .pg-chev{width:15px;height:15px;flex:none;stroke:var(--muted);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--spring),stroke .2s}
+  .p-grab.has-sel .pg-chev{stroke:var(--ink)}
+  #tab-atlas:not(.hid) .p-grab .pg-chev{transform:rotate(180deg)}
   #listBtn{display:none!important}
   .p-swipe:not([hidden]){display:block;margin:4px 0 0;font-size:13px;color:var(--muted)}
-  #tab-atlas.covered .p-grab{justify-content:flex-start;padding-left:4px}
+  #tab-atlas.covered .p-grab{justify-content:space-between;padding:0 6px 0 2px}
   #tab-atlas .pdrag{position:relative;z-index:4;will-change:transform}#tab-atlas .panel.pdrag{overflow:visible;box-shadow:0 -8px 24px rgba(0,0,0,.18)}#tab-atlas .panel.pdrag.ptall{position:absolute;left:0;right:0;top:var(--pt);bottom:auto;height:100%}#tab-atlas .panel.pdrag::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--pd,100vh);background:var(--surface);z-index:-1}
 }
 .sh-grab{display:none}
@@ -246,7 +253,7 @@ details.how b{font-size:13px;color:var(--muted)}
 .ms-arr{border:0;background:none;color:var(--muted);font-size:24px;line-height:1;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;cursor:pointer}.ms-arr:disabled{opacity:.25;cursor:default}
 .ms-dots{grid-column:1/-1;display:flex;justify-content:center;gap:6px}.ms-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s}.ms-dots i.on{background:var(--target)}
 @media (max-width:900px){.modesw{width:100%}}
-@media (max-width:900px){#tab-atlas .p-head{position:relative}#tab-atlas #clear.xbtn{position:absolute;top:1px;right:max(7px,calc(env(safe-area-inset-right,0px) - 5px))}#tab-atlas .p-top:has(#clear:not([hidden])) > div:first-child{padding-right:40px}}
+@media (max-width:900px){#tab-atlas .p-head{position:relative}#tab-atlas #clear.xbtn{position:absolute;top:52px;right:max(7px,calc(env(safe-area-inset-right,0px) - 5px))}#tab-atlas .p-top:has(#clear:not([hidden])) > div:first-child{padding-right:40px}}
 .eqbtn{justify-self:start;min-height:44px;display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted);padding:5px 10px}.eqbtn b{color:var(--ink);font-weight:600}
 .tgl-det{font-size:13px;min-width:44px;min-height:44px;padding:9px 12px}
 .buildbar{display:flex;flex-direction:column;gap:6px;flex:none}
@@ -312,7 +319,7 @@ button:not(:disabled):not(.p-grab):not(.hpg-grab):not(.sh-grab):active,a.btn:act
 @keyframes swL{from{transform:translateX(var(--swf,100%))}to{transform:none}}@keyframes swR{from{transform:translateX(calc(-1 * var(--swf,100%)))}to{transform:none}}
 html.noanim *,html.noanim *::before,html.noanim *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 html.noanim button:active,html.noanim a:active,html.noanim [role="button"]:active,html.noanim summary:active{transform:none!important;filter:none!important}
-@media (prefers-reduced-motion:reduce){button:active,a:active,[role="button"]:active,summary:active{transform:none!important;transition:none!important}.view.tab-in,.view.sw-l,.view.sw-r,.cin,.modal:not([hidden]),.modal:not([hidden]) .sheet,.toast,.hpg:not([hidden]){animation:none!important}.modal.closing,.modal.closing .sheet,.seg .seg-th,.wkgrid,.rt-qd .chev,.rt-grp>summary .chev,.hpg-sh{transition:none!important}}
+@media (prefers-reduced-motion:reduce){button:active,a:active,[role="button"]:active,summary:active{transform:none!important;transition:none!important}.view.tab-in,.view.sw-l,.view.sw-r,.cin,.modal:not([hidden]),.modal:not([hidden]) .sheet,.toast,.hpg:not([hidden]){animation:none!important}.modal.closing,.modal.closing .sheet,.seg .seg-th,.btabs-th,.btabs button,.p-grab .pg-chev,.wkgrid,.rt-qd .chev,.rt-grp>summary .chev,.hpg-sh{transition:none!important}}
 @media (max-width:400px){header{gap:4px}.gear{width:44px;height:44px;margin-right:-4px}.sbtn{margin-right:0}.sfield input{padding-right:6px}}
 .results{position:absolute;left:0;right:0;top:calc(100% - 2px);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);max-height:60vh;overflow:auto;z-index:20}
 .results button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -667,20 +674,22 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
 /* phone: figure fills the screen until something is picked */
 @media (max-width:900px){
   #tab-atlas{display:flex;flex-direction:column;align-self:stretch;height:100%;overscroll-behavior-y:contain}
-  #tab-atlas .stage{flex:0 0 56%;min-height:0;transition:flex-basis .35s ease}
+  #tab-atlas .stage{flex:0 0 56%;min-height:0}
   #tab-atlas .panel{flex:1 1 0;min-height:0}
-  #tab-atlas.idle .stage{flex-basis:calc(100% - 140px)}
+  #tab-atlas.idle .stage{flex-basis:calc(100% - 156px)}
   /* idle: title on its own line, then "Ver lista" with "🏃 Cardio" under it (owner) and "Montar treino" beside */
   #tab-atlas.idle .p-top{flex-wrap:wrap;gap:6px 8px}#tab-atlas.idle .p-top > div:first-child{flex-basis:100%}
   #tab-atlas.idle .p-latin,#tab-atlas.idle .chips,#tab-atlas.idle .p-body{display:none}
-  #tab-atlas.idle .p-head{border-bottom:0;padding-block:10px}
+  #tab-atlas.idle .p-head{border-bottom:0;padding-block:4px 10px}
   #tab-atlas.idle .p-title{font-size:20px}
   /* owner: drag the sheet all the way down (or down once more) and it goes away; the figure takes the whole screen.
-     Only the handle stays at the bottom to pull it back up. */
-  #tab-atlas.hid .stage{flex-basis:calc(100% - 26px)}
+     Only the 44px A3 handle bar stays at the bottom above the menu. */
+  #tab-atlas.hid .stage{flex-basis:calc(100% - 48px)}
   #tab-atlas.hid .p-head > :not(.p-grab),#tab-atlas.hid .p-body{display:none!important}
   #tab-atlas.hid .p-head{padding:0;border-bottom:0}
-  #tab-atlas.hid .p-grab{margin:0;padding:10px 0 11px}
+  #tab-atlas.hid .p-grab{margin:0;padding:0 16px}
+  #tab-atlas:not(.hid) .p-head{padding-top:4px;gap:6px}
+  #tab-atlas:not(.hid) .p-grab{border-bottom:1px solid var(--line)}
   #tab-atlas.covered{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"fig head" "body body";background:var(--surface)}
   #tab-atlas.covered .stage{grid-area:fig;height:196px;align-self:start;cursor:zoom-in}
   #tab-atlas.covered .bar,#tab-atlas.covered .hint{display:none}
@@ -1263,7 +1272,7 @@ html.d2:not(#rd) .ms-track button{font-size:30px;line-height:1;padding:12px 0 8p
     </section>
     <aside class="panel">
       <div class="p-head">
-        <button class="p-grab" id="pGrab" aria-label="Arrastar painel" title="Arrastar painel"><i></i></button>
+        <button class="p-grab" id="pGrab" aria-label="Arrastar painel" title="Arrastar painel"><span class="pg-lbl"><i class="pg-dot" aria-hidden="true"></i><span id="pGrabTxt" data-notr>Detalhes</span></span><svg class="pg-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10L8 5.5L12.5 10"/></svg></button>
         <div class="p-top">
           <div>
             <div class="eyebrow-row"><div class="eyebrow" id="cat">Escolha um músculo</div><button class="help" data-help="atlas" aria-label="Sobre esta página" title="Sobre esta página">?</button></div>
@@ -3330,6 +3339,7 @@ function updateIdle(){
   /* the small figure enlarges on tap; the button only appears to shrink it back */
   const pb=$("peekBtn");pb.hidden=true;
   const sw=$("pSwipe");sw.hidden=(!!sel&&!cdLow&&!grpLow)||listOpen||!!build;sw.textContent=tx("↑ Arraste para cima para ver a lista","↑ Drag up to see the list","↑ Arrastra hacia arriba para ver la lista");pb.textContent=peek?"Diminuir boneco":"Ampliar boneco";
+  const pg=$("pGrab"),pgt=$("pGrabTxt");if(pg&&pgt){const raw=item&&$("title")?$("title").textContent.trim():tx("Detalhes","Details","Detalles"),lbl=typeof trStr==="function"?trStr(raw):raw;pg.classList.toggle("has-sel",!!item);if(pgt.textContent!==lbl)pgt.textContent=lbl}
 }
 function render(){renderPanel();updateIdle();buildBar()}
 function renderPanel(){
@@ -3573,69 +3583,86 @@ function sheetMove(d,far){const sel=(model==="art"?curJ:cur)||(cdOn?cdSel:null);
   if(grp&&grpUp){grpUp=false;return updateIdle()}
   if(sel&&!peek){peek=true;return render()}
   if(!sheetHid){sheetHid=true;render()}}
-$("pGrab").addEventListener("click",()=>{const up=$("tab-atlas").classList.contains("covered");sheetMove(up?"down":"up")});
-/* owner: the sheet follows the finger up and down (same feel as the side swipe). Past 45 px the move happens and
-   the header glides to its new place (FLIP); shorter, it springs back; with nothing to open/close it only stretches. */
-(()=>{const P=document.querySelector("#tab-atlas .panel"),B=$("body"),A=$("tab-atlas");let g=null;
+/* owner: the sheet follows the finger via GPU transform only (zero per-frame relayout); spring snap + flick + seamless FLIP on release or tap. */
+(()=>{const P=document.querySelector("#tab-atlas .panel"),B=$("body"),A=$("tab-atlas");let g=null,ft=0;
   const can=d=>{const item=(model==="art"?curJ:cur)||(cdOn?cdSel:null);if(build)return false;
     if(d==="up")return sheetHid||peek||(grp&&!grpUp)||(cdOn&&!cdUp&&!cdSel)||(!grp&&!cdOn&&!item&&!listOpen);
     return !sheetHid};
-  const noanim=()=>document.documentElement.classList.contains("noanim");
+  const noanim=()=>document.documentElement.classList.contains("noanim")||matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const clearFt=()=>{if(ft){clearTimeout(ft);ft=0}};
+  const flip=(run,rF0)=>{clearFt();
+    const head=P.querySelector(".p-head"),ST=A.querySelector(".stage"),wasCov=A.classList.contains("covered");
+    const rP=P.getBoundingClientRect(),rH=head.getBoundingClientRect(),rB=B.offsetParent?B.getBoundingClientRect():null,rS=ST.getBoundingClientRect();
+    run();
+    if(noanim())return;
+    const isCov=A.classList.contains("covered"),t=[];
+    if(!wasCov&&!isCov){const nP=P.getBoundingClientRect(),oP=rP.top-nP.top;if(Math.abs(oP)>=2)t.push([P,`translateY(${oP}px)`])}
+    else{
+      const nH=head.getBoundingClientRect(),oH=rH.top-nH.top;if(Math.abs(oH)>=2)t.push([head,`translateY(${oH}px)`]);
+      if(rB&&B.offsetParent){const nb=B.getBoundingClientRect(),oB=rB.top-nb.top;if(Math.abs(oB)>=2)t.push([B,`translateY(${oB}px)`])}
+    }
+    const nS=ST.getBoundingClientRect();
+    if(rF0&&g&&g.grow){const nF=g.grow.F.getBoundingClientRect();if(nF.height>20){const k=rF0.height/nF.height,cx=nF.left+nF.width/2-nS.left,cy=nF.top+nF.height/2-nS.top;
+      t.push([ST,`translate(${rF0.left+rF0.width/2-nS.left-k*cx}px,${rF0.top+rF0.height/2-nS.top-k*cy}px) scale(${k})`]);ST.style.transformOrigin="0 0"}}
+    else if(nS.width>20&&rS.width>20&&(Math.abs(nS.width-rS.width)>6||Math.abs(nS.top-rS.top)>6)){
+      const k=rS.height/nS.height,tx=rS.left+rS.width/2-nS.left-nS.width*k/2;t.push([ST,`translate(${tx}px,${rS.top-nS.top}px) scale(${k})`]);ST.style.transformOrigin="0 0"}
+    if(!t.length)return;
+    t.forEach(([x,tr])=>{x.style.transition="none";x.style.transform=tr});void head.offsetWidth;
+    t.forEach(([x])=>{x.style.transition="transform .38s var(--spring)";x.style.transform=""});
+    ft=setTimeout(()=>{ft=0;t.forEach(([x])=>{x.style.transition="";x.style.transformOrigin=""})},400)};
+  $("pGrab").addEventListener("click",()=>{const up=A.classList.contains("covered");buzz();flip(()=>sheetMove(up?"down":"up"))});
   P.addEventListener("touchstart",e=>{g=null;if(e.touches.length>1||!matchMedia("(max-width:900px)").matches)return;
     if(e.target.closest("input,select,textarea,.chips,.vopts,.ms-track,.seg")||(B.contains(e.target)&&B.scrollTop>0))return;
-    g={y0:e.touches[0].clientY,x0:e.touches[0].clientX,lock:null,dy:0,t:e.target,ly:e.touches[0].clientY,lt:Date.now(),v:0}},{passive:true});
+    clearFt();[P,P.querySelector(".p-head"),B,A.querySelector(".stage")].forEach(x=>{x.style.transition="";x.style.transform="";x.style.transformOrigin="";x.classList.remove("pdrag","ptall")});
+    P.style.removeProperty("--pt");P.style.removeProperty("--pd");
+    g={y0:e.touches[0].clientY,x0:e.touches[0].clientX,lock:null,dy:0,t:e.target,ly:e.touches[0].clientY,lt:Date.now(),v:0,winH:innerHeight}},{passive:true});
   P.addEventListener("touchmove",e=>{if(!g||e.touches.length>1)return;const dy=e.touches[0].clientY-g.y0,dx=e.touches[0].clientX-g.x0;
     if(!g.lock){if(Math.hypot(dx,dy)<10)return;
-      /* inside the list, only a pull down from the very top moves the sheet; pushing up just scrolls the list */
       if(Math.abs(dx)>Math.abs(dy)||(B.contains(g.t)&&dy<0&&A.classList.contains("covered"))){g.lock="no";return}
-      g.lock="v";g.els=A.classList.contains("covered")?[P.querySelector(".p-head"),B]:[P];g.els.forEach(x=>{x.style.transition="none";x.classList.add("pdrag")});
-      /* owner (0.38): pulling the sheet up over the big figure already shows the list, and the figure darkens behind */
-      /* any pull up over the big figure: the sheet grows with the finger (never a blank strip under it); from the hidden
-         sheet it comes back as it will be after (title), from the idle sheet the list is already there */
-      if(!A.classList.contains("covered")&&!build&&dy<0&&can("up")){g.pre=true;
+      g.lock="v";g.canUp=can("up");g.canDown=can("down");g.dimDenom=Math.max(200,A.clientHeight*.45);
+      g.els=A.classList.contains("covered")?[P.querySelector(".p-head"),B]:[P];g.els.forEach(x=>{x.style.transition="none";x.classList.add("pdrag")});
+      P.style.setProperty("--pd","100vh");
+      if(!A.classList.contains("covered")&&!build&&dy<0&&g.canUp){g.pre=true;
         const rP=P.getBoundingClientRect(),rA=A.getBoundingClientRect();
         P.style.setProperty("--pt",(rP.top-rA.top)+"px");P.classList.add("ptall");
         if(sheetHid){g.unhid=true;A.classList.remove("hid")}else if(A.classList.contains("idle"))A.classList.add("pre")}
-      /* owner (0.52): pulling the list down, the small figure in the corner grows with the finger toward its big size.
-         Its big place is measured by trying the next layout for a moment (no paint happens in between). */
-      if(A.classList.contains("covered")&&dy>0&&can("down")){const ST=A.querySelector(".stage"),F=figBoxEl(),a=ST.getBoundingClientRect(),aF=F.getBoundingClientRect(),sel=(model==="art"?curJ:cur)||(cdOn?"cardio":null)||(grp?"grp":null),idle=A.classList.contains("idle");
-        /* 0.82 (owner: "quando eu abaixar não fique tudo cortado, feio, e o boneco sem acompanhar"): Cardio/Exercícios go back
-           to the idle layout (big figure, low sheet), so that is the layout measured; the title also slides from its place
-           beside the small figure to its place on the low sheet, and the figure grows over the same distance the title travels */
+      if(A.classList.contains("covered")&&dy>0&&g.canDown){const ST=A.querySelector(".stage"),F=figBoxEl(),a=ST.getBoundingClientRect(),aF=F.getBoundingClientRect(),sel=(model==="art"?curJ:cur)||(cdOn?"cardio":null)||(grp?"grp":null),idle=A.classList.contains("idle");
         const HD=P.querySelector(".p-head"),aH=HD.getBoundingClientRect();
         A.classList.remove("covered");A.classList.toggle("idle",!sel||(cdOn&&!cdSel)||(grp&&!grpOpen&&!grpHi));const bF=F.getBoundingClientRect(),bH=HD.getBoundingClientRect();A.classList.add("covered");A.classList.toggle("idle",idle);
         if(bH.top-aH.top>40)g.head={el:HD,dx:bH.left-aH.left,D:bH.top-aH.top};
-        /* the figure itself (not the box around it, which also holds the buttons) goes from its small size to its big one */
         if(aF.height>20&&bF.height>aF.height+20){const K=bF.height/aF.height,rx=aF.left+aF.width/2-a.left,ry=aF.top+aF.height/2-a.top;
           g.grow={ST,F,K,D:g.head?Math.max(120,g.head.D*0.6):Math.max(120,bF.bottom-aF.bottom),tx:bF.left+bF.width/2-a.left-K*rx,ty:bF.top+bF.height/2-a.top-K*ry};
           ST.style.transition="none";ST.style.transformOrigin="0 0";ST.style.willChange="transform"}}}
-    if(g.lock!=="v")return;e.preventDefault();g.dy=dy;{const y=e.touches[0].clientY,now=Date.now();g.v=(y-g.ly)/Math.max(1,now-g.lt);g.ly=y;g.lt=now}
-    const m=can(dy<0?"up":"down")?dy:rubber(dy,90),th=g.head?Math.max(0,Math.min(1,m/g.head.D)):0;g.els.forEach(x=>{x.style.transform=g.head&&x===g.head.el?`translate(${g.head.dx*th}px,${m}px)`:`translateY(${m}px)`;x.style.setProperty("--pd",g.pre?"100vh":Math.max(0,-m)+"px")});
-    if(g.pre)stDim(Math.min(.6,.6*Math.max(0,-m)/(A.clientHeight*.45)),false,true);
+    if(g.lock!=="v")return;e.preventDefault();g.dy=dy;{const y=e.touches[0].clientY,now=Date.now(),dt=now-g.lt;if(dt>0){const iv=(y-g.ly)/dt;g.v=g.v?g.v*.45+iv*.55:iv;g.ly=y;g.lt=now}}
+    const allowed=dy<0?g.canUp:g.canDown,m=allowed?dy:rubber(dy,90),th=g.head?Math.max(0,Math.min(1,m/g.head.D)):0;
+    g.els.forEach(x=>{x.style.transform=g.head&&x===g.head.el?`translate(${g.head.dx*th}px,${m}px)`:`translateY(${m}px)`});
+    if(g.pre)stDim(Math.min(.6,.6*Math.max(0,-m)/g.dimDenom),false,true);
     if(g.grow){const G=g.grow,t=Math.max(0,Math.min(1,m/G.D)),k=1+(G.K-1)*t;G.ST.style.transform=`translate(${G.tx*t}px,${G.ty*t}px) scale(${k})`}},{passive:false});
   const unpre=back=>{A.classList.remove("pre");if(back&&g0unhid)A.classList.add("hid")};let g0unhid=false;
   const end=()=>{if(!g)return;const G=g;g=null;if(G.lock!=="v")return;const dy=G.dy,d=dy<0?"up":"down",v=Date.now()-G.lt>100?0:G.v;
-    const flick=Math.abs(dy)>14&&Math.abs(v)>.45&&Math.sign(v)===Math.sign(dy);
+    const flick=Math.abs(dy)>=12&&Math.abs(v)>.35&&Math.sign(v)===Math.sign(dy),allowed=d==="up"?G.canUp:G.canDown;
     const gr=G.grow&&G.grow.ST;
-    if((Math.abs(dy)<45&&!flick)||!can(d)){if(gr){gr.style.transition="transform .45s var(--ios)";gr.style.transform="";setTimeout(()=>{gr.style.transition="";gr.style.transformOrigin="";gr.style.willChange=""},460)}
-      G.els.forEach(x=>{x.style.transition="transform .45s var(--ios)";x.style.transform="";
-      setTimeout(()=>{x.style.transition="";x.classList.remove("pdrag","ptall");x.style.removeProperty("--pt");if(G.pre){g0unhid=!!G.unhid;unpre(true)}},460)});if(G.pre)stDim(0,true,true);return}
-    /* FLIP (owner 0.41: no jump on letting go): the title, the list and the figure glide from where they were to their new place */
-    const head=P.querySelector(".p-head"),ST=A.querySelector(".stage"),rH=head.getBoundingClientRect(),rB=B.offsetParent?B.getBoundingClientRect():null,rS=ST.getBoundingClientRect();
-    G.els.forEach(x=>{x.style.transition="none";x.style.transform="";x.classList.remove("pdrag","ptall");x.style.removeProperty("--pt")});if(G.pre){unpre();stDim(0,true,true)}
+    if((Math.abs(dy)<44&&!flick)||!allowed){
+      const finishCancel=()=>{G.els.forEach(x=>{x.style.transition="none";x.style.transform="";x.classList.remove("pdrag","ptall");x.style.removeProperty("--pt");x.style.removeProperty("--pd")});
+        if(gr){gr.style.transition="none";gr.style.transform="";gr.style.transformOrigin="";gr.style.willChange=""}
+        if(G.pre){g0unhid=!!G.unhid;unpre(true)}
+        void P.offsetWidth;
+        G.els.forEach(x=>x.style.transition="");if(gr)gr.style.transition=""};
+      if(noanim()){finishCancel();if(G.pre)stDim(0,false,true);return}
+      if(gr){gr.style.transition="transform .38s var(--spring)";gr.style.transform=""}
+      G.els.forEach(x=>{x.style.transition="transform .38s var(--spring)";x.style.transform=""});
+      if(G.pre)stDim(0,true,true);
+      ft=setTimeout(()=>{ft=0;finishCancel()},400);return}
     const rF=gr?G.grow.F.getBoundingClientRect():null;
-    if(gr){gr.style.transform="";gr.style.transformOrigin="";gr.style.willChange=""}
-    buzz();sheetMove(d,dy>innerHeight*.4);if(noanim())return;
-    const t=[];const oH=rH.top-head.getBoundingClientRect().top;if(Math.abs(oH)>=3)t.push([head,`translateY(${oH}px)`]);
-    if(rB&&B.offsetParent){const nb=B.getBoundingClientRect(),oB=rB.top-nb.top;if(Math.abs(oB)>=3)t.push([B,`translateY(${oB}px)`])}
-    const nS=ST.getBoundingClientRect();
-    if(gr){const nF=G.grow.F.getBoundingClientRect();if(nF.height>20){const k=rF.height/nF.height,cx=nF.left+nF.width/2-nS.left,cy=nF.top+nF.height/2-nS.top;
-      t.push([ST,`translate(${rF.left+rF.width/2-nS.left-k*cx}px,${rF.top+rF.height/2-nS.top-k*cy}px) scale(${k})`]);ST.style.transformOrigin="0 0"}}
-    else if(nS.width>20&&rS.width>20&&(Math.abs(nS.width-rS.width)>8||Math.abs(nS.top-rS.top)>8)){
-      const k=rS.height/nS.height,tx=rS.left+rS.width/2-nS.left-nS.width*k/2;t.push([ST,`translate(${tx}px,${rS.top-nS.top}px) scale(${k})`]);ST.style.transformOrigin="0 0"}   // same scale both ways: the figure never looks stretched
-    if(!t.length)return;
-    t.forEach(([x,tr])=>{x.style.transition="none";x.style.transform=tr});void head.offsetWidth;
-    t.forEach(([x])=>{x.style.transition="transform .5s var(--ios)";x.style.transform=""});setTimeout(()=>t.forEach(([x])=>{x.style.transition="";x.style.transformOrigin=""}),520)};
+    const oldG=g;g=G;
+    const runMove=()=>{
+      G.els.forEach(x=>{x.style.transition="none";x.style.transform="";x.classList.remove("pdrag","ptall");x.style.removeProperty("--pt");x.style.removeProperty("--pd")});
+      if(G.pre){unpre();stDim(0,true,true)}
+      if(gr){gr.style.transform="";gr.style.transformOrigin="";gr.style.willChange=""}
+      buzz();sheetMove(d,dy>G.winH*.4);
+    };
+    flip(runMove,rF);
+    g=oldG};
   P.addEventListener("touchend",end,{passive:true});P.addEventListener("touchcancel",end,{passive:true})})();
 
 /* ---------------------------------------------------------- search */
@@ -7284,20 +7311,42 @@ function setTab(t,skipAnim){
 function renderAch(){$("achBody").innerHTML=`<div class="page-h"><h2>${tx("Conquistas","Achievements","Logros")}<button class="help" data-help="ach" aria-label="Sobre esta página" title="Sobre esta página">?</button></h2></div>`+achHTML()}
 $("achBtn").addEventListener("click",()=>{if(tab!=="ach")buzz();setTab("ach");pageEnter()});
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{if(tab!==b.dataset.tab)buzz();setTab(b.dataset.tab);pageEnter()}));
-/* bottom bar: slide the finger along it to pick a page (owner, 0.39). The tab under the finger lights up as it passes
-   (same look as the chosen one, with a light buzz); lifting the finger opens that page. A plain tap works as before. */
-(()=>{const bar=document.querySelector(".btabs");if(!bar)return;let d=null;
-  const bs=()=>[...bar.querySelectorAll("[data-tab]")],at=x=>bs().find(b=>{const r=b.getBoundingClientRect();return x>=r.left&&x<r.right});
+/* bottom bar: single sliding pill (.btabs-th) with spring transition, follows finger smoothly on horizontal drag */
+(()=>{const bar=document.querySelector(".btabs");if(!bar)return;
+  const th=document.createElement("i");th.className="btabs-th";th.setAttribute("aria-hidden","true");th.hidden=true;bar.prepend(th);
+  const bs=()=>[...bar.querySelectorAll("[data-tab]")],curBtn=()=>bs().find(b=>b.getAttribute("aria-current")==="page");
   const show=b=>bs().forEach(x=>x.setAttribute("aria-current",x===b?"page":"false"));
-  bar.addEventListener("touchstart",e=>{d=e.touches.length===1?{x0:e.touches[0].clientX,y0:e.touches[0].clientY,on:false,cur:null}:null},{passive:true});
+  const reduced=()=>document.documentElement.classList.contains("noanim")||matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const place=(b,instant)=>{if(!b||!b.offsetWidth){bar.classList.remove("has-th");th.hidden=true;return}
+    const wasHid=th.hidden||!th._set;th._set=1;bar.classList.add("has-th");th.hidden=false;
+    const w=b.offsetWidth,x=b.offsetLeft;if(th._w!==w){th.style.width=w+"px";th._w=w}
+    if(wasHid||instant||reduced()){th.style.transition="none";th.style.transform=`translate3d(${x}px,0,0)`;void th.offsetWidth;th.style.transition="";return}
+    th.style.transform=`translate3d(${x}px,0,0)`};
+  place(curBtn(),true);
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(!bar.classList.contains("bdrag"))place(curBtn(),true)}).observe(bar);
+  new MutationObserver(()=>{if(!bar.classList.contains("bdrag"))place(curBtn())})
+    .observe(bar,{attributes:true,subtree:true,attributeFilter:["aria-current"]});
+  let d=null;
+  bar.addEventListener("touchstart",e=>{d=e.touches.length===1?{x0:e.touches[0].clientX,y0:e.touches[0].clientY,on:false,cur:curBtn()}:null},{passive:true});
   bar.addEventListener("touchmove",e=>{if(!d)return;const x=e.touches[0].clientX,dx=x-d.x0,dy=e.touches[0].clientY-d.y0;
-    if(!d.on){if(Math.abs(dx)<10)return;if(Math.abs(dy)>Math.abs(dx)){d=null;return}d.on=true;bar.classList.add("bdrag")}
-    e.preventDefault();const b=at(Math.max(bar.getBoundingClientRect().left+1,Math.min(bar.getBoundingClientRect().right-1,x)));
-    if(b&&b!==d.cur){d.cur=b;show(b);buzz()}},{passive:false});
+    if(!d.on){if(Math.abs(dx)<10)return;if(Math.abs(dy)>Math.abs(dx)){d=null;return}
+      const list=bs();if(!list.length){d=null;return}
+      const first=list[0],last=list[list.length-1],br=bar.getBoundingClientRect(),b0=d.cur||first;
+      place(b0,true);
+      d.on=true;d.minX=first.offsetLeft;d.maxX=last.offsetLeft;d.sx=b0.offsetLeft;d.pillW=th.offsetWidth||b0.offsetWidth;
+      d.barLeft=br.left;d.rects=list.map(b=>{const r=b.getBoundingClientRect();return{b,l:r.left,r:r.right}});
+      bar.classList.add("bdrag")}
+    e.preventDefault();
+    const raw=d.sx+dx,over=raw>d.maxX?raw-d.maxX:raw<d.minX?raw-d.minX:0;
+    const px=Math.max(d.minX,Math.min(d.maxX,raw))+Math.sign(over)*Math.min(18,Math.abs(over)*.3);
+    th.style.transform=`translate3d(${px}px,0,0)`;
+    const cx=d.barLeft+px+d.pillW/2,hit=d.rects.find(u=>cx>=u.l&&cx<u.r);
+    if(hit&&hit.b!==d.cur){d.cur=hit.b;show(hit.b);buzz()}},{passive:false});
   const end=()=>{if(!d)return;const D=d;d=null;bar.classList.remove("bdrag");if(!D.on)return;
-    if(D.cur){if(D.cur.dataset.tab!==tab){setTab(D.cur.dataset.tab);pageEnter()}else show(bs().find(b=>b.dataset.tab===tab))}};
+    if(D.cur&&D.cur.dataset.tab!==tab){setTab(D.cur.dataset.tab);pageEnter()}
+    else{const act=bs().find(b=>b.dataset.tab===tab);show(act);place(act)}};
   bar.addEventListener("touchend",e=>{const on=d&&d.on;end();if(on)e.preventDefault()},{passive:false});
-  bar.addEventListener("touchcancel",()=>{if(d&&d.on){d=null;bar.classList.remove("bdrag");show(bs().find(b=>b.dataset.tab===tab))}else d=null},{passive:true})})();
+  bar.addEventListener("touchcancel",()=>{if(d&&d.on){d=null;bar.classList.remove("bdrag");const act=bs().find(b=>b.dataset.tab===tab);show(act);place(act)}else d=null},{passive:true})})();
 /* light animation: when a page or sub-page opens, its cards rise in one after the other (not on every redraw) */
 function pageEnter(){if(document.documentElement.classList.contains("noanim"))return;const el=$("tab-"+tab);if(!el||tab==="atlas")return;
   const wrap=el.querySelector(".wrap");
