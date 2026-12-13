@@ -26,7 +26,7 @@ let s=await st();console.log(th,'início',JSON.stringify(s));if(!s.idle||!s.hint
 await p.screenshot({path:`${OUT}/arrastar-${th}-0.png`});
 await drag('#pGrab',-120);await p.waitForTimeout(400);s=await st();console.log(' ↑',JSON.stringify(s));if(!s.list||!s.cov)bad++;
 await p.screenshot({path:`${OUT}/arrastar-${th}-1-lista.png`});
-await drag('#pGrab',120);await p.waitForTimeout(400);s=await st();console.log(' ↓',JSON.stringify(s));if(s.list||!s.idle)bad++;
+await drag('#tab-atlas .p-head',120);await p.waitForTimeout(400);s=await st();console.log(' ↓',JSON.stringify(s));if(s.list||!s.idle)bad++;
 // a muscle: covered; down shows the figure big; up brings the list back
 await p.evaluate(()=>selectMuscle('peito_medial'));await p.waitForTimeout(400);s=await st();if(!s.cov)bad++;
 await drag('#body',140);await p.waitForTimeout(400);s=await st();console.log(' músculo ↓',JSON.stringify(s));if(s.cov||!s.peek)bad++;
@@ -37,7 +37,7 @@ await drag('#body',-140);await p.waitForTimeout(300);s=await st();if(!s.cov)bad+
 await p.tap('#clear');await p.waitForTimeout(300);
 // groups: up covers, down uncovers
 await p.evaluate(()=>setMode('grp'));await p.waitForTimeout(400);await drag('#pGrab',-120);await p.waitForTimeout(400);await drag('#pGrab',-120);await p.waitForTimeout(400);s=await st();/* 1.27: Grupos abre com o boneco sozinho; 2 puxões até a lista */console.log(' grupos ↑',JSON.stringify(s));if(!s.cov)bad++;
-await drag('#pGrab',120);await p.waitForTimeout(400);s=await st();if(s.cov)bad++;
+await drag('#tab-atlas .p-head',120);await p.waitForTimeout(400);s=await st();if(s.cov)bad++;
 await p.evaluate(()=>setMode('mus'));await p.waitForTimeout(300);
 // owner: down once more (or all the way) hides the sheet and the figure takes the whole screen
 const hid=()=>p.evaluate(()=>{const a=document.getElementById('tab-atlas'),st=a.querySelector('.stage').getBoundingClientRect(),pn=a.querySelector('.panel').getBoundingClientRect();return {hid:a.classList.contains('hid'),stage:Math.round(st.height),panel:Math.round(pn.height),peek,cov:a.classList.contains('covered')}});
@@ -45,7 +45,7 @@ await drag('#pGrab',120);await p.waitForTimeout(500);let H=await hid();console.l
 await p.screenshot({path:`${OUT}/arrastar-${th}-3-tela-cheia.png`});
 await drag('#pGrab',-120);await p.waitForTimeout(500);H=await hid();console.log(' ↑ volta',JSON.stringify(H));if(H.hid)bad++;
 await p.evaluate(()=>selectMuscle('peito_medial'));await p.waitForTimeout(400);
-await drag('#pGrab',500);await p.waitForTimeout(500);H=await hid();console.log(' músculo ↓ até o fim',JSON.stringify(H));if(!H.hid||H.cov)bad++;
+await drag('#tab-atlas .p-head',500);await p.waitForTimeout(500);H=await hid();console.log(' músculo ↓ até o fim',JSON.stringify(H));if(!H.hid||H.cov)bad++;
 await drag('#pGrab',-120);await p.waitForTimeout(500);H=await hid();console.log(' ↑',JSON.stringify(H));if(H.hid||!H.peek)bad++;
 await drag('#pGrab',120);await p.waitForTimeout(500);H=await hid();console.log(' ↓ de novo',JSON.stringify(H));if(!H.hid)bad++;
 await p.tap('#pGrab');await p.waitForTimeout(400);H=await hid();if(H.hid)bad++;
