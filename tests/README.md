@@ -65,6 +65,42 @@ node tests/i18n-coleta.js pt && node tests/i18n-coleta.js en && node tests/i18n-
 
 Desde a 0.17 o app abre no 3D: os testes começam em 2D porque o `addInitScript` grava `fig:"2d"` no `atlas-conf` (o `tres-d.js` usa `"both"`). Em teste novo, copie essa linha.
 
+## Conta e login com emulador do Firebase (Windows)
+
+`tests/conta.js` e `tests/login.js` usam o **Auth Emulator** (`127.0.0.1:9099`, projeto fictício `demo-atlas`) e a cópia local de `firebase@13.1.0` (`FIREBASE_DIR`). O emulador exige **JDK 11+** (no Windows com JRE 8 no `PATH`, aponte para `D:\dev\jdk-17` ou JDK 21).
+
+Preparo único fora do repositório (ex.: `C:\Users\guigu\atlas-shots\t66`):
+
+```powershell
+mkdir C:\Users\guigu\atlas-shots\t66; cd C:\Users\guigu\atlas-shots\t66
+npm init -y
+npm i firebase@13.1.0 firebase-tools
+'{"emulators":{"auth":{"port":9099}}}' | Set-Content firebase.json
+```
+
+Como rodar no Windows (PowerShell):
+
+```powershell
+$env:JAVA_HOME = "D:\dev\jdk-17"
+$env:Path = "$env:JAVA_HOME\bin;" + $env:Path
+$env:NODE_PATH = "$env:APPDATA\npm\node_modules"
+$env:FIREBASE_DIR = "C:\Users\guigu\atlas-shots\t66\node_modules\firebase"
+# Se o ambiente restringir ~/.config/configstore/firebase-tools.json:
+# $env:XDG_CONFIG_HOME = "$env:TEMP\xdg-firebase"
+
+# Terminal 1 (raiz do repo):
+py -m http.server 8765 --bind 127.0.0.1
+
+# Terminal 2 (ou em 1 comando via emulators:exec):
+cd C:\Users\guigu\atlas-shots\t66
+npx firebase emulators:start --only auth --project demo-atlas
+
+# Terminal 3 (raiz do repo):
+node tests/conta.js
+node tests/login.js
+node tests/cardio-conta.js   # não usa emulador (testa contagem do cardio)
+```
+
 ## Segurança (0.61)
 
 - `seguranca-xss.js` — põe texto de ataque (HTML/script) em todos os campos do aparelho e num backup importado, abre todas as telas e confere que nenhum script roda.
