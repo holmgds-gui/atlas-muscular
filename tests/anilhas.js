@@ -28,8 +28,9 @@ for(const [unit,fig] of [['kg','2d'],['lb','2d'],['kg','3d']]){const T=unit+' '+
  await p.evaluate(()=>{live.i=2;live.j=0;renderTreino()});chk(!await p.$('#lvBar'),'halter sem barra');await p.fill('#lvKg','10');await p.click('[data-lv="kg+"]');s=await p.inputValue('#lvKg');chk(s===(unit==='kg'?'12':'15'),'passo do halter '+s);
  // progresso
  await p.evaluate(()=>{const w=liveW();w.items.forEach(x=>x.sets.forEach(q=>{q.r="8";q.ok=true}));liveFinish(w);liveSum=null;pMode="week";setTab("prog")});
+ chk(!await p.isVisible('.pb-w'),'sete corpos fechados por padrão');await p.click('.pb-d summary');
  await p.waitForFunction(()=>document.querySelectorAll('.pb-w i>*').length===7);s=await p.evaluate(()=>({n:document.querySelectorAll('.pb-n li').length,t:document.querySelector('.pb-w .today').classList.contains('none')}));chk(s.n>=3&&!s.t,'semana em corpos '+JSON.stringify(s));
- await p.click('.pb-w .today');s=await p.evaluate(()=>[pMode,pOff,document.querySelector('.pb-w [aria-pressed="true"]')?.className]);chk(s[0]==='day'&&s[1]===0,'abre o dia '+s);await p.click('.pb-w .today');chk(await p.evaluate(()=>pMode==='week'&&pOff===0),'volta para a semana');
+ await p.click('.pb-w .today');s=await p.evaluate(()=>[pMode,pOff,document.querySelector('.pb-w [aria-pressed="true"]')?.className]);chk(s[0]==='day'&&s[1]===0,'abre o dia '+s);await p.click('.pb-w .today');chk(await p.evaluate(()=>pMode==='week'&&pOff===0),'volta para a semana');chk(await p.isVisible('.pb-w')&&await p.evaluate(()=>LS.get('atlas-pbdays',false)===true),'aberto fica guardado');
  // hoje já feito
  await p.evaluate(()=>{hView="reg";setTab("treino")});chk(await p.$('.ab [data-open]')&&await p.$('.wk.today .wkp img'),'feito: ver séries e anilha de hoje');
  await p.screenshot({path:`${OUT}/anilhas-${unit}-${fig}.png`});await ctx.close()}

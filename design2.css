@@ -528,7 +528,10 @@ html.d2:not(#rd) .wkbar .wk.sel::after{content:"";position:absolute;left:28%;rig
 .pb-n b{font:800 42px/.95 var(--f-score,var(--f-display));font-variant-numeric:tabular-nums}
 .pb-n li{text-shadow:0 0 10px var(--bg),0 0 4px var(--bg)}
 .pb-n span{font:600 15px/1.1 "Barlow Condensed",var(--f-display);color:var(--muted)}
-.pb-w{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 -10px;border-top:1px solid var(--line);padding-top:10px}
+.pb-d>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
+.pb-d>summary::-webkit-details-marker{display:none}
+.pb-d>summary::after{content:"▾"}.pb-d[open]>summary::after{content:"▴"}
+.pb-w{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 -10px;padding-top:4px}
 .pb-w button{min-width:0;padding:4px 0 6px;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer;display:grid;justify-items:center;gap:4px}
 .pb-w span{font:700 15px/1.1 "Barlow Condensed",var(--f-display)}
 .pb-w .none span{color:var(--muted)}

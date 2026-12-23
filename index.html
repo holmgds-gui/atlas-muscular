@@ -3846,7 +3846,7 @@ const HELP={
   prog:["Progresso",`<p>O boneco fica colorido conforme quantas séries cada músculo recebeu nos treinos marcados como feitos.</p>
     <h4>O que dá para fazer</h4><ul>
     <li><b>Semana / Dia</b> trocam o período; as setas voltam para semanas ou dias anteriores.</li>
-    <li>${tx("<b>Os sete corpos</b> mostram o que você treinou em cada dia. Toque num deles para abrir o dia; toque de novo para voltar à semana.","<b>The seven bodies</b> show what you trained each day. Tap one to open that day; tap again to go back to the week.","<b>Los siete cuerpos</b> muestran lo que entrenaste cada día. Toca uno para abrir ese día; toca otra vez para volver a la semana.")}</li>
+    <li>${tx("<b>Ver dia a dia</b>, embaixo do boneco, abre sete corpos com o que você treinou em cada dia. Toque num deles para abrir o dia; toque de novo para voltar à semana.","<b>Day by day</b>, under the figure, opens seven bodies with what you trained each day. Tap one to open that day; tap again to go back to the week.","<b>Ver día a día</b>, debajo del muñeco, abre siete cuerpos con lo que entrenaste cada día. Toca uno para abrir ese día; toca otra vez para volver a la semana.")}</li>
     <li><b>Toque num músculo</b> do boneco para ver quantas séries ele teve.</li>
     <li><b>Toque num grupo</b> da lista para ver as partes (ex.: peitoral superior, médio e inferior).</li>
     <li><b>Equilíbrio</b>: radar com 6 grupos (média de séries por músculo de cada um). A faixa sombreada é a faixa ideal; toque numa ponta para ver as partes e destacar os músculos no boneco.</li>
@@ -5429,7 +5429,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   let sel={};try{sel=JSON.parse(b.dataset.hps)}catch(_){}openHowPage(FAMBY[b.dataset.hpf],sel)},true);
 const howPgBtn=(f,sel)=>{const mv=movOf(f,sel);return `<button type="button" class="how-pg${mv?" mv":""}" data-hpf="${f.id}" data-hps="${esc(JSON.stringify(sel))}">${mv?tx("▶ Ver movimento","▶ See the movement","▶ Ver movimiento"):tx("Ver no boneco","See on the body","Ver en el muñeco")}</button>`};
 /* remember whether the guide was open, so it stays open when the card is redrawn (variation changed, set done) */
-document.addEventListener("toggle",e=>{if(e.target.matches&&e.target.matches("details.how"))howOpen=e.target.open;if(e.target.matches&&e.target.matches("details.hj-list"))hjList=e.target.open},true);
+document.addEventListener("toggle",e=>{if(e.target.matches&&e.target.matches("details.how"))howOpen=e.target.open;if(e.target.matches&&e.target.matches("details.hj-list"))hjList=e.target.open;if(e.target.matches&&e.target.matches("details.pb-d")&&pbOpen!==e.target.open){pbOpen=e.target.open;LS.set("atlas-pbdays",pbOpen);pbPaint(pRange())}},true);
 
 /* ---- swap: exercises that hit the same target muscles (taken from those muscles' ranked lists) */
 function swapOpts(it){const info=exInfo(it.name,it.ref);if(!info)return [];const P=info.p||[],S=info.s||[];if(!P.length)return [];
@@ -6588,9 +6588,10 @@ function applyRadSel(){
   f.classList.toggle("focus",!!r);f.querySelectorAll("[data-m]").forEach(g=>g.classList.toggle("hl",!!r&&r.g.includes(TOB[g.dataset.m])));
 }
 /* T75: the week as seven small bodies, each painted with what was trained that day; a tap opens the day (another tap: back to the week) */
+let pbOpen=!!LS.get("atlas-pbdays",false);   /* owner: closed by default, a small arrow opens it */
 function pbDays(r){const m=fromIso(r.from);m.setDate(m.getDate()-dayIdxOf(r.from));const today=isoDate(new Date());
   return DSH.map((_,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);const iso=isoDate(d),T=tally({from:iso,to:iso},true);return {i,iso,today:iso===today,fut:iso>today,mus:T.mus,on:!!(T.sets||T.cs)}})}
-async function pbPaint(r){const box=document.querySelector("#progBody .pb-w");if(!box)return;
+async function pbPaint(r){const box=document.querySelector("#progBody .pb-w");if(!box||!pbOpen)return;
   for(const d of pbDays(r)){const st=p3Prog(d.mus,BANDS.day),sum=s=>Object.keys(d.mus).reduce((a,k)=>{const q=atOf(k);return a+(q&&q.s===s?d.mus[k]:0)},0),side=sum("b")>sum("f")?"b":"f";
     const o=CONF.fig==="2d"||P3bad?null:await bodyPic(st,120);if(!box.isConnected)return;const h=box.children[d.i].querySelector("i");
     if(o){const g=new Image();g.alt="";g.draggable=false;g.src=o[side];h.replaceChildren(g)}else h.replaceChildren(flatBody(st,side))}}
@@ -6610,7 +6611,7 @@ function renderProg(){
       <div class="plabel">${esc(r.label)}${r.sub?`<span class="muted-s">${r.sub}</span>`:""}</div>
       <button class="ib" data-pnav="1" aria-label="${pMode==="week"?"Próxima semana":"Próximo dia"}" ${pOff>=0?"disabled":""}>›</button></div>
     <div class="pb"><ol class="pb-n" aria-label="${tx("Séries por músculo","Sets per muscle","Series por músculo")}">${done.slice(0,5).map(([g,v])=>`<li><b>${nf(v)}</b><span>${BASIC[g].n}</span></li>`).join("")}</ol><div id="pfigBox"></div></div>
-    <div class="pb-w" role="group" aria-label="${tx("Dias da semana","Days of the week","Días de la semana")}">${pbDays(r).map(d=>`<button type="button" data-pday="${d.iso}" class="${d.today?"today":""}${d.on?"":" none"}" aria-pressed="${pMode==="day"&&d.iso===r.from}"${d.fut?" disabled":""} aria-label="${DAYS[d.i]}: ${d.on?tx("treinou","trained","entrenó"):tx("sem treino","no workout","sin entreno")}"><span>${DSH[d.i]}</span><i></i></button>`).join("")}</div>
+    <details class="pb-d"${pbOpen?" open":""}><summary>${tx("Ver dia a dia","Day by day","Ver día a día")}</summary><div class="pb-w" role="group" aria-label="${tx("Dias da semana","Days of the week","Días de la semana")}">${pbDays(r).map(d=>`<button type="button" data-pday="${d.iso}" class="${d.today?"today":""}${d.on?"":" none"}" aria-pressed="${pMode==="day"&&d.iso===r.from}"${d.fut?" disabled":""} aria-label="${DAYS[d.i]}: ${d.on?tx("treinou","trained","entrenó"):tx("sem treino","no workout","sin entreno")}"><span>${DSH[d.i]}</span><i></i></button>`).join("")}</div></details>
     ${bandLegend(B)}
     <div class="pstat"><div><b>${T.days}</b><span>${T.days===1?"Treino":"Treinos"}</span></div><div><b>${T.sets}</b><span>Séries feitas</span></div><div><b>${done.length}</b><span>Grupos treinados</span></div></div>
     ${T.sets||T.cs?`<div class="row"><button class="btn" data-share="week">📤 ${tx("Cartão para Stories","Story card","Tarjeta para Stories")}</button></div>`:""}
