@@ -163,7 +163,9 @@ export async function deleteAccount(){
   catch(e){if(e&&e.code==="auth/requires-recent-login"){
       // conta de e-mail: pede a senha de novo; conta Google: abre o Google de novo
       if(user.providerData.some(p=>p.providerId==="password")){const pw=await app.askPw();if(!pw)throw e;await A.reauthenticateWithCredential(user,A.EmailAuthProvider.credential(user.email,pw))}
-      else await A.reauthenticateWithPopup(user,new A.GoogleAuthProvider());
+      else{const FA=nativeAuth();   // app das lojas: a janela do Google não abre dentro do app, usa o login nativo (igual ao signIn)
+        if(FA){const r=await FA.signInWithGoogle();const t=r&&r.credential&&r.credential.idToken;if(!t)throw e;await A.reauthenticateWithCredential(user,A.GoogleAuthProvider.credential(t))}
+        else await A.reauthenticateWithPopup(user,new A.GoogleAuthProvider())}
       await auth.currentUser.delete()}else throw e}
   try{localStorage.removeItem("atlas-sync-base-"+uid);localStorage.removeItem("atlas-sync-t-"+uid)}catch(e){}
   try{await F.terminate(db);await F.clearIndexedDbPersistence(db)}catch(e){}
