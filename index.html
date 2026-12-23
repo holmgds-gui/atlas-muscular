@@ -7291,7 +7291,7 @@ function cfAcct(conf){
 function syncLogin(){const go=m=>m?m.signIn().catch(e=>toast(tx("Não deu para entrar: ","Couldn't sign in: ","No se pudo entrar: ")+((e&&e.code)||"").replace(/^auth\//,""))):toast(tx("Sem conexão com o servidor","Can't reach the server","Sin conexión con el servidor"));
   if(SYNC)return go(SYNC);syncLoad().then(go)}
 /* Windows app (.exe, tools/desktop, built by .github/workflows/desktop.yml): stable link to the newest installer */
-const WIN_EXE="https://github.com/holmgds-gui/atlas-muscular/releases/latest/download/MuscleAtlas-Setup.exe";
+const WIN_EXE="https://github.com/holmgds-gui/atlas-muscular/releases/download/desktop-20261126-0938/MuscleAtlas-Setup.exe";
 function cfWin(){if(!/Windows/.test(navigator.userAgent))return "";
   return cfRow(tx("App para Windows","Windows app","App para Windows"),tx("Baixe o instalador (.exe), abra e pronto: o Muscle Atlas fica no menu Iniciar e na área de trabalho. Se o Windows avisar \"O Windows protegeu o computador\", clique em <b>Mais informações</b> › <b>Executar assim mesmo</b>.","Download the installer (.exe), open it and you're done: Muscle Atlas goes to the Start menu and the desktop. If Windows says \"Windows protected your PC\", click <b>More info</b> › <b>Run anyway</b>.","Descarga el instalador (.exe), ábrelo y listo: Muscle Atlas queda en el menú Inicio y en el escritorio. Si Windows avisa \"Windows protegió tu PC\", haz clic en <b>Más información</b> › <b>Ejecutar de todas formas</b>."),
     `<a class="btn primary" href="${WIN_EXE}" rel="noopener">${tx("Baixar .exe","Download .exe","Descargar .exe")}</a>`,false,1)}
