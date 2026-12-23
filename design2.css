@@ -147,7 +147,7 @@ html.d2 .inp:focus,html.d2 select:focus{outline:none;border-color:var(--target);
   html.nav-up.d2:has(.search.open) .btabs{opacity:0;pointer-events:none}
   html.d2 .btabs{position:fixed;left:calc(50% - 151px);right:auto;bottom:max(8px,calc(env(safe-area-inset-bottom,0px) - 22px));z-index:31;margin:0;width:302px;height:60px;box-sizing:border-box;padding:5px;border-radius:999px;border:0;background:none;box-shadow:none;display:flex;align-items:center;transform-origin:50% 50%;will-change:transform}
   html.d2 .btabs::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;border:1px solid color-mix(in srgb,var(--line2) 80%,transparent);background:var(--nav);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 10px 30px -12px rgba(0,0,0,.62);opacity:var(--bt-bg,1);transition:opacity .24s var(--out)}
-  html.d2 .btabs .p-grab{position:absolute;left:50%;top:-44px;margin:0 0 0 -42px;padding:0 0 10px;width:84px;height:44px;align-items:flex-end;justify-content:center;gap:0}
+  html.d2 .btabs .p-grab{position:absolute;left:50%;top:-44px;margin:0 0 0 -42px;padding:0 0 6px;width:84px;height:44px;align-items:flex-end;justify-content:center;gap:0}
   html.d2 .btabs .p-grab i{background:var(--muted)}
   html.d2 .btabs button[data-tab]{position:relative;z-index:2;flex:0 0 54px;width:54px;height:50px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;padding:0;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
   html.d2:not(.nav-up) .btabs:not(:has(button[aria-current="page"])) button[data-tab]{flex:1 1 0;width:auto}

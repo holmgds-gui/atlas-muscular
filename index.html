@@ -228,7 +228,7 @@ details.how b{font-size:13px;color:var(--muted)}
 /* owner: S1 drag pill lives inside the bottom nav card (.btabs) on mobile */
 .p-grab,.p-swipe{display:none}
 @media (max-width:900px){
-  .btabs .p-grab{display:flex;justify-content:center;align-items:flex-end;position:absolute;left:50%;top:-44px;margin:0 0 0 -42px;width:84px;min-width:44px;min-height:44px;height:44px;box-sizing:border-box;border:0;background:none;padding:0 0 10px;cursor:grab;touch-action:none;z-index:3}
+  .btabs .p-grab{display:flex;justify-content:center;align-items:flex-end;position:absolute;left:50%;top:-44px;margin:0 0 0 -42px;width:84px;min-width:44px;min-height:44px;height:44px;box-sizing:border-box;border:0;background:none;padding:0 0 6px;cursor:grab;touch-action:none;z-index:3}
   .btabs .p-grab i{display:block;width:36px;height:4px;border-radius:999px;background:var(--line2)}
   html.nav-up .btabs .p-grab{display:none}
   #listBtn{display:none!important}
@@ -670,7 +670,7 @@ textarea.inp{min-height:60px;resize:vertical;font-family:var(--f-body);line-heig
 
 /* phone: figure fills the screen until something is picked */
 @media (max-width:900px){
-  #tab-atlas{display:flex;flex-direction:column;align-self:stretch;height:100%;overscroll-behavior-y:contain;padding-bottom:calc(64px + max(8px,calc(env(safe-area-inset-bottom,0px) - 22px)));box-sizing:border-box}
+  #tab-atlas{display:flex;flex-direction:column;align-self:stretch;height:100%;overscroll-behavior-y:contain;padding-bottom:calc(80px + max(8px,calc(env(safe-area-inset-bottom,0px) - 22px)));box-sizing:border-box}
   #tab-atlas.covered{padding-bottom:0}
   #tab-atlas .stage{flex:0 0 56%;min-height:0}
   #tab-atlas .panel{flex:1 1 0;min-height:0}

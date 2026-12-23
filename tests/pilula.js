@@ -191,8 +191,8 @@ const NAMES = {
               m.pgH >= 44 &&
               m.pgW >= 44 &&
               m.pgBot <= minBtnTop &&
-              Math.abs(m.pgGapAbovePill - 10) <= 1.5,
-            `${tag}: #pGrab visível, 44px, sem cobrir botões, risquinho 10px acima (h=${m.pgH}, bot=${m.pgBot}<=${minBtnTop}, gap=${m.pgGapAbovePill})`
+              Math.abs(m.pgGapAbovePill - 6) <= 1.5,
+            `${tag}: #pGrab visível, 44px, sem cobrir botões, risquinho 6px acima (h=${m.pgH}, bot=${m.pgBot}<=${minBtnTop}, gap=${m.pgGapAbovePill})`
           );
         } else {
           chk(m.pgVis === "hidden", `${tag}: #pGrab escondido fora do Atlas (${m.pgVis})`);
