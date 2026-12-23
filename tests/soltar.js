@@ -38,8 +38,8 @@ const g=await p.evaluate(()=>{const r=document.querySelector('.modal:not([hidden
 await drag(g.x,g.y,g.x,g.y+70,6,130);await rec(S);await T('touchEnd');R=await got();smooth(R,70,0,'janela volta');chk(Math.min(...R)>=-.6,'janela não passa do lugar');
 await drag(g.x,g.y,g.x,g.y+60,3);await T('touchEnd');await p.waitForTimeout(450);chk(await p.evaluate(()=>!document.querySelector('.modal:not([hidden]),.modal.closing')),'puxão rápido fecha a janela');
 /* barra de baixo: a pílula para embaixo do dedo e desliza até a aba */
-const bt=await p.evaluate(()=>['ficha','treino'].map(t=>{const r=document.querySelector(`.btabs [data-tab="${t}"]`).getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}}));
-await drag(bt[0].x,bt[0].y,bt[0].x+(bt[1].x-bt[0].x)*.72,bt[0].y,6,130);await rec(`new DOMMatrix(getComputedStyle(document.querySelector('.btabs-th')).transform).m41`);await T('touchEnd');R=await got();
+const bt=await p.evaluate(()=>{const r=document.querySelector('.btabs [data-tab="ficha"]').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}});
+await drag(bt.x,bt.y,bt.x+54*.68,bt.y,6,130);await rec(`new DOMMatrix(getComputedStyle(document.querySelector('.btabs-th')).transform).m41`);await T('touchEnd');R=await got();
 smooth(R,R[0],await p.evaluate(()=>document.querySelector('.btabs [data-tab="treino"]').offsetLeft),'pílula da barra');chk(await p.evaluate(()=>tab==='treino'),'aba trocada');
 /* semana */
 const w=await p.evaluate(()=>{hView="reg";renderTreino();const e=document.querySelector('.wkgrid');e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return{x:r.x+r.width*.6,y:r.y+r.height*.4}});await p.waitForTimeout(900);
