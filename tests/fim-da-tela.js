@@ -14,7 +14,7 @@ let bad=0;const ok=(c,m)=>{console.log((c?"ok   ":"ERRO ")+m);if(!c)bad++};
     if(ios)await p.addInitScript(()=>Object.defineProperty(navigator,"standalone",{get:()=>true}));
     await p.addInitScript(()=>localStorage.setItem("atlas-intro","1"));
     await p.goto(BASE);await p.waitForFunction(()=>typeof setTab==="function");
-    for(const t of ["atlas","ficha","treino","prog"]){await p.evaluate(t=>setTab(t),t);await p.waitForTimeout(500);
+    for(const t of ["atlas","ficha","treino","prog"]){await p.evaluate(t=>setTab(t),t);await p.waitForFunction(t=>!document.getElementById("tab-"+t).classList.contains("tab-in"),t);await p.waitForTimeout(300);
       const r=await p.evaluate(t=>[document.getElementById("tab-"+t).getBoundingClientRect().bottom,innerHeight-document.querySelector(".btabs").getBoundingClientRect().bottom],t);
       ok(Math.abs(r[0]-h)<1&&Math.abs(r[1]-gap)<1,`${n} · ${t}: página até ${r[0]} de ${h}, pílula a ${r[1]} px do fim`)}
     await c.close()}
