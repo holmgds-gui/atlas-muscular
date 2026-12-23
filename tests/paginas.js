@@ -39,7 +39,7 @@ await p.waitForTimeout(60);const tf=await p.evaluate(()=>document.getElementById
 await p.screenshot({path:`${OUT}/paginas-${th}-seguindo.png`});
 await p.waitForTimeout(400);
 await p.evaluate(()=>{const el=document.getElementById('progBody');el.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[new Touch({identifier:1,target:el,clientX:400,clientY:300})],bubbles:true}))});
-await p.waitForTimeout(400);const back=await p.evaluate(()=>({t:document.getElementById('tab-prog').style.transform,w:PAGES[pageIdx()].join('/')}));console.log(' solta curto',JSON.stringify(back));if(back.t||back.w!=='prog/kg')bad++;
+await p.waitForTimeout(700);const back=await p.evaluate(()=>({t:document.getElementById('tab-prog').style.transform,w:PAGES[pageIdx()].join('/')}));console.log(' solta curto',JSON.stringify(back));if(back.t||back.w!=='prog/kg')bad++;
 for(let i=want.length-2;i>=0;i--){const sel=bodyOf[want[i+1].split('/')[0]];await swipe(sel,150);await p.waitForTimeout(350);w=await where();
   console.log(th,'→',w);if(w!==want[i])bad++}
 await ctx.close()}

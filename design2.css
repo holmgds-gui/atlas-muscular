@@ -97,9 +97,9 @@ html.d2 .card{background:var(--surface);border:1px solid var(--line);border-radi
 html.d2 .lv-pick,html.d2 .ach,html.d2 .ex{border-radius:16px}
 
 /* ---------- botões ---------- */
-html.d2 .btn{background:var(--surface2);border:1px solid var(--line2);border-radius:var(--r-btn);padding:11px 16px;min-height:44px;font-family:var(--f-display);font-weight:700;font-size:15.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);transition:transform .45s var(--spring),background-color .2s,border-color .2s,box-shadow .25s}
+html.d2 .btn{background:var(--surface2);border:1px solid var(--line2);border-radius:var(--r-btn);padding:11px 16px;min-height:44px;font-family:var(--f-display);font-weight:700;font-size:15.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
 html.d2 .btn:not(.primary):not(.danger) .b-acc{color:var(--accent,var(--target));font-weight:800}
-html.d2 .btn:hover{border-color:color-mix(in srgb,var(--ink) 25%,var(--line2))}
+@media (hover:hover){html.d2 .btn:hover{border-color:color-mix(in srgb,var(--ink) 25%,var(--line2))}}
 /* botão principal liso (pedido do dono, 0.35): uma cor só, o mesmo vermelho do "ATLAS" do título, sem degradê, brilho ou luz por cima */
 html.d2 .btn.primary{position:relative;background:var(--target);border-color:var(--target);color:#fff;box-shadow:none}
 html.d2 .btn.danger{background:color-mix(in srgb,var(--danger) 12%,var(--surface2));border-color:color-mix(in srgb,var(--danger) 45%,transparent);color:var(--danger)}
@@ -109,13 +109,11 @@ html.d2 .tgl{background:var(--surface2);border:1px solid var(--line2);border-rad
 html.d2 .xbtn{border-radius:12px}
 html.d2 .help{color:var(--faint)}
 
-/* toque: afunda rápido, volta com mola; o principal brilha */
-html.d2 button:not(:disabled):not(.p-grab):not(.hpg-grab):not(.sh-grab):active,html.d2 a.btn:active,html.d2 a.v3cred:active,html.d2 [role="button"]:not(.p-grab):not(.hpg-grab):not(.sh-grab):active,html.d2 summary:active{transform:scale(.97)}
+/* toque: afunda em 0,1 s e volta em 0,22 s, sem quicar (index.html); a mola fica só para o que o dedo arrasta */
+html.d2 button:not(:disabled):not(.p-grab):not(.hpg-grab):not(.sh-grab):active,html.d2 a.btn:active,html.d2 a.v3cred:active,html.d2 [role="button"]:not(.p-grab):not(.hpg-grab):not(.sh-grab):active,html.d2 summary:active{transform:scale(.97);transition-duration:.1s}
 @media (hover:none){
-  html.d2 .btn:active,html.d2 .tgl:active,html.d2 .ib:active{transform:scale(.95)}
-  html.d2 .btabs:not(.bdrag) button:active{transform:scale(.94)}
   html.d2 .btn.primary:active{box-shadow:none;filter:brightness(.92)}
-  html.d2 .card[data-act]:active,html.d2 .ex:active,html.d2 .lv-pick:active{transform:scale(.98)}
+  html.d2 .card[data-act]:active,html.d2 .ex:active,html.d2 .lv-pick:active{transform:scale(.985)}
 }
 html.noanim.d2 button:active,html.noanim.d2 a:active,html.noanim.d2 [role="button"]:active,html.noanim.d2 summary:active{transform:none!important;filter:none!important}
 @media (prefers-reduced-motion:reduce){html.d2 button:active,html.d2 a:active,html.d2 [role="button"]:active,html.d2 summary:active{transform:none!important;filter:none!important;transition:none!important}}
@@ -150,19 +148,17 @@ html.d2 .inp:focus,html.d2 select:focus{outline:none;border-color:var(--target);
   html.d2 .btabs{position:fixed;left:6px;right:6px;bottom:calc(4px + env(safe-area-inset-bottom,0px));z-index:31;margin:0;padding:4px 6px 6px;border-radius:24px;border:0;background:none;box-shadow:none;transform-origin:50% 50%;will-change:transform}
   html.sa-ios.d2 .btabs{bottom:max(4px,calc(env(safe-area-inset-bottom,0px) - 20px))}
   html.d2 .btabs::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;border:1px solid color-mix(in srgb,var(--line2) 80%,transparent);background:var(--nav);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 10px 30px -12px rgba(0,0,0,.62);opacity:var(--bt-bg,1);transition:opacity .24s var(--out)}
-  html.d2 .btabs .p-grab{padding:32px 0 6px;gap:0;opacity:var(--bt-grab,1);transition:opacity .16s var(--out)}
-  html.d2 .btabs button{position:relative;z-index:2;padding:6px 0 8px;gap:4px;border-radius:19px;font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--muted);transition:transform .38s var(--spring),color .22s}
-  html.d2 .btabs button .bt-t{opacity:var(--bt-lbl,1);transition:opacity .18s var(--out)}
-  html.d2 .btabs .btabs-th{position:absolute;top:18px;left:0;height:calc(100% - 24px);border-radius:19px;background:var(--chip);z-index:1;pointer-events:none;will-change:transform;transition:transform .4s var(--spring),opacity .18s var(--out)}
+  html.d2 .btabs .p-grab{padding:32px 0 6px;gap:0;}
+  html.d2 .btabs button{position:relative;z-index:2;padding:6px 0 8px;gap:4px;border-radius:19px;font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--muted)}
+  html.d2 .btabs .btabs-th{position:absolute;top:18px;left:0;height:calc(100% - 24px);border-radius:19px;background:var(--chip);z-index:1;pointer-events:none;will-change:transform;transition:transform .28s var(--out),opacity .18s var(--out)}
   html.d2 .btabs.bdrag .btabs-th{transition:none}
-  html.d2 .btabs button svg{transition:transform .45s var(--spring)}
+  html.d2 .btabs button svg{transition:transform .28s var(--out),color .16s}
   html.d2 .btabs button[aria-current="page"]{color:var(--ink);background:var(--chip)}
   @supports (color:color-mix(in srgb,red 50%,transparent)){
     html.d2 .btabs button[aria-current="page"]{background:var(--acc-glow);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent,var(--target)) 25%,transparent),0 0 16px -4px var(--acc-glow)}
     html.d2 .btabs .btabs-th{background:var(--acc-glow);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent,var(--target)) 25%,transparent),0 0 16px -4px var(--acc-glow)}
   }
   html.d2 .btabs.has-th button[aria-current="page"]{background:none;box-shadow:none}
-  html.d2 .btabs:not(.bdrag) button:active{transform:scale(.94);transition:transform .1s var(--out),color .2s}
   html.d2 .btabs.bdrag button:active{transform:none}
   /* 0.93: sem o risquinho vermelho em cima da aba ativa (dono: "só os ícones brilhando em vermelho já está bom") */
   html.d2 .btabs button[aria-current="page"] svg{color:var(--target);transform:translateY(-1px) scale(1.08)}
@@ -212,7 +208,7 @@ html.d2 #tab-atlas .p-top .eyebrow::before{display:none}
 html.d2 .ms-track button{font-weight:900;font-style:italic;font-size:22px;letter-spacing:.06em}
 html.d2 .ms-track button[aria-pressed="true"]{color:var(--ink);text-shadow:none}
 html.d2 .ms-dots i.on{width:16px;border-radius:3px;transform:skewX(-20deg)}
-html.d2 .ms-dots i{transition:width .35s var(--spring),background .2s}
+html.d2 .ms-dots i{transition:width .24s var(--out),background .2s}
 html.d2 .p-name,html.d2 #pName,html.d2 .p-head h2{font-family:var(--f-display);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.01em}
 
 /* cartões de exercício: número de ranking em itálico */
@@ -245,10 +241,7 @@ html.d2 .lv-setn{font-weight:800;letter-spacing:.16em}
 html.d2 .lv-name{font-family:var(--f-display);font-weight:800;font-style:italic;text-transform:uppercase;font-size:28px;line-height:1}
 html.d2 .lv-mhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
 html.d2 .lv-mhead .muted-s{flex:1 1 140px;min-width:0}
-html.d2 .lv-mhead .how-pg{flex:none;margin-left:auto;transition:transform .45s var(--spring)}
-@media (hover:none){html.d2 .lv-mhead .how-pg:active{transform:scale(.95)}}
-html.noanim.d2 .lv-mhead .how-pg{transition:none}
-@media (prefers-reduced-motion:reduce){html.d2 .lv-mhead .how-pg{transition:none}}
+html.d2 .lv-mhead .how-pg{flex:none;margin-left:auto}
 html.d2 .restpill{border-radius:999px!important;box-shadow:var(--glow)!important;font-family:var(--f-display);font-weight:700;letter-spacing:.04em}
 html.d2 .lv-pick b{font-family:var(--f-display);font-weight:900;font-style:italic;font-size:24px}
 /* "AO VIVO" pisca como transmissão */
@@ -275,14 +268,14 @@ html.d2 .d2-num{font-family:var(--f-display);font-weight:900;font-style:italic;f
 html.d2 .cf-row{border-color:var(--line)}
 html.d2 .cf-l b{font-weight:700}
 
-/* entrada das páginas: sobe + desfoca de leve */
-html.d2 .cin{animation:d2in .62s var(--ios) both}
-@keyframes d2in{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+/* entrada das páginas: vista muitas vezes por dia, então curta e sem desfoque (pesava no celular) */
+html.d2 .cin{animation:d2in .3s var(--out) both}
+@keyframes d2in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* Texts reveal (transitions.dev): título entra deslizando com desfoque e o resto do topo sobe 40 ms depois — só quando a página abre */
-html.d2 .page-h.d2rv h2{animation:d2title .5s cubic-bezier(.22,1,.36,1) both}
-html.d2 .page-h.d2rv > :not(h2){animation:d2rise .5s cubic-bezier(.22,1,.36,1) 40ms both}
-@keyframes d2title{from{opacity:0;transform:translateX(-14px) skewX(-6deg);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
-@keyframes d2rise{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+html.d2 .page-h.d2rv h2{animation:d2title .32s cubic-bezier(.22,1,.36,1) both}
+html.d2 .page-h.d2rv > :not(h2){animation:d2rise .32s cubic-bezier(.22,1,.36,1) 40ms both}
+@keyframes d2title{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes d2rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 html.noanim.d2 .cin,html.noanim.d2 .page-h h2,html.noanim.d2 .page-h > *,html.noanim.d2 .d2-live{animation:none}
 @media (prefers-reduced-motion:reduce){html.d2 .cin,html.d2 .page-h h2,html.d2 .page-h > *,html.d2 .d2-live{animation:none}}
 
