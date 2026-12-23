@@ -146,7 +146,7 @@ vec4 mv=modelViewMatrix*vec4(transformed,1.0);vN=normalize(normalMatrix*normal);
       camera.position.set(Math.sin(ang)*dd,from.y+(to.y-from.y)*e,Math.cos(ang)*dd);controls.target.lerpVectors(ft,tt,e);need=true;if(k<1)requestAnimationFrame(step)})()}
 
   function paint(){const art=!!state.__art,dk=C.m.getHSL({}).l<0.42;let anySel=!!state.__j;
-    for(const [k0,o] of Object.entries(parts)){if(k0==="mama"){o.material.uniforms.col.value.copy(art?C.art:C.aura);continue}const k=BASEK(k0),s=art?{}:state[k]||{};
+    for(const [k0,o] of Object.entries(parts)){if(k0==="mama"){o.userData.gm.uniforms.col.value.copy(art?C.art:C.aura);continue}const k=BASEK(k0),s=art?{}:state[k]||{};
     if(s.on||s.syn||(s.c&&!s.dim))anySel=true;
     const c=art?(/^(osso|fundo|base|pele|pele_n|cabeca|tend)$/.test(k)?C.art:C.art2):s.on?C.target:s.syn?C.syn:k==="osso"?C.bone:k==="fundo"||k==="base"?C.base:k==="deco"||k==="tend"?C.mlo:/^(pele|pele_n|cabeca)$/.test(k)?C.m:s.c?(s.dim?new THREE.Color(s.c).lerp(C.m,.75):new THREE.Color(s.c)):(k===hov?C.hov:C.m);
     if(o.userData.fu)o.userData.fu.value.copy(C.fib);baseU.value.copy(C.base);
@@ -283,7 +283,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     if(!live())return;
     {const g={scene:base.clone(true)};
       /* swapping ♂/♀: the old body goes away only when the new one is ready */
-      if(root){scene.remove(root);root.traverse(o=>{if(o.isMesh){o.material.dispose();o.userData.idm&&o.userData.idm.dispose()}})}   /* geometry is shared: kept */
+      if(root){scene.remove(root);root.traverse(o=>{if(o.isMesh){[].concat(o.material).forEach(m=>m.dispose());o.userData.idm&&o.userData.idm.dispose()}})}   /* geometry is shared: kept */
       for(const k in parts)delete parts[k];pickables.length=0;meshes.length=0;ghosts.length=0;root=g.scene;
       let ms=[];g.scene.traverse(o=>{if(o.isMesh)ms.push(o)});
       /* 0.76: the joints come with the body, and the body is skinned to them */
@@ -294,7 +294,8 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
         o.userData.clip=CLIPK.has(k);
         shade(o,!!o.geometry.attributes.uv&&k!=="osso"&&k!=="fundo");o.userData.k=k;parts[k]=o;pickables.push(o);
         o.userData.idm=new THREE.ShaderMaterial({uniforms:{clipY:CLIPU,cl:{value:CLIPK.has(k)?1:0},id:{value:k.startsWith("mama_")?250:meshes.length+1},sd:{value:/^(osso|fundo|base|pele|pele_n|cabeca|tend|mama_.*)$/.test(k)?0:1}},vertexShader:idVS,fragmentShader:idFS,side:THREE.DoubleSide});
-        if(k==="mama"){o.material=ghostMat();o.renderOrder=5;
+        if(k==="mama"){const gm=ghostMat(),pre=gm.clone();pre.uniforms=gm.uniforms;pre.colorWrite=false;pre.depthWrite=true;   /* 1.71: depth first, then colour: only the front layer shows (inner folds used to pile up as dark blots) */
+          o.geometry.clearGroups();o.geometry.addGroup(0,Infinity,0);o.geometry.addGroup(0,Infinity,1);o.material=[pre,gm];o.userData.gm=gm;o.renderOrder=5;
           pickables.splice(pickables.indexOf(o),1);ghosts.push(o);return}
         lay(o.material,k);lay(o.userData.idm,k);meshes.push(o)});
       scene.add(g.scene);const b=new THREE.Box3().setFromObject(g.scene),H=b.max.y-b.min.y;CY=b.min.y+H*0.5;BB=b.clone().expandByScalar(0.05);BH=H;BW=b.max.x-b.min.x;
@@ -550,7 +551,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     mamaSag();need=true}
   /* 1.02 (m): the ♀ breasts (rigid on the trunk) hung like cones with the chest facing the floor (push-up, plank). The part in
      front of the chest wall is pressed toward it, more the more the chest faces down (up to 30%) */
-  function mamaSag(){const o=parts.mama;if(!o||!o.isSkinnedMesh||!o.material.uniforms||!o.material.uniforms.sagK)return;const U=o.material.uniforms,sk=o.skeleton;
+  function mamaSag(){const o=parts.mama;if(!o||!o.isSkinnedMesh||!o.userData.gm)return;const U=o.userData.gm.uniforms,sk=o.skeleton;
     if(!o.userData.sag){const g=o.geometry,pa=g.attributes.position,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,tot=new Map();let z0=9,y=0;const v=new THREE.Vector3();
       for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(o.bindMatrix);if(v.z<z0)z0=v.z;y+=v.y;for(let k=0;k<4;k++){const b=si.getComponent(i,k);tot.set(b,(tot.get(b)||0)+sw.getComponent(i,k))}}
       const bi=[...tot].sort((a,b)=>b[1]-a[1])[0][0];o.userData.sag={bi,p:new THREE.Vector3(0,y/pa.count,z0+0.01)}}
@@ -961,7 +962,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       t:[[0.5,0],[0.9,1],[0.6,1],[1.4,0]],cam:[10,1.25,1.4,0],con:1,err:{b:{...both("ombro",{flex:10,abd:55,rot:-75})}}},
     /* 1.14: farmer walk — a heavy dumbbell in each hand at the sides, upright, short steps (walking in place: one foot steps,
        the other comes through). Mistake: the shoulders rounding forward */
-    farmer:{setup:"andando",hands:"db",db:"hang",passo:0.5,D:0.02,pmax:25,
+    farmer:{setup:"andando",hands:"db",db:"hang",passo:0.5,D:0.04,sw:0.9,pmax:25,
       vars:{"e.kb":{holds:"kb",kbs:true},"e.hx":{hands:"bar",bar:"pend",db:null,holds:"hx",gd:"Z",gx:[0.31,0.29]},"l.un":{lSide:"arm",um:"d",restE:REST_E_HANG}},
       a:{...STAND(),coluna:{flex:0},cervical:{flex:0},...both("cla",{elev:-4}),...both("ombro",{flex:0,abd:8}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:0})},
       b:{...STAND(),coluna:{flex:0},cervical:{flex:0},...both("cla",{elev:-4}),...both("ombro",{flex:0,abd:8}),...both("cotovelo",{flex:4}),...both("antebraco",{pron:0})},
@@ -1421,7 +1422,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
     /* 1.00: walking lunge with dumbbells, in place (owner's choice): u 0→.25 the right foot steps out and the body goes down,
        .25→.5 up and the left foot comes through, .5→1 the same with the left leg; the planted foot slides back so the body
        stays in the middle (solve() in the setup). The first step lasts 0 s: the loop goes from u=1 straight to u=0 (same pose) */
-    afundo_and:{setup:"andando",hands:"db",db:"hang",passo:0.78,
+    afundo_and:{setup:"andando",hands:"db",db:"hang",passo:0.78,sw:0.75,hu:1,
       vars:{"e.ba":{hands:"bar",bar:"costas",db:null,gx:[0.34,0.31],a:{...ARMS_SQ},b:{...ARMS_SQ}},"e.co":{hands:"fk",db:null,pegada:0.4,a:{...both("ombro",{flex:14,abd:10}),...both("cotovelo",{flex:70})},b:{...both("ombro",{flex:14,abd:10}),...both("cotovelo",{flex:70})}},"dir.fr":{modo:"fr",passo:0.8,t:[[0.5,0],[1.3,1],[0.3,1],[1.1,0]],con:1},"dir.tr":{modo:"tr",passo:0.78},"dir.cz":{modo:"cz",passo:0.76,cx:0.26,cam:[25,0.62,1.25,0],a:{...both("ombro",{flex:0,abd:14})},b:{...both("ombro",{flex:0,abd:14})}}},
       a:{...STAND({pelve:{pos:[0,0,0],flex:6}}),coluna:{flex:0},cervical:{flex:-4},...both("ombro",{flex:0,abd:8}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:0})},
       b:{...STAND({pelve:{pos:[0,0,0],flex:6}}),coluna:{flex:0},cervical:{flex:-4},...both("ombro",{flex:0,abd:8}),...both("cotovelo",{flex:6}),...both("antebraco",{pron:0})},
@@ -1973,8 +1974,8 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
           o["p"+tr.toUpperCase()]=pmax*o.h;o["p"+ld.toUpperCase()]=0;return o}
         /* T63: the hips start down and the back foot starts forward earlier (were 0.25 / 0.35 of the step): the swinging leg
            no longer snaps straight and bends again mid-step */
-        if(sg%2===0){const a=sm(c01(f/0.45)),h=sm(c01((f-0.1)/0.9));o[ld]=[S/2*a,0.07*Math.sin(Math.PI*a),0];o[tr]=[-S/2*sm(f),0,pmax*h];o.h=h}
-        else{const h=1-sm(c01(f/0.6)),a=sm(c01((f-0.1)/0.9));o[ld]=[S/2*(1-sm(f)),0,0];o[tr]=[-S/2*(1-a),0.07*Math.sin(Math.PI*a),pmax*(1-sm(c01(f/0.5)))];o.h=h}
+        if(sg%2===0){const a=sm(c01(f/(d.sw||0.45))),h=sm(c01((f-0.1)/0.9));o[ld]=[S/2*a,0.07*Math.sin(Math.PI*a),0];o[tr]=[-S/2*sm(f),0,pmax*h];o.h=h}
+        else{const h=1-sm(c01(f/(d.hu||0.6))),a=sm(c01((f-0.1)/0.9));o[ld]=[S/2*(1-sm(f)),0,0];o[tr]=[-S/2*(1-a),0.07*Math.sin(Math.PI*a),pmax*(1-sm(c01(f/0.5)))];o.h=h}
         return o};
       m.solve=(m,u,P)=>{const F=feet(u),y0=d.modo==="fr"?0.068:0.012;P.pelve.pos=[P.pelve.pos[0],P.pelve.pos[1]-y0-m.D*F.h,P.pelve.pos[2]+(F.pz||0)];P.ik={};
         for(const sd of ["d","e"]){const st=Array.isArray(F[sd])?F[sd]:null,dx=st&&st.length===3&&d.modo?st[0]:0,dz=st&&st.length===3&&d.modo?st[2]:F[sd][0],l=st?st[1]:0,p=d.modo?F["p"+sd.toUpperCase()]:st[2],q=new THREE.Quaternion().setFromAxisAngle(X,p),b=R[sd].b.clone();b.x+=dx;b.z+=dz;b.y+=l;
