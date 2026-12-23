@@ -21,8 +21,8 @@ for(const [loc,theme,ua,name] of [['pt-BR','light',IOS,'pt-iphone'],['pt-BR','da
     if(imgs.includes(false)){await p.waitForTimeout(600);}
     if(i<n-1)await p.click('#inNext');
   }
-  const btn=await p.evaluate(()=>document.getElementById('inStart').textContent);
-  await p.click('#inStart');await p.waitForTimeout(250);
+  const btn=await p.evaluate(()=>document.getElementById('inNext').textContent.trim());
+  await p.click('#inNext');await p.waitForTimeout(250);
   if(!await p.evaluate(()=>document.getElementById('intro').hidden))bad.push(name+': não fechou com '+btn);
   await p.reload();await p.waitForTimeout(500);
   if(!await p.evaluate(()=>document.getElementById('intro').hidden))bad.push(name+': apareceu de novo');
@@ -30,7 +30,8 @@ for(const [loc,theme,ua,name] of [['pt-BR','light',IOS,'pt-iphone'],['pt-BR','da
   await p.evaluate(()=>setTab('conf'));await p.click('[data-cact="intro"]');await p.waitForTimeout(300);
   if(await p.evaluate(()=>document.getElementById('intro').hidden))bad.push(name+': Configurações não reabre');
   await p.evaluate(()=>{const t=document.getElementById('inTrack');t.style.scrollBehavior='auto';t.scrollLeft=t.clientWidth*3});await p.waitForTimeout(300);
-  const bars=await p.evaluate(()=>document.querySelectorAll('#inBars i.on').length);if(bars!==3)bad.push(name+': barras '+bars);
+  const barPos=await p.evaluate(()=>{const nb=document.getElementById('inNbar'),r1=nb&&nb.children[0];return {inI,x:r1?Math.round(new DOMMatrix(getComputedStyle(r1).transform).m41):0,w:r1?Math.round(r1.getBoundingClientRect().width):0}});
+  if(barPos.inI!==2||Math.abs(barPos.x-barPos.w*2)>3)bad.push(name+': barra '+JSON.stringify(barPos));
   await p.click('#inSkip');await p.waitForTimeout(150);
   if(!await p.evaluate(()=>document.getElementById('intro').hidden))bad.push(name+': Pular não fecha');
   if(miss.length)bad.push(name+': imagens faltando '+miss.join(' '));
