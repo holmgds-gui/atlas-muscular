@@ -46,6 +46,7 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 | `3d/` | Boneco 3D (`v3.js` + modelos `corpo-15.glb`/`corpo-f-13.glb`, esqueletos `ossos-4.glb`/`ossos-f-5.glb`, articulações `rig-4.json`/`rig-f-4.json` gerados por `tools/corpo3d/build.py`; cabeça de manequim ou caveira; aparelhos e movimento dos exercícios em `MOV`) |
 | `how/` | "Como fazer" de cada exercício em pt/en/es (113 chaves em cada) |
 | `img/mov/` | Imagem parada de cada movimento (♂ `-m`, ♀ `-f`) da lista "Com movimento"; gerar com `node tools/miniaturas.js` |
+| `anilhas/` | Anilhas e barra (kg, lb e lisas) usadas na semana de Hoje e na carga do Ao vivo |
 | `vendor/three/`, `fonts/` | Three.js `0.160.0` e fontes (Barlow, Barlow Condensed, Big Shoulders Display) servidos pelo próprio app |
 | `app/` | App das lojas (Capacitor, Android em `app/android/`, `app/ios/` ainda não criado); `.github/workflows/android.yml` gera `.aab`/`.apk` |
 | `tools/desktop/` | App para Windows (Electron) |
