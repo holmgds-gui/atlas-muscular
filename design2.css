@@ -72,6 +72,7 @@ html.d2 :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-
 html.d2 header{background:var(--hdr);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid var(--line);padding-block:9px;z-index:30}
 /* 0.93: sem a linha vermelha embaixo do topo (0.91) — o dono achou que parecia um erro; fica a borda neutra */
 html.d2 .brand h1{font-weight:900;font-style:italic;font-size:23px;letter-spacing:.02em}
+@media (max-width:359px){html.d2 .brand h1{font-size:19px}html.d2 .cf-row.st .cf-seg button{font-size:11.5px;letter-spacing:0;padding:8px 4px}}
 html.d2 .brand h1 b{font-weight:900}
 html.d2 .gear,html.d2 .sbtn,html.d2 #achBtn{border-radius:12px}
 html.d2 .gear:hover,html.d2 .gear[aria-current="page"]{background:var(--surface2)}
