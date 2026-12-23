@@ -440,26 +440,25 @@ html.d2:not(#rd) .ach.ok{position:relative;overflow:hidden}
 html.d2:not(#rd) .ach.ok{border:1px solid color-mix(in srgb,var(--target) 45%,var(--line))}html.d2:not(#rd) .ach.ok::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--target);box-shadow:0 0 16px var(--target);z-index:1}
 html.d2:not(#rd) .ach.ok::after{content:"";position:absolute;right:-6.72px;bottom:-11.760000000000002px;width:84px;height:84px;background:color-mix(in srgb,var(--target) 10%,transparent);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021.5c-3.9%200-6.8-2.6-6.8-6.3%200-2.6%201.4-4.4%202.9-6%20.2%201.6%201%202.8%202.2%203.4-.4-3.3%201-6.5%203.9-8.6-.1%202.7%201.1%204.6%202.6%206.3%201.3%201.5%202%203%202%204.9%200%203.7-2.9%206.3-6.8%206.3Z%22%2F%3E%3Cpath%20d%3D%22M12%2021.5c-1.6%200-2.8-1.1-2.8-2.7%200-1.6%201.2-2.6%202.2-3.9.4%201%201.2%201.6%202%202%20.8.4%201.4%201.1%201.4%202%200%201.5-1.2%202.6-2.8%202.6Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021.5c-3.9%200-6.8-2.6-6.8-6.3%200-2.6%201.4-4.4%202.9-6%20.2%201.6%201%202.8%202.2%203.4-.4-3.3%201-6.5%203.9-8.6-.1%202.7%201.1%204.6%202.6%206.3%201.3%201.5%202%203%202%204.9%200%203.7-2.9%206.3-6.8%206.3Z%22%2F%3E%3Cpath%20d%3D%22M12%2021.5c-1.6%200-2.8-1.1-2.8-2.7%200-1.6%201.2-2.6%202.2-3.9.4%201%201.2%201.6%202%202%20.8.4%201.4%201.1%201.4%202%200%201.5-1.2%202.6-2.8%202.6Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;pointer-events:none}
 
-/* ---------- T75 (dono escolheu A + B): semana na barra, corpo anotado, carga em anilhas, semana em corpos ---------- */
+/* ---------- T75 (dono escolheu A + B): semana na barra, corpo anotado, carga em anilhas ---------- */
 /* semana: uma barra de aço atravessa os sete dias */
 html.d2:not(#rd) .card.wkbar{background:none;border:0;box-shadow:none;padding:4px 0 0}
-html.d2:not(#rd) .wkbar{--aco:linear-gradient(#8f969e,#eef0f2 28%,#9aa1a9 52%,#50565e)}
+html.d2:not(#rd) .wkbar{--aco:linear-gradient(#999ca0,#dee1e7 5%,#999ca0 10%,#9b9da2 20%,#cbced4 25%,#fbffff 33%,#b7babf 40%,#626366 45%,#393a3c 50%,#707275 60%,#545659 70%,#47494e 85%,#505255 95%,#717275)}   /* cores tiradas do render da barra (anilhas/barra.webp) */
 html.d2:not(#rd) .wkbar .wkclip{padding:0;margin:4px -16px 0}
 html.d2:not(#rd) .wkbar .wkgrid{position:relative;padding:0 12px;gap:0}
-html.d2:not(#rd) .wkbar .wkgrid::before{content:"";position:absolute;left:0;right:0;top:46.5px;height:11px;background:var(--aco)}
+html.d2:not(#rd) .wkbar .wkgrid::before{content:"";position:absolute;left:0;right:0;top:46px;height:12px;background:var(--aco)}
 html.d2:not(#rd) .wkbar .wk{position:relative;overflow:visible;background:none;border:0;box-shadow:none;border-radius:12px;padding:0 0 8px;gap:0}
 html.d2:not(#rd) .wkbar .wkp{height:104px;padding:0;border:0;overflow:visible;display:grid;grid-template:100%/100%;place-items:center}
 html.d2:not(#rd) .wkbar .wkp img{display:block;width:auto;max-width:none;filter:drop-shadow(0 5px 6px rgb(0 0 0/.3))}
 /* a barra sai pelo furo: por trás da anilha à esquerda, na frente dela à direita */
 html.d2:not(#rd) .wkbar .wkd{position:relative;width:100%;height:100%;padding:0;border:0;overflow:visible;display:grid;grid-template:100%/100%;place-items:center}
-.wkd u{position:absolute;left:calc(50% + var(--f) - 3px);width:calc(var(--w) - var(--f) + 6px);top:46.5px;height:11px;background:var(--aco);border-radius:3px 0 0 3px/50% 0 0 50%}
+.wkd u{position:absolute;left:calc(50% + var(--f) - 3px);width:calc(var(--w) - var(--f) + 6px);top:46px;height:12px;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent 9px),var(--aco);border-radius:3px 0 0 3px/50% 0 0 50%}
 .wkd.in{animation:b3in .75s calc(var(--k)*.2s + .15s) cubic-bezier(.25,.75,.25,1) backwards}
-html.d2:not(#rd) .wkbar .wkp i{width:46%;height:90%;border:2px dashed var(--target);border-radius:50%}
 html.d2:not(#rd) .wkbar .wk b{font-family:"Barlow Condensed",var(--f-display);font-weight:700;font-size:16px;text-transform:none;letter-spacing:0}
 html.d2:not(#rd) .wkbar .wk small{font-size:14px;margin:0;color:var(--muted)}
 html.d2:not(#rd) .wkbar .wk:not(.did) b{color:var(--muted)}
 html.d2:not(#rd) .wkbar .wk.sel b{color:var(--ink)}
-html.d2:not(#rd) .wkbar .wk.today b{color:var(--target)}
+html.d2:not(#rd) .wkbar .wk.today :is(b,small){color:var(--target)}
 html.d2:not(#rd) .wkbar .wk.sel::after{content:"";position:absolute;left:28%;right:28%;bottom:0;height:3px;border-radius:2px;background:var(--target)}
 .wkcap{margin:0;text-align:center;font-size:13px;line-height:1.3;color:var(--muted);align-self:center}
 .wkcap span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;margin-top:4px;color:var(--ink);font-weight:600}
@@ -510,6 +509,7 @@ html.d2:not(#rd) .wkbar .wk.sel::after{content:"";position:absolute;left:28%;rig
 .b3s .b3p{pointer-events:auto}
 .b3w{position:absolute;right:0;top:calc(50% - 5.25%);height:10.5%;overflow:hidden}
 .b3c{position:absolute;top:0;height:100%}
+.b3w::after{content:"";position:absolute;inset:0 auto 0 0;width:16px;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent)}   /* sombra na saída do furo */
 .b3s.in{animation:b3in .55s calc(var(--k)*.14s) cubic-bezier(.25,.75,.25,1) backwards}
 .b3s.in .b3c{animation:b3back .55s calc(var(--k)*.14s) cubic-bezier(.25,.75,.25,1) backwards}
 .b3s.out{animation:b3in .28s cubic-bezier(.3,0,.8,.4) reverse forwards}
@@ -537,27 +537,5 @@ html.d2:not(#rd) .wkbar .wk.sel::after{content:"";position:absolute;left:28%;rig
 .lv-rep label span{font-size:13px;color:var(--muted);margin-top:-2px}
 :is(.lv-kgb,.lv-rep) input:focus{outline:2px solid var(--target);outline-offset:2px}
 
-/* progresso: números ao lado do corpo e a semana em sete corpos */
-.pb{position:relative;min-height:372px;overflow:hidden;margin:0 -16px}
-.pb #pfigBox{margin-left:64px;margin-right:-30px}
-.pb .p3bar{right:46px}.pb .v3cred{right:46px}
-.pb-n{position:absolute;z-index:2;left:16px;top:18px;margin:0;padding:0;list-style:none;display:grid;gap:12px;pointer-events:none}
-.pb-n li{display:grid}
-.pb-n b{font:800 42px/.95 var(--f-score,var(--f-display));font-variant-numeric:tabular-nums}
-.pb-n li{text-shadow:0 0 10px var(--bg),0 0 4px var(--bg)}
-.pb-n span{font:600 15px/1.1 "Barlow Condensed",var(--f-display);color:var(--muted)}
-.pb-d>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
-.pb-d>summary::-webkit-details-marker{display:none}
-.pb-d>summary::after{content:"▾"}.pb-d[open]>summary::after{content:"▴"}
-.pb-w{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 -10px;padding-top:4px}
-.pb-w button{min-width:0;padding:4px 0 6px;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer;display:grid;justify-items:center;gap:4px}
-.pb-w span{font:700 15px/1.1 "Barlow Condensed",var(--f-display)}
-.pb-w .none span{color:var(--muted)}
-.pb-w .today span{color:var(--target)}
-.pb-w i{display:block;width:100%;aspect-ratio:46/88;overflow:hidden;position:relative}
-.pb-w i>*{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
-.pb-w .none i{opacity:.4}
-.pb-w button:disabled i{opacity:.2}
-.pb-w [aria-pressed="true"]{background:color-mix(in srgb,var(--target) 14%,transparent)}
 html.noanim :is(.ab-f,.ab-l *,.b3s,.b3c,.wkd){transition:none!important;animation:none!important}
 @media (prefers-reduced-motion:reduce){:is(.ab-f,.ab-l *,.b3s,.b3c,.wkd){transition:none!important;animation:none!important}}
