@@ -167,11 +167,11 @@ vec4 mv=modelViewMatrix*vec4(transformed,1.0);vN=normalize(normalMatrix*normal);
   /* 0.76: skinning-aware (the body bends with the skeleton) */
   const idVS=`#include <common>
 #include <skinning_pars_vertex>
-varying float vx;varying float vy;void main(){
+attribute float omb;uniform vec2 lv;varying float vx;varying float vy;void main(){
 #include <skinbase_vertex>
 #include <begin_vertex>
 #include <skinning_vertex>
-vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.0)).y;gl_Position=projectionMatrix*viewMatrix*w;}`;   /* vy: height at rest, so the nape clip follows the body when it bends */
+vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.0)).y;gl_Position=projectionMatrix*viewMatrix*w;float s=max(omb,0.0)*lv.x+max(-omb,0.0)*lv.y;if(s>0.0){vec4 q=viewMatrix*w;q.xyz+=normalize(q.xyz)*s;gl_Position=projectionMatrix*q;}}`;   /* vy: height at rest, so the nape clip follows the body when it bends */
   const idFS=`uniform float id;uniform float sd;uniform float clipY;uniform float cl;varying float vx;varying float vy;void main(){if(cl>0.5&&vy>clipY)discard;gl_FragColor=vec4(id/255.0,sd>0.5?(vx>0.0?1.0:0.5):0.5,0.0,1.0);}`;
   /* 1.38 (pendência c, emendas atrás do ombro no agachamento): the inside of a mesh (back faces, seen where the skin folds)
      gets the mesh's own id, not a separate one, and no line is drawn round islands of an id only a few pixels wide (fewer than
@@ -192,7 +192,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
         float e=max(max(L,R),max(U,D))*(1.0-L*R)*(1.0-U*D);float s=0.0;for(int i=0;i<12;i++){float a=float(i)*0.5236;s+=step(distance(c,texture2D(t,u+3.0*px*vec2(cos(a),sin(a))).rg),0.001);}e*=step(3.5,s);
         gl_FragColor=vec4(col,a*e);}`});
   const sepScene=new THREE.Scene(),sepCam=new THREE.Camera();sepScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),sepMat));
-  function draw(){
+  function draw(){layers();
     const sz=renderer.getDrawingBufferSize(new THREE.Vector2());if(!sz.x||!sz.y)return;
     if(idT.width!==sz.x||idT.height!==sz.y){idT.setSize(sz.x,sz.y);const o=Math.max(1,Math.round(renderer.getPixelRatio()*0.75));sepMat.uniforms.px.value.set(o/sz.x,o/sz.y)}
     const dd=camera.position.distanceTo(controls.target);nearU.value=Math.min(1,Math.max(0,(2.5-dd)/1.1));
@@ -212,8 +212,19 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
      the inside of a muscle seen through a gap is painted a flat deep colour so the body reads as solid */
   const baseU={value:new THREE.Color()},nearU={value:1},rimColU={value:new THREE.Color()},rimIntU={value:0};
   const rimGL="\n if(gl_FrontFacing)totalEmissiveRadiance+=rimCol*rimInt*pow(1.0-clamp(abs(dot(geometryNormal,geometryViewDir)),0.0,1.0),4.0);";
+  /* 1.76 (owner's print: ragged bits of the front deltoid and chest over the back, arms overhead): the linear skin squashes
+     the shoulder and the front and back muscles cross each other. Near the shoulder ("omb": + right, − left) and with the arm
+     raised, the ones that belong to the side the camera does not see are pushed back along the view ray, so nothing moves on
+     screen, only who is in front changes (LVD m at most; the amount follows the camera and the arm smoothly). */
+  const LVD=0.03,FRENTE=/^(ombro_frontal|peito_)/,TRAS=/^(trapezio|ombro_posterior|infraespinhal|redondo)/,lvN=new THREE.Vector3(),lvC=new THREE.Vector3(),lvM=new THREE.Matrix4();
+  function layers(){const sk=meshes[0]&&meshes[0].skeleton;if(!rig||!sk)return;const L=rig.R.pele,mx=i=>lvM.multiplyMatrices(sk.bones[i].matrixWorld,sk.boneInverses[i]),it=L.indexOf("T4");if(it<0)return;
+    lvN.set(0,0,1).transformDirection(mx(it));const c=lvC.copy(camera.position).sub(controls.target).normalize().dot(lvN)/0.5,f=Math.max(0,Math.min(1,c)),b=Math.max(0,Math.min(1,-c)),up=lvN.set(0,1,0).transformDirection(lvM).clone();
+    const arm=["d","e"].map(sd=>{const i=L.indexOf("ombro_"+sd);if(i<0)return 0;const ax=rig.C0["cotovelo_"+sd].clone().sub(rig.C0["ombro_"+sd]).normalize(),t=(ax.transformDirection(mx(i)).dot(up)+0.35)/0.7;return THREE.MathUtils.smoothstep(t,0,1)});
+    for(const o of meshes){const k=o.userData.k,m=FRENTE.test(k)?b:TRAS.test(k)?f:0;o.userData.lv.value.set(m*LVD*arm[0],m*LVD*arm[1])}}
   function shade(o,fib){const g=o.geometry;if(fib)g.setAttribute("fib",g.attributes.uv);const fu={value:new THREE.Color()};o.userData.fu=fu;
-    o.material.onBeforeCompile=sh=>{sh.uniforms.fibCol=fu;sh.uniforms.baseCol=baseU;sh.uniforms.fibNear=nearU;sh.uniforms.rimCol=rimColU;sh.uniforms.rimInt=rimIntU;
+    o.material.onBeforeCompile=sh=>{sh.uniforms.lv=o.userData.lv;
+      sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nattribute float omb;uniform vec2 lv;").replace("#include <project_vertex>","#include <project_vertex>\nmvPosition.xyz+=normalize(mvPosition.xyz)*(max(omb,0.0)*lv.x+max(-omb,0.0)*lv.y);gl_Position=projectionMatrix*mvPosition;");
+      sh.uniforms.fibCol=fu;sh.uniforms.baseCol=baseU;sh.uniforms.fibNear=nearU;sh.uniforms.rimCol=rimColU;sh.uniforms.rimInt=rimIntU;
       /* 0.76: the nape clip (trapezius top, deep neck tissue) is cut at the height they have at rest, so it rides along
          when the body bends instead of slicing through a raised shoulder */
       if(o.userData.clip){sh.uniforms.clipY=CLIPU;
@@ -292,8 +303,8 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
       ms.forEach(o=>{const k=(o.name&&o.name!=="mesh"?o.name:(o.parent&&o.parent.name)||"deco").replace(/_\d+$/,"");
         o.material=new THREE.MeshStandardMaterial({color:0x999999,roughness:k==="osso"?0.75:k==="cabeca"?0.62:0.55,metalness:0,side:THREE.DoubleSide,vertexColors:!!o.geometry.attributes.color});   /* skull: baked shadow in the orbits, nose and teeth */
         o.userData.clip=CLIPK.has(k);
-        shade(o,!!o.geometry.attributes.uv&&k!=="osso"&&k!=="fundo");o.userData.k=k;parts[k]=o;pickables.push(o);
-        o.userData.idm=new THREE.ShaderMaterial({uniforms:{clipY:CLIPU,cl:{value:CLIPK.has(k)?1:0},id:{value:k.startsWith("mama_")?250:meshes.length+1},sd:{value:/^(osso|fundo|base|pele|pele_n|cabeca|tend|mama_.*)$/.test(k)?0:1}},vertexShader:idVS,fragmentShader:idFS,side:THREE.DoubleSide});
+        o.userData.lv={value:new THREE.Vector2()};shade(o,!!o.geometry.attributes.uv&&k!=="osso"&&k!=="fundo");o.userData.k=k;parts[k]=o;pickables.push(o);
+        o.userData.idm=new THREE.ShaderMaterial({uniforms:{lv:o.userData.lv,clipY:CLIPU,cl:{value:CLIPK.has(k)?1:0},id:{value:k.startsWith("mama_")?250:meshes.length+1},sd:{value:/^(osso|fundo|base|pele|pele_n|cabeca|tend|mama_.*)$/.test(k)?0:1}},vertexShader:idVS,fragmentShader:idFS,side:THREE.DoubleSide});
         if(k==="mama"){const gm=ghostMat(),pre=gm.clone();pre.uniforms=gm.uniforms;pre.colorWrite=false;pre.depthWrite=true;   /* 1.71: depth first, then colour: only the front layer shows (inner folds used to pile up as dark blots) */
           o.geometry.clearGroups();o.geometry.addGroup(0,Infinity,0);o.geometry.addGroup(0,Infinity,1);o.material=[pre,gm];o.userData.gm=gm;o.renderOrder=5;
           pickables.splice(pickables.indexOf(o),1);ghosts.push(o);return}
@@ -394,6 +405,8 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
         for(let i=0;i<n;i++){I[i*4]=si.getX(i);I[i*4+1]=si.getY(i);I[i*4+2]=si.getZ(i);I[i*4+3]=si.getW(i);
           const a=sw.getX(i),b=sw.getY(i),c=sw.getZ(i),d=sw.getW(i),t=(a+b+c+d)||1;W[i*4]=a/t;W[i*4+1]=b/t;W[i*4+2]=c/t;W[i*4+3]=d/t}
         for(const sd of ["d","e"])shoulderSpread(g,o,I,W,sd);
+        {const O=new Float32Array(n),v=new THREE.Vector3();o.updateWorldMatrix(true,false);for(let i=0;i<n;i++)for(const [sd,s] of [["d",1],["e",-1]]){const G=rig.C0["ombro_"+sd];if(!G)continue;v.fromBufferAttribute(g.attributes.position,i).applyMatrix4(o.matrixWorld);const t=1-THREE.MathUtils.smoothstep(v.distanceTo(G),0.11,0.18);if(t>0)O[i]=s*t}
+          g.setAttribute("omb",new THREE.Float32BufferAttribute(O,1))}
         for(const sd of ["d","e"]){hingeSpread(g,o,I,W,"quadril_"+sd,["joelho_"+sd],"joelho_"+sd,"tornozelo_"+sd,0.055);hingeSpread(g,o,I,W,"ombro_"+sd,["cotovelo_"+sd,"antebraco_"+sd],"cotovelo_"+sd,"punho_"+sd,0.045)}
         twistSpread(g,o,I,W);
         g.setAttribute("skinDq",new THREE.Float32BufferAttribute(dqShare(I,W),1));
