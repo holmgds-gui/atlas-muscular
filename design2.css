@@ -443,16 +443,16 @@ html.d2:not(#rd) .ach.ok::after{content:"";position:absolute;right:-6.72px;botto
 /* ---------- T75 (dono escolheu A + B): semana na barra, corpo anotado, carga em anilhas ---------- */
 /* semana: uma barra de aço atravessa os sete dias */
 html.d2:not(#rd) .card.wkbar{background:none;border:0;box-shadow:none;padding:4px 0 0}
-html.d2:not(#rd) .wkbar{--aco:linear-gradient(#8f969e,#eef0f2 28%,#9aa1a9 52%,#50565e)}
+html.d2:not(#rd) .wkbar{--aco:linear-gradient(#999ca0,#dee1e7 5%,#999ca0 10%,#9b9da2 20%,#cbced4 25%,#fbffff 33%,#b7babf 40%,#626366 45%,#393a3c 50%,#707275 60%,#545659 70%,#47494e 85%,#505255 95%,#717275)}   /* cores tiradas do render da barra (anilhas/barra.webp) */
 html.d2:not(#rd) .wkbar .wkclip{padding:0;margin:4px -16px 0}
 html.d2:not(#rd) .wkbar .wkgrid{position:relative;padding:0 12px;gap:0}
-html.d2:not(#rd) .wkbar .wkgrid::before{content:"";position:absolute;left:0;right:0;top:46.5px;height:11px;background:var(--aco)}
+html.d2:not(#rd) .wkbar .wkgrid::before{content:"";position:absolute;left:0;right:0;top:46px;height:12px;background:var(--aco)}
 html.d2:not(#rd) .wkbar .wk{position:relative;overflow:visible;background:none;border:0;box-shadow:none;border-radius:12px;padding:0 0 8px;gap:0}
 html.d2:not(#rd) .wkbar .wkp{height:104px;padding:0;border:0;overflow:visible;display:grid;grid-template:100%/100%;place-items:center}
 html.d2:not(#rd) .wkbar .wkp img{display:block;width:auto;max-width:none;filter:drop-shadow(0 5px 6px rgb(0 0 0/.3))}
 /* a barra sai pelo furo: por trás da anilha à esquerda, na frente dela à direita */
 html.d2:not(#rd) .wkbar .wkd{position:relative;width:100%;height:100%;padding:0;border:0;overflow:visible;display:grid;grid-template:100%/100%;place-items:center}
-.wkd u{position:absolute;left:calc(50% + var(--f) - 3px);width:calc(var(--w) - var(--f) + 6px);top:46.5px;height:11px;background:var(--aco);border-radius:3px 0 0 3px/50% 0 0 50%}
+.wkd u{position:absolute;left:calc(50% + var(--f) - 3px);width:calc(var(--w) - var(--f) + 6px);top:46px;height:12px;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent 9px),var(--aco);border-radius:3px 0 0 3px/50% 0 0 50%}
 .wkd.in{animation:b3in .75s calc(var(--k)*.2s + .15s) cubic-bezier(.25,.75,.25,1) backwards}
 html.d2:not(#rd) .wkbar .wk b{font-family:"Barlow Condensed",var(--f-display);font-weight:700;font-size:16px;text-transform:none;letter-spacing:0}
 html.d2:not(#rd) .wkbar .wk small{font-size:14px;margin:0;color:var(--muted)}
@@ -509,6 +509,7 @@ html.d2:not(#rd) .wkbar .wk.sel::after{content:"";position:absolute;left:28%;rig
 .b3s .b3p{pointer-events:auto}
 .b3w{position:absolute;right:0;top:calc(50% - 5.25%);height:10.5%;overflow:hidden}
 .b3c{position:absolute;top:0;height:100%}
+.b3w::after{content:"";position:absolute;inset:0 auto 0 0;width:16px;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent)}   /* sombra na saída do furo */
 .b3s.in{animation:b3in .55s calc(var(--k)*.14s) cubic-bezier(.25,.75,.25,1) backwards}
 .b3s.in .b3c{animation:b3back .55s calc(var(--k)*.14s) cubic-bezier(.25,.75,.25,1) backwards}
 .b3s.out{animation:b3in .28s cubic-bezier(.3,0,.8,.4) reverse forwards}
