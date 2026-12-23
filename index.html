@@ -4502,7 +4502,7 @@ function weekDone(){
   const cells=DAYS.map((n,i)=>{const dt=new Date(mon);dt.setDate(mon.getDate()+i);const iso=isoDate(dt),fut=iso>today;
     const done=workouts.filter(x=>x.date===iso&&x.done!==false);
     const p=done.length?wkPlate(done):0,mv=p&&wkPrev[iso]!==p;if(p)now[iso]=p;
-    const inner=`<span class="wkp" aria-hidden="true">${p?`<span class="wkd${mv?" in":""}" style="--d:${(7.6-i)*100}%;--k:${mv?kIn++:0};--f:${(PLD[p][1]*.424*225).toFixed(1)}px;--w:${(plW(PLD[p])*112.5).toFixed(1)}px"><img src="anilhas/x${p}.webp" alt="" draggable="false" style="height:${((PLD[p][0]+.012)/.462*100).toFixed(1)}%"><u></u></span>`:iso===today?`<i></i>`:""}</span><b>${DSH[i]}</b><small>${dt.getDate()}</small>`;
+    const inner=`<span class="wkp" aria-hidden="true">${p?`<span class="wkd${mv?" in":""}" style="--d:${(7.6-i)*100}%;--k:${mv?kIn++:0};--f:${(PLD[p][1]*.424*225).toFixed(1)}px;--w:${(plW(PLD[p])*112.5).toFixed(1)}px"><img src="anilhas/x${p}.webp" alt="" draggable="false" style="height:${((PLD[p][0]+.012)/.462*100).toFixed(1)}%"><u></u></span>`:""}</span><b>${DSH[i]}</b><small>${dt.getDate()}</small>`;
     const cls=`wk${iso===today?" today":""}${done.length?" did":""}${iso===sel?" sel":""}${fut?" fut":""}`;
     const lab=`${DAYS[i]} ${dt.getDate()}: ${done.length?esc(done.map(x=>x.title||"Treino").join(", ")):fut?"ainda não chegou":"nada feito"}`;
     return fut?`<div class="${cls}" title="${lab}" aria-disabled="true">${inner}</div>`

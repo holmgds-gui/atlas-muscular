@@ -10,9 +10,9 @@ for(const [unit,fig] of [['kg','2d'],['lb','2d'],['kg','3d']]){const T=unit+' '+
   plans=[{id:"pA",name:"Peito e costas",days:[todayIdx()],items:[it("supino",4),it("remcurv",4),it("elevlat",3)]}];workouts=[];
   const d=new Date(Date.now()-7*864e5),w=startPlan(plans[0],isoDate(d));w.items.forEach(x=>x.sets.forEach(s=>{s.r="9";s.kg="60"}));w.done=true;savePlans();saveW();setTab("treino")});
  // semana e corpo anotado
- await p.waitForSelector('.ab-st.ok');let s=await p.evaluate(()=>({falta:!!document.querySelector('.wk.today .wkp i'),linhas:document.querySelectorAll('.ab-l path').length,rows:document.querySelectorAll('.ab-x').length,off:document.querySelectorAll('.ab-x.off').length,
+ await p.waitForSelector('.ab-st.ok');let s=await p.evaluate(()=>({hoje:getComputedStyle(document.querySelector('.wk.today small')).color===getComputedStyle(document.querySelector('.ab-x.on em')).color&&!document.querySelector('.wk.today .wkp').children.length,linhas:document.querySelectorAll('.ab-l path').length,rows:document.querySelectorAll('.ab-x').length,off:document.querySelectorAll('.ab-x.off').length,
    dentro:[...document.querySelectorAll('.ab-l circle')].every(c=>+c.getAttribute('cx')>150&&+c.getAttribute('cx')<390&&+c.getAttribute('cy')>0&&+c.getAttribute('cy')<document.querySelector('.ab-st').clientHeight),over:document.documentElement.scrollWidth-innerWidth}));
- console.log(T,'corpo',JSON.stringify(s));chk(s.falta,'anilha de hoje tracejada');chk(s.rows===3&&s.linhas===2&&s.off===1,'frente: 2 linhas e 1 de costas');chk(s.dentro,'pontos no corpo');chk(s.over<=0,'estouro');
+ console.log(T,'corpo',JSON.stringify(s));chk(s.hoje,'hoje em vermelho, sem silhueta');chk(s.rows===3&&s.linhas===2&&s.off===1,'frente: 2 linhas e 1 de costas');chk(s.dentro,'pontos no corpo');chk(s.over<=0,'estouro');
  await p.click('[data-abv]');await p.waitForSelector('.ab[data-side="b"] .ab-st.ok');s=await p.evaluate(()=>[...document.querySelectorAll('.ab-l circle')].map(c=>+c.getAttribute('cx')));chk(s.length===1&&s[0]>150,'costas: 1 linha '+s);
  await p.evaluate(()=>{hWeek=-1;renderTreino()});s=await p.evaluate(()=>document.querySelector('.wk.did .wkp img')?.getAttribute('src'));chk(s==='anilhas/x15.webp','11 séries = anilha 15, veio '+s);await p.evaluate(()=>{hWeek=0;renderTreino()});
  // ao vivo: 60 kg sugeridos; põe, tira, digita, salva

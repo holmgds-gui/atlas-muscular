@@ -454,12 +454,11 @@ html.d2:not(#rd) .wkbar .wkp img{display:block;width:auto;max-width:none;filter:
 html.d2:not(#rd) .wkbar .wkd{position:relative;width:100%;height:100%;padding:0;border:0;overflow:visible;display:grid;grid-template:100%/100%;place-items:center}
 .wkd u{position:absolute;left:calc(50% + var(--f) - 3px);width:calc(var(--w) - var(--f) + 6px);top:46.5px;height:11px;background:var(--aco);border-radius:3px 0 0 3px/50% 0 0 50%}
 .wkd.in{animation:b3in .75s calc(var(--k)*.2s + .15s) cubic-bezier(.25,.75,.25,1) backwards}
-html.d2:not(#rd) .wkbar .wkp i{width:46%;height:90%;border:2px dashed var(--target);border-radius:50%}
 html.d2:not(#rd) .wkbar .wk b{font-family:"Barlow Condensed",var(--f-display);font-weight:700;font-size:16px;text-transform:none;letter-spacing:0}
 html.d2:not(#rd) .wkbar .wk small{font-size:14px;margin:0;color:var(--muted)}
 html.d2:not(#rd) .wkbar .wk:not(.did) b{color:var(--muted)}
 html.d2:not(#rd) .wkbar .wk.sel b{color:var(--ink)}
-html.d2:not(#rd) .wkbar .wk.today b{color:var(--target)}
+html.d2:not(#rd) .wkbar .wk.today :is(b,small){color:var(--target)}
 html.d2:not(#rd) .wkbar .wk.sel::after{content:"";position:absolute;left:28%;right:28%;bottom:0;height:3px;border-radius:2px;background:var(--target)}
 .wkcap{margin:0;text-align:center;font-size:13px;line-height:1.3;color:var(--muted);align-self:center}
 .wkcap span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;margin-top:4px;color:var(--ink);font-weight:600}
