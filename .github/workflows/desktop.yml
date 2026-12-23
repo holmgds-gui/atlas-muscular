@@ -1,6 +1,6 @@
 # Builds the Windows app (tools/desktop) and publishes MuscleAtlas-Setup.exe as a GitHub release.
-# Runs when a tag "desktop-v*" is pushed (or by hand in Actions). Stable download link:
-# https://github.com/holmgds-gui/atlas-muscular/releases/latest/download/MuscleAtlas-Setup.exe
+# Runs when a tag "desktop-v*" is pushed (or by hand in Actions).
+# O link do app fica em WIN_EXE (index.html) e muda à mão a cada .exe novo.
 name: App para Windows
 on:
   push:
@@ -15,11 +15,11 @@ jobs:
       run:
         working-directory: tools/desktop
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: npx electron-builder --win nsis --publish never
       - name: Publicar o .exe
         shell: bash
@@ -28,6 +28,6 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME}"
           case "$TAG" in desktop-v*) ;; *) TAG="desktop-$(date +%Y%m%d-%H%M)";; esac
-          gh release create "$TAG" "dist/MuscleAtlas-Setup.exe" --title "Muscle Atlas para Windows" --latest \
+          gh release create "$TAG" "dist/MuscleAtlas-Setup.exe" --title "Muscle Atlas para Windows" --latest=false \
             --notes "Instalador do Muscle Atlas para Windows. Baixe o MuscleAtlas-Setup.exe e abra. Se aparecer 'O Windows protegeu o computador', clique em 'Mais informações' e depois em 'Executar assim mesmo'." \
             || gh release upload "$TAG" "dist/MuscleAtlas-Setup.exe" --clobber
