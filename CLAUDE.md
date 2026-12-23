@@ -2,7 +2,7 @@
 
 App de academia (PWA) em pt/en/es, publicado pelo GitHub Pages: **https://holmgds-gui.github.io/atlas-muscular/**
 Repositório **holmgds-gui/atlas-muscular**. Use só a conta `holmgds-gui` (a conta `davigms-pve` **não** é do dono, não use).
-Versão atual no repositório: **`1.77`** (`sw.js`: `atlas-v1.77`, cache 3D `atlas-3d-14`).
+Versão atual no repositório: **`1.78`** (`sw.js`: `atlas-v1.78`, cache 3D `atlas-3d-14`).
 
 **Este arquivo é curto de propósito** (é relido a cada passo). Os detalhes de cada parte do app — nomes de funções, variáveis,
 chaves do `localStorage`, decisões e o porquê — ficam em **[docs/DETALHES.md](docs/DETALHES.md)**. Antes de mexer numa parte,
@@ -29,7 +29,7 @@ Histórico: [docs/HISTORICO.md](docs/HISTORICO.md). Fontes científicas e links:
 ## Como publicar uma mudança
 
 1. Edite os arquivos (o app quase todo está em `index.html`).
-2. **Suba a versão** em `sw.js` (suba o número em `const CACHE="atlas-v..."`; é o número que aparece em Configurações › Versão).
+2. **Suba a versão** em `sw.js` (suba o número em `const CACHE="atlas-v..."`; é o número que aparece em Configurações › Versão) e nos `?v=` de `design2.css`/`design2.js` (`index.html` e `sw.js`; `tests/fim-da-tela.js` confere).
 3. Registre em `docs/HISTORICO.md` e atualize o trecho da parte mexida em `docs/DETALHES.md`.
 4. Commit na `main` e push (o GitHub Pages publica em ~1 min; o push em `sw.js`/`app/**` também gera o app Android pelo workflow "App Android").
 5. Mudou plugin, permissão ou código nativo do app? Suba o número em `app/min-native.txt` (o OTA não entrega código nativo; o app pede atualização na loja).

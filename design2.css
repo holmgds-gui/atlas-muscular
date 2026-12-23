@@ -145,7 +145,7 @@ html.d2 .inp:focus,html.d2 select:focus{outline:none;border-color:var(--target);
   html.nav-up.d2 header .brand{opacity:var(--bt-brand,0);pointer-events:none}
   html.nav-up.d2:has(.search.open) header{z-index:35}
   html.nav-up.d2:has(.search.open) .btabs{opacity:0;pointer-events:none}
-  html.d2 .btabs{position:fixed;left:calc(50% - 151px);right:auto;bottom:max(8px,calc(env(safe-area-inset-bottom,0px) - 22px));z-index:31;margin:0;width:302px;height:60px;box-sizing:border-box;padding:5px;border-radius:999px;border:0;background:none;box-shadow:none;display:flex;align-items:center;transform-origin:50% 50%;will-change:transform}
+  html.d2 .btabs{position:fixed;left:calc(50% - 151px);right:auto;bottom:var(--pilb);z-index:31;margin:0;width:302px;height:60px;box-sizing:border-box;padding:5px;border-radius:999px;border:0;background:none;box-shadow:none;display:flex;align-items:center;transform-origin:50% 50%;will-change:transform}
   html.d2 .btabs::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;border:1px solid color-mix(in srgb,var(--line2) 80%,transparent);background:var(--nav);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 10px 30px -12px rgba(0,0,0,.62);opacity:var(--bt-bg,1);transition:opacity .24s var(--out)}
   html.d2 .btabs .p-grab{position:absolute;left:50%;top:-44px;margin:0 0 0 -42px;padding:0 0 6px;width:84px;height:44px;align-items:flex-end;justify-content:center;gap:0}
   html.d2 .btabs .p-grab i{background:var(--muted)}
@@ -166,7 +166,7 @@ html.d2 .inp:focus,html.d2 select:focus{outline:none;border-color:var(--target);
   html.d2 .btabs button[aria-current="page"] svg.d2i .a{opacity:1}
   html.d2 .btabs button[aria-current="page"] svg.d2i .o{opacity:0}
   html.d2 .btabs button[aria-current="page"] svg.d2i{filter:none}
-  html.d2 .toast{bottom:calc(70px + max(8px,calc(env(safe-area-inset-bottom,0px) - 22px)))}
+  html.d2 .toast{bottom:calc(70px + var(--pilb))}
   /* estado nav-up: só os 4 ícones no lugar do logo à esquerda */
   html.nav-up.d2 .btabs{display:grid;grid-template-columns:repeat(4,1fr);left:8px;right:auto;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 9px);width:min(196px,calc(100vw - 148px));height:44px;padding:0;border-radius:14px;--bt-bg:0}
   html.nav-up.d2 .btabs .btabs-th{top:0;height:100%;border-radius:14px;background:var(--chip)}
