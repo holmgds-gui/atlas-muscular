@@ -4,7 +4,7 @@ android {
     namespace = "com.muscleatlas.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.muscleatlas.app"
+        applicationId "muscle.atlas.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // número da versão: o GitHub Actions passa VERSION_CODE (sobe a cada build) e VERSION_NAME (a versão do app, ex. 0.44)
