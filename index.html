@@ -3816,7 +3816,7 @@ const HELP={
   treino:["Hoje",`<p>Aqui você registra o que treinou. Só o que estiver marcado como feito entra no Progresso.</p>
     <h4>O que dá para fazer</h4><ul>
     <li><b>Sua semana</b> mostra, de segunda a domingo, os treinos que você fez em cada dia.</li>
-    <li>${tx("<b>A barra</b>: cada dia treinado põe uma anilha. Branca: até 4 séries. Verde: 5 a 9. Amarela: 10 a 14. Azul: 15 a 19. Vermelha: 20 ou mais.","<b>The bar</b>: each day you train adds a plate. White: up to 4 sets. Green: 5 to 9. Yellow: 10 to 14. Blue: 15 to 19. Red: 20 or more.","<b>La barra</b>: cada día entrenado pone un disco. Blanco: hasta 4 series. Verde: 5 a 9. Amarillo: 10 a 14. Azul: 15 a 19. Rojo: 20 o más.")}</li>
+    <li>${tx("<b>A barra</b>: uma anilha por dia de treino. A cor depende de quantas <b>séries</b> você fez no dia, não do peso. Branca: até 4 séries. Verde: 5 a 9. Amarela: 10 a 14. Azul: 15 a 19. Vermelha: 20 ou mais.","<b>The bar</b>: one plate per training day. The colour depends on how many <b>sets</b> you did that day, not on the weight. White: up to 4 sets. Green: 5 to 9. Yellow: 10 to 14. Blue: 15 to 19. Red: 20 or more.","<b>La barra</b>: un disco por día de entreno. El color depende de cuántas <b>series</b> hiciste ese día, no del peso. Blanco: hasta 4 series. Verde: 5 a 9. Amarillo: 10 a 14. Azul: 15 a 19. Rojo: 20 o más.")}</li>
     <li>${tx("<b>O treino no corpo</b>: cada linha liga o exercício ao músculo que ele mais trabalha. Toque no exercício para ver como fazer.","<b>The workout on the body</b>: each line links the exercise to the muscle it works most. Tap the exercise to see how to do it.","<b>El entreno en el cuerpo</b>: cada línea une el ejercicio con el músculo que más trabaja. Toca el ejercicio para ver cómo se hace.")}</li>
     <li>${tx("<b>Ao vivo, com barra</b>: toque nas anilhas para montar a carga e na anilha da barra para tirar. Também dá para digitar o peso.","<b>Live, with a barbell</b>: tap the plates to load the bar, and tap a plate on the bar to take it off. You can also type the weight.","<b>En vivo, con barra</b>: toca los discos para cargar la barra y un disco de la barra para quitarlo. También puedes escribir el peso.")}</li>
     <li><b>Esqueceu de registrar?</b> Toque num dia que já passou na grade (ou use ‹ para semanas anteriores) e marque o treino; ele fica naquele dia. Dias futuros não podem ser escolhidos.</li>
@@ -4423,9 +4423,19 @@ const plW=([d,t])=>d*.5299+t*.848+.012,barW=()=>UNIT==="lb"?45:20,nf2=v=>(Math.r
 function plSplit(v){let left=(v-barW())/2;const pl=[];if(!(left>0))return {pl,left:0};
   for(const x of plList())while(left>=x-.001){pl.push(x);left-=x}return {pl,left:left>.01?left:0}}
 const BVW=.58,BVH=.47,BX0=.16;   // what the drawing shows, in metres, and where the sleeve starts
-function barHTML(pl,add){let x=0,h=`<img class="b3bar" src="anilhas/barra.webp" alt="" style="left:${((BX0-.6)/BVW*100).toFixed(2)}%;width:${(120/BVW).toFixed(2)}%">`;
-  pl.forEach((v,i)=>{const [d,t]=plDim(v);if(x+t>.397)return;const w=plW([d,t]),c=BX0+(x+t/2)*.848;x+=t+.001;
-    h+=`<button type="button" class="b3p${i===add?" in":""}" data-lv="plOff" data-j="${i}" style="left:${((c-w/2)/BVW*100).toFixed(2)}%;width:${(w/BVW*100).toFixed(2)}%;height:${((d+.012)/BVH*100).toFixed(2)}%" aria-label="${tx(`Tirar ${nf2(v)} ${UNIT} de cada lado`,`Take ${nf2(v)} ${UNIT} off each side`,`Quitar ${nf2(v)} ${UNIT} de cada lado`)}"><img src="${plSrc(v)}" alt="" draggable="false"></button>`});return h}
+const b3img=`<img class="b3bar" src="anilhas/barra.webp" alt="" draggable="false" style="left:${((BX0-.6)/BVW*100).toFixed(2)}%;width:${(120/BVW).toFixed(2)}%">`;
+/* Each plate is threaded on the sleeve: the bar goes behind it on the left and comes out of its hole on the right. So every plate
+   brings a "window" (.b3w) that starts at its hole and shows the bar again in front of it; the next plate covers that one.
+   anim(i) = "in"/"out" slides plate i along the bar, from/to its tip; the bar seen through the window stays still (.b3c moves back) */
+function barHTML(pl,anim){let x=0,h=b3img,k=0;
+  pl.forEach((v,i)=>{const [d,t]=plDim(v);if(x+t>.397)return;const w=plW([d,t]),c=BX0+(x+t/2)*.848,f=(c+t/2*.848)/BVW,A=anim&&anim(i);x+=t+.001;
+    h+=`<div class="b3s${A?" "+A:""}" style="--d:${((1.12-(c-w/2)/BVW)*100).toFixed(1)}%;--k:${A?k++:0}"><button type="button" class="b3p" data-lv="plOff" data-j="${i}" style="left:${((c-w/2)/BVW*100).toFixed(2)}%;width:${(w/BVW*100).toFixed(2)}%;height:${((d+.012)/BVH*100).toFixed(2)}%" aria-label="${tx(`Tirar ${nf2(v)} ${UNIT} de cada lado`,`Take ${nf2(v)} ${UNIT} off each side`,`Quitar ${nf2(v)} ${UNIT} de cada lado`)}"><img src="${plSrc(v)}" alt="" draggable="false"></button><span class="b3w" style="left:${((f-.0224)*100).toFixed(2)}%;border-radius:${(2.24/(1.0224-f)).toFixed(2)}% 0 0 ${(2.24/(1.0224-f)).toFixed(2)}%/50% 0 0 50%"><span class="b3c" style="width:${(100/(1.0224-f)).toFixed(2)}%;left:${(-(f-.0224)/(1.0224-f)*100).toFixed(2)}%">${b3img}</span></span></div>`});return h}
+/* from the plates on the bar to the new ones: the outer plates come off first, then the new ones go in, one after the other */
+let b3Now=[],b3Key="",b3Tm=0;
+function barTo(pl){const box=$("lvBar");if(!box)return;clearTimeout(b3Tm);const old=b3Now;let j=0;while(j<old.length&&j<pl.length&&old[j]===pl[j])j++;
+  if(j===old.length&&j===pl.length&&!box.querySelector(".out"))return;b3Now=[...pl];
+  const put=()=>{box.innerHTML=barHTML(pl,i=>i>=j?"in":"")};
+  if(j<old.length&&!noAnim()){box.innerHTML=barHTML(old,i=>i>=j?"out":"");b3Tm=setTimeout(put,300)}else put()}
 /* ---- T75: the workout of the day written on the body (Hoje › Registro). Each exercise points at its main muscle */
 let abSide=null,abFor=null;
 /* an open workout, or what was done, or the plan of this weekday; with no weekday set in any plan, the one not done for the longest time */
@@ -4483,23 +4493,25 @@ const dayIdxOf=iso=>(fromIso(iso).getDay()+6)%7;
 /* T75: each day trained is a plate on the bar: the more sets that day, the bigger the plate (cardio: 3 min = 1 set) */
 const wkPlate=ws=>{let n=0;for(const w of ws)for(const it of w.items||[])n+=isC(it)?(it.sets||[]).reduce((a,s)=>a+cMin(it,s,w)/3,0):w.done===true?(it.sets||[]).length:doneSets(it);
   return n>=20?25:n>=15?20:n>=10?15:n>=5?10:5};
+let wkPrev={};   /* the plates already on the bar (date → plate): only new ones slide in; all of them when the page opens or the week changes */
 /* the week (Mon–Sun) with what was actually done each day; past days and today can be tapped */
 function weekDone(){
   const t=new Date();t.setHours(12,0,0,0);const today=isoDate(t),sel=selDate();
   const mon=new Date(t);mon.setDate(t.getDate()-todayIdx()+7*hWeek);
+  const now={};let kIn=0;
   const cells=DAYS.map((n,i)=>{const dt=new Date(mon);dt.setDate(mon.getDate()+i);const iso=isoDate(dt),fut=iso>today;
     const done=workouts.filter(x=>x.date===iso&&x.done!==false);
-    const p=done.length?wkPlate(done):0;
-    const inner=`<span class="wkp" aria-hidden="true">${p?`<img src="anilhas/x${p}.webp" alt="" draggable="false" style="height:${((PLD[p][0]+.012)/.462*100).toFixed(1)}%">`:iso===today?`<i></i>`:""}</span><b>${DSH[i]}</b><small>${dt.getDate()}</small>`;
+    const p=done.length?wkPlate(done):0,mv=p&&wkPrev[iso]!==p;if(p)now[iso]=p;
+    const inner=`<span class="wkp" aria-hidden="true">${p?`<span class="wkd${mv?" in":""}" style="--d:${(7.6-i)*100}%;--k:${mv?kIn++:0};--f:${(PLD[p][1]*.424*225).toFixed(1)}px;--w:${(plW(PLD[p])*112.5).toFixed(1)}px"><img src="anilhas/x${p}.webp" alt="" draggable="false" style="height:${((PLD[p][0]+.012)/.462*100).toFixed(1)}%"><u></u></span>`:iso===today?`<i></i>`:""}</span><b>${DSH[i]}</b><small>${dt.getDate()}</small>`;
     const cls=`wk${iso===today?" today":""}${done.length?" did":""}${iso===sel?" sel":""}${fut?" fut":""}`;
     const lab=`${DAYS[i]} ${dt.getDate()}: ${done.length?esc(done.map(x=>x.title||"Treino").join(", ")):fut?"ainda não chegou":"nada feito"}`;
     return fut?`<div class="${cls}" title="${lab}" aria-disabled="true">${inner}</div>`
       :`<button class="${cls}" data-day="${iso}" aria-pressed="${iso===sel}" aria-label="${lab}${iso===sel?"":". Toque para registrar neste dia"}">${inner}</button>`}).join("");
   const sun=new Date(mon);sun.setDate(mon.getDate()+6);
   const u=wUnits(workouts),n=workouts.filter(x=>x.done!==false&&x.date>=isoDate(mon)&&x.date<=isoDate(sun)).reduce((a,x)=>a+u(x),0);
-  const miss=hWeek===0&&!workouts.some(x=>x.date===today&&x.done!==false)&&plans.some(p=>p.days.includes(todayIdx())&&p.items.length);
+  wkPrev=now;const miss=hWeek===0&&!workouts.some(x=>x.date===today&&x.done!==false)&&plans.some(p=>p.days.includes(todayIdx())&&p.items.length);
   return `<div class="card wkbar"><div class="row between"><h3 class="section-t" style="margin:0">${miss?tx("Hoje falta a sua anilha","Today is missing your plate","Hoy falta tu disco"):hWeek===0?"Sua semana":hWeek===-1?"Semana passada":`${dm(mon)} – ${dm(sun)}`}</h3><span class="muted-s" style="margin:0">${(()=>{const k=streakNow();return k?`<button class="streak" data-streak title="${tx("Semanas seguidas com 3 treinos ou mais. Toque para ver as conquistas.","Weeks in a row with 3+ workouts. Tap to see your achievements.","Semanas seguidas con 3 entrenos o más. Toca para ver tus logros.")}">🔥 ${k} ${k===1?tx("semana","week","semana"):tx("semanas","weeks","semanas")}</button> · `:""})()}<span>${CONF.goal?`${nTr(n)} de ${CONF.goal} treinos${n>=CONF.goal?" · meta batida!":""}`:n?`${nTr(n)} treino${n===1?"":"s"} feito${n===1?"":"s"}`:"Nenhum treino feito"}</span></span></div>
-    <div class="wkrow"><button class="ib" data-act="wkPrev" aria-label="Semana anterior">‹</button><div class="wkclip"><div class="wkgrid">${cells}</div></div><p class="wkcap">${tx("Cada dia treinado põe uma anilha. Mais séries, anilha maior.","Each day you train adds a plate. More sets, bigger plate.","Cada día entrenado pone un disco. Más series, disco más grande.")}</p><button class="ib" data-act="wkNext" aria-label="Próxima semana"${hWeek>=0?" disabled":""}>›</button></div></div>`;
+    <div class="wkrow"><button class="ib" data-act="wkPrev" aria-label="Semana anterior">‹</button><div class="wkclip"><div class="wkgrid">${cells}</div></div><p class="wkcap">${tx("Uma anilha por dia de treino. A cor mostra quantas séries você fez:","One plate per training day. The colour shows how many sets you did:","Un disco por día de entreno. El color muestra cuántas series hiciste:")}<span>${[["5","1–4"],["10","5–9"],["15","10–14"],["20","15–19"],["25","20+"]].map(([k,t])=>`<i class="wc${k}">${t}</i>`).join("")}</span></p><button class="ib" data-act="wkNext" aria-label="Próxima semana"${hWeek>=0?" disabled":""}>›</button></div></div>`;
 }
 function renderTreino(){
   const today=isoDate(new Date()),d=todayIdx();
@@ -4735,25 +4747,25 @@ const lvCap=(v,g)=>!(v>0)?tx("Toque numa anilha para pôr na barra","Tap a plate
 const lvC=t=>`--c:${Math.max(1.4,[...String(t)].reduce((a,c)=>a+(/\d/.test(c)?1:.5),.15)).toFixed(2)}`;   /* the field is as wide as the number, so "kg" sits next to it */
 const lvRs=r=>{const b=Math.max(4,r||8);return [-3,-2,-1,1,2,3].map(d=>`<button type="button" data-lv="rp" data-v="${b+d}" aria-label="${b+d} ${tx("repetições","reps","repeticiones")}">${b+d}</button>`)};
 function lvLoad(it,s,g,bar){const sug=g&&g.kg!==""?toU(g.kg):"",v=numKg(kIn(s.kg))||+sug||0,P=bar?lvPlates(v):null,hint=kgHint(it.name,it.ref),r0=g?g.r:rng(it.target)[0],R=lvRs(parseInt(s.r)||r0);
-  return `<div class="lv-load">${bar?`<div class="b3" id="lvBar">${barHTML(P.pl)}</div>`:""}
+  return `<div class="lv-load">${bar?`<div class="b3" id="lvBar">${(()=>{const k=live.wid+"|"+live.i,n=b3Key!==k;clearTimeout(b3Tm);b3Key=k;b3Now=[...P.pl];return barHTML(P.pl,n?()=>"in":null)})()}</div>`:""}
       <div class="lv-kgr${bar?"":" st"}">${bar?"":`<button type="button" class="lv-pm" data-lv="kg-" aria-label="${tx("Menos carga","Less load","Menos carga")}">−</button>`}<label class="lv-kgb"><input id="lvKg" inputmode="decimal" autocomplete="off" aria-label="${tx(`Carga (${UNIT})`,`Load (${UNIT})`,`Carga (${UNIT})`)}" value="${esc(kIn(s.kg))}" placeholder="${sug!==""?fkg(sug):"0"}" style="${lvC(kIn(s.kg)||(sug!==""?fkg(sug):"0"))}"><span>${UNIT}</span></label>${bar?"":`<button type="button" class="lv-pm" data-lv="kg+" aria-label="${tx("Mais carga","More load","Más carga")}">+</button>`}
         <div class="lv-kgt">${bar?`<p id="lvCap" aria-live="polite">${lvCap(v,P)}</p>`:hint?`<p class="kgh">${esc(hint)}</p>`:""}${kgHelpBtn()}</div></div>
       ${bar?`<div class="b3t" role="group" aria-label="${tx("Anilhas","Plates","Discos")}">${plList().map(x=>`<button type="button" data-lv="plOn" data-v="${x}" aria-label="${tx(`Pôr ${nf2(x)} ${UNIT} de cada lado`,`Add ${nf2(x)} ${UNIT} to each side`,`Poner ${nf2(x)} ${UNIT} de cada lado`)}"><span><img src="${plSrc(x)}" alt="" draggable="false" style="height:${(plDim(x)[0]/.45*100).toFixed(0)}%"></span>${nf2(x)}</button>`).join("")}</div>`:""}
       <div class="lv-rep" role="group" aria-label="${tx("Repetições","Reps","Repeticiones")}">${R.slice(0,3).join("")}<label><input id="lvR" inputmode="numeric" autocomplete="off" aria-label="${tx("Repetições","Reps","Repeticiones")}" value="${esc(s.r)}" placeholder="${r0}"><span>reps</span></label>${R.slice(3).join("")}</div></div>`}
 /* redraws only the bar and the numbers around it: the page (and the keyboard) stay where they are */
-function lvDraw(add){const k=$("lvKg"),b=$("lvBar"),R=$("lvR");if(!k)return;k.style.cssText=lvC(k.value||k.placeholder);
-  if(b){const v=numKg(k.value||k.placeholder)||0,P=lvPlates(v);b.innerHTML=barHTML(P.pl,add);$("lvCap").textContent=lvCap(v,P)}
+function lvDraw(typing){const k=$("lvKg"),b=$("lvBar"),R=$("lvR");if(!k)return;k.style.cssText=lvC(k.value||k.placeholder);
+  if(b){const v=numKg(k.value||k.placeholder)||0,P=lvPlates(v);clearTimeout(b3Tm);if(typing)b3Tm=setTimeout(()=>barTo(P.pl),350);else barTo(P.pl);$("lvCap").textContent=lvCap(v,P)}
   const N=lvRs(parseInt(R.value||R.placeholder));R.closest(".lv-rep").querySelectorAll("button").forEach((x,i)=>x.outerHTML=N[i])}
-function lvTap(a,b){const k=$("lvKg"),R=$("lvR");if(!k)return;let add;
+function lvTap(a,b){const k=$("lvKg"),R=$("lvR");if(!k)return;
   const set=v=>{k.value=v>0?(Math.round(v*100)/100).toLocaleString(LOC,{useGrouping:false}):""},v=numKg(k.value||k.placeholder)||0;
   if(a==="rp")R.value=b.dataset.v;
   else if(a==="kg+"||a==="kg-")set(Math.max(0,v+(a==="kg+"?1:-1)*lvStep()));
   else{const L=[...lvPlates(Math.max(v,barW())).pl];
-    if(a==="plOff")L.splice(+b.dataset.j,1);else{L.push(+b.dataset.v);L.sort((x,y)=>y-x);add=L.lastIndexOf(+b.dataset.v)}
+    if(a==="plOff")L.splice(+b.dataset.j,1);else{L.push(+b.dataset.v);L.sort((x,y)=>y-x)}
     if(sumA(L.map(x=>plDim(x)[1]+.001))>.397)return toast(tx("Não cabe mais nada na barra","The bar is full","No cabe nada más en la barra"));
     lvPl=L;set(barW()+2*sumA(L))}
-  buzz();lvSyncInputs(liveW());lvDraw(add)}
-$("treinoBody").addEventListener("input",e=>{if(e.target.id==="lvKg"||e.target.id==="lvR")lvDraw()});
+  buzz();lvSyncInputs(liveW());lvDraw()}
+$("treinoBody").addEventListener("input",e=>{if(e.target.id==="lvKg"||e.target.id==="lvR")lvDraw(true)});
 function liveHTML(){
   const w=liveW();
   if(liveSum){const S=liveSum;return `<div class="card lv-sum"><div class="lv-trophy" aria-hidden="true">${S.prs.length?"🏆":"✓"}</div>
@@ -7434,7 +7446,7 @@ function tryPendingReload(){
   location.reload();
   return true;
 }
-function setTab(t,skipAnim){
+function setTab(t,skipAnim){if(t!=="treino"){wkPrev={};b3Key=""}
   const prev=tab;tab=t;LS.set("atlas-tab",t);
   if(tryPendingReload())return;
   if(prev!==t)_sc.delete($("tab-"+t));
