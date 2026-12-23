@@ -1,7 +1,7 @@
 {
   "name": "muscle-atlas-desktop",
   "productName": "Muscle Atlas",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Muscle Atlas para Windows: abre o app (holmgds-gui.github.io/atlas-muscular) numa janela própria",
   "main": "main.js",
   "author": "holmgds-gui",
@@ -12,8 +12,8 @@
     "dist": "electron-builder --win nsis --publish never"
   },
   "devDependencies": {
-    "electron": "33.2.1",
-    "electron-builder": "25.1.8"
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
   },
   "build": {
     "appId": "io.github.holmgds-gui.muscleatlas",
