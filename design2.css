@@ -440,7 +440,7 @@ html.d2:not(#rd) .ach.ok{position:relative;overflow:hidden}
 html.d2:not(#rd) .ach.ok{border:1px solid color-mix(in srgb,var(--target) 45%,var(--line))}html.d2:not(#rd) .ach.ok::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--target);box-shadow:0 0 16px var(--target);z-index:1}
 html.d2:not(#rd) .ach.ok::after{content:"";position:absolute;right:-6.72px;bottom:-11.760000000000002px;width:84px;height:84px;background:color-mix(in srgb,var(--target) 10%,transparent);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021.5c-3.9%200-6.8-2.6-6.8-6.3%200-2.6%201.4-4.4%202.9-6%20.2%201.6%201%202.8%202.2%203.4-.4-3.3%201-6.5%203.9-8.6-.1%202.7%201.1%204.6%202.6%206.3%201.3%201.5%202%203%202%204.9%200%203.7-2.9%206.3-6.8%206.3Z%22%2F%3E%3Cpath%20d%3D%22M12%2021.5c-1.6%200-2.8-1.1-2.8-2.7%200-1.6%201.2-2.6%202.2-3.9.4%201%201.2%201.6%202%202%20.8.4%201.4%201.1%201.4%202%200%201.5-1.2%202.6-2.8%202.6Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021.5c-3.9%200-6.8-2.6-6.8-6.3%200-2.6%201.4-4.4%202.9-6%20.2%201.6%201%202.8%202.2%203.4-.4-3.3%201-6.5%203.9-8.6-.1%202.7%201.1%204.6%202.6%206.3%201.3%201.5%202%203%202%204.9%200%203.7-2.9%206.3-6.8%206.3Z%22%2F%3E%3Cpath%20d%3D%22M12%2021.5c-1.6%200-2.8-1.1-2.8-2.7%200-1.6%201.2-2.6%202.2-3.9.4%201%201.2%201.6%202%202%20.8.4%201.4%201.1%201.4%202%200%201.5-1.2%202.6-2.8%202.6Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;pointer-events:none}
 
-/* ---------- T75 (dono escolheu A + B): semana na barra, corpo anotado, carga em anilhas, semana em corpos ---------- */
+/* ---------- T75 (dono escolheu A + B): semana na barra, corpo anotado, carga em anilhas ---------- */
 /* semana: uma barra de aço atravessa os sete dias */
 html.d2:not(#rd) .card.wkbar{background:none;border:0;box-shadow:none;padding:4px 0 0}
 html.d2:not(#rd) .wkbar{--aco:linear-gradient(#8f969e,#eef0f2 28%,#9aa1a9 52%,#50565e)}
@@ -536,27 +536,5 @@ html.d2:not(#rd) .wkbar .wk.sel::after{content:"";position:absolute;left:28%;rig
 .lv-rep label span{font-size:13px;color:var(--muted);margin-top:-2px}
 :is(.lv-kgb,.lv-rep) input:focus{outline:2px solid var(--target);outline-offset:2px}
 
-/* progresso: números ao lado do corpo e a semana em sete corpos */
-.pb{position:relative;min-height:372px;overflow:hidden;margin:0 -16px}
-.pb #pfigBox{margin-left:64px;margin-right:-30px}
-.pb .p3bar{right:46px}.pb .v3cred{right:46px}
-.pb-n{position:absolute;z-index:2;left:16px;top:18px;margin:0;padding:0;list-style:none;display:grid;gap:12px;pointer-events:none}
-.pb-n li{display:grid}
-.pb-n b{font:800 42px/.95 var(--f-score,var(--f-display));font-variant-numeric:tabular-nums}
-.pb-n li{text-shadow:0 0 10px var(--bg),0 0 4px var(--bg)}
-.pb-n span{font:600 15px/1.1 "Barlow Condensed",var(--f-display);color:var(--muted)}
-.pb-d>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
-.pb-d>summary::-webkit-details-marker{display:none}
-.pb-d>summary::after{content:"▾"}.pb-d[open]>summary::after{content:"▴"}
-.pb-w{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 -10px;padding-top:4px}
-.pb-w button{min-width:0;padding:4px 0 6px;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer;display:grid;justify-items:center;gap:4px}
-.pb-w span{font:700 15px/1.1 "Barlow Condensed",var(--f-display)}
-.pb-w .none span{color:var(--muted)}
-.pb-w .today span{color:var(--target)}
-.pb-w i{display:block;width:100%;aspect-ratio:46/88;overflow:hidden;position:relative}
-.pb-w i>*{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
-.pb-w .none i{opacity:.4}
-.pb-w button:disabled i{opacity:.2}
-.pb-w [aria-pressed="true"]{background:color-mix(in srgb,var(--target) 14%,transparent)}
 html.noanim :is(.ab-f,.ab-l *,.b3s,.b3c,.wkd){transition:none!important;animation:none!important}
 @media (prefers-reduced-motion:reduce){:is(.ab-f,.ab-l *,.b3s,.b3c,.wkd){transition:none!important;animation:none!important}}

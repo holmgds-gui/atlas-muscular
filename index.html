@@ -3846,7 +3846,6 @@ const HELP={
   prog:["Progresso",`<p>O boneco fica colorido conforme quantas séries cada músculo recebeu nos treinos marcados como feitos.</p>
     <h4>O que dá para fazer</h4><ul>
     <li><b>Semana / Dia</b> trocam o período; as setas voltam para semanas ou dias anteriores.</li>
-    <li>${tx("<b>Ver dia a dia</b>, embaixo do boneco, abre sete corpos com o que você treinou em cada dia. Toque num deles para abrir o dia; toque de novo para voltar à semana.","<b>Day by day</b>, under the figure, opens seven bodies with what you trained each day. Tap one to open that day; tap again to go back to the week.","<b>Ver día a día</b>, debajo del muñeco, abre siete cuerpos con lo que entrenaste cada día. Toca uno para abrir ese día; toca otra vez para volver a la semana.")}</li>
     <li><b>Toque num músculo</b> do boneco para ver quantas séries ele teve.</li>
     <li><b>Toque num grupo</b> da lista para ver as partes (ex.: peitoral superior, médio e inferior).</li>
     <li><b>Equilíbrio</b>: radar com 6 grupos (média de séries por músculo de cada um). A faixa sombreada é a faixa ideal; toque numa ponta para ver as partes e destacar os músculos no boneco.</li>
@@ -4396,7 +4395,7 @@ function cLiveCard(it,w){const s=it.sets[0]||{};return `<div class="card lv-ex">
   ${cBlock(it,w,"live")}
   <button class="btn primary wide lv-done" data-lv="cDone">✓ ${s.ok?tx("Salvar cardio","Save cardio","Guardar cardio"):tx("Cardio feito","Cardio done","Cardio hecho")}</button></div>`}
 function cSaveLive(s){const m=$("lvMin"),k=$("lvKm");if(m)s.min=m.value.trim();if(k)s.km=k.value.trim()}
-/* ---------------------------------------------------------- T75: still pictures of the body (Hoje and Progresso)
+/* ---------------------------------------------------------- T75: still pictures of the body (Hoje)
    AT = where each muscle shows in V3.shot() (0..1 of the picture): side (f/b), x y of the male body, x y of the female one.
    Measured in the 3D (ferramentas/t75/pos.js); measure again if the models or the framing of shot() change. */
 const AT={peito_superior:"f 0.388 0.276 0.42 0.268",peito_medial:"f 0.433 0.304 0.442 0.296",peito_inferior:"f 0.402 0.339 0.415 0.332",ombro_frontal:"f 0.353 0.276 0.375 0.268",ombro_lateral:"f 0.313 0.276 0.335 0.268",ombro_posterior:"b 0.348 0.283 0.362 0.27",biceps_longa:"f 0.277 0.334 0.295 0.327",biceps_curta:"f 0.321 0.332 0.321 0.324",braquial:"f 0.277 0.367 0.281 0.357",triceps_longa:"b 0.295 0.339 0.308 0.327",triceps_lateral:"b 0.272 0.329 0.286 0.316",triceps_medial:"b 0.281 0.37 0.281 0.36",antebraco_braquiorradial:"f 0.196 0.388 0.201 0.385",antebraco_flexores:"f 0.201 0.416 0.21 0.408",antebraco_extensores:"b 0.188 0.406 0.196 0.398",trapezio_superior:"b 0.478 0.235 0.478 0.222",trapezio_medio:"b 0.433 0.255 0.455 0.242",trapezio_inferior:"b 0.455 0.301 0.464 0.293",romboides:"b 0.435 0.285 0.45 0.275",infraespinhal:"b 0.402 0.298 0.415 0.286",redondo_maior:"b 0.388 0.304 0.402 0.296",dorsal_superior:"b 0.415 0.342 0.42 0.332",dorsal_inferior:"b 0.451 0.406 0.455 0.401",lombar_eretores:"b 0.475 0.43 0.475 0.425",serratil:"f 0.388 0.347 0.397 0.327",abdomen_supra:"f 0.469 0.38 0.469 0.372",abdomen_infra:"f 0.473 0.457 0.473 0.454",obliquos:"f 0.424 0.421 0.424 0.418",gluteo_maximo:"b 0.438 0.5 0.424 0.5",gluteo_medio:"b 0.402 0.459 0.393 0.452",abdutores:"f 0.397 0.485 0.379 0.485",adutores:"f 0.469 0.543 0.464 0.543",quad_reto_femoral:"f 0.411 0.582 0.397 0.584",quad_vasto_lateral:"b 0.384 0.587 0.371 0.589",quad_vasto_medial:"f 0.451 0.638 0.442 0.638",isquio_biceps_femoral:"b 0.424 0.597 0.411 0.602",isquio_semitendineo:"b 0.464 0.607 0.46 0.612",panturrilha_gastro:"b 0.424 0.714 0.42 0.724",panturrilha_soleo:"f 0.442 0.753 0.438 0.76"};
@@ -5441,7 +5440,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   let sel={};try{sel=JSON.parse(b.dataset.hps)}catch(_){}openHowPage(FAMBY[b.dataset.hpf],sel)},true);
 const howPgBtn=(f,sel)=>{const mv=movOf(f,sel);return `<button type="button" class="how-pg${mv?" mv":""}" data-hpf="${f.id}" data-hps="${esc(JSON.stringify(sel))}">${mv?tx("▶ Ver movimento","▶ See the movement","▶ Ver movimiento"):tx("Ver no boneco","See on the body","Ver en el muñeco")}</button>`};
 /* remember whether the guide was open, so it stays open when the card is redrawn (variation changed, set done) */
-document.addEventListener("toggle",e=>{if(e.target.matches&&e.target.matches("details.how"))howOpen=e.target.open;if(e.target.matches&&e.target.matches("details.hj-list"))hjList=e.target.open;if(e.target.matches&&e.target.matches("details.pb-d")&&pbOpen!==e.target.open){pbOpen=e.target.open;LS.set("atlas-pbdays",pbOpen);pbPaint(pRange())}},true);
+document.addEventListener("toggle",e=>{if(e.target.matches&&e.target.matches("details.how"))howOpen=e.target.open;if(e.target.matches&&e.target.matches("details.hj-list"))hjList=e.target.open;},true);
 
 /* ---- swap: exercises that hit the same target muscles (taken from those muscles' ranked lists) */
 function swapOpts(it){const info=exInfo(it.name,it.ref);if(!info)return [];const P=info.p||[],S=info.s||[];if(!P.length)return [];
@@ -6599,14 +6598,6 @@ function applyRadSel(){
   const f=document.querySelector(".pfig");if(!f)return;const r=RAD.find(x=>x.k===radSel);
   f.classList.toggle("focus",!!r);f.querySelectorAll("[data-m]").forEach(g=>g.classList.toggle("hl",!!r&&r.g.includes(TOB[g.dataset.m])));
 }
-/* T75: the week as seven small bodies, each painted with what was trained that day; a tap opens the day (another tap: back to the week) */
-let pbOpen=!!LS.get("atlas-pbdays",false);   /* owner: closed by default, a small arrow opens it */
-function pbDays(r){const m=fromIso(r.from);m.setDate(m.getDate()-dayIdxOf(r.from));const today=isoDate(new Date());
-  return DSH.map((_,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);const iso=isoDate(d),T=tally({from:iso,to:iso},true);return {i,iso,today:iso===today,fut:iso>today,mus:T.mus,on:!!(T.sets||T.cs)}})}
-async function pbPaint(r){const box=document.querySelector("#progBody .pb-w");if(!box||!pbOpen)return;
-  for(const d of pbDays(r)){const st=p3Prog(d.mus,BANDS.day),sum=s=>Object.keys(d.mus).reduce((a,k)=>{const q=atOf(k);return a+(q&&q.s===s?d.mus[k]:0)},0),side=sum("b")>sum("f")?"b":"f";
-    const o=CONF.fig==="2d"||P3bad?null:await bodyPic(st,120);if(!box.isConnected)return;const h=box.children[d.i].querySelector("i");
-    if(o){const g=new Image();g.alt="";g.draggable=false;g.src=o[side];h.replaceChildren(g)}else h.replaceChildren(flatBody(st,side))}}
 function renderProg(){
   if(pView==="kg")return renderKg();
   if(pView==="ach"){pView="mus";return setTab("ach")}
@@ -6622,8 +6613,7 @@ function renderProg(){
     <div class="pnav"><button class="ib" data-pnav="-1" aria-label="${pMode==="week"?"Semana anterior":"Dia anterior"}">‹</button>
       <div class="plabel">${esc(r.label)}${r.sub?`<span class="muted-s">${r.sub}</span>`:""}</div>
       <button class="ib" data-pnav="1" aria-label="${pMode==="week"?"Próxima semana":"Próximo dia"}" ${pOff>=0?"disabled":""}>›</button></div>
-    <div class="pb"><ol class="pb-n" aria-label="${tx("Séries por músculo","Sets per muscle","Series por músculo")}">${done.slice(0,5).map(([g,v])=>`<li><b>${nf(v)}</b><span>${BASIC[g].n}</span></li>`).join("")}</ol><div id="pfigBox"></div></div>
-    <details class="pb-d"${pbOpen?" open":""}><summary>${tx("Ver dia a dia","Day by day","Ver día a día")}</summary><div class="pb-w" role="group" aria-label="${tx("Dias da semana","Days of the week","Días de la semana")}">${pbDays(r).map(d=>`<button type="button" data-pday="${d.iso}" class="${d.today?"today":""}${d.on?"":" none"}" aria-pressed="${pMode==="day"&&d.iso===r.from}"${d.fut?" disabled":""} aria-label="${DAYS[d.i]}: ${d.on?tx("treinou","trained","entrenó"):tx("sem treino","no workout","sin entreno")}"><span>${DSH[d.i]}</span><i></i></button>`).join("")}</div></details>
+    <div id="pfigBox"></div>
     ${bandLegend(B)}
     <div class="pstat"><div><b>${T.days}</b><span>${T.days===1?"Treino":"Treinos"}</span></div><div><b>${T.sets}</b><span>Séries feitas</span></div><div><b>${done.length}</b><span>Grupos treinados</span></div></div>
     ${T.sets||T.cs?`<div class="row"><button class="btn" data-share="week">📤 ${tx("Cartão para Stories","Story card","Tarjeta para Stories")}</button></div>`:""}
@@ -6639,7 +6629,7 @@ function renderProg(){
     :emptyCard(`Nenhum treino feito ${pMode==="week"?"nesta semana":"neste dia"}. Na aba Hoje, abra o treino e toque em Marcar como feito.`,'data-goto="treino"',"Ir para Hoje")}
   ${T.unk.size?`<p class="muted">Não entram no boneco porque o app não conhece o exercício: ${[...T.unk].map(([n,c])=>`${esc(n)} (${c})`).join(", ")}.</p>`:""}
   ${bandsInfo()}`;
-  fig3($("pfigBox"),p3Prog(T.mus,B),p3ProgInfo(T.mus),()=>progFig(T.mus,B));applyRadSel();pbPaint(r);
+  fig3($("pfigBox"),p3Prog(T.mus,B),p3ProgInfo(T.mus),()=>progFig(T.mus,B));applyRadSel();
 });}
 /* cardio of the week/day (owner: minutes in Progresso). WHO 2020: 150–300 min moderate a week; vigorous minutes
    count double; light is shown but does not count toward the goal. */
@@ -6680,8 +6670,6 @@ $("progBody").addEventListener("click",e=>{
     const c=document.querySelector(`[data-kx="${kx.dataset.kx}"]`);if(c&&kgOpen)c.scrollIntoView({block:"nearest"});return}
   const kr=e.target.closest("[data-kr]");if(kr){kgRange=kr.dataset.kr;LS.set("atlas-kgrange",kgRange);return renderKg()}
   const m=e.target.closest("[data-pm]");if(m){pMode=m.dataset.pm;LS.set("atlas-pmode",pMode);pOff=0;return renderProg()}
-  const pd=e.target.closest("[data-pday]");if(pd){buzz();const back=pMode==="day"&&pd.getAttribute("aria-pressed")==="true",days=Math.round((fromIso(pd.dataset.pday)-fromIso(isoDate(new Date())))/864e5);
-    pMode=back?"week":"day";pOff=back?Math.min(0,Math.floor((days+todayIdx())/7)):days;LS.set("atlas-pmode",pMode);const y=$("tab-prog").scrollTop;renderProg();$("tab-prog").scrollTop=y;return}
   const n=e.target.closest("[data-pnav]");if(n){pOff=Math.min(0,pOff+ +n.dataset.pnav);return renderProg()}
   if(e.target.closest("[data-goto]")){setTab("treino");return pageEnter()}
   const rg=e.target.closest("[data-rg]");if(rg){radSel=radSel===rg.dataset.rg?null:rg.dataset.rg;const y=$("tab-prog").scrollTop;renderProg();$("tab-prog").scrollTop=y;return}
