@@ -517,7 +517,7 @@ vec4 w=modelMatrix*vec4(transformed,1.0);vx=w.x;vy=(modelMatrix*vec4(position,1.
   const GRIP={mcf:70,ifp:85,ifd:50,cmc1:{abd:50,flex:-10,rot:30},mcf1:35,if1:40};/* 1.38: cmc1.rot = thumb opposition (new in rig-4), so the thumb wraps the bar instead of hanging under it (squat) */
   function grip(P){const Q={...P};for(const sd of ["d","e"]){const k=P["pegada_"+sd];delete Q["pegada_"+sd];if(!k)continue;
       for(const f of [2,3,4,5])for(const j of ["mcf","ifp","ifd"])Q[j+f+"_"+sd]={flex:GRIP[j]*k,...(Q[j+f+"_"+sd]||{})};
-      Q["cmc1_"+sd]={abd:GRIP.cmc1.abd*k,flex:GRIP.cmc1.flex*k,rot:(GRIP.cmc1.rot||0)*k,...(Q["cmc1_"+sd]||{})};
+      Q["cmc1_"+sd]={abd:GRIP.cmc1.abd*k,flex:GRIP.cmc1.flex*k,rot:(GRIP.cmc1.rot||0)*k*(sd==="d"?-1:1),...(Q["cmc1_"+sd]||{})};/* T88: em rig-4/rig-f-4 o eixo rot de cmc1_d nao e espelho de cmc1_e */
       for(const j of ["mcf1","if1"])Q[j+"_"+sd]={flex:GRIP[j]*k,...(Q[j+"_"+sd]||{})}}return Q}
   function rigPose(P){if(!rig)return;const A={};P=P&&grip(P);
     for(const [id,v] of Object.entries(P||{})){if(SPINE[id]){const lv=rig.SL[id];
