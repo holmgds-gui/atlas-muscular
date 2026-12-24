@@ -150,8 +150,8 @@ const NAMES = {
           Math.abs(m.barW - 302) <= 1 &&
             Math.abs(m.barH - 60) <= 1 &&
             m.barRad >= 30 &&
-            Math.abs(m.barBot - 8) <= 1,
-          `${tag}: pílula 302×60 bottom=8 raio total (${m.barW}×${m.barH} b=${m.barBot} r=${m.barRad})`
+            Math.abs(m.barBot - 14) <= 1,
+          `${tag}: pílula 302×60 bottom=14 raio total (${m.barW}×${m.barH} b=${m.barBot} r=${m.barRad})`
         );
         chk(
           Math.abs(m.barLeft - m.barRightGap) <= 1 && m.barLeft >= 8 && m.barRightGap >= 8,

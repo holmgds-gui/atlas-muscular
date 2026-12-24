@@ -21,7 +21,7 @@
 <style>
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}
 /* --pilb: distance from the bottom of the screen to the menu pill. The page itself always goes to the very end (owner, 1.78) */
-:root{--pilb:max(8px,calc(4px + env(safe-area-inset-bottom,0px)))}html.sa-ios{--pilb:max(8px,calc(env(safe-area-inset-bottom,0px) - 14px));padding-bottom:0;height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))}html.sa-ios.ios-short{--pilb:4px}
+:root{--pilb:max(14px,calc(10px + env(safe-area-inset-bottom,0px)))}html.sa-ios{--pilb:max(14px,calc(env(safe-area-inset-bottom,0px) - 8px));padding-bottom:0;height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))}html.sa-ios.ios-short{--pilb:10px}
 @media (max-width:900px){:root{padding-bottom:0}}
 body{margin:0}
 [hidden]{display:none!important}

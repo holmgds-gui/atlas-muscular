@@ -8,7 +8,7 @@ let bad=0;const ok=(c,m)=>{console.log((c?"ok   ":"ERRO ")+m);if(!c)bad++};
   const v=R("sw.js").match(/atlas-v([\d.]+)/)[1],html=R("index.html"),sw=R("sw.js");
   for(const f of ["design2.css","design2.js"])ok(html.includes(`"${f}?v=${v}"`)&&sw.includes(`"./${f}?v=${v}"`),`${f} com a versão ${v} no index.html e no sw.js`);
   const b=await chromium.launch();
-  for(const [n,w,h,top,bottom,ios,gap] of [["iPhone",390,844,47,34,true,20],["iPhone pequeno",375,667,20,0,true,8],["Android",412,915,30,48,false,52]]){
+  for(const [n,w,h,top,bottom,ios,gap] of [["iPhone",390,844,47,34,true,26],["iPhone pequeno",375,667,20,0,true,14],["Android",412,915,30,48,false,58]]){
     const c=await b.newContext({viewport:{width:w,height:h},screen:{width:w,height:h},serviceWorkers:"block",isMobile:true,hasTouch:true});const p=await c.newPage();
     const cdp=await c.newCDPSession(p);await cdp.send("Emulation.setSafeAreaInsetsOverride",{insets:{top,bottom}});
     if(ios)await p.addInitScript(()=>Object.defineProperty(navigator,"standalone",{get:()=>true}));
