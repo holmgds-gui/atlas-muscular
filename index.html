@@ -33,6 +33,7 @@ img{max-width:100%}
 <style>
 /* Layout: figure stage on the left (top on phones), ranked exercise panel on the right (below on phones). */
 :root{
+  --logo:url(logo-l.png);
   --bg:#E9ECEF; --surface:#F7F8F9; --ink:#1A1F26; --muted:#525A65; --line:#CDD2D8;
   --skin:#D6DADF; --fig-skin:#CDD3DA; --fig-art:#DCE0E5; --fig-art2:#C9D0D7; --m:#AEB6C0; --m-hi:#C3CAD2; --m-lo:#97A0AB; --m-edge:#E9ECEF; --fiber:rgba(26,31,38,.13);
   --v3-m:#AEB6C0; --v3-mlo:#9AA3AE; --v3-bone:#D3CFC6; --v3-sep:#5E6672; --v3-sepa:.42; --v3-fib:#6E7782; --v3-base:#9AA3AE; --v3-hov:#C9CFD6; --v3-aura:#5D7FA6;
@@ -44,7 +45,7 @@ img{max-width:100%}
   --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0E1115; --surface:#151A20; --ink:#E7EAEE; --muted:#8C95A1; --line:#262D36;
+  --logo:url(logo.png); --bg:#0E1115; --surface:#151A20; --ink:#E7EAEE; --muted:#8C95A1; --line:#262D36;
   --skin:#1E242C; --fig-skin:#5E6976; --fig-art:#2F3741; --fig-art2:#3A444F; --m:#46515E; --m-hi:#5A6674; --m-lo:#36404B; --m-edge:#151A20; --fiber:rgba(0,0,0,.28);
   --v3-m:#5A6674; --v3-mlo:#46515E; --v3-bone:#6F6C66; --v3-sep:#0B0E12; --v3-sepa:.5; --v3-fib:#2A323C; --v3-base:#444F5C; --v3-hov:#76838F; --v3-aura:#C8D6E6;
   --target:#E8343B; --target-hi:#FF6268; --target-lo:#A8161D; --danger:#E8343B;
@@ -52,7 +53,7 @@ img{max-width:100%}
   --gp-peito:#4F9BEF; --gp-ombros:#2CC2BF; --gp-bracos:#A577F0; --gp-core:#E6BC2A; --gp-pernas:#44BF77; --gp-costas:#EA79B6;
   --chip:#1F262E; --focus:#E7EAEE; --tend:#7A8592; --k1:#F0474D; --k2:#5B8FDB; --band:rgba(255,255,255,.09); --hair:#262D35; --hair-l:rgba(255,255,255,.08); --breast:rgba(255,255,255,.06); --fold:rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0E1115; --surface:#151A20; --ink:#E7EAEE; --muted:#8C95A1; --line:#262D36;
+  --logo:url(logo.png); --bg:#0E1115; --surface:#151A20; --ink:#E7EAEE; --muted:#8C95A1; --line:#262D36;
   --skin:#1E242C; --fig-skin:#5E6976; --fig-art:#2F3741; --fig-art2:#3A444F; --m:#46515E; --m-hi:#5A6674; --m-lo:#36404B; --m-edge:#151A20; --fiber:rgba(0,0,0,.28);
   --v3-m:#5A6674; --v3-mlo:#46515E; --v3-bone:#6F6C66; --v3-sep:#0B0E12; --v3-sepa:.5; --v3-fib:#2A323C; --v3-base:#444F5C; --v3-hov:#76838F; --v3-aura:#C8D6E6;
   --target:#E8343B; --target-hi:#FF6268; --target-lo:#A8161D; --danger:#E8343B;
@@ -72,11 +73,11 @@ header{display:flex;align-items:center;gap:12px;padding-block:10px;padding-left:
 .brand{display:flex;align-items:baseline;gap:8px;min-width:0}
 .brand h1{margin:0;font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .brand h1 b{color:var(--accent,var(--target));font-weight:700}
-.brand .logo{width:36px;height:36px;flex:none;display:block;align-self:center;margin:-4px 0;position:relative;isolation:isolate;background:url(logo.png) center/contain no-repeat}
-/* logo (0.26): muscle man lifting a giant dumbbell. With another accent colour the red figure takes it (mask of the figure + "color" blend) */
-.brand .logo::after{content:"";position:absolute;inset:0;display:none;background:linear-gradient(var(--logo-hi,#F45A60),var(--logo-lo,#B3161E));-webkit-mask:url(logo-m.png) center/contain no-repeat;mask:url(logo-m.png) center/contain no-repeat;mix-blend-mode:color}
+.brand .logo{width:48px;height:36px;flex:none;display:block;align-self:center;margin:-4px 0;position:relative;isolation:isolate;background:var(--logo) center/cover no-repeat}
+/* logo (1.79): the A of Atlas with a barbell through it (Blender; logo-l.png = graphite plates for the light theme). With another accent colour the red A takes it (mask logo-m.png + "color" blend) */
+.brand .logo::after{content:"";position:absolute;inset:0;display:none;background:linear-gradient(var(--logo-hi,#F45A60),var(--logo-lo,#B3161E));-webkit-mask:url(logo-m.png) center/cover no-repeat;mask:url(logo-m.png) center/cover no-repeat;mix-blend-mode:color}
 html.acc .brand .logo::after{display:block}
-@media (max-width:480px){.brand .logo{width:32px;height:32px}}
+@media (max-width:480px){.brand .logo{width:44px;height:32px}}
 .brand small{color:var(--muted);font-size:12px;white-space:nowrap}
 /* search: only a magnifier in the header (owner's request); tapping it opens the field over the header */
 header{position:relative}
@@ -1187,7 +1188,7 @@ html.d2:not(#rd) .ms-track button{font-size:30px;line-height:1;padding:12px 0 8p
 <script>if(self!==top)try{void top.location.href}catch(e){document.documentElement.style.display="none"}   /* never shown inside another site (clickjacking) */
 document.documentElement.classList.add("d2");try{const c=JSON.parse(localStorage.getItem("atlas-conf")||"{}");if(c.theme==="light"||c.theme==="dark")document.documentElement.setAttribute("data-theme",c.theme);if(c.noanim)document.documentElement.classList.add("noanim")}catch(_){}</script>
 <!-- ?v= = the number in sw.js: without it a new page could open with the old, cached style (owner's print, 1.77) -->
-<link rel="stylesheet" href="design2.css?v=1.78"><script defer src="design2.js?v=1.78"></script>
+<link rel="stylesheet" href="design2.css?v=1.79"><script defer src="design2.js?v=1.79"></script>
 <!-- design Arena = padrão desde a 0.42 (decisão do dono); o clássico ficou no ramo design-classico -->
 </head>
 <body>

@@ -25,5 +25,6 @@ module.exports=()=>{
     ["Inferior A",[pl("agach",4,"6-10"),pl("stiff",3,"8-12"),pl("legpress",3,"10-15"),pl("flexora",3,"10-15"),pl("pant",4,"12-20")]]];
   localStorage.setItem("atlas-plans",JSON.stringify(P.map(([n,items],i)=>({id:"p"+n,name:n,days:i?[1,4]:[0,3],items}))));
   localStorage.setItem("atlas-rank",JSON.stringify({bw:80,man:[]}));
+  if(navigator.language.startsWith("en"))for(const k of ["atlas-workouts","atlas-plans"])localStorage.setItem(k,localStorage.getItem(k).replace(/Superior /g,"Upper ").replace(/Inferior /g,"Lower "));   // English demo names
   localStorage.setItem("atlas-intro","1");
 };

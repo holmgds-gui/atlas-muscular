@@ -46,7 +46,7 @@ for(const lang of (process.env.LANGS||"pt,en,es").split(","))for(const theme of 
   await p.click('[data-lv="setDone"]');await p.waitForTimeout(300);
   await p.click('[data-lv="setDone"]');await p.waitForTimeout(500);
   await p.evaluate(()=>{const w=liveW();w.start-=(23*60+41)*1000;saveW();renderTreino();document.getElementById("tab-treino").scrollTop=0});await p.waitForTimeout(300);await top(".hview");await shot("live");
-  await p.click('[data-rp="stop"]').catch(()=>{});
+  await p.click('[data-rp="stop"]',{timeout:2000}).catch(()=>{});
   await p.addStyleTag({content:".restpill,.toast{display:none!important}"});
   // 5. Progresso › Força (ranking), sem a pílula de descanso por cima
   await p.evaluate(()=>{pView="kg";setTab("prog")});await p.waitForTimeout(1500);await top("#tab-prog .rk-hero");await shot("rank");

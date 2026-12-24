@@ -43,7 +43,7 @@ for(const lang of (process.env.LANGS||"pt,en,es").split(",")){const L=LI[lang];
   await p.click('[data-hv="live"]');await p.waitForTimeout(200);await p.click('[data-lv="start"]');await p.waitForTimeout(300);
   await p.click('[data-lv="setDone"]');await p.waitForTimeout(300);await p.click('[data-lv="setDone"]');await p.waitForTimeout(500);
   await p.evaluate(()=>{const w=liveW();w.start-=(23*60+41)*1000;saveW();renderTreino();document.getElementById("tab-treino").scrollTop=0});await p.waitForTimeout(400);await shot("live");
-  await p.click('[data-rp="stop"]').catch(()=>{});
+  await p.click('[data-rp="stop"]',{timeout:2000}).catch(()=>{});
   await p.evaluate(()=>{pView="mus";setTab("prog")});await p.waitForTimeout(500);
   await p.waitForFunction(()=>!window.P3||!P3busy,null,{timeout:120000});await p.waitForTimeout(1500);await shot("prog");
   await p.evaluate(()=>{pView="kg";setTab("prog")});await p.waitForTimeout(1800);await top("#tab-prog .rk-hero");await shot("rank");
