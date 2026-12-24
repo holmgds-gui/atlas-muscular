@@ -43,7 +43,7 @@ Atlas 2D e 3D (♂/♀, quatro modos: Músculos, Grupos, Articulações e Cardio
 - [x] Dono: pôr os 4 segredos no GitHub (Settings › Secrets › Actions): KEYSTORE_B64, KEYSTORE_PASS, KEY_ALIAS=upload, KEY_PASS (= KEYSTORE_PASS). A chave foi entregue a ele.
 - [x] Firebase: app Android `com.muscleatlas.app` criado (24/11/2026) com o SHA-1 da chave de envio. Pacote trocado para muscle.atlas.app em 23/12/2026 (igual ao app do Play Console); app Android muscle.atlas.app no Firebase com o mesmo SHA-1.
 - [x] GOOGLE_SERVICES_B64 no GitHub (23/12/2026), com os dois apps Android do Firebase.
-- [ ] Depois do 1º envio ao Play Console: copiar o SHA-1 da "chave de assinatura do app" (Play Console › Integridade do app) e adicionar no Firebase, no mesmo app Android.
+- [x] SHA-1 da "chave de assinatura do app" (Play Console › Assinatura de apps) no Firebase, app Android muscle.atlas.app (24/12/2026). Falta testar o login com o app instalado pela Play Store.
 - [ ] iOS: `npx cap add ios`, GoogleService-Info.plist, build no Mac do GitHub Actions (precisa da conta Apple).
 - [ ] iOS: montar no Mac (ou no Mac grátis do GitHub Actions), assinar e enviar pela App Store Connect.
 - [ ] Android: gerar o .aab assinado e guardar a chave de assinatura com segurança.

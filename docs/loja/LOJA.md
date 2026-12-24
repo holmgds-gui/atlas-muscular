@@ -33,7 +33,7 @@ ATLAS DOS MÚSCULOS EM 3D
 • "Como fazer" em cada exercício: posição, passos, respiração, erros comuns.
 
 TREINOS PRONTOS
-• Responda 3 perguntas (dias por semana, há quanto tempo treina e objetivo) e receba sua semana de treino pronta.
+• Responda 5 perguntas (onde treina, tempo por treino, dias por semana, há quanto tempo treina e objetivo) e receba sua semana de treino pronta.
 • Corpo inteiro, superior/inferior, push/pull/legs, um músculo por dia e programas conhecidos para força, ganhar músculo, glúteos e pernas e treinos rápidos.
 • Ou monte o seu, tocando nos músculos do boneco.
 
@@ -76,7 +76,7 @@ Muscle Atlas is your muscle atlas and workout log in one app.
 • "How to" for every exercise: setup, steps, breathing, common mistakes.
 
 READY-MADE PLANS
-• Answer 3 questions (days per week, training experience and goal) and get your training week ready.
+• Answer 5 questions (where you train, time per workout, days per week, training experience and goal) and get your training week ready.
 • Full body, upper/lower, push/pull/legs, one muscle per day, plus well-known programs for strength, muscle, glutes and legs, and quick workouts.
 • Or build your own by tapping muscles on the body.
 
@@ -119,7 +119,7 @@ ATLAS DE MÚSCULOS EN 3D
 • "Cómo hacerlo" en cada ejercicio: posición, pasos, respiración, errores comunes.
 
 ENTRENOS LISTOS
-• Responde 3 preguntas (días por semana, cuánto tiempo llevas entrenando y objetivo) y recibe tu semana de entreno lista.
+• Responde 5 preguntas (dónde entrenas, tiempo por entreno, días por semana, cuánto tiempo llevas entrenando y objetivo) y recibe tu semana de entreno lista.
 • Cuerpo completo, superior/inferior, empuje/tirón/piernas, un músculo por día y programas conocidos para fuerza, ganar músculo, glúteos y piernas y entrenos rápidos.
 • O arma el tuyo tocando los músculos del cuerpo.
 
@@ -181,7 +181,7 @@ La información de la app es educativa y no reemplaza a un profesional del ejerc
 
 - Nome (30): **Muscle Atlas: treino e músculo** · Subtítulo (30): **Atlas 3D, treinos e progresso**
 - Palavras-chave (100, sem espaço depois da vírgula): `academia,musculação,treino,exercícios,músculos,anatomia,ficha,hipertrofia,força,gym,cardio,glúteos`
-- Texto promocional (170): Novo: responda 3 perguntas e receba sua semana de treino pronta, com programas para força, músculo, glúteos e treinos rápidos.
+- Texto promocional (170): Novo: responda 5 perguntas e receba sua semana de treino pronta, com programas para força, músculo, glúteos e treinos rápidos.
 - Descrição: a mesma da Play Store.
 - Privacidade (App Privacy): "Dados vinculados a você" = Informações de contato (nome, e-mail), Identificadores (ID do usuário), Saúde e fitness (fitness); finalidade **Funcionalidade do app**; **sem rastreamento**.
 - Classificação etária: **4+**.
